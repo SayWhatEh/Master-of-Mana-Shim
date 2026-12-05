@@ -12,6 +12,7 @@ Bringing the CvGameCoreDLL from **Master of Mana Tweaked** (a Fall from Heaven 2
 |---|---|
 | `Dev Source/` | CvGameCoreDLL source for Master of Mana Tweaked, copied as-is from `Mods/Master of Mana Tweaked/Dev Source`. Includes the original `Makefile` (VC++ Toolkit 2003) and the VS2010 project files. |
 | `mod-config/` | The `.ini` files and installer script from the mod's root folder. |
+| `sdk/Boost-1.32.0/`, `sdk/Python24/` | The Firaxis BTS SDK dependencies: headers, `boost_python-vc71-mt-1_32.lib/.dll` and `python24.lib/.dll`. Steam installs leave these out. Copied from [dguenms/beyond-the-sword-sdk](https://github.com/dguenms/beyond-the-sword-sdk) at `3c14d26`. |
 
 ## Not in the repo
 
@@ -19,7 +20,6 @@ Bringing the CvGameCoreDLL from **Master of Mana Tweaked** (a Fall from Heaven 2
 - **Built DLLs and debug symbols** (`CvGameCoreDLL*.dll`, `vc70.pdb`).
 - **Mod XML and Python** (`Assets/XML`, `Assets/Python`, `Assets/Modules`). They can be added later if DLL changes need to be tracked together with them.
 - **The older `Source/` folder.** It is a smaller, earlier copy of the DLL source. `Dev Source` is the newer tree and appears to be the one Tweaked builds from.
-- **Boost 1.32 and Python 2.4 headers and libs.** The Makefile expects these from the Civ4 SDK (`boost-1.32.0/`, `Python24/`); they are not in `Dev Source`.
 
 ## Original build setup (for reference)
 

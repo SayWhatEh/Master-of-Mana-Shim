@@ -18,3 +18,7 @@ Release/
 *.VC.db
 .vs/
 ipch/
+
+# Prebuilt SDK dependencies are committed on purpose
+!sdk/**/*.lib
+!sdk/**/*.dll
