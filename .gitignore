@@ -1,0 +1,20 @@
+# Build output
+Debug/
+Release/
+*.obj
+*.pch
+*.pdb
+*.idb
+*.ilk
+*.exp
+*.lib
+*.dll
+
+# Visual Studio per-user files
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+.vs/
+ipch/
