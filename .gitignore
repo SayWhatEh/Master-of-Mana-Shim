@@ -22,3 +22,6 @@ ipch/
 # Prebuilt SDK dependencies are committed on purpose
 !sdk/**/*.lib
 !sdk/**/*.dll
+
+# Local build output
+build/

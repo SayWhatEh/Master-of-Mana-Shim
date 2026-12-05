@@ -25,11 +25,16 @@ maintainer. `docs/FINDINGS.md` and `abi/` hold the Phase 0 recon data behind it.
   scripts from inside it.
 - Computer use for running the game is OK'd by the maintainer, but deferred. Ask before the first run.
 
-## Next steps (start of Phase 1)
+## Status
 
-1. Confirm network access works in this session (a package install or a fetch from GitHub).
-2. Set up wine and the VC++ 2003 toolkit + PSDK. Rebuild `Dev Source` unchanged using
-   `Dev Source/Makefile` or `compile.sh`, with `sdk/` as the Boost and Python paths.
-3. Compare the rebuilt DLL's exports with `abi/exe_imports.json`. All 1,207 must be present.
-4. Write the per-turn oracle logging patch (DESIGN §8), and a script that packages a test-mod folder.
-5. Ask the maintainer for a late-game save, and for permission for the first computer-use test run.
+Phase 1 toolchain is done: `tools/build_vc71.sh release` rebuilds `Dev Source` unchanged under wine.
+Exports match the shipped DLL 2,549/2,549. Setup, sources and checksums are in `docs/TOOLCHAIN.md`.
+The toolchain lives outside the repo (`~/toolchain`). A fresh session has to recreate it from that doc,
+because the workspace is not persistent.
+
+## Next steps
+
+1. Write the per-turn oracle logging patch (DESIGN §8), and a script that packages a test-mod folder
+   (`Mods\Master of Mana Tweaked - Shim\`).
+2. Ask the maintainer for a late-game save, and for permission for the first computer-use test run.
+3. Phase 1 exit: the rebuilt DLL runs the oracle identically to the shipped DLL.

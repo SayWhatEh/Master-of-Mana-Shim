@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Build Dev Source with the VC++ 2003 toolkit under wine, using the same flags as Dev Source/Makefile.
+#
+#   tools/build_vc71.sh [release|debug] [-j N]
+#
+# Environment (defaults match the setup in docs/TOOLCHAIN.md):
+#   VC71      VC++ Toolkit 2003 root (bin/, include/, lib/ incl. msvcrt.lib + msvcprt.lib)
+#   PSDK      Platform SDK (Server 2003 SP1) root with Include/ and Lib/
+#   WINE      wine binary (WineHQ build; Ubuntu's wine 9 package lacks wine-preloader and crashes)
+#   WINEPREFIX  32-bit-capable prefix
+#   SRC       source dir (default: Dev Source)   OUT  output dir (default: build/<config>)
+set -euo pipefail
+
+CONFIG=${1:-release}; shift || true
+JOBS=$(nproc)
+while [ $# -gt 0 ]; do case "$1" in -j) JOBS=$2; shift 2;; *) echo "unknown arg $1" >&2; exit 2;; esac; done
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+VC71=${VC71:-/home/claude/toolchain/vc71}
+PSDK=${PSDK:-/home/claude/toolchain/psdk}
+WINE=${WINE:-/opt/wine-stable/bin/wine}
+export WINEPREFIX=${WINEPREFIX:-/home/claude/toolchain/wineprefix}
+export WINEDEBUG=-all
+SRC=${SRC:-$ROOT/Dev Source}
+OUT=${OUT:-$ROOT/build/$CONFIG}
+SDK=$ROOT/sdk
+
+w() { printf 'Z:%s' "${1//\//\\}"; }   # unix path -> wine path
+
+GLOBAL_CFLAGS=(/nologo /GR /Gy /W3 /EHsc /Gd /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS)
+case "$CONFIG" in
+  release) CFLAGS=(/MD /O2 /Oy /Oi /G7 /DNDEBUG /DFINAL_RELEASE);
+           LDFLAGS=(/INCREMENTAL:NO /OPT:REF /OPT:ICF);;
+  debug)   CFLAGS=(/MD /Zi /Od /D_DEBUG /RTC1);
+           LDFLAGS=(/INCREMENTAL:NO /DEBUG);;
+  *) echo "config must be release or debug" >&2; exit 2;;
+esac
+INCS=(/I"$(w "$SDK/Boost-1.32.0/include")" /I"$(w "$SDK/Python24/include")"
+      /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")")
+PCH=$(w "$OUT/CvGameCoreDLL.pch")
+
+mkdir -p "$OUT"
+cd "$SRC"   # cl resolves relative includes against the source file's dir anyway; keep cwd = SRC
+
+cl() { "$WINE" "$VC71/bin/cl.exe" "$@"; }
+
+echo "== [$CONFIG] precompiled header"
+cl "${GLOBAL_CFLAGS[@]}" "${CFLAGS[@]}" "${INCS[@]}" /Fp"$PCH" /YcCvGameCoreDLL.h \
+   /Fo"$(w "$OUT/_precompile.obj")" /c _precompile.cpp > "$OUT/_precompile.log" 2>&1 \
+   || { cat "$OUT/_precompile.log"; exit 1; }
+
+# Sources = *.cpp in SRC (as in the Makefile), minus _precompile.cpp.
+# CvTextScreens is blacklisted in the Makefile: it's compiled from an empty dummy instead.
+mapfile -t SOURCES < <(ls *.cpp | grep -v '^_precompile\.cpp$' | grep -v '^CvTextScreens\.cpp$' | sort)
+echo "== [$CONFIG] compiling ${#SOURCES[@]} files with $JOBS jobs"
+
+export -f cl w; export WINE VC71 OUT PCH
+printf '%s\n' "${SOURCES[@]}" | xargs -P "$JOBS" -I{} bash -c '
+  f="{}"; o="$OUT/${f%.cpp}.obj"
+  if cl '"$(printf '%q ' "${GLOBAL_CFLAGS[@]}" "${CFLAGS[@]}" "${INCS[@]}")"' /Fp"$PCH" /YuCvGameCoreDLL.h \
+        /Fo"$(w "$o")" /c "$f" > "$o.log" 2>&1; then echo "ok   $f"; else echo "FAIL $f"; exit 255; fi'
+
+OBJS=("$(w "$OUT/_precompile.obj")")
+for f in "${SOURCES[@]}"; do OBJS+=("$(w "$OUT/${f%.cpp}.obj")"); done
+
+echo "== [$CONFIG] linking"
+"$WINE" "$VC71/bin/link.exe" /out:"$(w "$OUT/CvGameCoreDLL.dll")" /DLL /NOLOGO /SUBSYSTEM:WINDOWS \
+   /LARGEADDRESSAWARE /TLBID:1 "${LDFLAGS[@]}" /PDB:"$(w "$OUT/CvGameCoreDLL.pdb")" \
+   /LIBPATH:"$(w "$SDK/Python24/libs")" /LIBPATH:"$(w "$SDK/Boost-1.32.0/libs")" \
+   /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" \
+   boost_python-vc71-mt-1_32.lib winmm.lib user32.lib "${OBJS[@]}" > "$OUT/link.log" 2>&1 \
+   || { cat "$OUT/link.log"; exit 1; }
+grep -iE 'warning|error' "$OUT/link.log" | head -20 || true
+ls -la "$OUT/CvGameCoreDLL.dll"
