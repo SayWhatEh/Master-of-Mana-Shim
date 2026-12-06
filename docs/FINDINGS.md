@@ -257,6 +257,20 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Save/load and network streams (2026-12-06)
+
+- The exe's `FDataStreamBase` objects now reach the core only as shim wrappers (generated like the service
+  interfaces, 68 virtuals, a pool of 8 keyed by address): on all 35 exports that take one and in the map
+  stand-in's read/write slots. 5 of the 35 take the stream by reference (`CvDiploParameters`,
+  `CvPopupInfo`, `CvReplayInfo` read/write); the generator first only looked at pointers.
+- Both runs passed: oracle identical, and the per-method stream call counts were identical between the
+  runs: 26 of the 68 methods used, 5.77 M write calls (10 autosaves) and 577 k read calls (one load).
+- Things to handle when the core changes compiler: `ReadString()`/`ReadWideString()` return memory the
+  exe allocated and the core frees; several methods take `std::string`/`std::wstring` by reference
+  (msvcp71 layout).
+- Hand-selected unit group at the end of both runs (the maintainer): exe-group crossings roughly doubled
+  (~11 k core→exe vs ~5 k), no warnings.
+
 ## Phase 3b.3b-5: the exe's selection group (2026-12-06)
 
 - The exe constructs exactly one `CvSelectionGroupAI` of its own per run (at startup) and destroys it at

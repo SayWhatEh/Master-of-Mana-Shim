@@ -100,7 +100,10 @@ inline (Plot, Unit, City, Map) are behind stand-ins. The exe loads and saves the
 Phase 3b.3b-5 is done (2026-12-06): the exe's own selection group is a shim header in its 116-byte block;
 the real group lives on the core heap (DESIGN §11 overflow fixed). Oracle identical, audit fully clean.
 
+Streams are done (2026-12-06): the exe's `FDataStreamBase` objects reach the core only as generated
+wrappers (35 exports, map read/write). Oracle identical; per-method stream call counts identical between runs.
+
 Remaining before Phase 3b is complete:
-2. Wrap `FDataStreamBase` (save/load streams from the exe: map read/write, game read/write exports).
-3. Phase 3b.4: the Python boundary.
+3. Phase 3b.4: the Python boundary (DESIGN §9: the Boost.Python `Cy*` layer moves to the shim and calls
+   the core's C API).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

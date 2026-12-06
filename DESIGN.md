@@ -229,6 +229,7 @@ Goal: no human has to judge whether the game "looks right".
 | 3b.3b-3 City stand-ins | Shim-owned `CvCity` stand-ins (vtable slots 0–8, entity, X/Y) | ✅ 2026-12-06: oracle identical first time |
 | 3b.3b-4 Map stand-in | Shim-owned `CvMap` stand-in (grid size, vtable read/write) | ✅ 2026-12-06: oracle identical first time; exe calls map read/write through the vtable |
 | 3b.3b-5 Exe selection group | Shim header in the exe's 116-byte block, real group on the core heap (fixes the §11 overflow) | ✅ 2026-12-06: oracle identical; audit fully clean |
+| 3b.3c Streams | `FDataStreamBase` from the exe wrapped on every crossing (35 exports, map read/write) | ✅ 2026-12-06: oracle identical; stream call counts identical between runs |
 | 3b.3 Header proxies | §4.4 proxies for `CvUnit`/`CvCity`/`CvPlot`/`CvMap`. Every pointer crossing the boundary in either direction is translated (exports, the 3b.2 wrappers, `Cy*` constructors). The remaining RAW exports get typed forwarders (struct returns, ctors/dtors on shim-owned types) | Oracle matches |
 | 3b.4 Python boundary | Boost.Python `Cy*` layer moves to the shim and forwards to the core C API. The core no longer links Boost or Python | Oracle matches |
 | 4. Core on a modern compiler | clang-cl/MSVC 2022, conformance fixes, Boost removed from the core | Oracle matches; saves load; MP sync holds |
