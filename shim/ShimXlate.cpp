@@ -12,6 +12,9 @@
 //              reads them), counted, and logged once per site as information.
 //   NOTPROXY   proxied family: the exe passed something that is neither a stand-in nor a core object
 //   STALE      proxied family: a stand-in whose core object no longer points back at it
+//   DEAD       proxied family: the stand-in of a destroyed object came back from the exe (passed on as
+//              NULL), or the exe called its vtable. Stand-ins are never freed (32 bytes each), so a
+//              late use by the exe reaches this code instead of freed memory.
 //   VCALL      the exe called an unexpected virtual function on a stand-in (destructor)
 //   ENTITY     a unit's stand-in and core object disagreed on the entity pointer when the stand-in came
 //              back from the exe; the stand-in's copy (written by the exe) was copied to the core
@@ -109,7 +112,18 @@ static void healEntity(int family, void* pProxy, void* pCore, int site);
 static void __fastcall unitSlot1(void* self, int /*edx*/)
 {
 	ShimUnitProxy* px = (ShimUnitProxy*)self;
-	if (px->pCore != NULL && s_pfnEntitySetup != NULL)
+	if (px->pCore == NULL)
+	{
+		if (s_vcalls++ < 20)
+		{
+			char sz[128];
+			_snprintf(sz, sizeof(sz), "DEAD Unit %p: exe called setup() (vtable slot 1) after the unit was destroyed; ignored", self);
+			sz[sizeof(sz) - 1] = 0;
+			logLine(sz);
+		}
+		return;
+	}
+	if (s_pfnEntitySetup != NULL)
 	{
 		healEntity(SHIMFAM_Unit, px, px->pCore, -1);
 		s_pfnEntitySetup(SHIMFAM_Unit, px->pCore);
@@ -194,9 +208,8 @@ static void __cdecl hookDestroyProxy(int family, void* pProxy)
 {
 	if (family >= 0 && family < SHIMFAM_COUNT && s_kind[family].pVtbl != NULL && pProxy != NULL)
 	{
-		*(const void**)pProxy = NULL;   // a stale stand-in no longer passes as one
+		// Kept, not freed: the exe may still hold it (see DEAD). The vtable stays; the core link goes.
 		*(void**)((char*)pProxy + s_kind[family].iCoreOff) = NULL;
-		free(pProxy);
 		++s_proxyFreed[family];
 	}
 }
@@ -271,6 +284,26 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 
 // ---- translation ----
 
+// If p is a genuine core object of the family, its stand-in; else NULL. p came from the exe and may be
+// anything (a stale pointer into freed or unmapped memory), so the reads are guarded. Off the hot path:
+// only pointers that aren't stand-ins get here. No C++ objects in this function (SEH).
+static void* probeBackLink(int family, void* p, int off)
+{
+	__try
+	{
+		void* pBack = *(void**)((char*)p + off);
+		if (pBack != NULL && *(const void**)pBack == (const void*)s_kind[family].pVtbl
+			&& proxyCore(family, pBack) == p)
+		{
+			return pBack;
+		}
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+	}
+	return NULL;
+}
+
 extern "C" void* shimToExe(int family, void* p, int site)
 {
 	if (p == NULL || family < 0 || family >= SHIMFAM_COUNT || s_known[family] == NULL)
@@ -311,12 +344,17 @@ extern "C" void* shimToCore(int family, void* p, int site)
 				healEntity(family, p, pCore, site);
 				return pCore;
 			}
+			if (pCore == NULL)
+			{
+				report("DEAD", family, p, site);
+				return NULL;
+			}
 			report("STALE", family, p, site);
-			return (pCore != NULL) ? pCore : p;
+			return pCore;
 		}
 		// A genuine core object links to a stand-in that links back to it.
-		void* pBack = *(void**)((char*)p + off);
-		if (pBack != NULL && *(const void**)pBack == (const void*)s_kind[family].pVtbl && proxyCore(family, pBack) == p)
+		void* pBack = probeBackLink(family, p, off);
+		if (pBack != NULL)
 		{
 			++s_coreBack[family];
 			int t = site >> 16, i = site & 0xffff;
@@ -401,7 +439,7 @@ extern "C" void shimXlateReport()
 	{
 		if (s_proxyOff[f] >= 0)
 		{
-			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, destroyed %lu, core objects passed back %lu, entity fixes %lu",
+			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, core object destroyed %lu, core objects passed back %lu, entity fixes %lu",
 				s_famNames[f], s_proxyMade[f], s_proxyFreed[f], s_coreBack[f], s_entityHeals[f]);
 			sz[sizeof(sz) - 1] = 0;
 			logLine(sz);

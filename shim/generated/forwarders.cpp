@@ -1730,7 +1730,7 @@ static int __fastcall shimfwd_613(void* self, int /*edx*/, int a0, int a1)
 { self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(334)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(335)); return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[613])(self, a0, a1), SHIM_SITE_FWD(336)); }
 // ?getPlotUnits@CvGame@@QBEXPBVCvPlot@@AAV?$vector@PAVCvUnit@@V?$allocator@PAVCvUnit@@@std@@@std@@@Z
 static void __fastcall shimfwd_614(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(337)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(338)); shimVecToCore(SHIMFAM_Unit, (void*)a1, SHIM_SITE_FWD(339)); ((void (__cdecl*)(void*, int, int))g_coreFn[614])(self, a0, a1); shimVecToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_FWD(339));  }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(337)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(338)); ((void (__cdecl*)(void*, int, int))g_coreFn[614])(self, a0, a1); shimVecToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_FWD(339));  }
 // ?getPlotsPerCellX@CvLandscapeInfo@@QBEHXZ
 static int __fastcall shimfwd_615(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[615])(self); }

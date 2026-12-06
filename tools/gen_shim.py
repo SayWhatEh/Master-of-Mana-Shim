@@ -329,9 +329,12 @@ def emit(entries, outdir, manifest):
                               f"{site('export ' + e['where'] + ' param ' + str(j))}); ")
                 if p.get("vec_family"):
                     sid = site('export ' + e['where'] + ' param ' + str(j) + ' elements')
-                    wraps += f"shimVecToCore(SHIMFAM_{p['vec_family']}, (void*)a{j}, {sid}); "
                     if p.get("vec_out"):
+                        # Out-parameter: the core empties and refills it (CvGame::getPlotUnits erases first).
+                        # Don't touch what the exe left in it: stale pointers, possibly to freed memory.
                         post += f"shimVecToExe(SHIMFAM_{p['vec_family']}, (void*)a{j}, {sid}); "
+                    else:
+                        wraps += f"shimVecToCore(SHIMFAM_{p['vec_family']}, (void*)a{j}, {sid}); "
             if e.get("ret_family"):
                 call = (f"(int)shimToExe(SHIMFAM_{e['ret_family']}, (void*){call}, "
                         f"{site('export ' + e['where'] + ' return')})")

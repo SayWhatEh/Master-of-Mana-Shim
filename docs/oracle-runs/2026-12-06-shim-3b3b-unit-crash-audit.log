@@ -1,0 +1,47 @@
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 06242E58 at export CvSelectionGroup::uninit this
+NOTPROXY Unit 7E3602F8 at export CvGame::getPlotUnits param 1 elements
+NOTPROXY Unit 8182CDF8 at export CvGame::getPlotUnits param 1 elements
+NOTPROXY Unit 9E29C860 at export CvGame::getPlotUnits param 1 elements
+NOTPROXY Unit 8B3D6CC8 at export CvGame::getPlotUnits param 1 elements
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           240352    3873069        0      132
+Deal                0          0        0        0
+Game           232838     232831        0        1
+Globals      11085958   11085953        0        1
+Group               0     144829        1        1
+Map           5140016    5140009        0        1
+Player        2745530    3244667        0       58
+Plot          2814205    4519896        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              357          0        0       51
+Unit           500692    1663271        4     1842  (stand-ins)
+stand-ins Plot: created 2992, destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1927, destroyed 85, core objects passed back 0, entity fixes 0
+site export CvGame::getPlotUnits param 1 elements: 4 unexpected
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 06177EC0 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           104066    2930274        0      132
+Deal                0          0        0        0
+Game           133979     133977        0        1
+Globals       6524931    6524932        0        1
+Group               0      70591        1        1
+Map           2631741    2631739        0        1
+Player        2191105    2589960        0       58
+Plot          1865716    3463531        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              102          0        0       51
+Unit           399659    1134213        0     1830  (stand-ins)
+stand-ins Plot: created 2992, destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1847, destroyed 17, core objects passed back 0, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end

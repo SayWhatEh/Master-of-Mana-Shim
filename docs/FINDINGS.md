@@ -257,6 +257,25 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.3b-2: unit stand-ins, first try crashed (2026-12-06)
+
+- Both AIAutoPlay runs crashed (turn 985 and turn 980). Up to the crash the oracle was identical to the
+  baseline, so game logic was unaffected. The crash came from the exe's side of unit handling.
+- Audit: units ~1,900 stand-ins, 0 ENTITY fixes, 0 CORE, 0 STALE. Run 1 logged 4 `NOTPROXY` at
+  `CvGame::getPlotUnits param 1 elements`.
+- Cause 1 (certain bug): the forwarder translated the exe's `std::vector<CvUnit*>` **before** the call
+  too. The exe reuses that vector, so it held leftover pointers, some to destroyed units. Classifying them
+  read 760 bytes past each pointer, which can hit unmapped memory and crash inside the shim before
+  anything is logged (fits run 2: no warning, then a crash). The core erases the vector first, so the
+  old contents never mattered. Fix: out-vectors are only translated after the call; the core-object
+  probe is wrapped in SEH.
+- Cause 2 (likely): destroyed units' stand-ins were freed with their vtable pointer cleared. With real
+  objects, a dangling pointer the exe kept still pointed at intact-looking memory; now a late virtual
+  call jumps to 0. Fix: stand-ins are never freed (32 bytes each): the vtable stays, the core link is
+  cleared, and a late use is logged as `DEAD`.
+- Lesson for the audit: crossings inside containers (`std::vector<Family*>&`) aren't in
+  `tools/audit_pointers.py`'s list. getPlotUnits is the only one among the exe's imports.
+
 ## Determinism (Phase 2, 2026-12-06)
 
 - The maintainer's save has the **New Random Seed** option on. With it, `CvGame::read` reseeds the
