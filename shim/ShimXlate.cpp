@@ -52,6 +52,9 @@ static int s_entBase[SHIMFAM_COUNT];              // offset of the CvDLLEntity b
 static void (__cdecl* s_pfnEntitySetup)(int, void*) = NULL;
 static void* (__cdecl* s_pfnNewSelectionGroup)() = NULL;
 static void (__cdecl* s_pfnDeleteSelectionGroup)(void*) = NULL;
+static void (__cdecl* s_pfnMapSerialize)(void*, void*, int) = NULL;
+extern "C" void* shimWrapIFace_FDataStreamBase(void* p);              // generated/ifaces.cpp
+extern "C" void shimStreamReport(void (*pfnLog)(const char*));        // generated/ifaces.cpp
 static unsigned long s_entityHeals[SHIMFAM_COUNT];
 
 // Last boundary events, dumped by the crash handler. Cheap enough for the hot path.
@@ -203,11 +206,23 @@ CITY_SLOT(6, 0)    // AI_updateAssignWork()
 CITY_SLOT(7, 0)    // bool AI_avoidGrowth()
 CITY_SLOT(8, 12)   // int AI_specialistValue(SpecialistTypes, bool, bool)
 
-// Map slots 1-2: read(FDataStreamBase*), write(FDataStreamBase*). The exe drives saving and loading, so
-// it may call them through the vtable. Same jump to the core map's own slot. (The stream is the exe's
-// object, passed through as is: FDataStreamBase isn't wrapped yet.)
-PROXY_SLOT(mapSlot, s_mapVcalls, ShimMapProxy, 1, 4)
-PROXY_SLOT(mapSlot, s_mapVcalls, ShimMapProxy, 2, 4)
+// Map slots 1-2: read(FDataStreamBase*), write(FDataStreamBase*). The exe loads and saves the map
+// through them (once per load, once per autosave). The core gets the stream wrapped (generated/ifaces.cpp),
+// like every other stream crossing.
+static void mapSerialize(void* self, void* pStream, int bWrite)
+{
+	++s_mapVcalls[bWrite ? 2 : 1];
+	void* pCore = ((ShimMapProxy*)self)->pCore;
+	ringAdd(-1, 'V', SHIMFAM_Map, self, pCore);
+	if (pCore == NULL || s_pfnMapSerialize == NULL)
+	{
+		proxyDeadVcall(bWrite ? 2 : 1, self);
+		return;
+	}
+	s_pfnMapSerialize(pCore, shimWrapIFace_FDataStreamBase(pStream), bWrite);
+}
+static void __fastcall mapSlot1(void* self, int /*edx*/, void* pStream) { mapSerialize(self, pStream, 0); }
+static void __fastcall mapSlot2(void* self, int /*edx*/, void* pStream) { mapSerialize(self, pStream, 1); }
 
 static const void* const s_plotVtbl[1] = { (const void*)&proxySlot0 };
 static const void* const s_unitVtbl[2] = { (const void*)&proxySlot0, (const void*)&unitSlot1 };
@@ -530,6 +545,7 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 	s_pfnEntitySetup = info.pfnEntitySetup;
 	s_pfnNewSelectionGroup = info.pfnNewSelectionGroup;
 	s_pfnDeleteSelectionGroup = info.pfnDeleteSelectionGroup;
+	s_pfnMapSerialize = info.pfnMapSerialize;
 	return 1;
 }
 
@@ -854,5 +870,6 @@ extern "C" void shimXlateReport()
 			}
 		}
 	}
+	shimStreamReport(&logLine);
 	logLine("# run end");
 }

@@ -13,7 +13,7 @@
 #ifndef SHIM_CORE_ABI_H
 #define SHIM_CORE_ABI_H
 
-#define SHIM_CORE_ABI_VERSION 5
+#define SHIM_CORE_ABI_VERSION 6
 
 // Game-object families. Must match FAMILIES in tools/shimtypes.py (sorted).
 enum ShimFamily
@@ -94,6 +94,8 @@ struct ShimCoreInfo
 	// a real CvSelectionGroupAI of the core's size on the core's heap.
 	void* (__cdecl* pfnNewSelectionGroup)();
 	void (__cdecl* pfnDeleteSelectionGroup)(void* pCore);
+	// Map stand-in vtable slots 1-2: the core map's virtual read/write with the (wrapped) exe stream.
+	void (__cdecl* pfnMapSerialize)(void* pCoreMap, void* pStream, int bWrite);
 };
 
 // Exported by MoMCore.dll. Returns 1 on success. Called once from the shim's DllMain, before any export.

@@ -122,7 +122,9 @@ def parse_params(c):
         if k is None or k == "void":
             return params, f"takes {a.type.spelling} by value"
         ct = a.type.get_canonical()
-        pointee = ct.get_pointee().get_declaration().spelling if ct.kind.name == "POINTER" else None
+        # Pointer or reference (same at the ABI level): a pointee that is a wrapped exe interface or stream
+        # gets wrapped (FDataStreamBase& in CvPopupInfo::read, ...).
+        pointee = ct.get_pointee().get_declaration().spelling if ct.kind.name in ("POINTER", "LVALUEREFERENCE") else None
         # std::vector<Family*>& : the elements are game-object pointers (CvGame::getPlotUnits)
         vec_family, vec_out = None, False
         if ct.kind.name == "LVALUEREFERENCE":

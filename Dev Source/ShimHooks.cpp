@@ -33,6 +33,19 @@ static void __cdecl shimDeleteSelectionGroup(void* pCore)
 	delete (CvSelectionGroupAI*)pCore;
 }
 
+// Map stand-in vtable slots 1-2 (ShimCoreAbi.h).
+static void __cdecl shimMapSerialize(void* pCoreMap, void* pStream, int bWrite)
+{
+	if (bWrite)
+	{
+		((CvMap*)pCoreMap)->write((FDataStreamBase*)pStream);
+	}
+	else
+	{
+		((CvMap*)pCoreMap)->read((FDataStreamBase*)pStream);
+	}
+}
+
 // Exported through shim/generated/core_api.def (the core build behind the shim only).
 extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo* pInfo)
 {
@@ -63,5 +76,6 @@ extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo*
 	pInfo->pfnEntitySetup = &shimEntitySetup;
 	pInfo->pfnNewSelectionGroup = &shimNewSelectionGroup;
 	pInfo->pfnDeleteSelectionGroup = &shimDeleteSelectionGroup;
+	pInfo->pfnMapSerialize = &shimMapSerialize;
 	return 1;
 }

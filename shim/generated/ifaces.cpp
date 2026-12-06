@@ -19,11 +19,14 @@ static CvDLLUtilityIFaceBase* shimNoDLL() { return 0; }
 #include "CvDLLSymbolIFaceBase.h"
 #include "CvDLLUtilityIFaceBase.h"
 #include "CvDLLXMLIFaceBase.h"
+#include "FDataStreamBase.h"
 #include "ifaces_wrap.h"
 #include "../ShimXlate.h"
 
 #pragma warning(disable: 4100 4702)
 
+class ShimW_FDataStreamBase;
+static FDataStreamBase* shimWrap_FDataStreamBase(FDataStreamBase* p);
 class ShimW_CvDLLUtilityIFaceBase;
 static CvDLLUtilityIFaceBase* shimWrap_CvDLLUtilityIFaceBase(CvDLLUtilityIFaceBase* p);
 class ShimW_CvDLLEntityIFaceBase;
@@ -54,6 +57,82 @@ class ShimW_CvDLLRiverIFaceBase;
 static CvDLLRiverIFaceBase* shimWrap_CvDLLRiverIFaceBase(CvDLLRiverIFaceBase* p);
 class ShimW_CvDLLXmlIFaceBase;
 static CvDLLXmlIFaceBase* shimWrap_CvDLLXmlIFaceBase(CvDLLXmlIFaceBase* p);
+static unsigned long g_streamCalls[128];   // per FDataStreamBase method, see g_streamNames
+
+class ShimW_FDataStreamBase : public FDataStreamBase
+{
+public:
+	FDataStreamBase* m_p;
+	ShimW_FDataStreamBase() : m_p(0) {}
+	virtual void Rewind() { ++g_streamCalls[0]; m_p->Rewind(); }
+	virtual bool AtEnd() { ++g_streamCalls[1]; return m_p->AtEnd(); }
+	virtual void FastFwd() { ++g_streamCalls[2]; m_p->FastFwd(); }
+	virtual unsigned int GetPosition() const { ++g_streamCalls[3]; return m_p->GetPosition(); }
+	virtual void SetPosition(unsigned int a0) { ++g_streamCalls[4]; m_p->SetPosition(a0); }
+	virtual void Truncate() { ++g_streamCalls[5]; m_p->Truncate(); }
+	virtual void Flush() { ++g_streamCalls[6]; m_p->Flush(); }
+	virtual unsigned int GetEOF() const { ++g_streamCalls[7]; return m_p->GetEOF(); }
+	virtual unsigned int GetSizeLeft() const { ++g_streamCalls[8]; return m_p->GetSizeLeft(); }
+	virtual void CopyToMem(void * a0) { ++g_streamCalls[9]; m_p->CopyToMem(a0); }
+	virtual unsigned int WriteString(const unsigned short * a0) { ++g_streamCalls[10]; return m_p->WriteString(a0); }
+	virtual unsigned int WriteString(const char * a0) { ++g_streamCalls[11]; return m_p->WriteString(a0); }
+	virtual unsigned int WriteString(const std::basic_string<char> & a0) { ++g_streamCalls[12]; return m_p->WriteString(a0); }
+	virtual unsigned int WriteString(const std::basic_string<unsigned short> & a0) { ++g_streamCalls[13]; return m_p->WriteString(a0); }
+	virtual unsigned int WriteString(int a0, std::basic_string<char> a1[]) { ++g_streamCalls[14]; return m_p->WriteString(a0, a1); }
+	virtual unsigned int WriteString(int a0, std::basic_string<unsigned short> a1[]) { ++g_streamCalls[15]; return m_p->WriteString(a0, a1); }
+	virtual unsigned int ReadString(char * a0) { ++g_streamCalls[16]; return m_p->ReadString(a0); }
+	virtual unsigned int ReadString(unsigned short * a0) { ++g_streamCalls[17]; return m_p->ReadString(a0); }
+	virtual unsigned int ReadString(std::basic_string<char> & a0) { ++g_streamCalls[18]; return m_p->ReadString(a0); }
+	virtual unsigned int ReadString(std::basic_string<unsigned short> & a0) { ++g_streamCalls[19]; return m_p->ReadString(a0); }
+	virtual unsigned int ReadString(int a0, std::basic_string<char> a1[]) { ++g_streamCalls[20]; return m_p->ReadString(a0, a1); }
+	virtual unsigned int ReadString(int a0, std::basic_string<unsigned short> a1[]) { ++g_streamCalls[21]; return m_p->ReadString(a0, a1); }
+	virtual char * ReadString() { ++g_streamCalls[22]; return m_p->ReadString(); }
+	virtual unsigned short * ReadWideString() { ++g_streamCalls[23]; return m_p->ReadWideString(); }
+	virtual void Read(char * a0) { ++g_streamCalls[24]; m_p->Read(a0); }
+	virtual void Read(unsigned char * a0) { ++g_streamCalls[25]; m_p->Read(a0); }
+	virtual void Read(int a0, char a1[]) { ++g_streamCalls[26]; m_p->Read(a0, a1); }
+	virtual void Read(int a0, unsigned char a1[]) { ++g_streamCalls[27]; m_p->Read(a0, a1); }
+	virtual void Read(bool * a0) { ++g_streamCalls[28]; m_p->Read(a0); }
+	virtual void Read(int a0, bool a1[]) { ++g_streamCalls[29]; m_p->Read(a0, a1); }
+	virtual void Read(short * a0) { ++g_streamCalls[30]; m_p->Read(a0); }
+	virtual void Read(unsigned short * a0) { ++g_streamCalls[31]; m_p->Read(a0); }
+	virtual void Read(int a0, short a1[]) { ++g_streamCalls[32]; m_p->Read(a0, a1); }
+	virtual void Read(int a0, unsigned short a1[]) { ++g_streamCalls[33]; m_p->Read(a0, a1); }
+	virtual void Read(int * a0) { ++g_streamCalls[34]; m_p->Read(a0); }
+	virtual void Read(unsigned int * a0) { ++g_streamCalls[35]; m_p->Read(a0); }
+	virtual void Read(int a0, int a1[]) { ++g_streamCalls[36]; m_p->Read(a0, a1); }
+	virtual void Read(int a0, unsigned int a1[]) { ++g_streamCalls[37]; m_p->Read(a0, a1); }
+	virtual void Read(long * a0) { ++g_streamCalls[38]; m_p->Read(a0); }
+	virtual void Read(unsigned long * a0) { ++g_streamCalls[39]; m_p->Read(a0); }
+	virtual void Read(int a0, long a1[]) { ++g_streamCalls[40]; m_p->Read(a0, a1); }
+	virtual void Read(int a0, unsigned long a1[]) { ++g_streamCalls[41]; m_p->Read(a0, a1); }
+	virtual void Read(float * a0) { ++g_streamCalls[42]; m_p->Read(a0); }
+	virtual void Read(int a0, float a1[]) { ++g_streamCalls[43]; m_p->Read(a0, a1); }
+	virtual void Read(double * a0) { ++g_streamCalls[44]; m_p->Read(a0); }
+	virtual void Read(int a0, double a1[]) { ++g_streamCalls[45]; m_p->Read(a0, a1); }
+	virtual void Write(char a0) { ++g_streamCalls[46]; m_p->Write(a0); }
+	virtual void Write(unsigned char a0) { ++g_streamCalls[47]; m_p->Write(a0); }
+	virtual void Write(int a0, const char a1[]) { ++g_streamCalls[48]; m_p->Write(a0, a1); }
+	virtual void Write(int a0, const unsigned char a1[]) { ++g_streamCalls[49]; m_p->Write(a0, a1); }
+	virtual void Write(bool a0) { ++g_streamCalls[50]; m_p->Write(a0); }
+	virtual void Write(int a0, const bool a1[]) { ++g_streamCalls[51]; m_p->Write(a0, a1); }
+	virtual void Write(short a0) { ++g_streamCalls[52]; m_p->Write(a0); }
+	virtual void Write(unsigned short a0) { ++g_streamCalls[53]; m_p->Write(a0); }
+	virtual void Write(int a0, const short a1[]) { ++g_streamCalls[54]; m_p->Write(a0, a1); }
+	virtual void Write(int a0, const unsigned short a1[]) { ++g_streamCalls[55]; m_p->Write(a0, a1); }
+	virtual void Write(int a0) { ++g_streamCalls[56]; m_p->Write(a0); }
+	virtual void Write(unsigned int a0) { ++g_streamCalls[57]; m_p->Write(a0); }
+	virtual void Write(int a0, const int a1[]) { ++g_streamCalls[58]; m_p->Write(a0, a1); }
+	virtual void Write(int a0, const unsigned int a1[]) { ++g_streamCalls[59]; m_p->Write(a0, a1); }
+	virtual void Write(long a0) { ++g_streamCalls[60]; m_p->Write(a0); }
+	virtual void Write(unsigned long a0) { ++g_streamCalls[61]; m_p->Write(a0); }
+	virtual void Write(int a0, const long a1[]) { ++g_streamCalls[62]; m_p->Write(a0, a1); }
+	virtual void Write(int a0, const unsigned long a1[]) { ++g_streamCalls[63]; m_p->Write(a0, a1); }
+	virtual void Write(float a0) { ++g_streamCalls[64]; m_p->Write(a0); }
+	virtual void Write(int a0, const float a1[]) { ++g_streamCalls[65]; m_p->Write(a0, a1); }
+	virtual void Write(double a0) { ++g_streamCalls[66]; m_p->Write(a0); }
+	virtual void Write(int a0, const double a1[]) { ++g_streamCalls[67]; m_p->Write(a0, a1); }
+};
 
 class ShimW_CvDLLUtilityIFaceBase : public CvDLLUtilityIFaceBase
 {
@@ -163,7 +242,7 @@ public:
 	virtual int getAudioTagIndex(const char * a0, int a1) { return m_p->getAudioTagIndex(a0, a1); }
 	virtual void DoSound(int a0) { m_p->DoSound(a0); }
 	virtual void Do3DSound(int a0, NiPoint3 a1) { m_p->Do3DSound(a0, a1); }
-	virtual FDataStreamBase * createFileStream() { return m_p->createFileStream(); }
+	virtual FDataStreamBase * createFileStream() { return shimWrap_FDataStreamBase(m_p->createFileStream()); }
 	virtual void destroyDataStream(FDataStreamBase *& a0) { m_p->destroyDataStream(a0); }
 	virtual CvCacheObject * createGlobalTextCacheObject(const char * a0) { return m_p->createGlobalTextCacheObject(a0); }
 	virtual CvCacheObject * createGlobalDefinesCacheObject(const char * a0) { return m_p->createGlobalDefinesCacheObject(a0); }
@@ -817,6 +896,24 @@ public:
 	virtual void MapChildren(FXml * a0) { m_p->MapChildren(a0); }
 };
 
+// Streams: a pool of 8 wrappers keyed by the exe stream's address (round robin when full).
+static ShimW_FDataStreamBase s_w_FDataStreamBase[8];
+static int s_wNext_FDataStreamBase = 0;
+static FDataStreamBase* shimWrap_FDataStreamBase(FDataStreamBase* p)
+{
+	if (p == 0) return 0;
+	for (int i = 0; i < 8; ++i)
+	{
+		if (p == static_cast<FDataStreamBase*>(&s_w_FDataStreamBase[i])) return p;   // already wrapped
+		if (s_w_FDataStreamBase[i].m_p == p) return &s_w_FDataStreamBase[i];
+	}
+	ShimW_FDataStreamBase& w = s_w_FDataStreamBase[s_wNext_FDataStreamBase];
+	s_wNext_FDataStreamBase = (s_wNext_FDataStreamBase + 1) % 8;
+	w.m_p = p;
+	return &w;
+}
+extern "C" void* shimWrapIFace_FDataStreamBase(void* p) { return shimWrap_FDataStreamBase((FDataStreamBase*)p); }
+
 static ShimW_CvDLLUtilityIFaceBase s_w_CvDLLUtilityIFaceBase;
 static CvDLLUtilityIFaceBase* shimWrap_CvDLLUtilityIFaceBase(CvDLLUtilityIFaceBase* p)
 {
@@ -985,6 +1082,89 @@ __declspec(naked) CvWString ShimW_CvDLLUtilityIFaceBase::getText(CvWString, ...)
 		mov eax, dword ptr [eax]ShimW_CvDLLUtilityIFaceBase.m_p  // the real exe object
 		mov dword ptr [esp + 4], eax            // replace this
 		jmp dword ptr [s_varTarget_CvDLLUtilityIFaceBase_getText]
+	}
+}
+
+// Stream method call counts, written to the audit log at exit (deterministic: compare runs).
+static const char* const g_streamNames[68] = {
+	"Rewind()",
+	"AtEnd()",
+	"FastFwd()",
+	"GetPosition()",
+	"SetPosition(unsigned int)",
+	"Truncate()",
+	"Flush()",
+	"GetEOF()",
+	"GetSizeLeft()",
+	"CopyToMem(void *)",
+	"WriteString(const unsigned short *)",
+	"WriteString(const char *)",
+	"WriteString(const std::basic_string<char> &)",
+	"WriteString(const std::basic_string<unsigned short> &)",
+	"WriteString(int, std::basic_string<char>[])",
+	"WriteString(int, std::basic_string<unsigned short>[])",
+	"ReadString(char *)",
+	"ReadString(unsigned short *)",
+	"ReadString(std::basic_string<char> &)",
+	"ReadString(std::basic_string<unsigned short> &)",
+	"ReadString(int, std::basic_string<char>[])",
+	"ReadString(int, std::basic_string<unsigned short>[])",
+	"ReadString()",
+	"ReadWideString()",
+	"Read(char *)",
+	"Read(unsigned char *)",
+	"Read(int, char[])",
+	"Read(int, unsigned char[])",
+	"Read(bool *)",
+	"Read(int, bool[])",
+	"Read(short *)",
+	"Read(unsigned short *)",
+	"Read(int, short[])",
+	"Read(int, unsigned short[])",
+	"Read(int *)",
+	"Read(unsigned int *)",
+	"Read(int, int[])",
+	"Read(int, unsigned int[])",
+	"Read(long *)",
+	"Read(unsigned long *)",
+	"Read(int, long[])",
+	"Read(int, unsigned long[])",
+	"Read(float *)",
+	"Read(int, float[])",
+	"Read(double *)",
+	"Read(int, double[])",
+	"Write(char)",
+	"Write(unsigned char)",
+	"Write(int, const char[])",
+	"Write(int, const unsigned char[])",
+	"Write(bool)",
+	"Write(int, const bool[])",
+	"Write(short)",
+	"Write(unsigned short)",
+	"Write(int, const short[])",
+	"Write(int, const unsigned short[])",
+	"Write(int)",
+	"Write(unsigned int)",
+	"Write(int, const int[])",
+	"Write(int, const unsigned int[])",
+	"Write(long)",
+	"Write(unsigned long)",
+	"Write(int, const long[])",
+	"Write(int, const unsigned long[])",
+	"Write(float)",
+	"Write(int, const float[])",
+	"Write(double)",
+	"Write(int, const double[])",
+};
+extern "C" void shimStreamReport(void (*pfnLog)(const char*))
+{
+	char sz[256];
+	for (int i = 0; i < 68; ++i)
+	{
+		if (g_streamCalls[i] == 0) continue;
+		_snprintf(sz, sizeof(sz), "stream %-60s %lu", g_streamNames[i], g_streamCalls[i]);
+		sz[sizeof(sz) - 1] = 0;
+		pfnLog(sz);
 	}
 }
 

@@ -2795,58 +2795,58 @@ static void __fastcall shimfwd_974(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[974])(self); }
 // ?read@CvDiploParameters@@QAEXAAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_975(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[975])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[975])(self, a0); }
 // ?read@CvPopupInfo@@QAEXAAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_976(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[976])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[976])(self, a0); }
 // ?read@CvReplayInfo@@QAE_NAAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_977(void* self, int /*edx*/, int a0)
-{ return ((int (__cdecl*)(void*, int))g_coreFn[977])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); return ((int (__cdecl*)(void*, int))g_coreFn[977])(self, a0); }
 // ?read@PopupReturn@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_978(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[978])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[978])(self, a0); }
 // ?readBonusInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_979(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(565)); return ((int (__cdecl*)(void*, int))g_coreFn[979])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(565)); return ((int (__cdecl*)(void*, int))g_coreFn[979])(self, a0); }
 // ?readBuildingInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_980(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(566)); return ((int (__cdecl*)(void*, int))g_coreFn[980])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(566)); return ((int (__cdecl*)(void*, int))g_coreFn[980])(self, a0); }
 // ?readCivicInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_981(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(567)); return ((int (__cdecl*)(void*, int))g_coreFn[981])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(567)); return ((int (__cdecl*)(void*, int))g_coreFn[981])(self, a0); }
 // ?readCivilizationInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_982(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(568)); return ((int (__cdecl*)(void*, int))g_coreFn[982])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(568)); return ((int (__cdecl*)(void*, int))g_coreFn[982])(self, a0); }
 // ?readDiplomacyInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_983(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(569)); return ((int (__cdecl*)(void*, int))g_coreFn[983])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(569)); return ((int (__cdecl*)(void*, int))g_coreFn[983])(self, a0); }
 // ?readEventInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_984(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(570)); return ((int (__cdecl*)(void*, int))g_coreFn[984])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(570)); return ((int (__cdecl*)(void*, int))g_coreFn[984])(self, a0); }
 // ?readEventTriggerInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_985(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(571)); return ((int (__cdecl*)(void*, int))g_coreFn[985])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(571)); return ((int (__cdecl*)(void*, int))g_coreFn[985])(self, a0); }
 // ?readHandicapInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_986(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(572)); return ((int (__cdecl*)(void*, int))g_coreFn[986])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(572)); return ((int (__cdecl*)(void*, int))g_coreFn[986])(self, a0); }
 // ?readImprovementInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_987(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(573)); return ((int (__cdecl*)(void*, int))g_coreFn[987])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(573)); return ((int (__cdecl*)(void*, int))g_coreFn[987])(self, a0); }
 // ?readLeaderHeadInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_988(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(574)); return ((int (__cdecl*)(void*, int))g_coreFn[988])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(574)); return ((int (__cdecl*)(void*, int))g_coreFn[988])(self, a0); }
 // ?readPromotionInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_989(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(575)); return ((int (__cdecl*)(void*, int))g_coreFn[989])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(575)); return ((int (__cdecl*)(void*, int))g_coreFn[989])(self, a0); }
 // ?readStatistics@CvEventReporter@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_990(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[990])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[990])(self, a0); }
 // ?readTechInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_991(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(576)); return ((int (__cdecl*)(void*, int))g_coreFn[991])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(576)); return ((int (__cdecl*)(void*, int))g_coreFn[991])(self, a0); }
 // ?readUnitInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_992(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(577)); return ((int (__cdecl*)(void*, int))g_coreFn[992])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(577)); return ((int (__cdecl*)(void*, int))g_coreFn[992])(self, a0); }
 // ?readyToSelect@CvSelectionGroup@@QAE_N_N@Z
 static int __fastcall shimfwd_993(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(578)); return ((int (__cdecl*)(void*, int))g_coreFn[993])(self, a0); }
@@ -3440,55 +3440,55 @@ static void __fastcall shimfwd_1189(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1189])(self, a0); }
 // ?write@CvDiploParameters@@QBEXAAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1190(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1190])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[1190])(self, a0); }
 // ?write@CvPopupInfo@@QBEXAAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1191(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1191])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[1191])(self, a0); }
 // ?write@PopupReturn@@QBEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1192(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1192])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[1192])(self, a0); }
 // ?writeBonusInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1193(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(685)); ((void (__cdecl*)(void*, int))g_coreFn[1193])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(685)); ((void (__cdecl*)(void*, int))g_coreFn[1193])(self, a0); }
 // ?writeBuildingInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1194(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(686)); ((void (__cdecl*)(void*, int))g_coreFn[1194])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(686)); ((void (__cdecl*)(void*, int))g_coreFn[1194])(self, a0); }
 // ?writeCivicInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1195(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(687)); ((void (__cdecl*)(void*, int))g_coreFn[1195])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(687)); ((void (__cdecl*)(void*, int))g_coreFn[1195])(self, a0); }
 // ?writeCivilizationInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1196(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(688)); ((void (__cdecl*)(void*, int))g_coreFn[1196])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(688)); ((void (__cdecl*)(void*, int))g_coreFn[1196])(self, a0); }
 // ?writeDiplomacyInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1197(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(689)); ((void (__cdecl*)(void*, int))g_coreFn[1197])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(689)); ((void (__cdecl*)(void*, int))g_coreFn[1197])(self, a0); }
 // ?writeEventInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1198(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(690)); ((void (__cdecl*)(void*, int))g_coreFn[1198])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(690)); ((void (__cdecl*)(void*, int))g_coreFn[1198])(self, a0); }
 // ?writeEventTriggerInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1199(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(691)); ((void (__cdecl*)(void*, int))g_coreFn[1199])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(691)); ((void (__cdecl*)(void*, int))g_coreFn[1199])(self, a0); }
 // ?writeHandicapInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1200(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(692)); ((void (__cdecl*)(void*, int))g_coreFn[1200])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(692)); ((void (__cdecl*)(void*, int))g_coreFn[1200])(self, a0); }
 // ?writeImprovementInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1201(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(693)); ((void (__cdecl*)(void*, int))g_coreFn[1201])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(693)); ((void (__cdecl*)(void*, int))g_coreFn[1201])(self, a0); }
 // ?writeLeaderHeadInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1202(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(694)); ((void (__cdecl*)(void*, int))g_coreFn[1202])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(694)); ((void (__cdecl*)(void*, int))g_coreFn[1202])(self, a0); }
 // ?writePromotionInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1203(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(695)); ((void (__cdecl*)(void*, int))g_coreFn[1203])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(695)); ((void (__cdecl*)(void*, int))g_coreFn[1203])(self, a0); }
 // ?writeStatistics@CvEventReporter@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1204(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1204])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[1204])(self, a0); }
 // ?writeTechInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1205(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(696)); ((void (__cdecl*)(void*, int))g_coreFn[1205])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(696)); ((void (__cdecl*)(void*, int))g_coreFn[1205])(self, a0); }
 // ?writeUnitInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1206(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(697)); ((void (__cdecl*)(void*, int))g_coreFn[1206])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(697)); ((void (__cdecl*)(void*, int))g_coreFn[1206])(self, a0); }
 struct ShimBlob8 { int a[2]; };
 // ?canTradeItem@CvPlayer@@QBE_NW4PlayerTypes@@UTradeData@@_N@Z
 // thunk: translate this (ecx), tail-jump to the core export

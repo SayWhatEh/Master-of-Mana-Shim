@@ -45,6 +45,14 @@ def declare(t, name):
     return f"{sp} {name}"
 
 
+# The exe's save/load and network streams (FDataStreamBase.h). Wrapped like the service interfaces, but
+# streams are short-lived and several can be alive at once, so they get a pool of wrappers keyed by address
+# instead of one re-pointed singleton, and every method call is counted (shimStreamReport).
+STREAM_HEADER = "FDataStreamBase.h"
+STREAM_CLASS = "FDataStreamBase"
+STREAM_POOL = 8
+
+
 def collect(src):
     import clang.cindex as ci
     import dump_layouts as dl
@@ -52,7 +60,7 @@ def collect(src):
     K = ci.CursorKind
     td = tempfile.mkdtemp()
     args, probe = dl.prepare(os.path.abspath(src), [], td)
-    headers = sorted(os.path.basename(h) for h in glob.glob(os.path.join(src, "CvDLL*IFaceBase.h")))
+    headers = sorted(os.path.basename(h) for h in glob.glob(os.path.join(src, "CvDLL*IFaceBase.h"))) + [STREAM_HEADER]
     with open(probe, "a") as f:
         for h in headers:
             f.write(f'#include "{h}"\n')
@@ -66,7 +74,7 @@ def collect(src):
         if c.kind in (K.CLASS_DECL, K.STRUCT_DECL) and c.is_definition() and c.location.file \
                 and c.location.file.name.startswith(srcdir):
             f = os.path.basename(c.location.file.name)
-            if f.startswith("CvDLL") and "IFaceBase" in f and c.spelling not in classes:
+            if ((f.startswith("CvDLL") and "IFaceBase" in f) or f == STREAM_HEADER) and c.spelling not in classes:
                 classes[c.spelling] = c
     return classes, headers
 
@@ -106,9 +114,11 @@ def main():
     def site(name):
         sites.append(name)
         return f"SHIM_SITE_IFACE({len(sites) - 1})"
+    stream_names = []
     for cn, c in classes.items():
         ms = virtuals(c)
         summary.append((cn, len(ms)))
+        counted = cn == STREAM_CLASS
         body.append(f"class ShimW_{cn} : public {cn}\n{{\npublic:\n\t{cn}* m_p;\n\tShimW_{cn}() : m_p(0) {{}}\n")
         for m in ms:
             if m.type.is_function_variadic():
@@ -151,6 +161,9 @@ def main():
                 stmt = f"{call};"
             else:
                 stmt = f"return {call};"
+            if counted:
+                stmt = f"++g_streamCalls[{len(stream_names)}]; " + stmt
+                stream_names.append(f"{m.spelling}(" + ", ".join(cxx03(p.type) for p in ps) + ")")
             body.append(f"\tvirtual {declare(rt, '') if '(*)' in rts else rts} {m.spelling}({decl}){const} {{ {stmt} }}\n")
         for vc, m in variadic:
             if vc == cn:
@@ -172,11 +185,23 @@ def main():
     out.append('#include "ifaces_wrap.h"\n#include "../ShimXlate.h"\n\n#pragma warning(disable: 4100 4702)\n\n')
     for cn in names:
         out.append(f"class ShimW_{cn};\nstatic {cn}* shimWrap_{cn}({cn}* p);\n")
-    out.append("\n")
+    out.append("static unsigned long g_streamCalls[128];   // per FDataStreamBase method, see g_streamNames\n\n")
     out.extend(body)
     # wrap functions: one wrapper instance per interface class (the exe's interfaces are singletons);
     # if the exe ever hands out a different object, the wrapper is re-pointed at it.
     for cn in names:
+        if cn == STREAM_CLASS:
+            out.append(
+                f"// Streams: a pool of {STREAM_POOL} wrappers keyed by the exe stream's address (round robin when full).\n"
+                f"static ShimW_{cn} s_w_{cn}[{STREAM_POOL}];\nstatic int s_wNext_{cn} = 0;\n"
+                f"static {cn}* shimWrap_{cn}({cn}* p)\n{{\n\tif (p == 0) return 0;\n"
+                f"\tfor (int i = 0; i < {STREAM_POOL}; ++i)\n\t{{\n"
+                f"\t\tif (p == static_cast<{cn}*>(&s_w_{cn}[i])) return p;   // already wrapped\n"
+                f"\t\tif (s_w_{cn}[i].m_p == p) return &s_w_{cn}[i];\n\t}}\n"
+                f"\tShimW_{cn}& w = s_w_{cn}[s_wNext_{cn}];\n\ts_wNext_{cn} = (s_wNext_{cn} + 1) % {STREAM_POOL};\n"
+                f"\tw.m_p = p;\n\treturn &w;\n}}\n"
+                f"extern \"C\" void* shimWrapIFace_{cn}(void* p) {{ return shimWrap_{cn}(({cn}*)p); }}\n\n")
+            continue
         out.append(f"static ShimW_{cn} s_w_{cn};\n"
                    f"static {cn}* shimWrap_{cn}({cn}* p)\n{{\n\tif (p == 0) return 0;\n"
                    f"\tif (p == static_cast<{cn}*>(&s_w_{cn})) return p;   // already wrapped\n"
@@ -201,6 +226,13 @@ def main():
             f"\t\tmov eax, dword ptr [eax]ShimW_{cn}.m_p  // the real exe object\n"
             f"\t\tmov dword ptr [esp + 4], eax            // replace this\n"
             f"\t\tjmp dword ptr [s_varTarget_{cn}_{m.spelling}]\n\t}}\n}}\n\n")
+    out.append("// Stream method call counts, written to the audit log at exit (deterministic: compare runs).\n"
+               f"static const char* const g_streamNames[{max(len(stream_names), 1)}] = {{\n"
+               + "".join(f'\t"{n}",\n' for n in stream_names or ["(none)"]) + "};\n"
+               "extern \"C\" void shimStreamReport(void (*pfnLog)(const char*))\n{\n\tchar sz[256];\n"
+               f"\tfor (int i = 0; i < {len(stream_names)}; ++i)\n\t{{\n\t\tif (g_streamCalls[i] == 0) continue;\n"
+               "\t\t_snprintf(sz, sizeof(sz), \"stream %-60s %lu\", g_streamNames[i], g_streamCalls[i]);\n"
+               "\t\tsz[sizeof(sz) - 1] = 0;\n\t\tpfnLog(sz);\n\t}\n}\n\n")
     out.append(f"// Translation site names (ShimXlate audit log).\nextern \"C\" const int g_xlateSitesIfaceCount = {len(sites)};\n"
                f"extern \"C\" const char* const g_xlateSitesIface[{max(len(sites), 1)}] = {{\n")
     for nm in sites or ["(none)"]:
