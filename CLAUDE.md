@@ -91,7 +91,9 @@ Phase 3b.3b-2 is done (2026-12-06): unit stand-ins (entity pointer authoritative
 shim writes a crash report (fault, registers, stack, last 64 crossings) to `shim_audit.log`; the core
 link writes `MoMCore.map` for symbolizing it. Oracle identical after three crash fixes (FINDINGS).
 
-1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot and Unit done, then City, Map, with O(1) mapping
+Phase 3b.3b-3 is done (2026-12-06): city stand-ins (vtable slots 0–8 forwarded). Oracle identical.
+
+1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot, Unit and City done, then Map, with O(1) mapping
    both ways. The core must keep the proxy's mirrored fields (X/Y, entity) in sync and create/destroy
    proxies with its objects. Exe-owned selection groups stay exe objects. RAW exports and `Cy*`
    constructors that take or return proxied families need typed forwarders first.

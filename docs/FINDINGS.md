@@ -257,6 +257,16 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.3b-3: city stand-ins (2026-12-06)
+
+- 24-byte stand-in: entity @4, X/Y @12/16, vtable slots 0–8 (slot 0 trap, slot 1 `setup` with the entity
+  check, slots 2–8 jump to the core city's own slot, counted). Entity handling as for units, including
+  the C2C viewport path in `CvCity::setupGraphical` that creates an entity late.
+- Both runs passed first time: oracle identical, 132 stand-ins, ~5 M crossings per run, 0 entity
+  fixes, 0 CORE cities, no warnings.
+- **The exe never called city slots 2–8** (`AI_init` … `AI_specialistValue`) in these runs. They stay
+  forwarded, since the evidence is from AutoPlay only.
+
 ## Phase 3b.3b-2: unit stand-ins, first try crashed (2026-12-06)
 
 - Both AIAutoPlay runs crashed (turn 985 and turn 980). Up to the crash the oracle was identical to the
