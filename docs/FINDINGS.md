@@ -257,6 +257,38 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.4 recon: the Python surface (2026-12-06)
+
+`tools/py_surface.py` parses every `Dev Source/Cy*Interface*.cpp` with libclang and classifies each
+Boost.Python `.def`. Full table: `docs/PY_SURFACE.md`; data: `abi/py_surface.json`.
+
+- **4,292 `.def`s** in 31 files, plus 1,632 enum values.
+  - 2,646 are members of `Cy*` wrappers (`CyUnit`, `CyPlayer`, …).
+  - **1,591 are members of core classes exposed to Python directly**, mostly the XML info classes:
+    `CvUnitInfo` (170), `CvBuildingInfo` (158), `CvLeaderHeadInfo` (110), `CvPromotionInfo` (78), … 55
+    classes in all. Python holds pointers straight into core objects here, with no `Cy*` wrapper.
+  - 51 free functions; 4 struct registrations (`CyStructsInterface1.cpp`).
+- **Types are overwhelmingly simple.** Returns: 3,318 scalar, 527 void, 132 core-object pointers
+  (mostly info objects), 117 strings by value, 106 C strings, 70 `Cy*` pointers. Parameters: 2,225 scalar,
+  200 `Cy*` pointers, 57 strings.
+- Return-value policies: none 4,081; `reference_existing_object` 150; `manage_new_object` 61.
+- **4,255 of 4,292 are mechanical**: `this`, every parameter and the return are scalars, strings, `Cy*`
+  pointers/values or core-object pointers. **37 need hand-written code**: Python tuples/lists (12),
+  structs by value (`IDInfo`, `TradeData`, `OrderData`, `NiPoint3`, `POINT`: 8), pointers to core
+  structs exposed as Python objects (`OrderData*`, `TradeData*`, `EventTriggeredData*`,
+  `MissionData*`, `GameTurnInfo&`, `NiColorA&`: 9), out-parameters (`int*`, `BuildTypes*`,
+  `CustomMapOptionTypes*`: 4) and the 4 struct registrations.
+- **The core also builds Python objects itself, outside the bindings.** `makePythonObject` is an inline
+  template in the exe's `CvDLLPythonIFaceBase.h` that runs `boost::python::object(pCy)` inside the core.
+  It's used at **126 sites** (event and callback arguments: `CvUnit` 32, `CvPlayer` 11, `CvUnitAI` 8, …),
+  plus `putSeqInArray` (5) and `CyArgsList.cpp` (Python C API lists/tuples). These need a shim service
+  ("make the Python object for this core object") too.
+- **Classes can't move one at a time.** Boost.Python 1.32 finds converters by type name. A shim-side
+  `CyCity` and a core-side `CyCity` would share one registry entry, and the `Cy*` classes return each
+  other everywhere (`CyPlayer` → `CyCity`, `CyUnit`, `CyPlot`, …). So the move is one switch, made safe
+  by generating it and checking it statically first. AutoPlay runs MoM's Python every turn (spells,
+  events, AI callbacks), so the oracle covers it well.
+
 ## Save/load and network streams (2026-12-06)
 
 - The exe's `FDataStreamBase` objects now reach the core only as shim wrappers (generated like the service
