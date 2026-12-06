@@ -172,6 +172,17 @@ phase functions (`LoadPreMenuGlobals`, `LoadPostMenuGlobals`, `SetGlobalDefines`
   Ctrl+Shift+X, which asks for a number of turns.
 - `Assets/Python/OOSLogger.py` — dumps sync checksum info; basis for the per-turn oracle log.
 
+## Phase 3a: pass-through shim (2026-12-06)
+
+- The shim exports exactly the 1,207 manifest symbols, each a jump into `MoMCore.dll`. The game
+  started, loaded the save and ran 2×10 AIAutoPlay turns. **So the manifest is complete**: the exe
+  resolves nothing outside it.
+- Loading the core from the shim's `DllMain` (`LoadLibraryEx` by full path) works.
+- VC7.1 linker quirk: an export whose internal symbol is a plain C name gets everything after the
+  first `@` stripped, in `.def` files and `/EXPORT:a=b` alike. The stub symbols have to carry the
+  mangled names themselves. They're assembled by clang (`shim/generated/stubs.s`), and the VC7.1
+  linker still does all the linking.
+
 ## Determinism (Phase 2, 2026-12-06)
 
 - The maintainer's save has the **New Random Seed** option on. With it, `CvGame::read` reseeds the
@@ -180,5 +191,8 @@ phase functions (`LoadPreMenuGlobals`, `LoadPostMenuGlobals`, `SetGlobalDefines`
   builds skip that reseed. After that, two runs were identical over 10 AIAutoPlay turns.
 - With the reseed active, a different random path crashed the game after 4 turns (run 2 of the first
   attempt). Cause unknown. It probably comes from the mod itself, not the build.
+- `calculateSyncChecksum()` depends on `getTurnSlice() % 4`, a real-time counter. Equal game state can
+  give different checksums. This matters for reading OOS reports, too: a checksum mismatch alone
+  doesn't prove a desync unless both sides computed it on the same slice phase.
 - The mod's `ThreadOrganizer` is dead code. Its only call site, `CvImprovementSystem.cpp:364`, is
   commented out.

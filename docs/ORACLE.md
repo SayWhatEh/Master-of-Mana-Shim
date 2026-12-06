@@ -5,8 +5,8 @@
 When built with `ORACLE=1 tools/build_vc71.sh release`, the DLL compiles in `Dev Source/OracleLog.cpp`.
 At the end of every `CvGame::doTurn()` it appends to `<mod folder>\Oracle\oracle.log`:
 
-- `T <turn> checksum=… soren=… map=… cities=… pop=… deals=…`: the game's own sync checksum and both
-  RNG seeds.
+- `T <turn> slice=… checksum=… soren=… map=… cities=… pop=… deals=…`: the turn slice, the game's own sync
+  checksum, and both RNG seeds. (`slice=` was added after the 3a test; older logs don't have it.)
 - One `P` line per living player: score, gold, population, land, power, assets, city and unit counts,
   research progress, and FNV hashes over every unit (id, type, x, y, damage, XP) and every city
   (id, pop, food, production).
@@ -31,6 +31,15 @@ Shim folder (only the length-prefixed string at offset 4 changed).
 4. Repeat from step 1 for every run you want to compare.
 5. Compare: `python3 -I tools/oracle_diff.py oracle.log` (the last two runs), or pass run numbers.
 
+## The sync checksum depends on timing
+
+`CvGame::calculateSyncChecksum()` mixes in a different group of values depending on
+`getTurnSlice() % 4`. The turn slice counts real-time game updates (frames), so two runs with identical
+game state can still log different checksums. `tools/oracle_diff.py` therefore compares `checksum=`
+only when both runs logged the same `slice % 4`, and ignores it otherwise. The per-player lines cover
+the same state, and more, without depending on timing. Found in the 3a test: runs 5 and 6 differed
+*only* in `checksum=`. Every other value matched the baseline over all 10 turns.
+
 ## Results
 
 | Date | DLL | Result |
@@ -39,6 +48,8 @@ Shim folder (only the length-prefixed string at offset 4 changed).
 | 2026-12-06 | `vc71-release` rebuild of `c3d8c5a` (no oracle) | Loads, 4 turns played by hand, no errors or oddities noticed |
 | 2026-12-06 | oracle build of `b7154d8` | 2 AIAutoPlay runs: diverged at turn 980 (first turn). Soren seed differed, map seed matched. Cause: the New Random Seed reseed on load. Run 2 crashed after turn 984 on the different random path (cause unknown). Log: `docs/oracle-runs/2026-12-06-run1-2-reseeded.log` |
 | 2026-12-06 | oracle build of `f4507bd` (reseed skipped) | **2 AIAutoPlay runs IDENTICAL**: load line plus turns 980–989, every line. Option confirmed on (`new_random_seed_option=1`). No crash. **This is the baseline.** Log: `docs/oracle-runs/2026-12-06-baseline-vc71.log` (runs 3–4) |
+
+| 2026-12-06 | **Phase 3a pass-through shim** (`build_shim.sh`, core = oracle build of `f48e452`) | Loaded without errors (no `shim.log`). **2 AIAutoPlay runs identical to the baseline** (run 3 vs 5, 4 vs 6) and to each other, over the load line + turns 980–989. Before the slice fix, only `checksum=` differed. Log: `docs/oracle-runs/2026-12-06-shim-3a.log` (runs 5–6; runs 1–4 repeat the earlier logs) |
 
 ## Baseline
 

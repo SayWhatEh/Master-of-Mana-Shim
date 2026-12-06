@@ -93,8 +93,11 @@ void oracleLogTurn()
 	CvGame& kGame = GC.getGameINLINE();
 	writeHeaderOnce(f);
 
-	fprintf(f, "T %d checksum=%d soren=%lu map=%lu cities=%d pop=%d deals=%d\n",
-		kGame.getGameTurn(), kGame.calculateSyncChecksum(),
+	// The sync checksum mixes in different state depending on getTurnSlice() % 4, and the turn slice is a
+	// real-time update counter. So the checksum is only comparable between runs with the same slice % 4.
+	// tools/oracle_diff.py handles that.
+	fprintf(f, "T %d slice=%d checksum=%d soren=%lu map=%lu cities=%d pop=%d deals=%d\n",
+		kGame.getGameTurn(), kGame.getTurnSlice(), kGame.calculateSyncChecksum(),
 		kGame.getSorenRand().getSeed(), kGame.getMapRand().getSeed(),
 		kGame.getNumCities(), kGame.getTotalPopulation(), kGame.getNumDeals());
 

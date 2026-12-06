@@ -1,6 +1,7 @@
 # Master of Mana Shim: Design
 
-Status (2026-12-06): **Phases 0–2 done. Phase 3 recon done, §4.4 decided.** The VC7.1 toolchain
+Status (2026-12-06): **Phases 0–2 done. Phase 3 recon done, §4.4 decided. Phase 3a (pass-through
+shim) passes the oracle.** The VC7.1 toolchain
 rebuilds `Dev Source` under wine (`docs/TOOLCHAIN.md`). The oracle is deterministic and has a baseline
 (`docs/ORACLE.md`). Recon data is in `abi/` and `docs/FINDINGS.md`.
 
@@ -219,7 +220,8 @@ Goal: no human has to judge whether the game "looks right".
 | 0. Recon | ABI manifest, Python surface, findings | ✅ `abi/`, `docs/FINDINGS.md` |
 | 1. Toolchain + baseline | VC7.1 under wine builds `Dev Source` unchanged | The rebuilt DLL runs the oracle identically to the shipped DLL |
 | 2. Oracle | Per-turn checksum logging patch, test-mod packaging, runner script | Two runs of the same build give identical logs |
-| 3. Split on VC7.1 | Generator; shim + core both built with VC7.1 | Oracle matches the baseline |
+| 3a. Pass-through shim | Generated shim exports the 1,207 manifest symbols as jumps into `MoMCore.dll` (unchanged `Dev Source`) | ✅ 2026-12-06: oracle identical to the baseline. The manifest is complete: the game needs nothing else |
+| 3b. Split on VC7.1 | Typed forwarders + header proxies (§4.4); game logic only in the core; both built with VC7.1 | Oracle matches the baseline |
 | 4. Core on a modern compiler | clang-cl/MSVC 2022, conformance fixes, Boost removed from the core | Oracle matches; saves load; MP sync holds |
 | 5. Modernize | DLL pathfinder, C++ ports of hot callbacks, parallel AI evaluation, AI fixes from §7 | Measured speedup; behavior changes are intentional and documented |
 

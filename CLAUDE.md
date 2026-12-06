@@ -59,6 +59,13 @@ allocates 116 (DESIGN §11).
 Decided with the maintainer: no standalone `CvSelectionGroupAI` fix. The shim's version of it uses
 the vanilla 116-byte layout (DESIGN §11).
 
-1. Phase 3 proper: the generator. Start from the libclang setup in `tools/inline_access.py`
-   (`dump_layouts.prepare()` gives a working parse of either header set). Generate the shim's export
-   trampolines and the header proxies from §4.4, still building both sides with VC7.1.
+Phase 3a is done (2026-12-06): `tools/build_shim.sh` builds a generated pass-through shim
+(`CvGameCoreDLL.dll`, 1,207 jump stubs, `tools/gen_shim.py`) plus `MoMCore.dll` (unchanged
+`Dev Source`). The oracle runs were identical to the baseline. The test folder's `Assets\` now holds
+the shim and `MoMCore.dll`, plus `CvGameCoreDLL.dll.monolithic` (the baseline oracle build) and
+`.shipped`. Oracle logs now include `slice=`. The sync checksum depends on the turn slice, so
+`oracle_diff.py` only compares it when `slice % 4` matches (`docs/ORACLE.md`).
+
+1. Phase 3b: typed forwarders. Extend the generator with libclang (start from `tools/inline_access.py`;
+   `dump_layouts.prepare()` parses either header set) to emit a real C++ forwarder per export, plus the
+   header proxies from DESIGN §4.4. Both sides stay on VC7.1. Check each step with the oracle.
