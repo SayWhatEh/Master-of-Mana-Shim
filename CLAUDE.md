@@ -66,6 +66,12 @@ the shim and `MoMCore.dll`, plus `CvGameCoreDLL.dll.monolithic` (the baseline or
 `.shipped`. Oracle logs now include `slice=`. The sync checksum depends on the turn slice, so
 `oracle_diff.py` only compares it when `slice % 4` matches (`docs/ORACLE.md`).
 
-1. Phase 3b: typed forwarders. Extend the generator with libclang (start from `tools/inline_access.py`;
-   `dump_layouts.prepare()` parses either header set) to emit a real C++ forwarder per export, plus the
-   header proxies from DESIGN §4.4. Both sides stay on VC7.1. Check each step with the oracle.
+Phase 3b.1 is done (2026-12-06): `tools/gen_shim.py` parses the headers with libclang and generates
+typed forwarders for 1,152 of 1,207 exports (the rest stay RAW; see `shim/generated/REPORT.md`).
+`tools/check_shim_abi.py` checks stack cleanup statically and runs at the end of `build_shim.sh`.
+The oracle was identical to the baseline. Shim-only rebuild: `SKIP_CORE=1 ORACLE=1 tools/build_shim.sh`.
+Full rebuild: about 5 minutes.
+
+1. Phase 3b.2 (DESIGN §9): generate shim-side wrappers for the 13 exe service interfaces (`gDLL`,
+   `CvDLL*IFaceBase.h`, `FDataStreamBase.h`) that forward to the exe's objects, and hand the core the
+   wrapped `gDLL`. Verify with the oracle. Then 3b.3 (header proxies), then 3b.4 (Python).

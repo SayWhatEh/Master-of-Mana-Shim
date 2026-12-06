@@ -51,6 +51,8 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 
 | 2026-12-06 | **Phase 3a pass-through shim** (`build_shim.sh`, core = oracle build of `f48e452`) | Loaded without errors (no `shim.log`). **2 AIAutoPlay runs identical to the baseline** (run 3 vs 5, 4 vs 6) and to each other, over the load line + turns 980–989. Before the slice fix, only `checksum=` differed. Log: `docs/oracle-runs/2026-12-06-shim-3a.log` (runs 5–6; runs 1–4 repeat the earlier logs) |
 
+| 2026-12-06 | **Phase 3b.1 typed forwarders** (1,152 FWD + 55 RAW; core = oracle build of `9a9119a`) | **2 AIAutoPlay runs identical to the baseline** (run 3 vs 7, 4 vs 8) and to each other, over the load line + turns 980–989. No crash, no shim error. Log: `docs/oracle-runs/2026-12-06-shim-3b1.log` (runs 7–8) |
+
 ## Baseline
 
 Reference for every later build: runs 3–4 of `docs/oracle-runs/2026-12-06-baseline-vc71.log`
