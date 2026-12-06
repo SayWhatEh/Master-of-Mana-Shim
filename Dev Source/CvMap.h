@@ -118,6 +118,9 @@ public:
 	DllExport CvMap();
 	DllExport virtual ~CvMap();
 
+	// Shim stand-in (ShimHooks.h): offset reported to the shim at attach time.
+	static int shimProxyOffset();
+
 	DllExport void init(CvMapInitData* pInitData=NULL);
 	DllExport void setupGraphical();
 	DllExport void reset(CvMapInitData* pInitData);
@@ -399,6 +402,14 @@ protected:
 
 	void calculateAreas();
 
+
+private:
+	// Shim stand-in (ShimHooks.h). NULL without the shim. Last, so the vanilla-visible prefix is unchanged.
+	void* m_pShimProxy;
+	void shimSyncProxy();
+	// Not copyable: a copy would share the stand-in. (Declared, never defined.)
+	CvMap(const CvMap&);
+	CvMap& operator=(const CvMap&);
 };
 
 #endif

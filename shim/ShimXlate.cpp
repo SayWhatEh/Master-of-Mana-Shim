@@ -1,5 +1,5 @@
 // See ShimXlate.h.
-//   Proxied families (3b.3b; Plot, Unit, City): stand-in <-> core object, O(1) both ways (ShimCoreAbi.h).
+//   Proxied families (3b.3b; Plot, Unit, City, Map): stand-in <-> core object, O(1) both ways (ShimCoreAbi.h).
 //   Other families (3b.3a): identity mapping + provenance check.
 //
 // Anything unexpected is logged to <Assets>\shim_audit.log (at most 5 lines per site), counted, and
@@ -163,21 +163,22 @@ static void __fastcall citySlot1(void* self, int /*edx*/)
 // arguments and cleanup are the core function's own. Calls are counted (s_cityVcalls, in the summary).
 // A destroyed city: log, return 0, pop the slot's arguments.
 static unsigned long s_cityVcalls[9];
-static void __cdecl cityDeadVcall(int iSlot, void* self)
+static unsigned long s_mapVcalls[3];
+static void __cdecl proxyDeadVcall(int iSlot, void* self)
 {
 	if (s_vcalls++ < 20)
 	{
 		char sz[160];
-		_snprintf(sz, sizeof(sz), "DEAD City %p: exe called vtable slot %d after the city was destroyed; ignored", self, iSlot);
+		_snprintf(sz, sizeof(sz), "DEAD %p: exe called vtable slot %d after the object was destroyed; ignored", self, iSlot);
 		sz[sizeof(sz) - 1] = 0;
 		logLine(sz);
 	}
 }
-#define CITY_SLOT(k, popbytes) \
-	static __declspec(naked) void citySlot##k() \
+#define PROXY_SLOT(name, counters, Proxy, k, popbytes) \
+	static __declspec(naked) void name##k() \
 	{ \
-		__asm inc dword ptr [s_cityVcalls + 4 * k] \
-		__asm mov eax, [ecx]ShimCityProxy.pCore \
+		__asm inc dword ptr [counters + 4 * k] \
+		__asm mov eax, [ecx]Proxy.pCore \
 		__asm test eax, eax \
 		__asm jz dead \
 		__asm mov ecx, eax \
@@ -186,11 +187,12 @@ static void __cdecl cityDeadVcall(int iSlot, void* self)
 		__asm dead: \
 		__asm push ecx \
 		__asm push k \
-		__asm call cityDeadVcall \
+		__asm call proxyDeadVcall \
 		__asm add esp, 8 \
 		__asm xor eax, eax \
 		__asm ret popbytes \
 	}
+#define CITY_SLOT(k, popbytes) PROXY_SLOT(citySlot, s_cityVcalls, ShimCityProxy, k, popbytes)
 CITY_SLOT(2, 0)    // AI_init()
 CITY_SLOT(3, 0)    // AI_reset()
 CITY_SLOT(4, 0)    // AI_doTurn()
@@ -199,11 +201,18 @@ CITY_SLOT(6, 0)    // AI_updateAssignWork()
 CITY_SLOT(7, 0)    // bool AI_avoidGrowth()
 CITY_SLOT(8, 12)   // int AI_specialistValue(SpecialistTypes, bool, bool)
 
+// Map slots 1-2: read(FDataStreamBase*), write(FDataStreamBase*). The exe drives saving and loading, so
+// it may call them through the vtable. Same jump to the core map's own slot. (The stream is the exe's
+// object, passed through as is: FDataStreamBase isn't wrapped yet.)
+PROXY_SLOT(mapSlot, s_mapVcalls, ShimMapProxy, 1, 4)
+PROXY_SLOT(mapSlot, s_mapVcalls, ShimMapProxy, 2, 4)
+
 static const void* const s_plotVtbl[1] = { (const void*)&proxySlot0 };
 static const void* const s_unitVtbl[2] = { (const void*)&proxySlot0, (const void*)&unitSlot1 };
 static const void* const s_cityVtbl[9] = { (const void*)&proxySlot0, (const void*)&citySlot1,
 	(const void*)&citySlot2, (const void*)&citySlot3, (const void*)&citySlot4, (const void*)&citySlot5,
 	(const void*)&citySlot6, (const void*)&citySlot7, (const void*)&citySlot8 };
+static const void* const s_mapVtbl[3] = { (const void*)&proxySlot0, (const void*)&mapSlot1, (const void*)&mapSlot2 };
 
 // Per-family stand-in shape.
 struct ProxyKind
@@ -223,7 +232,9 @@ static void initKinds()
 	s_kind[SHIMFAM_Plot] = plot;
 	ProxyKind city = { s_cityVtbl, sizeof(ShimCityProxy), offsetof(ShimCityProxy, pCore), offsetof(ShimCityProxy, pEntity) };
 	s_kind[SHIMFAM_Unit] = unit;
+	ProxyKind map = { s_mapVtbl, sizeof(ShimMapProxy), offsetof(ShimMapProxy, pCore), -1 };
 	s_kind[SHIMFAM_City] = city;
+	s_kind[SHIMFAM_Map] = map;
 }
 
 static inline void* proxyCore(int family, void* px)
@@ -342,7 +353,7 @@ static void describeAddr(const void* a, char* out, int n)
 				{
 					if (s_kind[f].pVtbl != NULL && vt == (const void*)s_kind[f].pVtbl)
 					{
-						szWhat = (f == SHIMFAM_Unit) ? "Unit stand-in" : (f == SHIMFAM_City) ? "City stand-in" : "Plot stand-in";
+						szWhat = (f == SHIMFAM_Unit) ? "Unit stand-in" : (f == SHIMFAM_City) ? "City stand-in" : (f == SHIMFAM_Map) ? "Map stand-in" : "Plot stand-in";
 					}
 				}
 			}
@@ -685,6 +696,15 @@ extern "C" void shimXlateReport()
 		if (s_cityVcalls[k] > 0)
 		{
 			_snprintf(sz, sizeof(sz), "exe called City vtable slot %d: %lu times", k, s_cityVcalls[k]);
+			sz[sizeof(sz) - 1] = 0;
+			logLine(sz);
+		}
+	}
+	for (int k = 1; k < 3; ++k)
+	{
+		if (s_mapVcalls[k] > 0)
+		{
+			_snprintf(sz, sizeof(sz), "exe called Map vtable slot %d (%s): %lu times", k, k == 1 ? "read" : "write", s_mapVcalls[k]);
 			sz[sizeof(sz) - 1] = 0;
 			logLine(sz);
 		}

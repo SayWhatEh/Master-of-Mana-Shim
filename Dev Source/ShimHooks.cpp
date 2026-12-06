@@ -3,6 +3,7 @@
 #include "CvPlot.h"
 #include "CvUnit.h"
 #include "CvCity.h"
+#include "CvMap.h"
 #include "ShimHooks.h"
 
 const ShimHooks* g_pShimHooks = NULL;
@@ -46,6 +47,7 @@ extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo*
 	pInfo->aiProxyOffset[SHIMFAM_City] = CvCity::shimProxyOffset();
 	pInfo->aiEntityOffset[SHIMFAM_City] = CvCity::shimEntityOffset();
 	pInfo->aiEntityBase[SHIMFAM_City] = CvCity::shimEntityBase();
+	pInfo->aiProxyOffset[SHIMFAM_Map] = CvMap::shimProxyOffset();
 	pInfo->pfnEntitySetup = &shimEntitySetup;
 	return 1;
 }

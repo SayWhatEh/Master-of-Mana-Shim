@@ -9,6 +9,7 @@
 
 
 #include "CvGameCoreDLL.h"
+#include "ShimHooks.h"
 #include "CvMap.h"
 #include "CvCity.h"
 #include "CvPlotGroup.h"
@@ -38,6 +39,8 @@
 
 CvMap::CvMap()
 {
+	m_pShimProxy = shimCreateProxy(SHIMFAM_Map, this);
+
 	CvMapInitData defaultMapData;
 
 	m_paiNumBonus = NULL;
@@ -52,6 +55,26 @@ CvMap::CvMap()
 CvMap::~CvMap()
 {
 	uninit();
+
+	shimDestroyProxy(SHIMFAM_Map, m_pShimProxy);
+	m_pShimProxy = NULL;
+}
+
+int CvMap::shimProxyOffset()
+{
+	const CvMap* p = (const CvMap*)0x1000;
+	return (int)((const char*)&p->m_pShimProxy - (const char*)p);
+}
+
+// Mirror the fields the exe can read inline (vanilla getGridWidthINLINE/getGridHeightINLINE).
+void CvMap::shimSyncProxy()
+{
+	if (m_pShimProxy != NULL)
+	{
+		ShimMapProxy* pProxy = (ShimMapProxy*)m_pShimProxy;
+		pProxy->iGridWidth = m_iGridWidth;
+		pProxy->iGridHeight = m_iGridHeight;
+	}
 }
 
 // FUNCTION: init()
@@ -211,6 +234,7 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 
 
 	}
+	shimSyncProxy();
 
 	m_iLandPlots = 0;
 	m_iOwnedPlots = 0;
@@ -1404,6 +1428,7 @@ void CvMap::read(FDataStreamBase* pStream)
 
 	pStream->Read(&m_iGridWidth);
 	pStream->Read(&m_iGridHeight);
+	shimSyncProxy();
 	pStream->Read(&m_iLandPlots);
 	pStream->Read(&m_iNumPlanes);
 	pStream->Read(&m_iOwnedPlots);

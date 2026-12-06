@@ -13,7 +13,7 @@
 #ifndef SHIM_CORE_ABI_H
 #define SHIM_CORE_ABI_H
 
-#define SHIM_CORE_ABI_VERSION 3
+#define SHIM_CORE_ABI_VERSION 4
 
 // Game-object families. Must match FAMILIES in tools/shimtypes.py (sorted).
 enum ShimFamily
@@ -60,6 +60,16 @@ struct ShimCityProxy
 	int iX;              // mirrored by the core (CvCity::reset, read)
 	int iY;
 	void* pCore;         // the core CvCity
+};
+
+// CvMap as the exe can see it: vtable slots 0-2 (destructor, read, write), m_iGridWidth @4,
+// m_iGridHeight @8 (vanilla getGridWidthINLINE/getGridHeightINLINE).
+struct ShimMapProxy
+{
+	const void* pVtbl;
+	int iGridWidth;      // mirrored by the core (CvMap::reset, read)
+	int iGridHeight;
+	void* pCore;         // the core CvMap
 };
 
 // Shim -> core: services the core calls.
