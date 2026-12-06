@@ -103,7 +103,14 @@ the real group lives on the core heap (DESIGN §11 overflow fixed). Oracle ident
 Streams are done (2026-12-06): the exe's `FDataStreamBase` objects reach the core only as generated
 wrappers (35 exports, map read/write). Oracle identical; per-method stream call counts identical between runs.
 
+Phase 3b.4 recon and step A are done (2026-12-06): `tools/py_surface.py` (docs/PY_SURFACE.md) and
+`tools/gen_pybind.py` + `tools/build_pybind.sh` (shim/pybind/). The shim compiles the original binding files
+against generated stand-ins; 4,246 of 4,259 bound functions forward to the core table, 13 are stubbed.
+Compiles and links on both sides; not wired in yet. Decided with the maintainer: the core may keep calling
+the plain Python C API (python24 is C); only Boost.Python moves to the shim.
+
 Remaining before Phase 3b is complete:
-3. Phase 3b.4: the Python boundary (DESIGN §9: the Boost.Python `Cy*` layer moves to the shim and calls
-   the core's C API).
+3. Phase 3b.4 step B: the 13 stubs (tuples/lists), the "make a Python object" service for the core's 126
+   `makePythonObject` sites, the base-type check (FINDINGS). Step C: switch `DLLPublishToPython` to the
+   shim, oracle runs.
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

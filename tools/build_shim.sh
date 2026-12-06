@@ -28,7 +28,9 @@ if [ "${SKIP_CORE:-0}" = 1 ]; then
   echo "== core: skipped (SKIP_CORE=1), reusing $OUT/MoMCore.dll"
 else
 echo "== core (MoMCore.dll)"
-OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp" \
+# Python entry points for the shim's stand-ins (tools/gen_pybind.py; regenerate with tools/build_pybind.sh).
+PYCORE=""; [ -f "$ROOT/shim/pybind/generated/core_py.cpp" ] && PYCORE="$ROOT/shim/pybind/generated/core_py.cpp"
+OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp $PYCORE" \
   EXTRA_LINK="/DEF:$(w "$ROOT/shim/generated/core_api.def")" \
   "$ROOT/tools/build_vc71.sh" release "$@" | grep -v '^ok '
 cp "$OUT/core/MoMCore.dll" "$OUT/MoMCore.dll"

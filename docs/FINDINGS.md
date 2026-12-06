@@ -257,6 +257,36 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.4 step A: Python stand-ins generated and compiled (2026-12-06)
+
+Approach (tools/gen_pybind.py): the shim compiles the core's **original** binding files
+(`Cy*Interface*.cpp`, `CvDLLPython.cpp`) unchanged, against generated replacement headers in which every
+class they name is a stand-in. So Python will see exactly the same names, argument counts, policies and
+docstrings, by construction.
+- 125 stand-in classes: 19 owning `Cy*` (each owns a real core `Cy*` object on the core heap; new, copy and
+  delete go through the core) and 106 non-owning handles on core objects (`CvUnitInfo`, `CvRandom`, …),
+  cached per object for stable references, with C++ bases mirroring the real ones (one core pointer per
+  base; up-casts done by the core). Plain structs (`IDInfo`, `OrderData`, `TradeData`, `NiPoint3`,
+  `POINT`, `CombatDetails`, …: 17) keep their real definitions.
+- 4,259 bound functions: **4,246 forwarded** through a 4,405-entry core table (`momcore_pyTable`, count and
+  signature hash checked at load), **13 stubbed** for step B: the 12 Python tuple/list functions
+  (`CyPlayer::firstUnit`/`nextUnit`/…, `CyCity::get/setWallOverridePoints`, `CyMapGenerator::setPlotTypes`,
+  `CyMessageControl::sendUpdateCivics`, `CyPlayer::getCivicUpkeep`/`getCivicAnarchyLength`) and
+  `CvDiplomacyTextInfo::getResponse` (returns a nested class Python never registered).
+- Checks: all 33 shim-side files compile with VC7.1 + Boost.Python 1.32, and they link with no unresolved
+  stand-in method (`tools/build_pybind.sh`). `core_py.cpp` compiles and links into `MoMCore.dll`
+  (`tools/build_shim.sh`, unused until the switch).
+- Found on the way: **`CyCombatAura.h` reuses `CyWinamp.h`'s include guard** (`CYWINAMP_H`, a copy-paste
+  slip in the mod). Harmless so far because no file included both; the generator works around it.
+- To revisit:
+  - Plain structs crossing by value or pointer (`TradeData`, `OrderData`, `EventTriggeredData`, …) rely on
+    both sides sharing one layout. True now; when the core changes compiler, the ones with `CvWString`
+    members (`EventTriggeredData`) need conversion.
+  - The non-owning stand-ins are created as the *declared* type. The original exposes a core object
+    returned as a base (`CvInfoBase&`) as its most-derived registered type (Boost uses the dynamic
+    type). Step B checks which getters return a base type.
+  - `PBGameSetupData()` (constructor in the core's `CvStructs.cpp`) is copied into `shim/pybind/manual.cpp`.
+
 ## Phase 3b.4 recon: the Python surface (2026-12-06)
 
 `tools/py_surface.py` parses every `Dev Source/Cy*Interface*.cpp` with libclang and classifies each
