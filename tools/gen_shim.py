@@ -77,7 +77,52 @@ def cxx03_spelling(t):
     return sp
 
 
+def pod_like(t):
+    """A record the core can return through a hidden pointer by plain assignment: no destructor, no
+    virtuals, and only scalar, enum or nested pod-like fields (no pointers, so no game objects inside)."""
+    import clang.cindex as ci
+    T, K = ci.TypeKind, ci.CursorKind
+    ct = t.get_canonical()
+    if ct.kind == T.CONSTANTARRAY:
+        return pod_like(ct.element_type)
+    if ct.kind == T.RECORD:
+        d = ct.get_declaration()
+        # Template specializations (std::string, ...): libclang doesn't list an implicit instantiation's
+        # members, so a destructor would go unseen. Never pod-like here.
+        if d.kind not in (K.STRUCT_DECL, K.CLASS_DECL, K.UNION_DECL) or "<" in ct.spelling:
+            return False
+        fields = [ch for ch in d.get_children() if ch.kind == K.FIELD_DECL]
+        if not fields:
+            return False
+        for ch in d.get_children():
+            if ch.kind == K.DESTRUCTOR:
+                return False
+            if ch.kind == K.CXX_METHOD and ch.is_virtual_method():
+                return False
+            if ch.kind in (K.CXX_BASE_SPECIFIER, K.FIELD_DECL) and not pod_like(ch.type):
+                return False
+        return True
+    return ct.kind not in (T.POINTER, T.LVALUEREFERENCE) and abi_class(ct) in ("i4", "f4", "f8", "i8")
+
+
+# Python wrappers the exe constructs around game objects. Their constructors take the object pointer,
+# which must be translated (a stand-in from the exe -> the core object).
+CY_WRAPPERS = ("CyCity", "CyPlot", "CyUnit")
+
 SHIM_CTYPE = {"i4": "int", "f4": "float", "f8": "double", "i8": "__int64", "void": "void"}
+
+
+def parse_params(c):
+    params = []
+    for a in c.get_arguments():
+        k = abi_class(a.type)
+        if k is None or k == "void":
+            return params, f"takes {a.type.spelling} by value"
+        ct = a.type.get_canonical()
+        pointee = ct.get_pointee().get_declaration().spelling if ct.kind.name == "POINTER" else None
+        params.append({"cls": k, "type": cxx03_spelling(a.type), "pointee": pointee,
+                       "family": shimtypes.family_ptr(a.type)})
+    return params, None
 
 
 def analyze(manifest, src):
@@ -112,6 +157,16 @@ def analyze(manifest, src):
         e = {"index": i, "mangled": n, "mode": "RAW", "why": None}
         out.append(e)
         c = decl.get(n)
+        if (kind[n] == "ctor" and c is not None and c.kind == K.CONSTRUCTOR
+                and c.semantic_parent.spelling in CY_WRAPPERS):
+            params, bad = parse_params(c)
+            if not bad and all(p["family"] for p in params):
+                e.update({"mode": "FWD", "why": None, "form": "ctor", "member": True, "static": False,
+                          "cls": cxx03_spelling(c.semantic_parent.type), "const": False,
+                          "name": c.spelling, "ret": "i4", "ret_type": "void", "ret_family": None,
+                          "this_family": None, "where": c.semantic_parent.spelling + "::" + c.spelling,
+                          "params": params})
+                continue
         if kind[n] in ("ctor", "dtor", "assign"):
             e["why"] = kind[n]; continue
         if c is None:
@@ -127,17 +182,15 @@ def analyze(manifest, src):
         if c.spelling.startswith("operator"):
             e["why"] = "operator"; continue
         ret = abi_class(c.result_type)
+        form = "plain"
         if ret is None:
-            e["why"] = f"returns {c.result_type.spelling} by value"; continue
-        params, bad = [], None
-        for a in c.get_arguments():
-            k = abi_class(a.type)
-            if k is None or k == "void":
-                bad = f"takes {a.type.spelling} by value"; break
-            ct = a.type.get_canonical()
-            pointee = ct.get_pointee().get_declaration().spelling if ct.kind.name == "POINTER" else None
-            params.append({"cls": k, "type": cxx03_spelling(a.type), "pointee": pointee,
-                           "family": shimtypes.family_ptr(a.type)})
+            # Member functions return every record through a hidden pointer (VC7.1 __thiscall: first stack
+            # argument, returned in eax). Forward the simple ones; strings and the like stay RAW.
+            if (c.kind == K.CXX_METHOD and not c.is_static_method() and pod_like(c.result_type)):
+                form, ret = "retptr", "i4"
+            else:
+                e["why"] = f"returns {c.result_type.spelling} by value"; continue
+        params, bad = parse_params(c)
         if bad:
             e["why"] = bad; continue
         cc = calling_conv(c.type)
@@ -147,14 +200,14 @@ def analyze(manifest, src):
         if not is_member and cc != "C":
             e["why"] = f"calling convention {cc}"; continue
         e.update({
-            "mode": "FWD", "why": None,
+            "mode": "FWD", "why": None, "form": form,
             "member": is_member,
             "static": c.kind == K.CXX_METHOD and c.is_static_method(),
             "cls": cxx03_spelling(c.semantic_parent.type) if c.kind == K.CXX_METHOD else None,
             "const": c.kind == K.CXX_METHOD and c.is_const_method(),
             "name": c.spelling,
             "ret": ret, "ret_type": cxx03_spelling(c.result_type),
-            "ret_family": shimtypes.family_ptr(c.result_type),
+            "ret_family": shimtypes.family_ptr(c.result_type) if form == "plain" else None,
             "this_family": shimtypes.family_of_decl(c.semantic_parent) if is_member else None,
             "where": (c.semantic_parent.spelling + "::" if c.kind == K.CXX_METHOD else "") + c.spelling,
             "params": params,
@@ -220,6 +273,30 @@ def emit(entries, outdir, manifest):
             fargs = ", ".join(f"{t} a{j}" for j, t in enumerate(ps))
             cargs = ", ".join(f"a{j}" for j in range(len(ps)))
             f.write(f"// {e['mangled']}\n")
+            form = e.get("form", "plain")
+            if form in ("ctor", "retptr"):
+                # ctor: construct in the exe's memory (self), return self.
+                # retptr: hidden return pointer r (first stack argument), returned in eax.
+                extra = "" if form == "ctor" else ", void* r"
+                ftype = f"void (__cdecl*)(void*{', void*' if form == 'retptr' else ''}" + "".join(", " + t for t in ps) + ")"
+                call = (f"(({ftype})g_coreFn[{i}])(self{', r' if form == 'retptr' else ''}"
+                        + (", " + cargs if cargs else "") + ")")
+                f.write(f"static void* __fastcall shimfwd_{i}(void* self, int /*edx*/{extra}"
+                        + (", " + fargs if fargs else "") + ")\n")
+                wraps = ""
+                if e.get("this_family"):
+                    wraps += (f"self = shimToCore(SHIMFAM_{e['this_family']}, self, "
+                              f"{site('export ' + e['where'] + ' this')}); ")
+                for j, p in enumerate(e["params"]):
+                    if p.get("family"):
+                        wraps += (f"a{j} = (int)shimToCore(SHIMFAM_{p['family']}, (void*)a{j}, "
+                                  f"{site('export ' + e['where'] + ' param ' + str(j))}); ")
+                if form == "ctor":
+                    # self is the exe's memory for the wrapper object, not a game object: hand it back as is.
+                    f.write("{ void* mem = self; " + wraps + call.replace("(self", "(mem", 1) + "; return mem; }\n")
+                else:
+                    f.write("{ " + wraps + call + "; return r; }\n")
+                continue
             if e["member"]:
                 ftype = f"{ret} (__cdecl*)(void*" + "".join(", " + t for t in ps) + ")"
                 call = f"(({ftype})g_coreFn[{i}])(self" + (", " + cargs if cargs else "") + ")"
@@ -256,7 +333,7 @@ def emit(entries, outdir, manifest):
     # ---- core side ----
     with open(os.path.join(outdir, "core_api.cpp"), "w") as f:
         f.write(f"// {hdr}\n// C entry points the shim's forwarders call. Compiled into MoMCore.dll.\n")
-        f.write('#include "CvGameCoreDLL.h"\n')
+        f.write('#include "CvGameCoreDLL.h"\n#include <new>\n')
         for h in CORE_HEADERS:
             f.write(f'#include "{h}"\n')
         f.write("\n#pragma warning(disable: 4100)\n\n")
@@ -265,6 +342,19 @@ def emit(entries, outdir, manifest):
             ps = [p["type"] for p in e["params"]]
             fargs = ", ".join(f"{t} a{j}" for j, t in enumerate(ps))
             cargs = ", ".join(f"a{j}" for j in range(len(ps)))
+            form = e.get("form", "plain")
+            if form == "ctor":
+                f.write(f"// {e['mangled']}\nextern \"C\" void __cdecl momcore_{i}(void* mem"
+                        + (", " + fargs if fargs else "") + ")\n")
+                f.write(f"{{ new (mem) {e['cls']}({cargs}); }}\n")
+                continue
+            if form == "retptr":
+                selft = ("const " if e["const"] else "") + e["cls"] + "*"
+                rt = e["ret_type"][6:] if e["ret_type"].startswith("const ") else e["ret_type"]
+                f.write(f"// {e['mangled']}\nextern \"C\" void __cdecl momcore_{i}({selft} self, {rt}* r"
+                        + (", " + fargs if fargs else "") + ")\n")
+                f.write(f"{{ *r = self->{e['cls']}::{e['name']}({cargs}); }}\n")
+                continue
             if e["member"]:
                 selft = ("const " if e["const"] else "") + e["cls"] + "*"
                 sig = f"{selft} self" + (", " + fargs if fargs else "")
@@ -279,7 +369,7 @@ def emit(entries, outdir, manifest):
             f.write("{ " + ("" if e["ret"] == "void" else "return ") + call + "; }\n")
 
     with open(os.path.join(outdir, "core_api.def"), "w") as f:
-        f.write(f"; {hdr}\nEXPORTS\n")
+        f.write(f"; {hdr}\nEXPORTS\n\tmomcore_attachShim\n")
         for e in FWD:
             f.write(f"\tmomcore_{e['index']}\n")
 

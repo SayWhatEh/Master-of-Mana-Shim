@@ -27,6 +27,7 @@
 #include "CvEventReporter.h"
 #include "CvGameTextMgr.h"
 #include "CvMapGenerator.h"
+#include "ShimHooks.h"
 
 // lfgr UI 11/2020: Allow cycling through units in plot help
 #include "PlotHelpCycling.h"
@@ -49,6 +50,8 @@ std::set<ImprovementTypes> CvPlot::c_aePirateCoveTypes;
 
 CvPlot::CvPlot()
 {
+	m_pShimProxy = shimCreateProxy(SHIMFAM_Plot, this);
+
 	m_aiYield = new short[NUM_YIELD_TYPES];
 
 	m_aiCulture = NULL;
@@ -117,6 +120,26 @@ CvPlot::~CvPlot()
 	uninit();
 
 	SAFE_DELETE_ARRAY(m_aiYield);
+
+	shimDestroyProxy(SHIMFAM_Plot, m_pShimProxy);
+	m_pShimProxy = NULL;
+}
+
+int CvPlot::shimProxyOffset()
+{
+	const CvPlot* p = (const CvPlot*)0x1000;
+	return (int)((const char*)&p->m_pShimProxy - (const char*)p);
+}
+
+// Mirror the fields the exe can read inline (vanilla getX_INLINE/getY_INLINE) into the stand-in.
+void CvPlot::shimSyncProxy()
+{
+	if (m_pShimProxy != NULL)
+	{
+		ShimPlotProxy* pProxy = (ShimPlotProxy*)m_pShimProxy;
+		pProxy->iX = m_iX;
+		pProxy->iY = m_iY;
+	}
 }
 
 void CvPlot::init(int iX, int iY)
@@ -218,6 +241,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 
 	m_iX = iX;
 	m_iY = iY;
+	shimSyncProxy();
 	m_iArea = FFreeList::INVALID_INDEX;
 	m_pPlotArea = NULL;
 	m_iFeatureVariety = 0;
@@ -11373,6 +11397,7 @@ void CvPlot::read(FDataStreamBase* pStream)
 
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
+	shimSyncProxy();
 	pStream->Read(&m_iArea);
 	// m_pPlotArea not saved
 	pStream->Read(&m_iFeatureVariety);

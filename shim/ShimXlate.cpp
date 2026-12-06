@@ -1,6 +1,20 @@
-// See ShimXlate.h. 3b.3a: identity mapping + provenance check.
+// See ShimXlate.h.
+//   Proxied families (3b.3b; Plot so far): stand-in <-> core object, O(1) both ways (ShimCoreAbi.h).
+//   Other families (3b.3a): identity mapping + provenance check.
+//
+// Anything unexpected is logged to <Assets>\shim_audit.log (at most 5 lines per site), counted, and
+// passed through unchanged:
+//   UNKNOWN    identity family: a pointer coming back from the exe that was never handed to it
+//   NOPROXY    proxied family: a core object without a stand-in (created before attach, or a copy)
+//   NOTPROXY   proxied family: the exe passed something that isn't a stand-in (it got a core pointer
+//              through an untranslated path, e.g. a struct field or an inline getter)
+//   STALE      proxied family: a stand-in whose core object no longer points back at it
+//   VCALL      the exe called a virtual function on a stand-in
+// Passing through keeps the game running where it can: in this build (core still VC7.1, same layout)
+// a core CvPlot pointer is still readable by the exe. Once the core's layout diverges it won't be.
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <set>
 #include "ShimXlate.h"
 
@@ -14,11 +28,15 @@ static const char* const s_famNames[SHIMFAM_COUNT] = {
 	"Area", "City", "Deal", "Game", "Globals", "Group", "Map", "Player", "Plot", "PlotGroup", "Team", "Unit"
 };
 
-static std::set<void*>* s_known[SHIMFAM_COUNT];   // pointers handed to the exe, per family
+static std::set<void*>* s_known[SHIMFAM_COUNT];   // identity families: pointers handed to the exe
+static int s_proxyOff[SHIMFAM_COUNT];             // proxied families: offset of the stand-in pointer; else -1
 static char s_szLog[MAX_PATH * 2] = { 0 };
 static unsigned long s_toExe[SHIMFAM_COUNT];
 static unsigned long s_toCore[SHIMFAM_COUNT];
 static unsigned long s_unknown[SHIMFAM_COUNT];
+static unsigned long s_proxyMade[SHIMFAM_COUNT];
+static unsigned long s_proxyFreed[SHIMFAM_COUNT];
+static unsigned long s_vcalls = 0;
 static unsigned short* s_unknownPerSite[2] = { 0, 0 };   // per-site counters, to cap the log
 
 static const char* siteName(int site)
@@ -40,6 +58,80 @@ static void logLine(const char* szLine)
 	}
 }
 
+static void report(const char* szKind, int family, void* p, int site)
+{
+	++s_unknown[family];
+	int t = site >> 16, i = site & 0xffff;
+	unsigned short* pc = (t == 0 || t == 1) ? &s_unknownPerSite[t][i] : NULL;
+	if (pc == NULL || *pc < 5)
+	{
+		char sz[512];
+		_snprintf(sz, sizeof(sz), "%s %s %p at %s", szKind, s_famNames[family], p, siteName(site));
+		sz[sizeof(sz) - 1] = 0;
+		logLine(sz);
+	}
+	if (pc != NULL && *pc < 0xffff) ++*pc;
+}
+
+// ---- stand-ins ----
+
+// The exe may call vtable slot 0 (the destructor) of a CvPlot: it never should, since the core owns
+// plots. If it does, log it and do nothing. The slot is __thiscall(unsigned flags): ecx = this, one
+// stack argument, callee pops it; __fastcall with an unused edx has the same shape.
+static void* __fastcall plotProxySlot0(void* self, int /*edx*/, unsigned /*flags*/)
+{
+	if (s_vcalls++ < 20)
+	{
+		char sz[128];
+		_snprintf(sz, sizeof(sz), "VCALL Plot %p slot 0 (destructor) ignored", self);
+		sz[sizeof(sz) - 1] = 0;
+		logLine(sz);
+	}
+	return self;
+}
+static const void* const s_plotVtbl[1] = { (const void*)&plotProxySlot0 };
+
+static void* __cdecl hookCreateProxy(int family, void* pCore)
+{
+	if (family == SHIMFAM_Plot)
+	{
+		ShimPlotProxy* px = (ShimPlotProxy*)malloc(sizeof(ShimPlotProxy));
+		if (px == NULL)
+		{
+			logLine("FATAL out of memory for a Plot stand-in");
+			abort();
+		}
+		px->pVtbl = s_plotVtbl;
+		px->iX = 0;
+		px->iY = 0;
+		px->pCore = pCore;
+		++s_proxyMade[family];
+		return px;
+	}
+	char sz[128];
+	_snprintf(sz, sizeof(sz), "FATAL core asked for a stand-in of unsupported family %d", family);
+	sz[sizeof(sz) - 1] = 0;
+	logLine(sz);
+	abort();
+	return NULL;
+}
+
+static void __cdecl hookDestroyProxy(int family, void* pProxy)
+{
+	if (family == SHIMFAM_Plot && pProxy != NULL)
+	{
+		ShimPlotProxy* px = (ShimPlotProxy*)pProxy;
+		px->pVtbl = NULL;   // a stale stand-in no longer passes as one
+		px->pCore = NULL;
+		free(px);
+		++s_proxyFreed[family];
+	}
+}
+
+static const ShimHooks s_hooks = { SHIM_CORE_ABI_VERSION, &hookCreateProxy, &hookDestroyProxy };
+
+// ---- setup ----
+
 extern "C" void shimXlateInit(const char* szDir)
 {
 	_snprintf(s_szLog, sizeof(s_szLog), "%sshim_audit.log", szDir);
@@ -47,21 +139,68 @@ extern "C" void shimXlateInit(const char* szDir)
 	for (int f = 0; f < SHIMFAM_COUNT; ++f)
 	{
 		s_known[f] = new std::set<void*>();
+		s_proxyOff[f] = -1;
 	}
 	s_unknownPerSite[0] = new unsigned short[g_xlateSitesFwdCount + 1];
 	s_unknownPerSite[1] = new unsigned short[g_xlateSitesIfaceCount + 1];
 	memset(s_unknownPerSite[0], 0, sizeof(unsigned short) * (g_xlateSitesFwdCount + 1));
 	memset(s_unknownPerSite[1], 0, sizeof(unsigned short) * (g_xlateSitesIfaceCount + 1));
-	logLine("# shim audit: run start (3b.3a identity translation + provenance check)");
+	logLine("# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)");
 }
 
-extern "C" void* shimToExe(int family, void* p, int /*site*/)
+extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 {
-	if (p != NULL && family >= 0 && family < SHIMFAM_COUNT && s_known[family] != NULL)
+	ShimAttachFn pfn = (ShimAttachFn)GetProcAddress((HMODULE)hCore, SHIM_ATTACH_EXPORT);
+	if (pfn == NULL)
 	{
-		s_known[family]->insert(p);
-		++s_toExe[family];
+		_snprintf(szErr, cchErr, "Shim: MoMCore.dll has no %s; core and shim don't match", SHIM_ATTACH_EXPORT);
+		szErr[cchErr - 1] = 0;
+		return 0;
 	}
+	ShimCoreInfo info;
+	memset(&info, 0, sizeof(info));
+	if (!pfn(&s_hooks, &info) || info.iVersion != SHIM_CORE_ABI_VERSION)
+	{
+		_snprintf(szErr, cchErr, "Shim: MoMCore.dll refused the shim (core ABI version %d, shim %d)",
+			info.iVersion, SHIM_CORE_ABI_VERSION);
+		szErr[cchErr - 1] = 0;
+		return 0;
+	}
+	char sz[256];
+	for (int f = 0; f < SHIMFAM_COUNT; ++f)
+	{
+		s_proxyOff[f] = info.aiProxyOffset[f];
+		if (s_proxyOff[f] >= 0)
+		{
+			_snprintf(sz, sizeof(sz), "# proxied: %s (stand-in pointer at core offset %d)", s_famNames[f], s_proxyOff[f]);
+			sz[sizeof(sz) - 1] = 0;
+			logLine(sz);
+		}
+	}
+	return 1;
+}
+
+// ---- translation ----
+
+extern "C" void* shimToExe(int family, void* p, int site)
+{
+	if (p == NULL || family < 0 || family >= SHIMFAM_COUNT || s_known[family] == NULL)
+	{
+		return p;
+	}
+	++s_toExe[family];
+	int off = s_proxyOff[family];
+	if (off >= 0)
+	{
+		void* px = *(void**)((char*)p + off);
+		if (px != NULL)
+		{
+			return px;
+		}
+		report("NOPROXY", family, p, site);
+		return p;
+	}
+	s_known[family]->insert(p);
 	return p;
 }
 
@@ -72,19 +211,26 @@ extern "C" void* shimToCore(int family, void* p, int site)
 		return p;
 	}
 	++s_toCore[family];
+	int off = s_proxyOff[family];
+	if (off >= 0)
+	{
+		ShimPlotProxy* px = (ShimPlotProxy*)p;   // only Plot is proxied so far
+		if (px->pVtbl == s_plotVtbl)
+		{
+			void* pCore = px->pCore;
+			if (pCore != NULL && *(void**)((char*)pCore + off) == p)
+			{
+				return pCore;
+			}
+			report("STALE", family, p, site);
+			return (pCore != NULL) ? pCore : p;
+		}
+		report("NOTPROXY", family, p, site);
+		return p;
+	}
 	if (s_known[family]->find(p) == s_known[family]->end())
 	{
-		++s_unknown[family];
-		int t = site >> 16, i = site & 0xffff;
-		unsigned short* pc = (t == 0 || t == 1) ? &s_unknownPerSite[t][i] : NULL;
-		if (pc == NULL || *pc < 5)
-		{
-			char sz[512];
-			_snprintf(sz, sizeof(sz), "UNKNOWN %s %p at %s", s_famNames[family], p, siteName(site));
-			sz[sizeof(sz) - 1] = 0;
-			logLine(sz);
-		}
-		if (pc != NULL && *pc < 0xffff) ++*pc;
+		report("UNKNOWN", family, p, site);
 		// Accept it from now on, so one untranslated path shows up once per site rather than on every call.
 		s_known[family]->insert(p);
 	}
@@ -94,11 +240,28 @@ extern "C" void* shimToCore(int family, void* p, int site)
 extern "C" void shimXlateReport()
 {
 	char sz[256];
-	logLine("# summary: family to_exe to_core unknown known_pointers");
+	logLine("# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)");
 	for (int f = 0; f < SHIMFAM_COUNT; ++f)
 	{
-		_snprintf(sz, sizeof(sz), "%-10s %10lu %10lu %8lu %8u", s_famNames[f], s_toExe[f], s_toCore[f],
-			s_unknown[f], s_known[f] ? (unsigned)s_known[f]->size() : 0u);
+		unsigned known = (s_proxyOff[f] >= 0) ? (unsigned)(s_proxyMade[f] - s_proxyFreed[f])
+			: (s_known[f] ? (unsigned)s_known[f]->size() : 0u);
+		_snprintf(sz, sizeof(sz), "%-10s %10lu %10lu %8lu %8u%s", s_famNames[f], s_toExe[f], s_toCore[f],
+			s_unknown[f], known, (s_proxyOff[f] >= 0) ? "  (stand-ins)" : "");
+		sz[sizeof(sz) - 1] = 0;
+		logLine(sz);
+	}
+	for (int f = 0; f < SHIMFAM_COUNT; ++f)
+	{
+		if (s_proxyOff[f] >= 0)
+		{
+			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, destroyed %lu", s_famNames[f], s_proxyMade[f], s_proxyFreed[f]);
+			sz[sizeof(sz) - 1] = 0;
+			logLine(sz);
+		}
+	}
+	if (s_vcalls > 0)
+	{
+		_snprintf(sz, sizeof(sz), "virtual calls on stand-ins: %lu", s_vcalls);
 		sz[sizeof(sz) - 1] = 0;
 		logLine(sz);
 	}
@@ -109,7 +272,7 @@ extern "C" void shimXlateReport()
 		{
 			if (s_unknownPerSite[t] && s_unknownPerSite[t][i] > 0)
 			{
-				_snprintf(sz, sizeof(sz), "site %s: %u unknown", siteName((t << 16) | i), s_unknownPerSite[t][i]);
+				_snprintf(sz, sizeof(sz), "site %s: %u unexpected", siteName((t << 16) | i), s_unknownPerSite[t][i]);
 				sz[sizeof(sz) - 1] = 0;
 				logLine(sz);
 			}

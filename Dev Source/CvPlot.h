@@ -34,6 +34,9 @@ public:
 	CvPlot();
 	virtual ~CvPlot();
 
+	// Shim stand-in (ShimHooks.h): offset of m_pShimProxy, reported to the shim at attach time.
+	static int shimProxyOffset();
+
 	void init(int iX, int iY);
 	void uninit();
 	void reset(int iX = 0, int iY = 0, bool bConstructorCall=false);
@@ -870,6 +873,13 @@ protected:
 
 	// added so under cheat mode we can access protected stuff
 	friend class CvGameTextMgr;
+
+	// Shim stand-in (ShimHooks.h). NULL without the shim. Last, so the vanilla-visible prefix is unchanged.
+	void* m_pShimProxy;
+	void shimSyncProxy();
+	// Not copyable: a copy would share the stand-in. (Declared, never defined.)
+	CvPlot(const CvPlot&);
+	CvPlot& operator=(const CvPlot&);
 };
 
 #endif

@@ -94,6 +94,18 @@ static BOOL shimLoadCore(HMODULE hSelf)
 			++iMissing;
 		}
 	}
+	if (iMissing == 0)
+	{
+		char szErr[512];
+		if (!shimXlateAttach((void*)g_hCore, szErr, sizeof(szErr)))
+		{
+			shimLog(szDir, szErr);
+			MessageBoxA(NULL, szErr, "Master of Mana Shim", MB_OK | MB_ICONERROR);
+			FreeLibrary(g_hCore);
+			g_hCore = NULL;
+			return FALSE;
+		}
+	}
 	if (iMissing > 0)
 	{
 		char szMsg[256];
