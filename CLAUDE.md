@@ -86,7 +86,12 @@ Phase 3b.3b-1 is done (2026-12-06): plot stand-ins (`shim/ShimCoreAbi.h`, `Dev S
 plot through the inline `CyPlot::getPlot()`. The shim accepts that as `CORE` (FINDINGS). The CORE
 handling is built but not yet deployed.
 
-1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot done, then Unit, City, Map, with O(1) mapping
+Phase 3b.3b-2 is done (2026-12-06): unit stand-ins (entity pointer authoritative in the stand-in,
+`getPlotUnits` vector translated, RAW exports on game objects go through translating thunks). The
+shim writes a crash report (fault, registers, stack, last 64 crossings) to `shim_audit.log`; the core
+link writes `MoMCore.map` for symbolizing it. Oracle identical after three crash fixes (FINDINGS).
+
+1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot and Unit done, then City, Map, with O(1) mapping
    both ways. The core must keep the proxy's mirrored fields (X/Y, entity) in sync and create/destroy
    proxies with its objects. Exe-owned selection groups stay exe objects. RAW exports and `Cy*`
    constructors that take or return proxied families need typed forwarders first.

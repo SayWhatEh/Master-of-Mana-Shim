@@ -286,6 +286,15 @@ Consequences for the proxies:
     calls the core export and translates the result. The exe hadn't called them yet in these runs.
   - Remaining RAW (37): constructors, destructors and assignments of non-family types (`Cv*Definition`,
     `CvPlotIndicatorData`, `CvPopupInfo`, ...), Python publishing, and `CvMainMenuInfo` strings.
+- **Result with the fixes:** both runs completed all 10 turns, oracle identical to the baseline,
+  clean exit (every stand-in's core object released). 0 entity fixes: the explicit entity syncing in
+  `CvUnit` covers everything the exe does. 0 DEAD: the exe didn't use dead units' stand-ins in these runs,
+  but keeping them costs little and stays.
+- **CORE units:** once per run, one core unit came back from the exe (`getOwner`, `getArtInfo`,
+  `getDomainType` on the same object), so the exe got it through an inline getter: `CyUnit::getUnit()`
+  or `CvPlotIndicatorData::m_pUnit`. Accepted. Consequence for Phase 4: the core `CvUnit` must keep the
+  vanilla-visible prefix in place too (vtable slots 0–1, `m_pEntity` @4, `m_iX`/`m_iY` @20/24), since
+  the exe can read it directly from a core unit. A modern MSVC-ABI compiler keeps that layout.
 - Lesson: "RAW" must mean "touches no proxied object", not just "can't be typed". When a family gets
   stand-ins, every RAW export involving it needs a translating path first.
 - Lesson for the audit: crossings inside containers (`std::vector<Family*>&`) aren't in

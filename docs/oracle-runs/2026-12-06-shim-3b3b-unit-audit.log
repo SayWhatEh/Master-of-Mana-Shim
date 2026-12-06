@@ -1,0 +1,50 @@
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 064952B8 at export CvSelectionGroup::uninit this
+CORE Unit 779FB1D0 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 779FB1D0 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 779FB1D0 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 68671E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           413022    4854056        0      132
+Deal                0          0        0        0
+Game           417710     417699        0        1
+Globals      12906660   12906655        0        1
+Group            5018     237525        1        3
+Map           5347724    5347713        0        1
+Player        3355694    4438009        0       58
+Plot          3515222    6294043        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1087517    3243975        0        0  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 064720A8 at export CvSelectionGroup::uninit this
+CORE Unit 78891B80 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 78891B80 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 78891B80 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 6DF92E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           393618    4823279        0      132
+Deal                0          0        0        0
+Game           390972     390961        0        1
+Globals      12766655   12766649        0        1
+Group            4844     227294        1        3
+Map           5342522    5342511        0        1
+Player        3335524    4286856        0       58
+Plot          3379988    5916712        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           957127    2938637        0        0  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
