@@ -76,7 +76,7 @@ def prepare(src, classes, td):
     probe = os.path.join(td, "probe.cpp")
     open(probe, "w").write(build_probe(srccopy, classes))
     args = ["--target=i686-pc-windows-msvc", "-fms-compatibility-version=13.10",
-            "/GR", "/EHsc", "/X", "-w", "-Wno-everything", "-ferror-limit=0",
+            "/GR", "/EHsc", "/X", "/Zc:wchar_t-", "-w", "-Wno-everything", "-ferror-limit=0",
             "/DWIN32", "/D_WINDOWS", "/D_USRDLL", "/DCVGAMECOREDLL_EXPORTS", "/DNDEBUG", "/DFINAL_RELEASE",
             "/D_MSC_VER=1310",
             f"/imsvc{fix}", "/FIprobe_prelude.h",

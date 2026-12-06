@@ -10,6 +10,8 @@
 #   WINEPREFIX  32-bit-capable prefix
 #   SRC       source dir (default: Dev Source)   OUT  output dir (default: build/<config>[-oracle])
 #   DLLNAME   output file name (default CvGameCoreDLL.dll; MoMCore.dll for the core behind the shim)
+#   EXTRA_SRCS  extra .cpp files (absolute paths) compiled into the DLL, without the PCH
+#   EXTRA_LINK  extra linker arguments, e.g. /DEF:<wine path>
 #   ORACLE=1  compile in the per-turn oracle log (DESIGN.md §8); ORACLE_TAG names the build in the log
 set -euo pipefail
 
@@ -72,12 +74,22 @@ printf '%s\n' "${SOURCES[@]}" | xargs -P "$JOBS" -I{} bash -c '
 OBJS=("$(w "$OUT/_precompile.obj")")
 for f in "${SOURCES[@]}"; do OBJS+=("$(w "$OUT/${f%.cpp}.obj")"); done
 
+# Generated sources live outside SRC (e.g. shim/generated/core_api.cpp). Compile them without the PCH,
+# with SRC on the include path.
+for x in ${EXTRA_SRCS:-}; do
+  o="$OUT/extra_$(basename "${x%.cpp}").obj"
+  echo "== [$CONFIG] extra source $(basename "$x")"
+  cl "${GLOBAL_CFLAGS[@]}" "${CFLAGS[@]}" "${INCS[@]}" /I"$(w "$SRC")" /Fo"$(w "$o")" /c "$(w "$x")" \
+     > "$o.log" 2>&1 || { cat "$o.log"; exit 1; }
+  OBJS+=("$(w "$o")")
+done
+
 echo "== [$CONFIG] linking"
 "$WINE" "$VC71/bin/link.exe" /out:"$(w "$OUT/$DLLNAME")" /DLL /NOLOGO /SUBSYSTEM:WINDOWS \
    /LARGEADDRESSAWARE /TLBID:1 "${LDFLAGS[@]}" /PDB:"$(w "$OUT/${DLLNAME%.dll}.pdb")" \
    /LIBPATH:"$(w "$SDK/Python24/libs")" /LIBPATH:"$(w "$SDK/Boost-1.32.0/libs")" \
    /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" \
-   boost_python-vc71-mt-1_32.lib winmm.lib user32.lib "${OBJS[@]}" > "$OUT/link.log" 2>&1 \
+   boost_python-vc71-mt-1_32.lib winmm.lib user32.lib ${EXTRA_LINK:-} "${OBJS[@]}" > "$OUT/link.log" 2>&1 \
    || { cat "$OUT/link.log"; exit 1; }
 grep -iE 'warning|error' "$OUT/link.log" | head -20 || true
 ls -la "$OUT/$DLLNAME"

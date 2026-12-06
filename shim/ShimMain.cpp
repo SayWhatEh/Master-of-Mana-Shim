@@ -1,9 +1,10 @@
-// Pass-through shim (Phase 3a, DESIGN.md §4.1).
+// Shim loader (DESIGN.md §4.1).
 //
 // The exe loads this DLL as Assets\CvGameCoreDLL.dll. On DLL_PROCESS_ATTACH it loads MoMCore.dll from
-// the same folder by full path, and resolves every export the exe uses (generated/symbols.inc) into
-// g_shimTable. Each exported stub (generated/stubs.cpp) is a single indirect jump through that table.
-// So the core sees exactly the calls, registers and stack the exe made.
+// the same folder by full path, and fills the jump table used by the exported stubs (generated/stubs.s):
+//   FWD exports jump to their typed forwarder (generated/forwarders.cpp), which calls the core's C entry
+//   point momcore_<i>. That entry point is resolved here into g_coreFn.
+//   RAW exports jump straight to the same mangled export in MoMCore.dll (Phase 3a behavior).
 //
 // Loading the core from DllMain is acceptable here: MoMCore's DllMain only calls timeBeginPeriod, and
 // every DLL it imports (msvcr71, msvcp71, boost_python, python24, user32, winmm) is already loaded
@@ -18,6 +19,7 @@
 #include "generated/symbols.inc"
 
 extern "C" void* g_shimTable[SHIM_NUM_SYMBOLS] = { 0 };
+extern "C" void* g_coreFn[SHIM_NUM_SYMBOLS] = { 0 };
 
 static HMODULE g_hCore = NULL;
 
@@ -68,11 +70,22 @@ static BOOL shimLoadCore(HMODULE hSelf)
 	int iMissing = 0;
 	for (int i = 0; i < SHIM_NUM_SYMBOLS; ++i)
 	{
-		g_shimTable[i] = (void*)GetProcAddress(g_hCore, g_shimSymbols[i]);
+		const char* szName;
+		if (g_shimFwd[i] != 0)
+		{
+			szName = g_coreEntries[i];
+			g_coreFn[i] = (void*)GetProcAddress(g_hCore, szName);
+			g_shimTable[i] = (g_coreFn[i] != NULL) ? g_shimFwd[i] : NULL;
+		}
+		else
+		{
+			szName = g_shimSymbols[i];
+			g_shimTable[i] = (void*)GetProcAddress(g_hCore, szName);
+		}
 		if (g_shimTable[i] == NULL)
 		{
 			char szMsg[1024];
-			_snprintf(szMsg, sizeof(szMsg), "Shim: MoMCore.dll has no export %s", g_shimSymbols[i]);
+			_snprintf(szMsg, sizeof(szMsg), "Shim: MoMCore.dll has no export %s (for %s)", szName, g_shimSymbols[i]);
 			szMsg[sizeof(szMsg) - 1] = 0;
 			shimLog(szDir, szMsg);
 			++iMissing;

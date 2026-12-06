@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build the pass-through shim (Phase 3a) and the core behind it, both with VC7.1 under wine.
+# Build the shim and the core behind it, both with VC7.1 under wine.
 #
-#   tools/build_shim.sh [-j N]
+#   tools/build_shim.sh [-j N]          RAW_ONLY=1 for the Phase 3a pass-through shim
 #
-# Output: build/shim[-oracle]/CvGameCoreDLL.dll  (the shim: 1,207 jump stubs + loader)
-#         build/shim[-oracle]/MoMCore.dll        (Dev Source, unchanged, under a new name)
+# Output: build/shim[-oracle]/CvGameCoreDLL.dll  (the shim: 1,207 named stubs, typed forwarders, loader)
+#         build/shim[-oracle]/MoMCore.dll        (Dev Source, unchanged, + generated core_api.cpp entry points)
 # Both files go into the test mod's Assets\ folder. ORACLE=1 builds the core with the oracle logger.
 # Same environment variables as tools/build_vc71.sh.
 set -euo pipefail
@@ -19,25 +19,37 @@ SUFFIX=""; [ "$ORACLE" = 1 ] && SUFFIX="-oracle"
 OUT=$ROOT/build/shim$SUFFIX
 w() { printf 'Z:%s' "${1//\//\\}"; }
 
-python3 -I "$ROOT/tools/gen_shim.py" "$ROOT/abi/exe_imports.json" "$ROOT/shim/generated"
+GEN=(python3 -I "$ROOT/tools/gen_shim.py" --manifest "$ROOT/abi/exe_imports.json" --out "$ROOT/shim/generated")
+[ "${RAW_ONLY:-0}" = 1 ] && GEN+=(--raw-only)
+"${GEN[@]}"
 
+if [ "${SKIP_CORE:-0}" = 1 ]; then
+  echo "== core: skipped (SKIP_CORE=1), reusing $OUT/MoMCore.dll"
+else
 echo "== core (MoMCore.dll)"
-OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE "$ROOT/tools/build_vc71.sh" release "$@" | grep -v '^ok '
+OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp" \
+  EXTRA_LINK="/DEF:$(w "$ROOT/shim/generated/core_api.def")" \
+  "$ROOT/tools/build_vc71.sh" release "$@" | grep -v '^ok '
 cp "$OUT/core/MoMCore.dll" "$OUT/MoMCore.dll"
+fi
 
 echo "== shim (CvGameCoreDLL.dll)"
 mkdir -p "$OUT/obj"
 cd "$ROOT/shim"
 CFLAGS=(/nologo /MD /O2 /W3 /EHsc /DWIN32 /D_WINDOWS /DNDEBUG /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")")
-"$WINE" "$VC71/bin/cl.exe" "${CFLAGS[@]}" /c /Fo"$(w "$OUT/obj/ShimMain.obj")" ShimMain.cpp \
-  > "$OUT/obj/ShimMain.log" 2>&1 || { cat "$OUT/obj/ShimMain.log"; exit 1; }
+for src in ShimMain.cpp generated/forwarders.cpp; do
+  obj="$OUT/obj/$(basename "${src%.cpp}").obj"
+  "$WINE" "$VC71/bin/cl.exe" "${CFLAGS[@]}" /c /Fo"$(w "$obj")" "$src" > "$obj.log" 2>&1 || { cat "$obj.log"; exit 1; }
+done
 # The stubs need symbol names only an assembler can produce (see tools/gen_shim.py). The toolkit has no
 # assembler, so clang's integrated assembler writes the COFF object; the VC7.1 linker links it.
 ${CLANG:-clang-18} --target=i686-pc-windows-msvc -c -o "$OUT/obj/stubs.obj" generated/stubs.s
 "$WINE" "$VC71/bin/link.exe" /nologo /DLL /SUBSYSTEM:WINDOWS /LARGEADDRESSAWARE /OPT:REF /INCREMENTAL:NO \
-  @"$(w "$ROOT/shim/generated/exports.rsp")" /out:"$(w "$OUT/CvGameCoreDLL.dll")" \
+  /MAP:"$(w "$OUT/CvGameCoreDLL.map")" @"$(w "$ROOT/shim/generated/exports.rsp")" /out:"$(w "$OUT/CvGameCoreDLL.dll")" \
   /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" \
-  "$(w "$OUT/obj/ShimMain.obj")" "$(w "$OUT/obj/stubs.obj")" kernel32.lib user32.lib \
+  "$(w "$OUT/obj/ShimMain.obj")" "$(w "$OUT/obj/forwarders.obj")" "$(w "$OUT/obj/stubs.obj")" kernel32.lib user32.lib \
   > "$OUT/shim_link.log" 2>&1 || { cat "$OUT/shim_link.log"; exit 1; }
 grep -iE 'warning|error' "$OUT/shim_link.log" | grep -v LNK4197 | head -20 || true
 ls -la "$OUT/CvGameCoreDLL.dll" "$OUT/MoMCore.dll"
+echo "== static ABI check"
+python3 -I "$ROOT/tools/check_shim_abi.py" "$OUT/CvGameCoreDLL.dll" "$OUT/MoMCore.dll" "$ROOT/shim/generated" "$OUT/CvGameCoreDLL.map"

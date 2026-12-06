@@ -1,70 +1,292 @@
 #!/usr/bin/env python3
-"""Generate the pass-through shim (Phase 3a) from the ABI manifest.
+"""Generate the shim and the core's C entry points from the ABI manifest and the mod's headers.
 
-  python3 -I tools/gen_shim.py [abi/exe_imports.json] [shim/generated]
+  python3 -I tools/gen_shim.py [--raw-only] [--manifest abi/exe_imports.json] [--src "Dev Source"]
+                               [--out shim/generated]
 
-Writes:
-  exports.rsp   linker response file: /EXPORT:<mangled name> for each name the exe resolves
-  stubs.s       one stub per export, *named* with the mangled name: `jmp *(_g_shimTable + N*4)`.
-                Assembled to COFF by clang (tools/build_shim.sh) and linked by the VC7.1 linker.
+Every export the exe resolves (abi/exe_imports.json) gets a stub in the shim, *named* with its mangled
+name: `jmp *(g_shimTable + 4*i)`. Where that jump lands depends on the export's class:
 
-Why not C++ stubs + aliases: the VC7.1 linker treats everything after '@' in an export that points at a
-plain C symbol as stdcall decoration and strips it (".def" and "/EXPORT:a=b" alike). The stub symbols
-must carry the mangled names themselves, and only an assembler can give a symbol an arbitrary name.
-  symbols.inc   the mangled names, in table order, for the loader to resolve in MoMCore.dll
+  FWD  typed forwarder in the shim (forwarders.cpp). It calls a plain C entry point `momcore_<i>` in the
+       core (core_api.cpp), which makes the real, non-virtual member call. This is the boundary where
+       later phases translate proxies and types (DESIGN §4.1, §4.4).
+  RAW  the stub jumps straight to the same mangled export in MoMCore.dll (Phase 3a behavior). Used where
+       a forwarder isn't safe yet: constructors, destructors, operators, structs passed or returned by
+       value, varargs, non-public or pure virtual members, symbols not found in the headers.
 
-A jump keeps every register and the stack exactly as the exe left them. The stub works for any
-calling convention, signature or return type (thiscall, cdecl, struct returns), so 3a needs no
-signature parsing. Phase 3b replaces these stubs with typed forwarders.
+thiscall emulation: VC7.1 can't declare a thiscall free function. `__fastcall f(void* self, int edx, ...)`
+is identical at the machine level: self in ECX, a dummy in EDX, the rest on the stack, callee cleans up.
+
+Why named stubs in assembly: the VC7.1 linker strips everything after '@' when an export points at a
+plain C symbol (.def and /EXPORT:a=b alike). The stubs carry the mangled names themselves, which only an
+assembler can do. clang assembles stubs.s to COFF; the VC7.1 linker links it.
+
+Outputs (in --out):
+  exports.rsp      linker response file: /EXPORT:<mangled>
+  stubs.s          the named stubs
+  symbols.inc      per-index mangled name and core entry name (NULL for RAW)
+  forwarders.cpp   FWD forwarders and g_shimFwd[] (shim side)
+  core_api.cpp     momcore_<i> C entry points (core side; compiled into MoMCore.dll)
+  core_api.def     EXPORTS for the momcore_<i> entry points
+  REPORT.md        counts, and the reason for every RAW export
 """
-import json, os, sys
+import argparse, collections, json, os, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 
-def main(argv):
-    manifest = argv[1] if len(argv) > 1 else os.path.join(ROOT, "abi/exe_imports.json")
-    outdir = argv[2] if len(argv) > 2 else os.path.join(ROOT, "shim/generated")
+def abi_class(t):
+    """ABI class of a parameter or return type as the shim sees it: i4, f4, f8, i8, void, or None."""
+    import clang.cindex as ci
+    T = ci.TypeKind
+    k = t.get_canonical().kind
+    if k == T.VOID:
+        return "void"
+    if k in (T.POINTER, T.LVALUEREFERENCE, T.ENUM, T.BOOL, T.CHAR_S, T.CHAR_U, T.SCHAR, T.UCHAR, T.SHORT,
+             T.USHORT, T.INT, T.UINT, T.LONG, T.ULONG, T.WCHAR, T.CHAR16):
+        return "i4"
+    if k == T.FLOAT:
+        return "f4"
+    if k == T.DOUBLE:
+        return "f8"
+    if k in (T.LONGLONG, T.ULONGLONG):
+        return "i8"
+    return None   # records by value, arrays, member pointers, ...
+
+
+_CC_NAMES = {1: "C", 2: "X86StdCall", 3: "X86FastCall", 4: "X86ThisCall"}
+
+
+def calling_conv(t):
+    """libclang's clang_getFunctionTypeCallingConv. The bundled Python bindings don't wrap it."""
+    import ctypes
+    import clang.cindex as ci
+    fn = ci.conf.lib.clang_getFunctionTypeCallingConv
+    fn.argtypes = [ci.Type]
+    fn.restype = ctypes.c_int
+    v = fn(t)
+    return _CC_NAMES.get(v, f"cc{v}")
+
+
+def cxx03_spelling(t):
+    """Fully qualified spelling (nested types, std::) that a C++03 compiler accepts."""
+    sp = t.get_canonical().spelling
+    while ">>" in sp:
+        sp = sp.replace(">>", "> >")
+    return sp
+
+
+SHIM_CTYPE = {"i4": "int", "f4": "float", "f8": "double", "i8": "__int64", "void": "void"}
+
+
+def analyze(manifest, src):
+    import clang.cindex as ci
+    import dump_layouts as dl
+    ci.Config.set_library_file(os.environ.get("LIBCLANG", "/usr/lib/llvm-18/lib/libclang-18.so.1"))
+    K = ci.CursorKind
     syms = json.load(open(manifest))["symbols"]
     names = sorted({s["mangled"] for s in syms})
-    bad = [n for n in names if s_kind(syms, n) not in ("function", "ctor", "dtor", "assign")]
-    if bad:
-        sys.exit(f"non-function exports need data forwarding, not supported in 3a: {bad[:5]}")
+    kind = {s["mangled"]: s["kind"] for s in syms}
+    td = tempfile.mkdtemp()
+    args, probe = dl.prepare(os.path.abspath(src), [], td)
+    tu = ci.Index.create().parse(probe, args=["--driver-mode=cl"] + args)
+    errs = [d for d in tu.diagnostics if d.severity >= ci.Diagnostic.Error]
+    if errs:
+        sys.exit("parse errors:\n" + "\n".join(str(e) for e in errs[:10]))
+    want = set(names)
+    decl = {}
+    for c in tu.cursor.walk_preorder():
+        if c.kind in (K.CXX_METHOD, K.CONSTRUCTOR, K.DESTRUCTOR, K.FUNCTION_DECL, K.CONVERSION_FUNCTION):
+            try:
+                m = c.mangled_name
+            except Exception:
+                continue
+            if m in want and m not in decl:
+                decl[m] = c
+
+    out = []
+    for i, n in enumerate(names):
+        e = {"index": i, "mangled": n, "mode": "RAW", "why": None}
+        out.append(e)
+        c = decl.get(n)
+        if kind[n] in ("ctor", "dtor", "assign"):
+            e["why"] = kind[n]; continue
+        if c is None:
+            e["why"] = "not declared in the headers"; continue
+        if c.kind not in (K.CXX_METHOD, K.FUNCTION_DECL):
+            e["why"] = c.kind.name.lower(); continue
+        if c.type.is_function_variadic():
+            e["why"] = "varargs"; continue
+        if c.kind == K.CXX_METHOD and c.access_specifier != ci.AccessSpecifier.PUBLIC:
+            e["why"] = "non-public member"; continue
+        if c.kind == K.CXX_METHOD and c.is_pure_virtual_method():
+            e["why"] = "pure virtual"; continue
+        if c.spelling.startswith("operator"):
+            e["why"] = "operator"; continue
+        ret = abi_class(c.result_type)
+        if ret is None:
+            e["why"] = f"returns {c.result_type.spelling} by value"; continue
+        params, bad = [], None
+        for a in c.get_arguments():
+            k = abi_class(a.type)
+            if k is None or k == "void":
+                bad = f"takes {a.type.spelling} by value"; break
+            params.append({"cls": k, "type": cxx03_spelling(a.type)})
+        if bad:
+            e["why"] = bad; continue
+        cc = calling_conv(c.type)
+        is_member = c.kind == K.CXX_METHOD and not c.is_static_method()
+        if is_member and cc != "X86ThisCall":
+            e["why"] = f"member with calling convention {cc}"; continue
+        if not is_member and cc != "C":
+            e["why"] = f"calling convention {cc}"; continue
+        e.update({
+            "mode": "FWD", "why": None,
+            "member": is_member,
+            "static": c.kind == K.CXX_METHOD and c.is_static_method(),
+            "cls": cxx03_spelling(c.semantic_parent.type) if c.kind == K.CXX_METHOD else None,
+            "const": c.kind == K.CXX_METHOD and c.is_const_method(),
+            "name": c.spelling,
+            "ret": ret, "ret_type": cxx03_spelling(c.result_type),
+            "params": params,
+        })
+    return out
+
+
+CORE_HEADERS = ("CvInitCore.h", "CvXMLLoadUtility.h", "CvReplayInfo.h", "CvDiploParameters.h",
+                "CvPopupInfo.h", "CvPopupReturn.h", "CvArtFileMgr.h", "CvDLLButtonPopup.h",
+                "CvDLLWidgetData.h", "CvDllTranslator.h", "CvEventReporter.h", "CvFractal.h",
+                "CvGameTextMgr.h", "CvInfoWater.h", "CvMapGenerator.h", "CvMessageControl.h",
+                "CvMessageData.h", "CvStatistics.h", "CyArgsList.h", "CyCity.h", "CyPlot.h", "CyUnit.h",
+                "CvDLLEntity.h")
+
+
+def emit(entries, outdir, manifest):
     os.makedirs(outdir, exist_ok=True)
-    hdr = "// GENERATED by tools/gen_shim.py from " + os.path.relpath(manifest, ROOT) + ". Do not edit.\n"
+    hdr = "GENERATED by tools/gen_shim.py from " + os.path.relpath(manifest, ROOT) + ". Do not edit."
+    N = len(entries)
+    FWD = [e for e in entries if e["mode"] == "FWD"]
 
     with open(os.path.join(outdir, "exports.rsp"), "w") as f:
-        for n in names:
-            f.write(f"/EXPORT:{n}\n")
-    for stale in ("exports.def", "stubs.cpp"):
-        if os.path.exists(os.path.join(outdir, stale)):
-            os.remove(os.path.join(outdir, stale))
+        for e in entries:
+            f.write(f"/EXPORT:{e['mangled']}\n")
 
     with open(os.path.join(outdir, "stubs.s"), "w") as f:
-        f.write("# " + hdr[3:])
-        f.write("\t.text\n")
-        for i, n in enumerate(names):
+        f.write(f"# {hdr}\n\t.text\n")
+        for e in entries:
+            n = e["mangled"]
             f.write(f'\t.globl\t"{n}"\n\t.def\t"{n}"; .scl 2; .type 32; .endef\n\t.p2align\t4, 0x90\n'
-                    f'"{n}":\n\tjmpl\t*_g_shimTable+{i * 4}\n')
+                    f'"{n}":\n\tjmpl\t*_g_shimTable+{e["index"] * 4}\n')
 
     with open(os.path.join(outdir, "symbols.inc"), "w") as f:
-        f.write(hdr)
-        f.write(f"#define SHIM_NUM_SYMBOLS {len(names)}\n")
+        f.write(f"// {hdr}\n#define SHIM_NUM_SYMBOLS {N}\n")
         f.write("static const char* const g_shimSymbols[SHIM_NUM_SYMBOLS] = {\n")
-        for n in names:
-            f.write(f'\t"{n}",\n')
+        for e in entries:
+            f.write(f'\t"{e["mangled"]}",\n')
+        f.write("};\n// Core entry point per index (NULL: RAW, jump straight to the mangled export).\n")
+        f.write("static const char* const g_coreEntries[SHIM_NUM_SYMBOLS] = {\n")
+        for e in entries:
+            f.write(f'\t"momcore_{e["index"]}",\n' if e["mode"] == "FWD" else "\tNULL,\n")
         f.write("};\n")
 
-    print(f"{len(names)} exports -> {os.path.relpath(outdir, ROOT)}")
+    # ---- shim side ----
+    with open(os.path.join(outdir, "forwarders.cpp"), "w") as f:
+        f.write(f"// {hdr}\n// Typed forwarders: exe -> stub -> shimfwd_<i> -> momcore_<i> in MoMCore.dll.\n")
+        f.write('#include "../ShimTable.h"\n\n#pragma warning(disable: 4100)\n\n')
+        for e in FWD:
+            i = e["index"]
+            ret = SHIM_CTYPE[e["ret"]]
+            ps = [SHIM_CTYPE[p["cls"]] for p in e["params"]]
+            fargs = ", ".join(f"{t} a{j}" for j, t in enumerate(ps))
+            cargs = ", ".join(f"a{j}" for j in range(len(ps)))
+            f.write(f"// {e['mangled']}\n")
+            if e["member"]:
+                ftype = f"{ret} (__cdecl*)(void*" + "".join(", " + t for t in ps) + ")"
+                call = f"(({ftype})g_coreFn[{i}])(self" + (", " + cargs if cargs else "") + ")"
+                f.write(f"static {ret} __fastcall shimfwd_{i}(void* self, int /*edx*/"
+                        + (", " + fargs if fargs else "") + ")\n")
+            else:
+                ftype = f"{ret} (__cdecl*)(" + (", ".join(ps) if ps else "void") + ")"
+                call = f"(({ftype})g_coreFn[{i}])({cargs})"
+                f.write(f"static {ret} __cdecl shimfwd_{i}({fargs if fargs else 'void'})\n")
+            f.write("{ " + ("" if ret == "void" else "return ") + call + "; }\n")
+        f.write(f"\nextern \"C\" void* const g_shimFwd[{N}] = {{\n")
+        for e in entries:
+            f.write(f"\t(void*)&shimfwd_{e['index']},\n" if e["mode"] == "FWD" else "\t0,\n")
+        f.write("};\n")
+
+    # ---- core side ----
+    with open(os.path.join(outdir, "core_api.cpp"), "w") as f:
+        f.write(f"// {hdr}\n// C entry points the shim's forwarders call. Compiled into MoMCore.dll.\n")
+        f.write('#include "CvGameCoreDLL.h"\n')
+        for h in CORE_HEADERS:
+            f.write(f'#include "{h}"\n')
+        f.write("\n#pragma warning(disable: 4100)\n\n")
+        for e in FWD:
+            i = e["index"]
+            ps = [p["type"] for p in e["params"]]
+            fargs = ", ".join(f"{t} a{j}" for j, t in enumerate(ps))
+            cargs = ", ".join(f"a{j}" for j in range(len(ps)))
+            if e["member"]:
+                selft = ("const " if e["const"] else "") + e["cls"] + "*"
+                sig = f"{selft} self" + (", " + fargs if fargs else "")
+                call = f"self->{e['cls']}::{e['name']}({cargs})"   # qualified: non-virtual, like the export
+            elif e["static"]:
+                sig = fargs if fargs else "void"
+                call = f"{e['cls']}::{e['name']}({cargs})"
+            else:
+                sig = fargs if fargs else "void"
+                call = f"::{e['name']}({cargs})"
+            f.write(f"// {e['mangled']}\nextern \"C\" {e['ret_type']} __cdecl momcore_{i}({sig})\n")
+            f.write("{ " + ("" if e["ret"] == "void" else "return ") + call + "; }\n")
+
+    with open(os.path.join(outdir, "core_api.def"), "w") as f:
+        f.write(f"; {hdr}\nEXPORTS\n")
+        for e in FWD:
+            f.write(f"\tmomcore_{e['index']}\n")
+
+    for stale in ("exports.def", "stubs.cpp"):
+        p = os.path.join(outdir, stale)
+        if os.path.exists(p):
+            os.remove(p)
+
+
+def report(entries, path):
+    fwd = [e for e in entries if e["mode"] == "FWD"]
+    raw = [e for e in entries if e["mode"] == "RAW"]
+    why = collections.Counter((e["why"] or "?").split(" ")[0] for e in raw)
+    with open(path, "w") as f:
+        f.write("# Shim generator report\n\nGenerated by `tools/gen_shim.py`. Do not edit.\n\n")
+        f.write(f"- Exports: **{len(entries)}**\n- Typed forwarders (FWD): **{len(fwd)}**\n"
+                f"- Raw jumps (RAW): **{len(raw)}**\n\n## RAW by reason\n\n")
+        for k, v in why.most_common():
+            f.write(f"- {k}: {v}\n")
+        f.write("\n## RAW exports\n\n| # | Reason | Symbol |\n|---|---|---|\n")
+        for e in raw:
+            f.write(f"| {e['index']} | {e['why']} | `{e['mangled']}` |\n")
+    return len(fwd), len(raw), why
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw-only", action="store_true", help="Phase 3a: every export is a raw jump")
+    ap.add_argument("--manifest", default=os.path.join(ROOT, "abi/exe_imports.json"))
+    ap.add_argument("--src", default=os.path.join(ROOT, "Dev Source"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "shim/generated"))
+    a = ap.parse_args()
+    if a.raw_only:
+        names = sorted({s["mangled"] for s in json.load(open(a.manifest))["symbols"]})
+        entries = [{"index": i, "mangled": n, "mode": "RAW", "why": "--raw-only"} for i, n in enumerate(names)]
+    else:
+        entries = analyze(a.manifest, a.src)
+    emit(entries, a.out, a.manifest)
+    fwd, raw, why = report(entries, os.path.join(a.out, "REPORT.md"))
+    print(f"{len(entries)} exports: {fwd} FWD, {raw} RAW -> {os.path.relpath(a.out, ROOT)}")
+    for k, v in why.most_common():
+        print(f"  RAW {k}: {v}")
     return 0
 
 
-def s_kind(syms, name):
-    for s in syms:
-        if s["mangled"] == name:
-            return s["kind"]
-    return None
-
-
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())
