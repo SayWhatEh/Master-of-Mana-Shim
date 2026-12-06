@@ -38,7 +38,14 @@ Shim folder (only the length-prefixed string at offset 4 changed).
 | 2026-12-06 | Shipped DLL, copied with the folder | Loads, 4 turns played by hand, no issues (checks the test setup) |
 | 2026-12-06 | `vc71-release` rebuild of `c3d8c5a` (no oracle) | Loads, 4 turns played by hand, no errors or oddities noticed |
 | 2026-12-06 | oracle build of `b7154d8` | 2 AIAutoPlay runs: diverged at turn 980 (first turn). Soren seed differed, map seed matched. Cause: the New Random Seed reseed on load. Run 2 crashed after turn 984 on the different random path (cause unknown). Log: `docs/oracle-runs/2026-12-06-run1-2-reseeded.log` |
-| | oracle build with the reseed skipped | Pending: two AIAutoPlay runs (Phase 2 exit: identical) |
+| 2026-12-06 | oracle build of `f4507bd` (reseed skipped) | **2 AIAutoPlay runs IDENTICAL**: load line plus turns 980–989, every line. Option confirmed on (`new_random_seed_option=1`). No crash. **This is the baseline.** Log: `docs/oracle-runs/2026-12-06-baseline-vc71.log` (runs 3–4) |
+
+## Baseline
+
+Reference for every later build: runs 3–4 of `docs/oracle-runs/2026-12-06-baseline-vc71.log`
+(save `JN19 Shim`, 10 AIAutoPlay turns, 980–989). A candidate build must reproduce them line for line:
+
+    python3 -I tools/oracle_diff.py docs/oracle-runs/2026-12-06-baseline-vc71.log <new oracle.log>
 
 Not a cause: the mod's `ThreadOrganizer` worker threads. Their only call site
 (`CvImprovementSystem.cpp:364`) is commented out.

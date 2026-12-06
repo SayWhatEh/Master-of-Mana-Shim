@@ -41,9 +41,13 @@ build as `CvGameCoreDLL.dll`, plus the original as `CvGameCoreDLL.dll.shipped`.
 
 ## Next steps
 
-1. Get two AIAutoPlay runs (Ctrl+Shift+X) of the oracle build from the same save; fetch
-   `Shim\Oracle\oracle.log` and diff. Identical = deterministic baseline (Phase 2 exit).
-   The first attempt diverged because of the New Random Seed reseed on load. Oracle builds now skip it
-   (see `docs/ORACLE.md`). If it still diverges, look at UI-driven RNG use next (hover help that calls
-   AI code that rolls Soren), and at Python's `random`.
-2. Then Phase 3: the generator and the shim/core split, both still on VC7.1.
+Phase 2 exit is met (2026-12-06): two AIAutoPlay runs of the oracle build from `JN19 Shim` were
+identical over turns 980–989, once oracle builds skip the New Random Seed reseed on load. The baseline
+log is `docs/oracle-runs/2026-12-06-baseline-vc71.log`. To check a candidate build, run it the same way
+and diff it against the baseline (`docs/ORACLE.md`). A shipped-DLL oracle comparison isn't possible,
+because the shipped DLL can't log. The unchanged-source rebuild plus the smoke test stand in for it.
+
+## Next steps
+
+1. Phase 3: the generator and the shim/core split, both still on VC7.1 (DESIGN §4, §9). Start by
+   resolving the open questions in DESIGN §10 that decide §4.4 (object identity).
