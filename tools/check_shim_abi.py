@@ -89,7 +89,7 @@ def main(argv):
     inc = open(os.path.join(gen, "symbols.inc")).read()
     head, tail = inc.split("g_coreEntries", 1)
     names = re.findall(r'^\t"([^"]+)",$', head, re.M)
-    entries = re.findall(r'^\t(NULL|"momcore_\d+"),$', tail, re.M)
+    entries = re.findall(r'^\t(NULL|"[^"]+"),$', tail, re.M)
     assert len(names) == len(entries) == len(manifest_names), (len(names), len(entries), len(manifest_names))
 
     sbase, sex = exports(shim)
@@ -106,7 +106,7 @@ def main(argv):
     if missing or raw_missing:
         print(f"FAIL core lacks {len(missing)} momcore entries and {len(raw_missing)} raw exports"); ok = False
     else:
-        print(f"ok   core has all {len(fwd)} momcore_<i> entries and all {len(names) - len(fwd)} raw exports")
+        print(f"ok   core has all {len(fwd)} entries for forwarders/thunks and all {len(names) - len(fwd)} raw exports")
 
     m = re.search(r"\s_g_shimFwd\s+([0-9a-f]{8})\s", open(mapf, errors="replace").read())
     if not m:
@@ -122,6 +122,8 @@ def main(argv):
         sret, err = first_ret(sins, saddrs, table[i])
         if sret is None:
             unk.append((i, n, "shim: " + err)); continue
+        if sret == "tail" and not e.startswith("momcore_"):
+            unk.append((i, n, "thunk: tail-jumps to the core export, stack untouched")); continue
         if sret == "tail":
             sret = 0   # forwarder tail-jumps into the cdecl core entry: it pops nothing itself
         cret, err = first_ret(cins, caddrs, cex[n])

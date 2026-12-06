@@ -3489,6 +3489,120 @@ static void __fastcall shimfwd_1205(void* self, int /*edx*/, int a0)
 // ?writeUnitInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1206(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(697)); ((void (__cdecl*)(void*, int))g_coreFn[1206])(self, a0); }
+struct ShimBlob8 { int a[2]; };
+// ?canTradeItem@CvPlayer@@QBE_NW4PlayerTypes@@UTradeData@@_N@Z
+// thunk: translate this (ecx), tail-jump to the core export
+static __declspec(naked) void shimfwd_109()
+{
+	__asm
+	{
+		push 698
+		push ecx
+		push 7
+		call shimToCore
+		add esp, 12
+		mov ecx, eax
+		jmp dword ptr [g_coreFn + 436]
+	}
+}
+// ?getCity@@YAPAVCvCity@@UIDInfo@@@Z
+// return forwarder: call the core export, translate the result
+static int __cdecl shimfwd_227(ShimBlob8 a0)
+{ return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[227])(a0), SHIM_SITE_FWD(699)); }
+// ?getFlagDecal@CvPlayer@@QBE?AVCvWString@@XZ
+// thunk: translate this (ecx), tail-jump to the core export
+static __declspec(naked) void shimfwd_320()
+{
+	__asm
+	{
+		push 700
+		push ecx
+		push 7
+		call shimToCore
+		add esp, 12
+		mov ecx, eax
+		jmp dword ptr [g_coreFn + 1280]
+	}
+}
+// ?getName@CvCity@@QBE?BVCvWString@@I@Z
+// thunk: translate this (ecx), tail-jump to the core export
+static __declspec(naked) void shimfwd_476()
+{
+	__asm
+	{
+		push 701
+		push ecx
+		push 1
+		call shimToCore
+		add esp, 12
+		mov ecx, eax
+		jmp dword ptr [g_coreFn + 1904]
+	}
+}
+// ?getName@CvUnit@@QBE?BVCvWString@@I@Z
+// thunk: translate this (ecx), tail-jump to the core export
+static __declspec(naked) void shimfwd_479()
+{
+	__asm
+	{
+		push 702
+		push ecx
+		push 11
+		call shimToCore
+		add esp, 12
+		mov ecx, eax
+		jmp dword ptr [g_coreFn + 1916]
+	}
+}
+// ?getPbemEmailAddress@CvPlayer@@QBE?BVCvString@@XZ
+// thunk: translate this (ecx), tail-jump to the core export
+static __declspec(naked) void shimfwd_587()
+{
+	__asm
+	{
+		push 703
+		push ecx
+		push 7
+		call shimToCore
+		add esp, 12
+		mov ecx, eax
+		jmp dword ptr [g_coreFn + 2348]
+	}
+}
+// ?getSmtpHost@CvPlayer@@QBE?BVCvString@@XZ
+// thunk: translate this (ecx), tail-jump to the core export
+static __declspec(naked) void shimfwd_679()
+{
+	__asm
+	{
+		push 704
+		push ecx
+		push 7
+		call shimToCore
+		add esp, 12
+		mov ecx, eax
+		jmp dword ptr [g_coreFn + 2716]
+	}
+}
+// ?getTradeDenial@CvPlayer@@QBE?AW4DenialTypes@@W4PlayerTypes@@UTradeData@@@Z
+// thunk: translate this (ecx), tail-jump to the core export
+static __declspec(naked) void shimfwd_731()
+{
+	__asm
+	{
+		push 705
+		push ecx
+		push 7
+		call shimToCore
+		add esp, 12
+		mov ecx, eax
+		jmp dword ptr [g_coreFn + 2924]
+	}
+}
+// ?getUnit@@YAPAVCvUnit@@UIDInfo@@@Z
+// return forwarder: call the core export, translate the result
+static int __cdecl shimfwd_754(ShimBlob8 a0)
+{ return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[754])(a0), SHIM_SITE_FWD(706)); }
 
 extern "C" void* const g_shimFwd[1207] = {
 	0,
@@ -3600,7 +3714,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_106,
 	(void*)&shimfwd_107,
 	(void*)&shimfwd_108,
-	0,
+	(void*)&shimfwd_109,
 	(void*)&shimfwd_110,
 	0,
 	(void*)&shimfwd_112,
@@ -3718,7 +3832,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_224,
 	(void*)&shimfwd_225,
 	(void*)&shimfwd_226,
-	0,
+	(void*)&shimfwd_227,
 	(void*)&shimfwd_228,
 	(void*)&shimfwd_229,
 	(void*)&shimfwd_230,
@@ -3811,7 +3925,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_317,
 	(void*)&shimfwd_318,
 	(void*)&shimfwd_319,
-	0,
+	(void*)&shimfwd_320,
 	(void*)&shimfwd_321,
 	(void*)&shimfwd_322,
 	(void*)&shimfwd_323,
@@ -3967,10 +4081,10 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_473,
 	(void*)&shimfwd_474,
 	(void*)&shimfwd_475,
-	0,
+	(void*)&shimfwd_476,
 	(void*)&shimfwd_477,
 	(void*)&shimfwd_478,
-	0,
+	(void*)&shimfwd_479,
 	(void*)&shimfwd_480,
 	(void*)&shimfwd_481,
 	(void*)&shimfwd_482,
@@ -4078,7 +4192,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_584,
 	(void*)&shimfwd_585,
 	(void*)&shimfwd_586,
-	0,
+	(void*)&shimfwd_587,
 	(void*)&shimfwd_588,
 	(void*)&shimfwd_589,
 	(void*)&shimfwd_590,
@@ -4170,7 +4284,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_676,
 	(void*)&shimfwd_677,
 	(void*)&shimfwd_678,
-	0,
+	(void*)&shimfwd_679,
 	(void*)&shimfwd_680,
 	(void*)&shimfwd_681,
 	(void*)&shimfwd_682,
@@ -4222,7 +4336,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_728,
 	(void*)&shimfwd_729,
 	(void*)&shimfwd_730,
-	0,
+	(void*)&shimfwd_731,
 	(void*)&shimfwd_732,
 	(void*)&shimfwd_733,
 	(void*)&shimfwd_734,
@@ -4245,7 +4359,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_751,
 	(void*)&shimfwd_752,
 	(void*)&shimfwd_753,
-	0,
+	(void*)&shimfwd_754,
 	(void*)&shimfwd_755,
 	(void*)&shimfwd_756,
 	(void*)&shimfwd_757,
@@ -4701,8 +4815,8 @@ extern "C" void* const g_shimFwd[1207] = {
 };
 
 // Translation site names (ShimXlate audit log).
-extern "C" const int g_xlateSitesFwdCount = 698;
-extern "C" const char* const g_xlateSitesFwd[698] = {
+extern "C" const int g_xlateSitesFwdCount = 707;
+extern "C" const char* const g_xlateSitesFwd[707] = {
 	"export CyCity::CyCity param 0",
 	"export CyPlot::CyPlot param 0",
 	"export CyUnit::CyUnit param 0",
@@ -5401,4 +5515,13 @@ extern "C" const char* const g_xlateSitesFwd[698] = {
 	"export CvGlobals::writePromotionInfoArray this",
 	"export CvGlobals::writeTechInfoArray this",
 	"export CvGlobals::writeUnitInfoArray this",
+	"export CvPlayer::canTradeItem this",
+	"export getCity return",
+	"export CvPlayer::getFlagDecal this",
+	"export CvCity::getName this",
+	"export CvUnit::getName this",
+	"export CvPlayer::getPbemEmailAddress this",
+	"export CvPlayer::getSmtpHost this",
+	"export CvPlayer::getTradeDenial this",
+	"export getUnit return",
 };

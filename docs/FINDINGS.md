@@ -273,6 +273,21 @@ Consequences for the proxies:
   objects, a dangling pointer the exe kept still pointed at intact-looking memory; now a late virtual
   call jumps to 0. Fix: stand-ins are never freed (32 bytes each): the vtable stays, the core link is
   cleared, and a late use is logged as `DEAD`.
+- **Actual cause (found with the shim's crash report, `...-unit-crash3-audit.log`):** the fault was in
+  `CvInfoBase::getDescription`, called from `CvUnit::getName`, with a unit stand-in as `this`.
+  `CvUnit::getName` returns a `CvWString` by value, so it was still a RAW export: a bare jump into the
+  core with the exe's pointer untranslated. The core read the unit type from far past the 32-byte
+  stand-in. The exe calls it rarely (showing a unit's name), so the crash came at a fixed point in turn 988.
+- Fix: RAW exports that touch proxied families now get translation too.
+  - 7 member functions of family classes (`CvUnit::getName`, `CvCity::getName`, 5 on `CvPlayer`):
+    a naked thunk translates `this` (ecx) and tail-jumps to the core's own export, so the hidden return
+    pointer and stack arguments pass through untouched.
+  - `::getUnit(IDInfo)` and `::getCity(IDInfo)` return game objects to the exe: a cdecl forwarder
+    calls the core export and translates the result. The exe hadn't called them yet in these runs.
+  - Remaining RAW (37): constructors, destructors and assignments of non-family types (`Cv*Definition`,
+    `CvPlotIndicatorData`, `CvPopupInfo`, ...), Python publishing, and `CvMainMenuInfo` strings.
+- Lesson: "RAW" must mean "touches no proxied object", not just "can't be typed". When a family gets
+  stand-ins, every RAW export involving it needs a translating path first.
 - Lesson for the audit: crossings inside containers (`std::vector<Family*>&`) aren't in
   `tools/audit_pointers.py`'s list. getPlotUnits is the only one among the exe's imports.
 

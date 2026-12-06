@@ -1,0 +1,146 @@
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 0641CD58 at export CvSelectionGroup::uninit this
+# FAULT ---------------------------------------------------------------
+FAULT code C0000005 at MoMCore.dll+0x1A9EF8 (thread 26636)
+FAULT read of 000000C4 (unmapped)
+FAULT bytes 8B 47 04 85 C0 74 20 8B 4F 08 2B C8 B8 93 24 49
+FAULT eax 001AF914 001AF914 (data)
+FAULT ebx 00000000 NULL
+FAULT ecx 00000000 NULL
+FAULT edx 001AF970 001AF970 (data)
+FAULT esi 7E559360 7E559360 (Unit stand-in)
+FAULT edi 000000C0 000000C0 (unmapped)
+FAULT ebp 00000000 NULL
+FAULT esp 001AF8B0 001AF8B0 (data)
+FAULT stack[2] CvGameCoreDLL.dll+0xFB30
+FAULT stack[3] CvGameCoreDLL.dll+0x11610
+FAULT stack[12] MoMCore.dll+0x4FD331
+FAULT stack[14] MoMCore.dll+0x2968FE
+FAULT stack[16] CvGameCoreDLL.dll+0xF9A0
+FAULT stack[20] ntdll.dll+0x80D40
+FAULT stack[26] MoMCore.dll+0x501761
+FAULT stack[28] Civ4BeyondSword.exe+0x20D82B
+FAULT stack[32] CvGameCoreDLL.dll+0xF9A0
+FAULT stack[33] CvGameCoreDLL.dll+0x11610
+FAULT stack[40] MSVCR71.dll+0x16DB
+FAULT stack[42] ntdll.dll+0x3D1FA
+FAULT stack[44] KERNEL32.DLL+0x2364B
+FAULT stack[47] CvGameCoreDLL.dll+0xF9A0
+FAULT stack[48] CvGameCoreDLL.dll+0xFB30
+FAULT stack[50] CvGameCoreDLL.dll+0x2C21
+FAULT stack[56] Civ4BeyondSword.exe+0x5D99DB
+FAULT stack[58] Civ4BeyondSword.exe+0x20D7A9
+FAULT stack[64] CvGameCoreDLL.dll+0x122D0
+FAULT stack[68] Civ4BeyondSword.exe+0x5E162A
+FAULT stack[70] Civ4BeyondSword.exe+0x20C96B
+FAULT stack[73] CvGameCoreDLL.dll+0xF930
+FAULT stack[77] MSVCP71.dll+0x1E96
+FAULT stack[80] MoMCore.dll+0x1EA397
+FAULT stack[87] CvGameCoreDLL.dll+0x2C21
+FAULT stack[89] MoMCore.dll+0x4E75BE
+FAULT stack[91] CvGameCoreDLL.dll+0x5169
+FAULT stack[93] Civ4BeyondSword.exe+0x5E9AE3
+FAULT stack[95] Civ4BeyondSword.exe+0x20C880
+FAULT stack[104] MoMCore.dll+0x25A56F
+FAULT stack[110] MoMCore.dll+0x1F3D90
+FAULT stack[115] MoMCore.dll+0x1EA397
+FAULT stack[119] MoMCore.dll+0x295499
+FAULT stack[121] MoMCore.dll+0x29D60F
+FAULT stack[123] Civ4BeyondSword.exe+0x60406E
+FAULT stack[125] Civ4BeyondSword.exe+0xD822E
+FAULT stack[127] MoMCore.dll+0x2B4388
+FAULT stack[133] MoMCore.dll+0x2723E5
+FAULT stack[135] MoMCore.dll+0x2723F6
+FAULT stack[142] MoMCore.dll+0x27604B
+FAULT stack[151] MoMCore.dll+0x29E1D6
+FAULT stack[153] MoMCore.dll+0x29E1E4
+FAULT stack[155] MoMCore.dll+0x272FDE
+FAULT stack[156] MoMCore.dll+0x276F61
+FAULT stack[164] MoMCore.dll+0x29E1D6
+FAULT stack[166] MoMCore.dll+0x29E1E4
+FAULT stack[168] MoMCore.dll+0x272FDE
+FAULT stack[170] MoMCore.dll+0x272B25
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::shouldShowEnemyGlow this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationPadTime this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationMaxSpeed this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFormationType this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getBuildType this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFormationType this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationMaxSpeed this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationMaxSpeed this
+FAULT recent X Plot   68A6AFD4 -> 7D439548 iface CvDLLEntityIFaceBase::SetPosition param 1
+FAULT recent C Plot   7D439548 -> 68A6AFD4 export CvPlot::getPointY this
+FAULT recent C Plot   7D439548 -> 68A6AFD4 export CvPlot::getPointX this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D439548 -> 68A6AFD4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::shouldShowEnemyGlow this
+FAULT recent X Plot   68A657E4 -> 7D438828 iface CvDLLEntityIFaceBase::SetPosition param 1
+FAULT recent C Plot   7D438828 -> 68A657E4 export CvPlot::getPointY this
+FAULT recent C Plot   7D438828 -> 68A657E4 export CvPlot::getPointX this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D438828 -> 68A657E4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::shouldShowEnemyGlow this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 iface CvDLLEntityIFaceBase::SetPosition param 1
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPointY this
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPointX this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::shouldShowEnemyGlow this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getAnimationPadTime this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getAnimationMaxSpeed this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getBuildType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+# FAULT end (the fault continues to the game's own handling)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           281357    4328332        0      132
+Deal                0          0        0        0
+Game           267422     267413        0        1
+Globals      11679903   11679908        0        1
+Group               0     164440        1        1
+Map           5229156    5229147        0        1
+Player        3031356    3560554        0       58
+Plot          2895254    4661556        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              459          0        0       51
+Unit           530984    1832115        0     1855  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1957, core object destroyed 102, core objects passed back 0, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end

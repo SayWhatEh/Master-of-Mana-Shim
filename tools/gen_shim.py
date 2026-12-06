@@ -220,6 +220,36 @@ def analyze(manifest, src):
             "where": (c.semantic_parent.spelling + "::" if c.kind == K.CXX_METHOD else "") + c.spelling,
             "params": params,
         })
+
+    # RAW exports that still touch proxied families get a translating thunk instead of a bare jump:
+    #   thunk:  member of a family class, no family params or return: translate `this` (ecx), then
+    #           tail-jump to the core's own export (return values and stack arguments pass untouched).
+    #   retfwd: free cdecl function taking scalars or simple records by value and returning a family
+    #           pointer (::getUnit(IDInfo), ::getCity(IDInfo)): call the core export, translate the result.
+    for e in out:
+        c = decl.get(e["mangled"])
+        if e["mode"] != "RAW" or c is None or kind[e["mangled"]] in ("ctor", "dtor", "assign"):
+            continue
+        args = list(c.get_arguments())
+        if c.kind == K.CXX_METHOD and not c.is_static_method() and calling_conv(c.type) == "X86ThisCall":
+            fam = shimtypes.family_of_decl(c.semantic_parent)
+            if (fam and not any(shimtypes.family_ptr(a.type) for a in args)
+                    and not shimtypes.family_ptr(c.result_type)):
+                e["thunk"] = {"family": fam, "where": c.semantic_parent.spelling + "::" + c.spelling}
+        elif c.kind == K.FUNCTION_DECL and calling_conv(c.type) == "C":
+            rf = shimtypes.family_ptr(c.result_type)
+            ps = []
+            for a in args:
+                k = abi_class(a.type)
+                if k in ("i4", "f4", "f8", "i8") and not shimtypes.family_ptr(a.type):
+                    ps.append(SHIM_CTYPE[k])
+                elif k is None and pod_like(a.type) and a.type.get_size() > 0 and a.type.get_size() % 4 == 0:
+                    ps.append(f"ShimBlob{a.type.get_size()}")
+                else:
+                    ps = None
+                    break
+            if rf and ps is not None:
+                e["retfwd"] = {"family": rf, "params": ps, "where": c.spelling}
     return out
 
 
@@ -260,7 +290,12 @@ def emit(entries, outdir, manifest):
         f.write("};\n// Core entry point per index (NULL: RAW, jump straight to the mangled export).\n")
         f.write("static const char* const g_coreEntries[SHIM_NUM_SYMBOLS] = {\n")
         for e in entries:
-            f.write(f'\t"momcore_{e["index"]}",\n' if e["mode"] == "FWD" else "\tNULL,\n")
+            if e["mode"] == "FWD":
+                f.write(f'\t"momcore_{e["index"]}",\n')
+            elif e.get("thunk") or e.get("retfwd"):
+                f.write(f'\t"{e["mangled"]}",\n')   # the core's own export
+            else:
+                f.write("\tNULL,\n")
         f.write("};\n")
 
     # ---- shim side ----
@@ -343,9 +378,35 @@ def emit(entries, outdir, manifest):
                 f.write("{ " + wraps + body + " }\n")
             else:
                 f.write("{ " + wraps + ("" if ret == "void" else "return ") + call + "; }\n")
+        # RAW exports with translating thunks / return forwarders (see analyze)
+        fam_index = {fam: k for k, fam in enumerate(shimtypes.FAMILIES)}
+        blobs = sorted({p for e in entries if e.get("retfwd") for p in e["retfwd"]["params"] if p.startswith("ShimBlob")})
+        for b in blobs:
+            f.write(f"struct {b} {{ int a[{int(b[8:]) // 4}]; }};\n")
+        for e in entries:
+            i = e["index"]
+            if e.get("thunk"):
+                t = e["thunk"]
+                site('export ' + t['where'] + ' this')
+                site_id = len(sites) - 1          # SHIM_SITE_FWD(n) == n (table 0)
+                f.write(f"// {e['mangled']}\n// thunk: translate this (ecx), tail-jump to the core export\n"
+                        f"static __declspec(naked) void shimfwd_{i}()\n{{\n\t__asm\n\t{{\n"
+                        f"\t\tpush {site_id}\n\t\tpush ecx\n\t\tpush {fam_index[t['family']]}\n"
+                        f"\t\tcall shimToCore\n\t\tadd esp, 12\n\t\tmov ecx, eax\n"
+                        f"\t\tjmp dword ptr [g_coreFn + {4 * i}]\n\t}}\n}}\n")
+            elif e.get("retfwd"):
+                r = e["retfwd"]
+                ps = r["params"]
+                fargs = ", ".join(f"{t} a{j}" for j, t in enumerate(ps)) or "void"
+                cargs = ", ".join(f"a{j}" for j in range(len(ps)))
+                ftype = "int (__cdecl*)(" + (", ".join(ps) or "void") + ")"
+                sid = site('export ' + r['where'] + ' return')
+                f.write(f"// {e['mangled']}\n// return forwarder: call the core export, translate the result\n"
+                        f"static int __cdecl shimfwd_{i}({fargs})\n"
+                        f"{{ return (int)shimToExe(SHIMFAM_{r['family']}, (void*)(({ftype})g_coreFn[{i}])({cargs}), {sid}); }}\n")
         f.write(f"\nextern \"C\" void* const g_shimFwd[{N}] = {{\n")
         for e in entries:
-            f.write(f"\t(void*)&shimfwd_{e['index']},\n" if e["mode"] == "FWD" else "\t0,\n")
+            f.write(f"\t(void*)&shimfwd_{e['index']},\n" if (e["mode"] == "FWD" or e.get("thunk") or e.get("retfwd")) else "\t0,\n")
         f.write("};\n")
         f.write(f"\n// Translation site names (ShimXlate audit log).\nextern \"C\" const int g_xlateSitesFwdCount = {len(sites)};\n"
                 f"extern \"C\" const char* const g_xlateSitesFwd[{max(len(sites), 1)}] = {{\n")
