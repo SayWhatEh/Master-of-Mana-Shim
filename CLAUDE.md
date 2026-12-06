@@ -56,7 +56,9 @@ the layouts match real VC7.1 sizes 18/18). Results are in `docs/FINDINGS.md`. §
 **header proxies**. A latent bug was found: MoM's `CvSelectionGroupAI` is 120 bytes, but the exe
 allocates 116 (DESIGN §11).
 
-1. Optional quick fix: restore `CvSelectionGroupAI` to 116 bytes (DESIGN §11), then check it with the oracle.
-2. Phase 3 proper: the generator. Start from the libclang setup in `tools/inline_access.py`
+Decided with the maintainer: no standalone `CvSelectionGroupAI` fix. The shim's version of it uses
+the vanilla 116-byte layout (DESIGN §11).
+
+1. Phase 3 proper: the generator. Start from the libclang setup in `tools/inline_access.py`
    (`dump_layouts.prepare()` gives a working parse of either header set). Generate the shim's export
    trampolines and the header proxies from §4.4, still building both sides with VC7.1.

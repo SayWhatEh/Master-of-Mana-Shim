@@ -149,7 +149,13 @@ virtuals by name: the destructors of `CvInfoBase`, `CvPopupInfo`, `CvRandom`, `C
   allocations up to 8 bytes (116 → 120), or because nothing important sits right after it.
 - **Fix (keeps the behavior, restores the size):** move the two bools into the 3 padding bytes after
   `m_bIsBusyCache` (vanilla offset 77). `sizeof` goes back to 116 and every vanilla field returns to
-  its vanilla offset. Saves serialize field by field, so the save format is unaffected. Check it with the oracle.
+  its vanilla offset. Saves serialize field by field, so the save format is unaffected.
+- **Decision:** not applied to the current DLL. The shim defines this object itself (DESIGN §4.4) and
+  uses the vanilla size there. See DESIGN §11 for the reasoning.
+- The exe imports `~CvSelectionGroupAI()` **by name**. A `delete` through a base pointer would go through the
+  vtable instead. So the exe probably holds the object **embedded** (a member of one of its own structures,
+  or static) and destroys it explicitly. In that case the 4 extra bytes land on whatever follows it in
+  that structure, not on heap slack.
 
 ### XML loading (DESIGN §10)
 

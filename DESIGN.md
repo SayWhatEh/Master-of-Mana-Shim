@@ -257,7 +257,12 @@ Still open:
   the call or gate it behind a flag.
 - `AI_chooseTech` always returns `NO_TECH`. Same treatment.
 - The pathCost re-weighting and area fixes from §7.
-- **`CvSelectionGroupAI` overflow (a real bug in the shipped mod).** Move `m_lastPlotVisible` and
-  `m_lastPlotRevealed` from the front of `CvSelectionGroup` into the padding after `m_bIsBusyCache`.
-  That restores the vanilla 116-byte size the exe allocates. Behavior and saves are unaffected. Confirm
-  with the oracle.
+- **`CvSelectionGroupAI` overflow (a real bug in the shipped mod).** **Decision (2026-12-06): no
+  standalone fix.** The overflow is deterministic: the same 4 bytes are written at the same place every
+  time. Years of play show no visible effect, and keeping MoM's definition reproduces today's behavior
+  exactly. The exe-allocated selection group becomes a shim-defined object in Phase 3 anyway (§4.4), and
+  the shim gives it the vanilla 116-byte layout at no extra cost. Caveat: the exe calls its destructor
+  by name, not through `delete`. That suggests the object is embedded in an exe structure, so the
+  4 bytes may overwrite a neighbor rather than heap slack. If odd selection or UI behavior ever shows up,
+  try the padding fix first: move `m_lastPlotVisible`/`m_lastPlotRevealed` into the padding after
+  `m_bIsBusyCache`.
