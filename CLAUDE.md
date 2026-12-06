@@ -93,7 +93,13 @@ link writes `MoMCore.map` for symbolizing it. Oracle identical after three crash
 
 Phase 3b.3b-3 is done (2026-12-06): city stand-ins (vtable slots 0–8 forwarded). Oracle identical.
 
-1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot, Unit and City done, then Map, with O(1) mapping
-   both ways. The core must keep the proxy's mirrored fields (X/Y, entity) in sync and create/destroy
-   proxies with its objects. Exe-owned selection groups stay exe objects. RAW exports and `Cy*`
-   constructors that take or return proxied families need typed forwarders first.
+Phase 3b.3b-4 is done (2026-12-06): map stand-in. Oracle identical. All four families the exe can read
+inline (Plot, Unit, City, Map) are behind stand-ins. The exe loads and saves the map through its vtable
+(read/write), passing its own `FDataStreamBase`.
+
+Remaining before Phase 3b is complete:
+1. Shim-side `CvSelectionGroupAI` (vanilla 116-byte layout) for the exe-owned interface selection group
+   (DESIGN §11).
+2. Wrap `FDataStreamBase` (save/load streams from the exe: map read/write, game read/write exports).
+3. Phase 3b.4: the Python boundary.
+Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

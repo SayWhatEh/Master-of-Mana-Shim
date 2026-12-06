@@ -257,6 +257,20 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.3b-4: map stand-in (2026-12-06)
+
+- 16-byte stand-in: grid width/height @4/8 (synced after `CvMap::reset` computes them and after `read`),
+  vtable slot 0 trap, slots 1–2 (`read`, `write`) jump to the core map's own slots, counted.
+- Both runs passed first time: oracle identical, ~10.7 M map crossings per run, no warnings.
+- **The exe saves and loads the map through its vtable:** `read` once per run (loading `JN19 Shim`),
+  `write` 10 times (the per-turn autosave). Both took the exe's own `FDataStreamBase` and worked through
+  the stand-in. So the save path crosses the boundary as virtual calls on game objects, not only as
+  exports, and the stream object is the exe's. That makes wrapping `FDataStreamBase` a requirement
+  before the core changes compiler.
+- **All four families the exe can read inline (Plot, Unit, City, Map) are now behind stand-ins.** The
+  exe never holds a core object of these families, except through the inline `Cy*`/struct getters
+  (accepted as CORE, 1 plot and 3 units per run).
+
 ## Phase 3b.3b-3: city stand-ins (2026-12-06)
 
 - 24-byte stand-in: entity @4, X/Y @12/16, vtable slots 0–8 (slot 0 trap, slot 1 `setup` with the entity

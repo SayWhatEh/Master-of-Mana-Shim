@@ -1,0 +1,62 @@
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 0643D2E0 at export CvSelectionGroup::uninit this
+CORE Unit 58567030 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 58567030 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 58567030 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 603DEE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           395730    4828325        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           394528     394517        0        1
+Globals      12781981   12781975        0        1
+Group            4941     228269        1        3
+Map           5343363    5343352        0        0  (stand-ins)
+Player        3337868    4306059        0       58
+Plot          3396254    5955461        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           973963    2979894        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 064AF5C0 at export CvSelectionGroup::uninit this
+CORE Unit 585683A0 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 585683A0 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 585683A0 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 693ABE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           388470    4813485        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           382542     382531        0        1
+Globals      12724376   12724372        0        1
+Group            4757     224483        1        3
+Map           5340466    5340455        0        0  (stand-ins)
+Player        3329963    4246364        0       58
+Plot          3341815    5815388        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           922227    2850651        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
