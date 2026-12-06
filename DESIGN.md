@@ -1,7 +1,7 @@
 # Master of Mana Shim: Design
 
 Status (2026-12-06): **Phases 0–2 done. Phase 3 recon done, §4.4 decided. Phases 3a (pass-through
-shim) and 3b.1 (typed forwarders) pass the oracle.** The VC7.1 toolchain
+shim), 3b.1 (typed forwarders) and 3b.2 (exe interfaces wrapped) pass the oracle.** The VC7.1 toolchain
 rebuilds `Dev Source` under wine (`docs/TOOLCHAIN.md`). The oracle is deterministic and has a baseline
 (`docs/ORACLE.md`). Recon data is in `abi/` and `docs/FINDINGS.md`.
 
@@ -222,7 +222,7 @@ Goal: no human has to judge whether the game "looks right".
 | 2. Oracle | Per-turn checksum logging patch, test-mod packaging, runner script | Two runs of the same build give identical logs |
 | 3a. Pass-through shim | Generated shim exports the 1,207 manifest symbols as jumps into `MoMCore.dll` (unchanged `Dev Source`) | ✅ 2026-12-06: oracle identical to the baseline. The manifest is complete: the game needs nothing else |
 | 3b.1 Typed forwarders | Generator reads the headers (libclang); 1,152 exports go exe → typed shim forwarder → C entry `momcore_<i>` → member; 55 stay RAW | ✅ 2026-12-06: oracle identical; static check: 1,034/1,152 stack cleanups match, 0 mismatches |
-| 3b.2 Exe services wrapped | Generated shim implementations of the 13 `gDLL` interfaces (~672 virtuals: Utility, Interface, Engine, Entity, XML, Python, FAStar, Symbol, EventReporter, …) that forward to the exe's real objects. The core only ever calls the exe through the shim | Oracle matches |
+| 3b.2 Exe services wrapped | Generated shim wrappers (`tools/gen_ifaces.py`) for the 15 `CvDLL*IFaceBase` classes (656 virtuals) that forward to the exe's real objects. `setDLLIFace` hands the core the wrapped `gDLL`, so the core only ever calls the exe through the shim | ✅ 2026-12-06: oracle identical |
 | 3b.3 Header proxies | §4.4 proxies for `CvUnit`/`CvCity`/`CvPlot`/`CvMap`. Every pointer crossing the boundary in either direction is translated (exports, the 3b.2 wrappers, `Cy*` constructors). The remaining RAW exports get typed forwarders (struct returns, ctors/dtors on shim-owned types) | Oracle matches |
 | 3b.4 Python boundary | Boost.Python `Cy*` layer moves to the shim and forwards to the core C API. The core no longer links Boost or Python | Oracle matches |
 | 4. Core on a modern compiler | clang-cl/MSVC 2022, conformance fixes, Boost removed from the core | Oracle matches; saves load; MP sync holds |

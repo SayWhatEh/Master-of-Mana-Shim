@@ -53,6 +53,10 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 
 | 2026-12-06 | **Phase 3b.1 typed forwarders** (1,152 FWD + 55 RAW; core = oracle build of `9a9119a`) | **2 AIAutoPlay runs identical to the baseline** (run 3 vs 7, 4 vs 8) and to each other, over the load line + turns 980–989. No crash, no shim error. Log: `docs/oracle-runs/2026-12-06-shim-3b1.log` (runs 7–8) |
 
+| 2026-12-06 | **Phase 3b.2 exe interfaces wrapped** (shim `e25443b`: 15 interfaces / 656 virtuals; core unchanged from 3b.1, so the log tag still says `9a9119a`) | **2 AIAutoPlay runs identical to the baseline** (run 3 vs 9, 4 vs 10) and to each other. No crash, no visible issues. Log: `docs/oracle-runs/2026-12-06-shim-3b2.log` (runs 9–10) |
+
+Note: the `build=` tag in the log names the **core's** commit. A shim-only change keeps the old tag.
+
 ## Baseline
 
 Reference for every later build: runs 3–4 of `docs/oracle-runs/2026-12-06-baseline-vc71.log`

@@ -183,6 +183,23 @@ phase functions (`LoadPreMenuGlobals`, `LoadPostMenuGlobals`, `SetGlobalDefines`
   mangled names themselves. They're assembled by clang (`shim/generated/stubs.s`), and the VC7.1
   linker still does all the linking.
 
+## Phase 3b.2: exe service interfaces (2026-12-06)
+
+- 15 interface classes, 656 virtuals including inherited ones. `CvDLLFlagEntityIFaceBase` and
+  `CvDLLPlotBuilderIFaceBase` derive from `CvDLLEntityIFaceBase`. `CvDLLSymbolIFaceBase.h` also declares
+  the Feature, Route and River interfaces.
+- `CvDLLFlagEntityIFaceBase` re-declares `setVisible` and `updateGraphicEra`, which hides the base
+  overloads. Calls go through the declaring class, still virtual.
+- One variadic virtual: `CvDLLUtilityIFaceBase::getText(CvWString, ...)`. VC7.1 makes variadic members
+  cdecl and pushes `this` **last**, after the hidden return pointer and the arguments. So `this` is at
+  `[esp+4]` on entry, as checked on VC7.1 compiler output. The wrapper is a naked thunk that swaps `this`
+  and jumps through the vcall thunk.
+- `DllExport` is unconditionally `__declspec(dllexport)` (`CvGameCoreDLL.h`). Any binary that includes the
+  game headers compiles and exports every `DllExport` inline function. The shim builds against a private
+  header copy with `DllExport` empty.
+- The Boost.Python headers add a static initializer that references `_Py_NoneStruct`, so including them
+  makes a DLL import `python24.dll`. That's harmless here (the exe loads it), and goes away in 3b.4.
+
 ## Determinism (Phase 2, 2026-12-06)
 
 - The maintainer's save has the **New Random Seed** option on. With it, `CvGame::read` reseeds the

@@ -72,6 +72,11 @@ typed forwarders for 1,152 of 1,207 exports (the rest stay RAW; see `shim/genera
 The oracle was identical to the baseline. Shim-only rebuild: `SKIP_CORE=1 ORACLE=1 tools/build_shim.sh`.
 Full rebuild: about 5 minutes.
 
-1. Phase 3b.2 (DESIGN §9): generate shim-side wrappers for the 13 exe service interfaces (`gDLL`,
-   `CvDLL*IFaceBase.h`, `FDataStreamBase.h`) that forward to the exe's objects, and hand the core the
-   wrapped `gDLL`. Verify with the oracle. Then 3b.3 (header proxies), then 3b.4 (Python).
+Phase 3b.2 is done (2026-12-06): `tools/gen_ifaces.py` generates wrappers for the 15 exe service
+interfaces (656 virtuals). The `setDLLIFace` forwarder hands the core a wrapped `gDLL`. The oracle was
+identical. `FDataStreamBase` (save streams the exe passes into `read`/`write`) isn't wrapped yet.
+
+1. Phase 3b.3 (DESIGN §4.4, §9): header proxies for `CvUnit`/`CvCity`/`CvPlot`/`CvMap`. Translate every
+   game-object pointer that crosses the boundary: export forwarders (`this`, params, returns), the 3b.2
+   interface wrappers (core -> exe calls that pass units, cities or plots), and the `Cy*` constructors.
+   Then give the remaining RAW exports typed forwarders. Then 3b.4 (Python).
