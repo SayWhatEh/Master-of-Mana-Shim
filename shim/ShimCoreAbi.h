@@ -13,7 +13,7 @@
 #ifndef SHIM_CORE_ABI_H
 #define SHIM_CORE_ABI_H
 
-#define SHIM_CORE_ABI_VERSION 4
+#define SHIM_CORE_ABI_VERSION 5
 
 // Game-object families. Must match FAMILIES in tools/shimtypes.py (sorted).
 enum ShimFamily
@@ -89,6 +89,11 @@ struct ShimCoreInfo
 	int aiEntityBase[SHIMFAM_COUNT];     // offset of the CvDLLEntity base in the core object; -1: none
 	// Calls the core object's virtual CvDLLEntity::setup() (stand-in vtable slot 1; units and cities).
 	void (__cdecl* pfnEntitySetup)(int iFamily, void* pCore);
+	// The exe's own interface selection group (DESIGN §11): the exe allocates 116 bytes and calls the
+	// exported constructor/destructor on them. The shim makes that block a stand-in and asks the core for
+	// a real CvSelectionGroupAI of the core's size on the core's heap.
+	void* (__cdecl* pfnNewSelectionGroup)();
+	void (__cdecl* pfnDeleteSelectionGroup)(void* pCore);
 };
 
 // Exported by MoMCore.dll. Returns 1 on success. Called once from the shim's DllMain, before any export.

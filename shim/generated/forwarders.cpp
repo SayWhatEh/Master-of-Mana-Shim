@@ -3603,6 +3603,8 @@ static __declspec(naked) void shimfwd_731()
 // return forwarder: call the core export, translate the result
 static int __cdecl shimfwd_754(ShimBlob8 a0)
 { return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[754])(a0), SHIM_SITE_FWD(706)); }
+extern "C" void __fastcall shimGroupCtor(void* self, int edx);   // ??0CvSelectionGroupAI@@QAE@XZ
+extern "C" void __fastcall shimGroupDtor(void* self, int edx);   // ??1CvSelectionGroupAI@@UAE@XZ
 
 extern "C" void* const g_shimFwd[1207] = {
 	0,
@@ -3617,7 +3619,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	0,
 	0,
 	0,
-	0,
+	(void*)&shimGroupCtor,
 	0,
 	0,
 	0,
@@ -3631,7 +3633,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	0,
 	0,
 	0,
-	0,
+	(void*)&shimGroupDtor,
 	0,
 	0,
 	0,

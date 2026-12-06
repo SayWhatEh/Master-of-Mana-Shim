@@ -50,6 +50,8 @@ static unsigned long s_vcalls = 0;
 static int s_entOff[SHIMFAM_COUNT];               // offset of m_pEntity in the core object; else -1
 static int s_entBase[SHIMFAM_COUNT];              // offset of the CvDLLEntity base in the core object
 static void (__cdecl* s_pfnEntitySetup)(int, void*) = NULL;
+static void* (__cdecl* s_pfnNewSelectionGroup)() = NULL;
+static void (__cdecl* s_pfnDeleteSelectionGroup)(void*) = NULL;
 static unsigned long s_entityHeals[SHIMFAM_COUNT];
 
 // Last boundary events, dumped by the crash handler. Cheap enough for the hot path.
@@ -303,6 +305,8 @@ static void __cdecl hookDestroyProxy(int family, void* pProxy)
 
 static const ShimHooks s_hooks = { SHIM_CORE_ABI_VERSION, &hookCreateProxy, &hookDestroyProxy };
 
+static bool isGroupVtbl(const void* vt);   // defined with the selection group code below
+
 // ---- crash report ----
 // A vectored exception handler: sees faults first (before the exe's own handlers) and writes what it can
 // to shim_audit.log, then lets the fault continue as before. Plain C, guarded reads, no allocation.
@@ -355,6 +359,10 @@ static void describeAddr(const void* a, char* out, int n)
 					{
 						szWhat = (f == SHIMFAM_Unit) ? "Unit stand-in" : (f == SHIMFAM_City) ? "City stand-in" : (f == SHIMFAM_Map) ? "Map stand-in" : "Plot stand-in";
 					}
+				}
+				if (isGroupVtbl(vt))
+				{
+					szWhat = "exe selection group";
 				}
 			}
 			_snprintf(out, n, "%p (%s)", a, szWhat);
@@ -520,7 +528,100 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 		}
 	}
 	s_pfnEntitySetup = info.pfnEntitySetup;
+	s_pfnNewSelectionGroup = info.pfnNewSelectionGroup;
+	s_pfnDeleteSelectionGroup = info.pfnDeleteSelectionGroup;
 	return 1;
+}
+
+// ---- the exe's own selection group (DESIGN §11) ----
+// The exe allocates CvSelectionGroupAI at the vanilla 116 bytes (embedded in its own structures) and
+// calls the exported constructor and destructor on that memory. The shim's constructor writes this
+// header into it and gets a real group from the core. Every export called on the block is forwarded to
+// that real group (Group family translation below). The exe reads no group fields (MoM shifted them all)
+// and can't use vtable slots past 0 (MoM changed slot 1), so the header is all it needs.
+struct ShimGroupBlock
+{
+	const void* pVtbl;   // s_groupVtbl: identifies a stand-in
+	void* pCore;         // the core's CvSelectionGroupAI; NULL after the destructor
+	unsigned uMagic;
+};
+#define SHIM_GROUP_MAGIC 0x53475250u   // 'SGRP'
+
+// Slot 0, scalar deleting destructor: the exe destroys its group through the exported destructor, not
+// the vtable. If it ever does, behave like the destructor and log it. Freeing the memory (flags & 1)
+// is left to the exe: the block isn't ours.
+extern "C" void __fastcall shimGroupDtor(void* self, int edx);
+static void* __fastcall groupSlot0(void* self, int edx, unsigned /*flags*/)
+{
+	if (s_vcalls++ < 20)
+	{
+		char sz[128];
+		_snprintf(sz, sizeof(sz), "VCALL Group %p slot 0 (destructor) on the exe's selection group", self);
+		sz[sizeof(sz) - 1] = 0;
+		logLine(sz);
+	}
+	shimGroupDtor(self, edx);
+	return self;
+}
+static const void* const s_groupVtbl[1] = { (const void*)&groupSlot0 };
+static bool isGroupVtbl(const void* vt)
+{
+	return vt == (const void*)s_groupVtbl;
+}
+
+// Live exe-owned groups, for core -> exe translation (the core hands its twin back, e.g. to the
+// interface). The exe has one or two; a short list is enough.
+#define SHIM_MAX_GROUPS 16
+static ShimGroupBlock* s_groups[SHIM_MAX_GROUPS];
+static unsigned long s_groupsMade = 0, s_groupsFreed = 0;
+
+extern "C" void* __fastcall shimGroupCtor(void* self, int /*edx*/)
+{
+	ShimGroupBlock* b = (ShimGroupBlock*)self;
+	b->pVtbl = s_groupVtbl;
+	b->pCore = (s_pfnNewSelectionGroup != NULL) ? s_pfnNewSelectionGroup() : NULL;
+	b->uMagic = SHIM_GROUP_MAGIC;
+	++s_groupsMade;
+	ringAdd(-1, '+', SHIMFAM_Group, b->pCore, b);
+	int i;
+	for (i = 0; i < SHIM_MAX_GROUPS; ++i)
+	{
+		if (s_groups[i] == NULL)
+		{
+			s_groups[i] = b;
+			break;
+		}
+	}
+	char sz[160];
+	_snprintf(sz, sizeof(sz), "# exe selection group %p constructed, core group %p%s", self, b->pCore,
+		i == SHIM_MAX_GROUPS ? " (list full: core->exe translation won't find it)" : "");
+	sz[sizeof(sz) - 1] = 0;
+	logLine(sz);
+	return self;
+}
+
+extern "C" void __fastcall shimGroupDtor(void* self, int /*edx*/)
+{
+	ShimGroupBlock* b = (ShimGroupBlock*)self;
+	if (b->pVtbl != s_groupVtbl || b->uMagic != SHIM_GROUP_MAGIC)
+	{
+		report("NOTPROXY", SHIMFAM_Group, self, -1);
+		return;
+	}
+	ringAdd(-1, '-', SHIMFAM_Group, b->pCore, b);
+	for (int i = 0; i < SHIM_MAX_GROUPS; ++i)
+	{
+		if (s_groups[i] == b)
+		{
+			s_groups[i] = NULL;
+		}
+	}
+	if (b->pCore != NULL && s_pfnDeleteSelectionGroup != NULL)
+	{
+		s_pfnDeleteSelectionGroup(b->pCore);
+		++s_groupsFreed;
+	}
+	b->pCore = NULL;
 }
 
 // ---- translation ----
@@ -566,6 +667,17 @@ extern "C" void* shimToExe(int family, void* p, int site)
 		}
 		report("NOPROXY", family, p, site);
 		return p;
+	}
+	if (family == SHIMFAM_Group)
+	{
+		for (int i = 0; i < SHIM_MAX_GROUPS; ++i)
+		{
+			if (s_groups[i] != NULL && s_groups[i]->pCore == p)
+			{
+				ringAdd(site, 'X', family, p, s_groups[i]);
+				return s_groups[i];
+			}
+		}
 	}
 	s_known[family]->insert(p);
 	return p;
@@ -618,6 +730,17 @@ extern "C" void* shimToCore(int family, void* p, int site)
 		}
 		report("NOTPROXY", family, p, site);
 		return p;
+	}
+	if (family == SHIMFAM_Group && *(const void**)p == (const void*)s_groupVtbl)
+	{
+		ShimGroupBlock* b = (ShimGroupBlock*)p;
+		if (b->pCore == NULL)
+		{
+			report("DEAD", family, p, site);
+			return NULL;
+		}
+		ringAdd(site, 'C', family, p, b->pCore);
+		return b->pCore;
 	}
 	if (s_known[family]->find(p) == s_known[family]->end())
 	{
@@ -700,6 +823,9 @@ extern "C" void shimXlateReport()
 			logLine(sz);
 		}
 	}
+	_snprintf(sz, sizeof(sz), "exe selection groups: constructed %lu, destroyed %lu", s_groupsMade, s_groupsFreed);
+	sz[sizeof(sz) - 1] = 0;
+	logLine(sz);
 	for (int k = 1; k < 3; ++k)
 	{
 		if (s_mapVcalls[k] > 0)

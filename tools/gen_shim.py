@@ -109,6 +109,9 @@ def pod_like(t):
 # which must be translated (a stand-in from the exe -> the core object).
 CY_WRAPPERS = ("CyCity", "CyPlot", "CyUnit")
 
+# Hand-written forwarders in shim/ShimXlate.cpp: the exe's own selection group (DESIGN §11).
+MANUAL = {"??0CvSelectionGroupAI@@QAE@XZ": "shimGroupCtor", "??1CvSelectionGroupAI@@UAE@XZ": "shimGroupDtor"}
+
 SHIM_CTYPE = {"i4": "int", "f4": "float", "f8": "double", "i8": "__int64", "void": "void"}
 
 
@@ -227,6 +230,10 @@ def analyze(manifest, src):
     #   retfwd: free cdecl function taking scalars or simple records by value and returning a family
     #           pointer (::getUnit(IDInfo), ::getCity(IDInfo)): call the core export, translate the result.
     for e in out:
+        if e["mangled"] in MANUAL:
+            e["manual"] = MANUAL[e["mangled"]]
+            e["why"] = "shim-owned (" + MANUAL[e["mangled"]] + ")"
+            continue
         c = decl.get(e["mangled"])
         if e["mode"] != "RAW" or c is None or kind[e["mangled"]] in ("ctor", "dtor", "assign"):
             continue
@@ -292,7 +299,7 @@ def emit(entries, outdir, manifest):
         for e in entries:
             if e["mode"] == "FWD":
                 f.write(f'\t"momcore_{e["index"]}",\n')
-            elif e.get("thunk") or e.get("retfwd"):
+            elif e.get("thunk") or e.get("retfwd") or e.get("manual"):
                 f.write(f'\t"{e["mangled"]}",\n')   # the core's own export
             else:
                 f.write("\tNULL,\n")
@@ -404,9 +411,15 @@ def emit(entries, outdir, manifest):
                 f.write(f"// {e['mangled']}\n// return forwarder: call the core export, translate the result\n"
                         f"static int __cdecl shimfwd_{i}({fargs})\n"
                         f"{{ return (int)shimToExe(SHIMFAM_{r['family']}, (void*)(({ftype})g_coreFn[{i}])({cargs}), {sid}); }}\n")
+        for e in entries:
+            if e.get("manual"):
+                f.write(f"extern \"C\" void __fastcall {e['manual']}(void* self, int edx);   // {e['mangled']}\n")
         f.write(f"\nextern \"C\" void* const g_shimFwd[{N}] = {{\n")
         for e in entries:
-            f.write(f"\t(void*)&shimfwd_{e['index']},\n" if (e["mode"] == "FWD" or e.get("thunk") or e.get("retfwd")) else "\t0,\n")
+            if e.get("manual"):
+                f.write(f"\t(void*)&{e['manual']},\n")
+            else:
+                f.write(f"\t(void*)&shimfwd_{e['index']},\n" if (e["mode"] == "FWD" or e.get("thunk") or e.get("retfwd")) else "\t0,\n")
         f.write("};\n")
         f.write(f"\n// Translation site names (ShimXlate audit log).\nextern \"C\" const int g_xlateSitesFwdCount = {len(sites)};\n"
                 f"extern \"C\" const char* const g_xlateSitesFwd[{max(len(sites), 1)}] = {{\n")

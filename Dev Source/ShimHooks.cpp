@@ -4,6 +4,7 @@
 #include "CvUnit.h"
 #include "CvCity.h"
 #include "CvMap.h"
+#include "CvSelectionGroupAI.h"
 #include "ShimHooks.h"
 
 const ShimHooks* g_pShimHooks = NULL;
@@ -19,6 +20,17 @@ static void __cdecl shimEntitySetup(int iFamily, void* pCore)
 	{
 		static_cast<CvDLLEntity*>((CvCity*)pCore)->setup();
 	}
+}
+
+// The exe's interface selection group, made in the core (ShimCoreAbi.h).
+static void* __cdecl shimNewSelectionGroup()
+{
+	return new CvSelectionGroupAI;
+}
+
+static void __cdecl shimDeleteSelectionGroup(void* pCore)
+{
+	delete (CvSelectionGroupAI*)pCore;
 }
 
 // Exported through shim/generated/core_api.def (the core build behind the shim only).
@@ -49,5 +61,7 @@ extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo*
 	pInfo->aiEntityBase[SHIMFAM_City] = CvCity::shimEntityBase();
 	pInfo->aiProxyOffset[SHIMFAM_Map] = CvMap::shimProxyOffset();
 	pInfo->pfnEntitySetup = &shimEntitySetup;
+	pInfo->pfnNewSelectionGroup = &shimNewSelectionGroup;
+	pInfo->pfnDeleteSelectionGroup = &shimDeleteSelectionGroup;
 	return 1;
 }
