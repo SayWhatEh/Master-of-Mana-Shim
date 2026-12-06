@@ -200,6 +200,43 @@ phase functions (`LoadPreMenuGlobals`, `LoadPostMenuGlobals`, `SetGlobalDefines`
 - The Boost.Python headers add a static initializer that references `_Py_NoneStruct`, so including them
   makes a DLL import `python24.dll`. That's harmless here (the exe loads it), and goes away in 3b.4.
 
+## Phase 3b.3a: pointer crossings (2026-12-06)
+
+Static audit (`tools/audit_pointers.py`, `docs/POINTER_AUDIT.md`): 840 crossing sites.
+- 620 exported `this`, 52 export params (exe→core), 34 export returns (core→exe), 91 interface params
+  (core→exe), 14 interface returns (exe→core).
+- **No out-parameters** (`Family**`, `Family*&`) and no game objects by value.
+- One struct carries game-object pointers: `CvMissionDefinition` (`m_aUnits`, `m_pPlot`), passed to
+  `AddMission`. The exe reads it only through exported getters (`getUnit`, `getPlot`), which translate.
+- 23 `void*` sites: memory (`newMem`/`delMem`…), Python argument lists, `genericEvent` args, FAStar
+  `Initialize`/`SetData` user data (handed back to core callbacks untouched). None carries game objects to
+  the exe.
+
+Runtime check (identity translation, every pointer handed to the exe recorded, every pointer coming
+back checked), 2 × 10 AIAutoPlay turns:
+
+| Family | exe→core per run | core→exe per run | Distinct objects | Unknown |
+|---|---|---|---|---|
+| Globals | ~13 M | ~13 M | 1 | 0 |
+| Plot | 6–8 M | 3.4–4.3 M | 2,992 | 0 |
+| Map | ~5.3 M | ~5.3 M | 1 | 0 |
+| City | 4.8–5.0 M | 0.4–0.5 M | 132 | 0 |
+| Unit | 3.1–4.9 M | 1.0–1.8 M | ~1,910 | 0 |
+| Player | 4.3–5.3 M | 3.3–3.5 M | 58 | 0 |
+| Game | 0.4–0.6 M | 0.4–0.6 M | 1 | 0 |
+| Group | 0.23–0.30 M | ~5 k | 3 | 1 (exe-owned selection group, expected) |
+| Team | 0 | 561 | 51 | 0 |
+| Area, Deal, PlotGroup | 0 | 0 | 0 | 0 |
+
+Consequences for the proxies:
+- No untranslated path was found: everything the exe passes back, it got through a translated site.
+  (AIAutoPlay doesn't exercise every UI path. Repeat the check with manual UI play before release.)
+- Area, Deal and PlotGroup never cross: no proxies needed.
+- The singletons (Globals, Map, Game) cross millions of times per 10 turns, so their translation must be
+  close to free (a compare, no lookup).
+- Plot (~3k), Unit (~2k) and City lookups must be O(1): the proxy holds the core handle, and the core
+  object holds its proxy pointer. No maps.
+
 ## Determinism (Phase 2, 2026-12-06)
 
 - The maintainer's save has the **New Random Seed** option on. With it, `CvGame::read` reseeds the

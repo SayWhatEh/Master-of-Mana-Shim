@@ -1,0 +1,34 @@
+# shim audit: run start (3b.3a identity translation + provenance check)
+UNKNOWN Group 064316C0 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers
+Area                0          0        0        0
+City           401406    4822783        0      132
+Deal                0          0        0        0
+Game           401476     401465        0        1
+Globals      12910411   12910407        0        1
+Group            4840     231272        1        3
+Map           5344190    5344179        0        1
+Player        3343465    4347267        0       58
+Plot          3432632    6028886        0     2992
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           994859    3050577        0     1911
+site export CvSelectionGroup::uninit this: 1 unknown
+# run end
+# shim audit: run start (3b.3a identity translation + provenance check)
+UNKNOWN Group 063F2080 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers
+Area                0          0        0        0
+City           522054    5014172        0      132
+Deal                0          0        0        0
+Game           573070     573059        0        1
+Globals      13839025   13839011        0        1
+Group            5279     296894        1        3
+Map           5378301    5378290        0        1
+Player        3467566    5265171        0       58
+Plot          4260789    8371575        0     2992
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1783849    4919727        0     1909
+site export CvSelectionGroup::uninit this: 1 unknown
+# run end

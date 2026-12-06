@@ -76,7 +76,12 @@ Phase 3b.2 is done (2026-12-06): `tools/gen_ifaces.py` generates wrappers for th
 interfaces (656 virtuals). The `setDLLIFace` forwarder hands the core a wrapped `gDLL`. The oracle was
 identical. `FDataStreamBase` (save streams the exe passes into `read`/`write`) isn't wrapped yet.
 
-1. Phase 3b.3 (DESIGN §4.4, §9): header proxies for `CvUnit`/`CvCity`/`CvPlot`/`CvMap`. Translate every
-   game-object pointer that crosses the boundary: export forwarders (`this`, params, returns), the 3b.2
-   interface wrappers (core -> exe calls that pass units, cities or plots), and the `Cy*` constructors.
-   Then give the remaining RAW exports typed forwarders. Then 3b.4 (Python).
+Phase 3b.3a is done (2026-12-06): `tools/audit_pointers.py` lists 840 crossing sites. The generators route
+all of them through `shim/ShimXlate.cpp` (`shimToExe`/`shimToCore`, identity + provenance check, log
+in `<Assets>\shim_audit.log`). The oracle was identical, and there were 0 untranslated pointers apart from
+the exe-owned selection group. Volumes and consequences are in `docs/FINDINGS.md`.
+
+1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot first, then Unit, City, Map, with O(1) mapping
+   both ways. The core must keep the proxy's mirrored fields (X/Y, entity) in sync and create/destroy
+   proxies with its objects. Exe-owned selection groups stay exe objects. RAW exports and `Cy*`
+   constructors that take or return proxied families need typed forwarders first.

@@ -55,6 +55,8 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 
 | 2026-12-06 | **Phase 3b.2 exe interfaces wrapped** (shim `e25443b`: 15 interfaces / 656 virtuals; core unchanged from 3b.1, so the log tag still says `9a9119a`) | **2 AIAutoPlay runs identical to the baseline** (run 3 vs 9, 4 vs 10) and to each other. No crash, no visible issues. Log: `docs/oracle-runs/2026-12-06-shim-3b2.log` (runs 9–10) |
 
+| 2026-12-06 | **Phase 3b.3a identity translation + provenance check** (shim `bd79387`, core unchanged) | **2 AIAutoPlay runs identical to the baseline** (run 3 vs 11, 4 vs 12) and to each other. Audit: ~120 M translated crossings, **0 unknown pointers** except the exe-owned selection group (expected). Logs: `docs/oracle-runs/2026-12-06-shim-3b3a.log`, `...-3b3a-audit.log` |
+
 Note: the `build=` tag in the log names the **core's** commit. A shim-only change keeps the old tag.
 
 ## Baseline
