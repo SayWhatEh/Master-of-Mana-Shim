@@ -14,3 +14,77 @@ PBGameSetupData::PBGameSetupData()
 		abMPOptions.push_back(false);
 	}
 }
+
+// ---- the 12 hand-written bound functions (ShimPyManual.h) ----
+// Boost.Python part exactly as in the original Cy*.cpp bodies; the game part is in the core
+// (shim/pybind/core_manual.cpp), reached through the table the core hands over at attach.
+#include "ShimPyManual.h"
+
+void* g_shimPyManual[SPM_COUNT];
+extern "C" void** shimPyManualTable() { return g_shimPyManual; }
+
+// CyPlayer.cpp:1945 and following: make_tuple(new Cy* or NULL, iterator); the Cy* is copied into the
+// Python object (deep copy, NULL -> None), then the temporary is deleted.
+template <class T>
+static python::tuple spmIterate(int iId, void* pCyPlayer, int iIter, bool bRev)
+{
+	int iOut = 0;
+	void* r = ((ShimPyIterFn)g_shimPyManual[iId])(pCyPlayer, iIter, bRev ? 1 : 0, &iOut);
+	T* pyObj = r ? new T(ShimAdopt(), r) : NULL;
+	python::tuple tup = python::make_tuple(pyObj, iOut);
+	delete pyObj;
+	return tup;
+}
+python::tuple CyPlayer::firstUnit(bool p0) { return spmIterate<CyUnit>(SPM_FirstUnit, m_shim_CyPlayer, 0, p0); }
+python::tuple CyPlayer::nextUnit(int p0, bool p1) { return spmIterate<CyUnit>(SPM_NextUnit, m_shim_CyPlayer, p0, p1); }
+python::tuple CyPlayer::firstCity(bool p0) { return spmIterate<CyCity>(SPM_FirstCity, m_shim_CyPlayer, 0, p0); }
+python::tuple CyPlayer::nextCity(int p0, bool p1) { return spmIterate<CyCity>(SPM_NextCity, m_shim_CyPlayer, p0, p1); }
+python::tuple CyPlayer::firstSelectionGroup(bool p0)
+{
+	return spmIterate<CySelectionGroup>(SPM_FirstSelectionGroup, m_shim_CyPlayer, 0, p0);
+}
+python::tuple CyPlayer::nextSelectionGroup(int p0, bool p1)
+{
+	return spmIterate<CySelectionGroup>(SPM_NextSelectionGroup, m_shim_CyPlayer, p0, p1);
+}
+
+// CyPlayer.cpp:1814: the list goes to the core as a plain PyObject* (putSeqInArray there).
+int CyPlayer::getCivicUpkeep(boost::python::list& p0, bool p1)
+{
+	return ((ShimPyCivicsFn)g_shimPyManual[SPM_GetCivicUpkeep])(m_shim_CyPlayer, p0.ptr(), p1 ? 1 : 0);
+}
+int CyPlayer::getCivicAnarchyLength(boost::python::list& p0)
+{
+	return ((ShimPyCivicsFn)g_shimPyManual[SPM_GetCivicAnarchyLength])(m_shim_CyPlayer, p0.ptr(), 0);
+}
+
+// CyCity stand-ins have the vanilla layout and are valid core CyCity objects: pass `this`.
+// CyCity.cpp:2160: tup += make_tuple(x, y) per pair, i.e. one flat tuple (x1, y1, x2, y2, ...).
+python::tuple CyCity::getWallOverridePoints() const
+{
+	python::tuple tup = python::make_tuple();
+	ShimPyWallGetFn pfn = (ShimPyWallGetFn)g_shimPyManual[SPM_GetWallOverridePoints];
+	int n = pfn((void*)this, NULL, 0);
+	if (n > 0)
+	{
+		std::vector<float> v(2 * n);
+		n = pfn((void*)this, &v[0], n);
+		for (int i = 0; i < n; i++)
+		{
+			tup += python::make_tuple(v[2 * i], v[2 * i + 1]);
+		}
+	}
+	return tup;
+}
+void CyCity::setWallOverridePoints(const python::tuple& p0)
+{
+	((ShimPySeqFn)g_shimPyManual[SPM_SetWallOverridePoints])((void*)this, p0.ptr());
+}
+void CyMapGenerator::setPlotTypes(boost::python::list& p0)
+{
+	((ShimPySeqFn)g_shimPyManual[SPM_SetPlotTypes])(m_shim_CyMapGenerator, p0.ptr());
+}
+void CyMessageControl::sendUpdateCivics(boost::python::list& p0)
+{
+	((ShimPySeqFn)g_shimPyManual[SPM_SendUpdateCivics])(m_shim_CyMessageControl, p0.ptr());
+}

@@ -25,7 +25,7 @@ cl() { "$WINE" "$VC71/bin/cl.exe" "$@"; }
 [ "${SKIP_GEN:-0}" = 1 ] || python3 -I "$ROOT/tools/gen_pybind.py"
 
 rm -rf "$OUT/src"; mkdir -p "$OUT/src" "$OUT/obj"
-cp "$GEN"/hdr/*.h "$GEN/ShimPy.h" "$GEN/pybind.cpp" "$ROOT/shim/pybind/manual.cpp" "$OUT/src/"
+cp "$GEN"/hdr/*.h "$GEN/ShimPy.h" "$GEN/pybind.cpp" "$ROOT/shim/pybind/manual.cpp" "$ROOT/shim/pybind/ShimPyManual.h" "$OUT/src/"
 cp "$SRC"/Cy*Interface*.cpp "$OUT/src/"
 # DLLPublishToPython is an export of the shim already (a stub); the shim's copy is called from it later.
 sed -e 's/^DllExport void DLLPublishToPython()/void shimPyPublish()/' "$SRC/CvDLLPython.cpp" > "$OUT/src/CvDLLPython.cpp"

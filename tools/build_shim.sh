@@ -29,7 +29,7 @@ if [ "${SKIP_CORE:-0}" = 1 ]; then
 else
 echo "== core (MoMCore.dll)"
 # Python entry points for the shim's stand-ins (tools/gen_pybind.py; regenerate with tools/build_pybind.sh).
-PYCORE=""; [ -f "$ROOT/shim/pybind/generated/core_py.cpp" ] && PYCORE="$ROOT/shim/pybind/generated/core_py.cpp"
+PYCORE=""; [ -f "$ROOT/shim/pybind/generated/core_py.cpp" ] && PYCORE="$ROOT/shim/pybind/generated/core_py.cpp $ROOT/shim/pybind/core_manual.cpp"
 OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp $PYCORE" \
   EXTRA_LINK="/DEF:$(w "$ROOT/shim/generated/core_api.def")" \
   "$ROOT/tools/build_vc71.sh" release "$@" | grep -v '^ok '

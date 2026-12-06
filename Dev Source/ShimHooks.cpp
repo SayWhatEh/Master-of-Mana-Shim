@@ -46,6 +46,16 @@ static void __cdecl shimMapSerialize(void* pCoreMap, void* pStream, int bWrite)
 	}
 }
 
+// CvDLLPythonIFaceBase::makePythonObject asks the shim first (Phase 3b.4, ShimCoreAbi.h).
+PyObject* shimMakePythonObject(const char* szType, void* pObj)
+{
+	if (g_pShimHooks == NULL || g_pShimHooks->pfnMakePyObject == NULL)
+	{
+		return NULL;
+	}
+	return (PyObject*)g_pShimHooks->pfnMakePyObject(szType, pObj);
+}
+
 // Exported through shim/generated/core_api.def (the core build behind the shim only).
 extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo* pInfo)
 {

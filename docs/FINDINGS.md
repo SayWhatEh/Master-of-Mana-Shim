@@ -257,6 +257,32 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.4 step B: hand-written parts, the Python-object service, exact types (2026-12-06)
+
+- **The exe builds `CyPlot`, `CyCity` and `CyUnit` objects itself** (it imports their constructors) and gives
+  them to Python through its own compiled Boost.Python. Boost finds the Python class by name, which after
+  the switch is the shim's. So these three stand-ins now have the exe's vanilla layout: exactly one pointer
+  to the core plot/city/unit, no vtable (MoM's `Cy*` classes are the same: one pointer, no virtuals). That
+  layout is also a valid core `Cy*` object, so the shim passes stand-in addresses straight to the core as
+  `this` and as parameters, which also keeps `None` and "a wrapper around NULL" (`isNone()`) apart.
+  Returned objects come back unwrapped (pointer + "was there an object" flag). The other 16 `Cy*` classes
+  keep the owning design.
+- **The 12 tuple/list functions are hand-written** (`shim/pybind/manual.cpp`, `core_manual.cpp`,
+  `ShimPyManual.h`): the shim does the Boost.Python part exactly as the original bodies did, the core the
+  game part with plain types and the Python C API (lists as `PyObject*` into the exe's `putSeqInArray`).
+  Second core table: `momcore_pyManualTable`. Still stubbed: `CvDiplomacyTextInfo::getResponse`, which
+  returns a type Python never registered, so it raises in the original too.
+- **Python-object service:** `CvDLLPythonIFaceBase::makePythonObject` (the core's 126 event-argument
+  sites) now asks the shim first, by `typeid(T).name()`, through a new hook (`pfnMakePyObject`, contract
+  version 7). The shim covers every class it registers: owning `Cy*`, the three wrappers and the 17 plain
+  structs (the core passes `CombatDetails` and `EventTriggeredData` too). The hook stays NULL until step C,
+  so the core still takes its original path.
+- **Exact runtime types:** 19 `CyGlobalContext` getters return `CvInfoBase*`. Boost.Python exposes such an
+  object as its exact dynamic type if that is registered. The core now reports the exact type (`typeid`
+  against each registered subclass) and the shim returns the matching stand-in.
+- Checks: shim side compiles and links (`tools/build_pybind.sh`); core builds with `core_py.cpp` and
+  `core_manual.cpp` (`tools/build_shim.sh`).
+
 ## Phase 3b.4 step A: Python stand-ins generated and compiled (2026-12-06)
 
 Approach (tools/gen_pybind.py): the shim compiles the core's **original** binding files

@@ -2789,11 +2789,8 @@ class CyCity
 {
 public:
 	void* m_shim_CyCity;   // the core CyCity
-	bool m_shimOwn_CyCity;
+	// vanilla layout (CvCity* only): also a valid core CyCity
 	CyCity();
-	CyCity(const CyCity& o);
-	CyCity& operator=(const CyCity& o);
-	~CyCity();
 	CyCity(ShimAdopt, void* p);
 	CyCity(ShimRef, void* p);
 	bool AI_avoidGrowth();
@@ -4597,11 +4594,8 @@ class CyPlot
 {
 public:
 	void* m_shim_CyPlot;   // the core CyPlot
-	bool m_shimOwn_CyPlot;
+	// vanilla layout (CvPlot* only): also a valid core CyPlot
 	CyPlot();
-	CyPlot(const CyPlot& o);
-	CyPlot& operator=(const CyPlot& o);
-	~CyPlot();
 	CyPlot(ShimAdopt, void* p);
 	CyPlot(ShimRef, void* p);
 	void addFeatureDummyModel(std::basic_string<char> p0, std::basic_string<char> p1);
@@ -5163,11 +5157,8 @@ class CyUnit
 {
 public:
 	void* m_shim_CyUnit;   // the core CyUnit
-	bool m_shimOwn_CyUnit;
+	// vanilla layout (CvUnit* only): also a valid core CyUnit
 	CyUnit();
-	CyUnit(const CyUnit& o);
-	CyUnit& operator=(const CyUnit& o);
-	~CyUnit();
 	CyUnit(ShimAdopt, void* p);
 	CyUnit(ShimRef, void* p);
 	int AI_getGroupflag();

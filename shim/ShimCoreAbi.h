@@ -13,7 +13,7 @@
 #ifndef SHIM_CORE_ABI_H
 #define SHIM_CORE_ABI_H
 
-#define SHIM_CORE_ABI_VERSION 6
+#define SHIM_CORE_ABI_VERSION 7
 
 // Game-object families. Must match FAMILIES in tools/shimtypes.py (sorted).
 enum ShimFamily
@@ -78,6 +78,10 @@ struct ShimHooks
 	int iVersion;                                              // SHIM_CORE_ABI_VERSION
 	void* (__cdecl* pfnCreateProxy)(int iFamily, void* pCore); // returns the stand-in (never NULL)
 	void (__cdecl* pfnDestroyProxy)(int iFamily, void* pProxy);
+	// Phase 3b.4: the core's CvDLLPythonIFaceBase::makePythonObject(T*) asks here first, with typeid(T).name().
+	// Returns a new reference (PyObject*), or NULL for a type the shim doesn't register (the core then does
+	// what it did before). NULL until the shim owns the Python bindings.
+	void* (__cdecl* pfnMakePyObject)(const char* szType, void* pObj);
 };
 
 // Core -> shim: what the core tells the shim at attach time.

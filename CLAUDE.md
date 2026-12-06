@@ -109,8 +109,12 @@ against generated stand-ins; 4,246 of 4,259 bound functions forward to the core 
 Compiles and links on both sides; not wired in yet. Decided with the maintainer: the core may keep calling
 the plain Python C API (python24 is C); only Boost.Python moves to the shim.
 
+Phase 3b.4 step B is done (2026-12-06): `CyPlot`/`CyCity`/`CyUnit` stand-ins have the exe's vanilla layout
+(the exe builds those itself); the 12 tuple/list functions are hand-written (shim/pybind/manual.cpp,
+core_manual.cpp); `makePythonObject` asks the shim first (hook still NULL); exact runtime types for the 19
+`CvInfoBase*` getters. Both sides build.
+
 Remaining before Phase 3b is complete:
-3. Phase 3b.4 step B: the 13 stubs (tuples/lists), the "make a Python object" service for the core's 126
-   `makePythonObject` sites, the base-type check (FINDINGS). Step C: switch `DLLPublishToPython` to the
-   shim, oracle runs.
+3. Phase 3b.4 step C: link the stand-ins into the shim, load both core tables at attach (count + signature
+   check), point the `DLLPublishToPython` export at the shim, set `pfnMakePyObject`, then oracle runs.
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

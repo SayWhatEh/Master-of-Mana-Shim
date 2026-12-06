@@ -58,6 +58,21 @@ STUB_HEADERS = ["CyUnit.h", "CyCity.h", "CyPlot.h", "CyArea.h", "CySelectionGrou
                 "CvInfos.h"]
 
 
+# Written by hand (shim/pybind/manual.cpp + core_manual.cpp): they build or read Python tuples/lists.
+MANUAL_IMPL = {"CyPlayer::firstUnit", "CyPlayer::nextUnit", "CyPlayer::firstCity", "CyPlayer::nextCity",
+               "CyPlayer::firstSelectionGroup", "CyPlayer::nextSelectionGroup", "CyPlayer::getCivicUpkeep",
+               "CyPlayer::getCivicAnarchyLength", "CyCity::getWallOverridePoints", "CyCity::setWallOverridePoints",
+               "CyMapGenerator::setPlotTypes", "CyMessageControl::sendUpdateCivics"}
+
+
+# Cy* classes the exe constructs itself (it imports their constructors) and hands to Python through its
+# own Boost.Python. After the switch Boost finds the shim's class by name, so these stand-ins must have the
+# exe's (vanilla) layout: exactly one pointer to the core object, no vtable. That layout is also a valid
+# core Cy* object, so the shim passes stand-in addresses straight to the core as `this` and as parameters.
+# name -> (core class, unwrapping getter)
+WRAPPERS = {"CyPlot": ("CvPlot", "getPlot"), "CyCity": ("CvCity", "getCity"), "CyUnit": ("CvUnit", "getUnit")}
+
+
 def cxx03(t):
     sp = t.get_canonical().spelling
     while ">>" in sp:
@@ -310,6 +325,8 @@ def main():
             table.append(("fn", fn["usr"]))
     life = {}
     for h in cy:
+        if h in WRAPPERS:
+            continue
         life[h] = len(table)
         table += [("new", h), ("copy", h), ("del", h)]
     upcast = {}
@@ -317,6 +334,23 @@ def main():
         for b in bases[h]:
             upcast[(h, b)] = len(table)
             table.append(("up", h + "->" + b))
+    # Exact runtime type for returns of a base class that has stand-in subclasses (19 CyGlobalContext getters
+    # return CvInfoBase*). Boost.Python exposes an object as its exact dynamic type if that type is
+    # registered, else as the static type; the core reports the exact type (typeid), the shim follows.
+    subs = collections.defaultdict(list)
+    for h in order:
+        def anc(x):
+            for b in bases[x]:
+                yield b
+                yield from anc(b)
+        for a in set(anc(h)):
+            subs[a].append(h)
+    dyn = {}
+    for fn in funcs:
+        k, d = fn["ret"]
+        if not fn["manual"] and k in ("hptr", "href") and subs.get(d) and d not in dyn:
+            dyn[d] = len(table)
+            table.append(("dyn", d))
     sig = hashlib.sha1("\n".join(f"{k}:{v}" for k, v in table).encode()
                        + "\n".join(f"{fn['usr']}|{fn['ret']}|{fn['params']}" for fn in funcs if not fn["manual"]).encode()).hexdigest()[:8]
     sig_int = int(sig, 16) & 0x7fffffff
@@ -365,7 +399,10 @@ def main():
                          for mm in re.findall(rf"\b{h}::(\w+)", sp)})
         for nn in nested:
             H.append(f"\tstruct {nn} {{}};   // nested in the core class; only used by stubbed methods\n")
-        if h in cy:
+        if h in WRAPPERS:
+            H.append(f"\t// vanilla layout ({WRAPPERS[h][0]}* only): also a valid core {h}\n"
+                     f"\t{h}();\n\t{h}(ShimAdopt, void* p);\n\t{h}(ShimRef, void* p);\n")
+        elif h in cy:
             H.append(f"\tbool m_shimOwn_{h};\n\t{h}();\n\t{h}(const {h}& o);\n\t{h}& operator=(const {h}& o);\n\t~{h}();\n"
                      f"\t{h}(ShimAdopt, void* p);\n\t{h}(ShimRef, void* p);\n")
         else:
@@ -415,8 +452,12 @@ def main():
         if kind in ("strref", "strval"):
             return f"{expr}.c_str()", f"const {d[1]}*"
         if kind == "hptr":
+            if d in WRAPPERS:
+                return f"(void*){expr}", "void*"     # the stand-in itself is a core {d}
             return f"({expr} ? {expr}->m_shim_{d} : 0)", "void*"
         if kind in ("href", "hval"):
+            if d in WRAPPERS:
+                return f"(void*)&{expr}", "void*"
             return f"{expr}.m_shim_{d}", "void*"
         raise ValueError(kind)
 
@@ -428,6 +469,8 @@ def main():
             return d
         if k == "strval":
             return f"const {d[1]}*"
+        if k == "hptr" and d in WRAPPERS:
+            return "int"    # 1 if the core returned an object (possibly wrapping NULL); the pointer comes back via **
         return "void*"
 
     P = [f"// {gen}\n// Stand-in constructors and method bodies: each calls a core entry point (core_py.cpp).\n"
@@ -446,7 +489,10 @@ def main():
          "\tT* h = new T(ShimRef(), p);\n\ts_cache[p] = h;\n\treturn *h;\n}\n\n"]
     for h in order:
         bl = bases[h]
-        if h in cy:
+        if h in WRAPPERS:
+            P.append(f"{h}::{h}() : m_shim_{h}(0) {{}}\n{h}::{h}(ShimAdopt, void* p) : m_shim_{h}(p) {{}}\n"
+                     f"{h}::{h}(ShimRef, void* p) : m_shim_{h}(p) {{}}\n\n")
+        elif h in cy:
             n0 = life[h]
             P.append(
                 f"{h}::{h}() : m_shim_{h}(((void* (__cdecl*)())g_shimPy[{n0}])()), m_shimOwn_{h}(true) {{}}\n"
@@ -466,6 +512,10 @@ def main():
     manual_list = []
     for fn in funcs:
         qual = (fn["owner"] + "::") if fn["owner"] else ""
+        if f"{qual}{fn['name']}" in MANUAL_IMPL:
+            manual_list.append(fn)
+            P.append(f"// {qual}{fn['name']}: hand-written, shim/pybind/manual.cpp\n\n")
+            continue
         P.append(f"// {fn['usr']}\n{sigdecl(fn, qual)}\n{{\n")
         if fn["manual"]:
             manual_list.append(fn)
@@ -473,14 +523,17 @@ def main():
             continue
         cargs, ctypes = [], []
         if fn["member"]:
-            cargs.append(f"m_shim_{fn['owner']}")
+            cargs.append("(void*)this" if fn["owner"] in WRAPPERS else f"m_shim_{fn['owner']}")
             ctypes.append("void*")
         for j, (nm, (k, d), sp) in enumerate(fn["params"]):
             e, t = arg_to_core(k, d, f"p{j}")
             cargs.append(e)
             ctypes.append(t)
-        call = f"(({core_ret_abi(fn)} (__cdecl*)({', '.join(ctypes) or 'void'}))g_shimPy[{fn['slot']}])({', '.join(cargs)})"
         k, d = fn["ret"]
+        if k == "hptr" and d in WRAPPERS:
+            cargs.append("&u")
+            ctypes.append("void**")
+        call = f"(({core_ret_abi(fn)} (__cdecl*)({', '.join(ctypes) or 'void'}))g_shimPy[{fn['slot']}])({', '.join(cargs)})"
         if k == "void":
             body = f"\t{call};\n"
         elif k in ("scalar", "cstr", "scalar_cref", "raw", "pod"):
@@ -489,23 +542,59 @@ def main():
             body = f"\treturn *({d}*){call};\n"
         elif k == "strval":
             body = f"\treturn {fn['ret_sp'].replace('const ', '').strip()}({call});\n"
+        elif k == "hptr" and d in WRAPPERS:
+            if fn["policy"] == "manage_new_object":
+                body = f"\tvoid* u = 0;\n\tif (!{call}) return 0;\n\treturn new {d}(ShimAdopt(), u);\n"
+            else:
+                body = f"\tvoid* u = 0;\n\tif (!{call}) return 0;\n\treturn &shimPyRef<{d}>(u);\n"
+        elif k in ("hptr", "href") and d in dyn:
+            ptr = call if k == "hptr" else call
+            body = (f"\tvoid* r = {call};\n" + ("\tif (!r) return 0;\n" if k == "hptr" else "")
+                    + f"\tvoid* adj = r;\n\tint id = ((int (__cdecl*)(void*, void**))g_shimPy[{dyn[d]}])(r, &adj);\n"
+                    + "\tswitch (id)\n\t{\n")
+            for i, sc in enumerate(subs[d]):
+                body += f"\tcase {i + 1}: return {'&' if k == 'hptr' else ''}static_cast<{d}&>(shimPyRef<{sc}>(adj));\n"
+            body += f"\tdefault: return {'&' if k == 'hptr' else ''}shimPyRef<{d}>(r);\n\t}}\n"
         elif k == "hptr":
             if d.startswith("Cy") and fn["policy"] == "manage_new_object":
                 body = f"\tvoid* r = {call};\n\treturn r ? new {d}(ShimAdopt(), r) : 0;\n"
             else:
                 body = f"\tvoid* r = {call};\n\treturn r ? &shimPyRef<{d}>(r) : 0;\n"
         elif k == "href":
-            body = f"\treturn shimPyRef<{d}>({call});\n"
+            body = f"\treturn shimPyRef<{d}>({call});\n"   # wrappers: keyed by the core object
         elif k == "hval":
             body = f"\treturn {d}(ShimAdopt(), {call});\n"
         else:
             raise ValueError(k)
         P.append(body + "}\n\n")
+    # The core builds Python objects for event/callback arguments (CvDLLPythonIFaceBase::makePythonObject,
+    # 126 sites). With the bindings in the shim, it asks the shim instead, by C++ type name (typeid).
+    # Same semantics as boost::python::object(T*): a copy of the object (Cy*: a new core Cy* object).
+    P.append("// The core's makePythonObject, by C++ type name. Returns a new reference, or 0 for an unknown type.\n"
+             "static const char* shimPyBareName(const char* sz)\n{\n"
+             "\tif (strncmp(sz, \"class \", 6) == 0) return sz + 6;\n"
+             "\tif (strncmp(sz, \"struct \", 7) == 0) return sz + 7;\n\treturn sz;\n}\n"
+             "template <class T> static void* shimPyNewRef(T* p)\n{\n"
+             "\tpython::object o(p);   // copies *p, like the core's boost::python::object(pObj)\n"
+             "\tPyObject* r = o.ptr();\n\tPy_INCREF(r);\n\treturn r;\n}\n"
+             "extern \"C\" void* shimMakePyObject(const char* szType, void* p)\n{\n"
+             "\tconst char* n = shimPyBareName(szType);\n")
+    for h in cy:
+        if h in WRAPPERS:
+            # p is the core's own {h} (one {WRAPPERS[h][0]}* member): same layout as the stand-in
+            P.append(f"\tif (strcmp(n, \"{h}\") == 0) return shimPyNewRef(({h}*)p);\n")
+        else:
+            P.append(f"\tif (strcmp(n, \"{h}\") == 0) {{ {h} s(ShimRef(), p); return shimPyNewRef(&s); }}\n")
+    for pd in sorted(m.pods):
+        if pd == "POINT":
+            continue   # typedef'd; its type name is tagPOINT
+        P.append(f"\tif (strcmp(n, \"{pd}\") == 0) return shimPyNewRef(({pd}*)p);\n")
+    P.append("\tif (strcmp(n, \"tagPOINT\") == 0) return shimPyNewRef((POINT*)p);\n\treturn 0;\n}\n")
     open(os.path.join(OUT, "pybind.cpp"), "w").write("".join(P))
 
     # ---- core_py.cpp (core) ----
     C = [f"// {gen}\n// Core entry points for the shim's Python stand-ins (tools/gen_pybind.py). Compiled into MoMCore.dll.\n"
-         '#include "CvGameCoreDLL.h"\n']
+         '#include "CvGameCoreDLL.h"\n#include <typeinfo>\n']
     # CyCombatAura.h reuses CyWinamp.h's include guard (CYWINAMP_H, a copy-paste slip in the mod that never
     # mattered: no file included both). Include CyWinamp.h first, then clear the guard for CyCombatAura.h.
     for h in sorted(set(STUB_HEADERS) - {"CvGameCoreDLL.h", "CyCombatAura.h", "CyWinamp.h"}):
@@ -526,7 +615,7 @@ def main():
         if k in ("strref", "strval"):
             return f"const {d[1]}* a{j}", f"{d[0]}(a{j})"
         if k == "hptr":
-            return f"void* a{j}", f"({d}*)a{j}"
+            return f"void* a{j}", f"({d}*)a{j}"      # wrappers: the shim's stand-in is a valid core {d}
         if k in ("href", "hval"):
             return f"void* a{j}", f"*({d}*)a{j}"
         raise ValueError(k)
@@ -544,6 +633,8 @@ def main():
         target = f"self->{fn['name']}" if fn["member"] else (f"{fn['owner']}::{fn['name']}" if fn["owner"] else f"::{fn['name']}")
         call = f"{target}({', '.join(xs)})"
         k, d = fn["ret"]
+        if k == "hptr" and d in WRAPPERS:
+            ps.append("void** ppOut")
         C.append(f"// {fn['usr']}\nstatic {core_ret_abi(fn)} __cdecl mompy_{fn['slot']}({', '.join(ps) or 'void'})\n{{ ")
         if k == "void":
             C.append(f"{call}; }}\n")
@@ -553,6 +644,16 @@ def main():
             C.append(f"return (void*)&{call}; }}\n")
         elif k == "strval":
             C.append(f"static {fn['ret_sp'].replace('const ', '').strip()} s; s = {call}; return s.c_str(); }}\n")
+        elif k == "hptr" and d in WRAPPERS:
+            g = WRAPPERS[d][1]
+            if fn["policy"] == "manage_new_object":
+                C.append(f"{d}* r = {call}; if (!r) return 0; *ppOut = (void*)r->{g}(); delete r; return 1; }}\n")
+            else:
+                C.append(f"{d}* r = {call}; if (!r) return 0; *ppOut = (void*)r->{g}(); return 1; }}\n")
+        elif k == "href" and d in WRAPPERS:
+            C.append(f"return (void*)const_cast<{d}&>({call}).{WRAPPERS[d][1]}(); }}\n")
+        elif k == "hval" and d in WRAPPERS:
+            C.append(f"{d} r = {call}; return (void*)r.{WRAPPERS[d][1]}(); }}\n")
         elif k == "hptr":
             C.append(f"return (void*){call}; }}\n")
         elif k == "href":
@@ -560,10 +661,18 @@ def main():
         elif k == "hval":
             C.append(f"return new {d}({call}); }}\n")
     for h in cy:
+        if h in WRAPPERS:
+            continue
         n0 = life[h]
         C.append(f"static void* __cdecl mompy_{n0}() {{ return new {h}(); }}\n"
                  f"static void* __cdecl mompy_{n0 + 1}(void* p) {{ return new {h}(*({h}*)p); }}\n"
                  f"static void __cdecl mompy_{n0 + 2}(void* p) {{ delete ({h}*)p; }}\n")
+    for d, n in dyn.items():
+        C.append(f"// exact runtime type of a {d} (0: {d} itself or unregistered), and the pointer to it\n"
+                 f"static int __cdecl mompy_{n}(void* p, void** ppAdj)\n{{\n\t{d}* b = ({d}*)p;\n")
+        for i, sc in enumerate(subs[d]):
+            C.append(f"\tif (typeid(*b) == typeid({sc})) {{ *ppAdj = (void*)dynamic_cast<{sc}*>(b); return {i + 1}; }}\n")
+        C.append("\t*ppAdj = p;\n\treturn 0;\n}\n")
     for (h, b), n in upcast.items():
         C.append(f"static void* __cdecl mompy_{n}(void* p) {{ return static_cast<{b}*>(({h}*)p); }}\n")
     C.append(f"\nstatic void* const s_mompy[{len(table)}] = {{\n")
@@ -576,11 +685,15 @@ def main():
 
     # ---- report ----
     R = [f"# Python stand-ins (generated)\n\n{gen}\n\n"
-         f"- Bound functions: {len(funcs)} ({sum(1 for f in funcs if not f['manual'])} forwarded, {len(manual_list)} stubbed)\n"
+         f"- Bound functions: {len(funcs)} ({sum(1 for f in funcs if not f['manual'])} forwarded, "
+         f"{sum(1 for f in manual_list if ((f['owner'] + '::') if f['owner'] else '') + f['name'] in MANUAL_IMPL)} hand-written, "
+         f"{sum(1 for f in manual_list if ((f['owner'] + '::') if f['owner'] else '') + f['name'] not in MANUAL_IMPL)} stubbed)\n"
+         f"- Exact-runtime-type returns: {sum(1 for f in funcs if not f['manual'] and f['ret'][0] in ('hptr', 'href') and f['ret'][1] in dyn)} "
+         f"functions, bases {sorted(dyn)}\n"
          f"- `.def`s: {len(m.defs)}\n"
          f"- Stand-in classes: {len(order)} ({len(cy)} owning `Cy*`, {len(order) - len(cy)} non-owning core classes)\n"
          f"- Plain structs kept as is: {', '.join(sorted(m.pods))}\n"
-         f"- Core table: {len(table)} entries, signature 0x{sig_int:08X}\n\n## Stubbed (step B)\n\n| Function | Return | Parameters |\n|---|---|---|\n"]
+         f"- Core table: {len(table)} entries, signature 0x{sig_int:08X}\n\n## Not generated (hand-written or stubbed)\n\n| Function | Return | Parameters |\n|---|---|---|\n"]
     for fn in manual_list:
         R.append(f"| `{(fn['owner'] + '::') if fn['owner'] else ''}{fn['name']}` | `{fn['ret_sp']}` | "
                  + ", ".join(f"`{p[2]}`" for p in fn["params"]) + " |\n")

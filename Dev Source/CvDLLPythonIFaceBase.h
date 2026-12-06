@@ -45,11 +45,19 @@ public:
 	virtual bool pythonUsingDefaultImpl() = 0;
 };
 
+// Behind the shim (Phase 3b.4) the Python classes are the shim's: ask it to build the object (ShimHooks.cpp).
+// NULL: no shim, or a type the shim doesn't register; then the original code below.
+PyObject* shimMakePythonObject(const char* szType, void* pObj);
+
 template <typename T>
 PyObject* CvDLLPythonIFaceBase::makePythonObject(T* pObj)
 {
 	if (!pObj)
 		return Py_None;
+
+	PyObject* pShimObj = shimMakePythonObject(typeid(T).name(), (void*)pObj);
+	if (pShimObj != NULL)
+		return pShimObj;
 
 	boost::python::object bpo(pObj);
 	PyObject* pyobj = bpo.ptr();
