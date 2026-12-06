@@ -9,6 +9,7 @@
 #   WINE      wine binary (WineHQ build; Ubuntu's wine 9 package lacks wine-preloader and crashes)
 #   WINEPREFIX  32-bit-capable prefix
 #   SRC       source dir (default: Dev Source)   OUT  output dir (default: build/<config>[-oracle])
+#   DLLNAME   output file name (default CvGameCoreDLL.dll; MoMCore.dll for the core behind the shim)
 #   ORACLE=1  compile in the per-turn oracle log (DESIGN.md §8); ORACLE_TAG names the build in the log
 set -euo pipefail
 
@@ -26,6 +27,7 @@ SRC=${SRC:-$ROOT/Dev Source}
 ORACLE=${ORACLE:-0}
 SUFFIX=""; [ "$ORACLE" = 1 ] && SUFFIX="-oracle"
 OUT=${OUT:-$ROOT/build/$CONFIG$SUFFIX}
+DLLNAME=${DLLNAME:-CvGameCoreDLL.dll}
 SDK=$ROOT/sdk
 
 w() { printf 'Z:%s' "${1//\//\\}"; }   # unix path -> wine path
@@ -71,11 +73,11 @@ OBJS=("$(w "$OUT/_precompile.obj")")
 for f in "${SOURCES[@]}"; do OBJS+=("$(w "$OUT/${f%.cpp}.obj")"); done
 
 echo "== [$CONFIG] linking"
-"$WINE" "$VC71/bin/link.exe" /out:"$(w "$OUT/CvGameCoreDLL.dll")" /DLL /NOLOGO /SUBSYSTEM:WINDOWS \
-   /LARGEADDRESSAWARE /TLBID:1 "${LDFLAGS[@]}" /PDB:"$(w "$OUT/CvGameCoreDLL.pdb")" \
+"$WINE" "$VC71/bin/link.exe" /out:"$(w "$OUT/$DLLNAME")" /DLL /NOLOGO /SUBSYSTEM:WINDOWS \
+   /LARGEADDRESSAWARE /TLBID:1 "${LDFLAGS[@]}" /PDB:"$(w "$OUT/${DLLNAME%.dll}.pdb")" \
    /LIBPATH:"$(w "$SDK/Python24/libs")" /LIBPATH:"$(w "$SDK/Boost-1.32.0/libs")" \
    /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" \
    boost_python-vc71-mt-1_32.lib winmm.lib user32.lib "${OBJS[@]}" > "$OUT/link.log" 2>&1 \
    || { cat "$OUT/link.log"; exit 1; }
 grep -iE 'warning|error' "$OUT/link.log" | head -20 || true
-ls -la "$OUT/CvGameCoreDLL.dll"
+ls -la "$OUT/$DLLNAME"
