@@ -228,6 +228,7 @@ Goal: no human has to judge whether the game "looks right".
 | 3b.3b-2 Unit stand-ins | Shim-owned `CvUnit` stand-ins (vtable slots 0–1, entity, X/Y); entity pointer kept in the stand-in; `getPlotUnits` vector translated; translating thunks for RAW exports on game objects; crash report in the shim | ✅ 2026-12-06 (after 3 crash fixes): oracle identical; ~2k stand-ins, 0 entity fixes |
 | 3b.3b-3 City stand-ins | Shim-owned `CvCity` stand-ins (vtable slots 0–8, entity, X/Y) | ✅ 2026-12-06: oracle identical first time |
 | 3b.3b-4 Map stand-in | Shim-owned `CvMap` stand-in (grid size, vtable read/write) | ✅ 2026-12-06: oracle identical first time; exe calls map read/write through the vtable |
+| 3b.3b-5 Exe selection group | Shim header in the exe's 116-byte block, real group on the core heap (fixes the §11 overflow) | ✅ 2026-12-06: oracle identical; audit fully clean |
 | 3b.3 Header proxies | §4.4 proxies for `CvUnit`/`CvCity`/`CvPlot`/`CvMap`. Every pointer crossing the boundary in either direction is translated (exports, the 3b.2 wrappers, `Cy*` constructors). The remaining RAW exports get typed forwarders (struct returns, ctors/dtors on shim-owned types) | Oracle matches |
 | 3b.4 Python boundary | Boost.Python `Cy*` layer moves to the shim and forwards to the core C API. The core no longer links Boost or Python | Oracle matches |
 | 4. Core on a modern compiler | clang-cl/MSVC 2022, conformance fixes, Boost removed from the core | Oracle matches; saves load; MP sync holds |

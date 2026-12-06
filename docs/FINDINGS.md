@@ -257,6 +257,17 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.3b-5: the exe's selection group (2026-12-06)
+
+- The exe constructs exactly one `CvSelectionGroupAI` of its own per run (at startup) and destroys it at
+  exit, through the exported constructor/destructor. The shim now writes a 12-byte header into the
+  exe's 116-byte block and keeps the real group (MoM's 120 bytes) on the core heap. **The overflow
+  from DESIGN §11 is gone.**
+- Both runs passed: oracle identical, ~230–250 k exe→core group crossings per run (most on the exe's
+  group), and **no unexpected pointer anywhere**. The `UNKNOWN Group … CvSelectionGroup::uninit`
+  seen in every earlier run is gone: it was this group.
+- AutoPlay barely exercises selection. A manual session (selecting and moving units) is still needed.
+
 ## Phase 3b.3b-4: map stand-in (2026-12-06)
 
 - 16-byte stand-in: grid width/height @4/8 (synced after `CvMap::reset` computes them and after `read`),

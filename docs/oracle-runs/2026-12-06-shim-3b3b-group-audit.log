@@ -1,0 +1,62 @@
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# exe selection group 063D05C0 constructed, core group 05F54310
+CORE Unit 78893870 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 78893870 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 78893870 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 695A7E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           397182    4828532        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           396077     396066        0        1
+Globals      12790371   12790367        0        1
+Group            4878     228846        0        2
+Map           5342982    5342971        0        0  (stand-ins)
+Player        3339195    4315806        0       58
+Plot          3404308    5987389        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           982216    2990947        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# exe selection group 0639B2E0 constructed, core group 05F44490
+CORE Unit 58562380 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 58562380 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 58562380 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 66001E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           439158    4895920        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           456474     456463        0        1
+Globals      13090810   13090813        0        1
+Group            5394     252540        0        2
+Map           5354819    5354808        0        0  (stand-ins)
+Player        3382518    4637456        0       58
+Plot          3693620    6801525        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1259809    3645676        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+# run end

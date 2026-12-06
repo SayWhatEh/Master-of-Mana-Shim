@@ -97,9 +97,10 @@ Phase 3b.3b-4 is done (2026-12-06): map stand-in. Oracle identical. All four fam
 inline (Plot, Unit, City, Map) are behind stand-ins. The exe loads and saves the map through its vtable
 (read/write), passing its own `FDataStreamBase`.
 
+Phase 3b.3b-5 is done (2026-12-06): the exe's own selection group is a shim header in its 116-byte block;
+the real group lives on the core heap (DESIGN §11 overflow fixed). Oracle identical, audit fully clean.
+
 Remaining before Phase 3b is complete:
-1. Shim-side `CvSelectionGroupAI` (vanilla 116-byte layout) for the exe-owned interface selection group
-   (DESIGN §11).
 2. Wrap `FDataStreamBase` (save/load streams from the exe: map read/write, game read/write exports).
 3. Phase 3b.4: the Python boundary.
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.
