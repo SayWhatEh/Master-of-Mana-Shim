@@ -32,9 +32,15 @@ Exports match the shipped DLL 2,549/2,549. Setup, sources and checksums are in `
 The toolchain lives outside the repo (`~/toolchain`). A fresh session has to recreate it from that doc,
 because the workspace is not persistent.
 
+Test setup exists on the maintainer's PC: `Mods\Master of Mana Tweaked - Shim\` (the maintainer copied
+it by hand; the bridge can't copy files over 25 MB, and the FPKs are up to 414 MB). It launches through
+the maintainer's own shortcut. The save is `JN19 Shim.CivBeyondSwordSave`. The rebuilt DLL passed a
+4-turn smoke test. The oracle logger (`Dev Source/OracleLog.cpp`, `ORACLE=1`) and
+`tools/oracle_diff.py` are in place. See `docs/ORACLE.md`. The Shim folder's `Assets\` holds the oracle
+build as `CvGameCoreDLL.dll`, plus the original as `CvGameCoreDLL.dll.shipped`.
+
 ## Next steps
 
-1. Write the per-turn oracle logging patch (DESIGN §8), and a script that packages a test-mod folder
-   (`Mods\Master of Mana Tweaked - Shim\`).
-2. Ask the maintainer for a late-game save, and for permission for the first computer-use test run.
-3. Phase 1 exit: the rebuilt DLL runs the oracle identically to the shipped DLL.
+1. Get two AIAutoPlay runs (Ctrl+Shift+X) of the oracle build from the same save; fetch
+   `Shim\Oracle\oracle.log` and diff. Identical = deterministic baseline (Phase 2 exit).
+2. Then Phase 3: the generator and the shim/core split, both still on VC7.1.

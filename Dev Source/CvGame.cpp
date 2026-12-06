@@ -7764,6 +7764,12 @@ void CvGame::doTurn()
 		}
 	}
 
+#ifdef ORACLE_LOG
+	// Shim project: per-turn state log for build-vs-build comparison (DESIGN.md §8).
+	extern void oracleLogTurn();
+	oracleLogTurn();
+#endif
+
 	gDLL->getEngineIFace()->AutoSave();
 }
 

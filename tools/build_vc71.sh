@@ -8,7 +8,8 @@
 #   PSDK      Platform SDK (Server 2003 SP1) root with Include/ and Lib/
 #   WINE      wine binary (WineHQ build; Ubuntu's wine 9 package lacks wine-preloader and crashes)
 #   WINEPREFIX  32-bit-capable prefix
-#   SRC       source dir (default: Dev Source)   OUT  output dir (default: build/<config>)
+#   SRC       source dir (default: Dev Source)   OUT  output dir (default: build/<config>[-oracle])
+#   ORACLE=1  compile in the per-turn oracle log (DESIGN.md §8); ORACLE_TAG names the build in the log
 set -euo pipefail
 
 CONFIG=${1:-release}; shift || true
@@ -22,7 +23,9 @@ WINE=${WINE:-/opt/wine-stable/bin/wine}
 export WINEPREFIX=${WINEPREFIX:-/home/claude/toolchain/wineprefix}
 export WINEDEBUG=-all
 SRC=${SRC:-$ROOT/Dev Source}
-OUT=${OUT:-$ROOT/build/$CONFIG}
+ORACLE=${ORACLE:-0}
+SUFFIX=""; [ "$ORACLE" = 1 ] && SUFFIX="-oracle"
+OUT=${OUT:-$ROOT/build/$CONFIG$SUFFIX}
 SDK=$ROOT/sdk
 
 w() { printf 'Z:%s' "${1//\//\\}"; }   # unix path -> wine path
@@ -35,6 +38,10 @@ case "$CONFIG" in
            LDFLAGS=(/INCREMENTAL:NO /DEBUG);;
   *) echo "config must be release or debug" >&2; exit 2;;
 esac
+if [ "$ORACLE" = 1 ]; then
+  TAG=${ORACLE_TAG:-vc71-$CONFIG-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)}
+  CFLAGS+=(/DORACLE_LOG "/DORACLE_BUILD_TAG_RAW=${TAG//[^A-Za-z0-9_]/_}")
+fi
 INCS=(/I"$(w "$SDK/Boost-1.32.0/include")" /I"$(w "$SDK/Python24/include")"
       /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")")
 PCH=$(w "$OUT/CvGameCoreDLL.pch")
