@@ -13,7 +13,7 @@
 #ifndef SHIM_CORE_ABI_H
 #define SHIM_CORE_ABI_H
 
-#define SHIM_CORE_ABI_VERSION 2
+#define SHIM_CORE_ABI_VERSION 3
 
 // Game-object families. Must match FAMILIES in tools/shimtypes.py (sorted).
 enum ShimFamily
@@ -49,6 +49,19 @@ struct ShimUnitProxy
 	void* pCore;         // the core CvUnit
 };
 
+// CvCity as the exe can see it: vtable slots 0-8 (destructor, CvDLLEntity::setup, AI_init ...
+// AI_specialistValue: MoM left these in place, so the exe may call any of them), m_pEntity @4,
+// int m_iX @12, int m_iY @16. Entity handling as for units.
+struct ShimCityProxy
+{
+	const void* pVtbl;
+	void* pEntity;       // CvEntity*
+	int iUnused;         // vanilla m_iID: not read inline by the exe
+	int iX;              // mirrored by the core (CvCity::reset, read)
+	int iY;
+	void* pCore;         // the core CvCity
+};
+
 // Shim -> core: services the core calls.
 struct ShimHooks
 {
@@ -64,7 +77,7 @@ struct ShimCoreInfo
 	int aiProxyOffset[SHIMFAM_COUNT];    // offset of the stand-in pointer in the core object; -1: not proxied
 	int aiEntityOffset[SHIMFAM_COUNT];   // offset of CvDLLEntity::m_pEntity in the core object; -1: none
 	int aiEntityBase[SHIMFAM_COUNT];     // offset of the CvDLLEntity base in the core object; -1: none
-	// Calls the core object's virtual CvDLLEntity::setup() (stand-in vtable slot 1).
+	// Calls the core object's virtual CvDLLEntity::setup() (stand-in vtable slot 1; units and cities).
 	void (__cdecl* pfnEntitySetup)(int iFamily, void* pCore);
 };
 

@@ -1,6 +1,7 @@
 // city.cpp
 
 #include "CvGameCoreDLL.h"
+#include "ShimHooks.h"
 #include "CvGlobals.h"
 #include "CvCity.h"
 #include "CvArea.h"
@@ -34,6 +35,9 @@
 
 CvCity::CvCity()
 {
+	// First: the exe gets this city (as its stand-in) in createCityEntity below.
+	m_pShimProxy = shimCreateProxy(SHIMFAM_City, this);
+
 	m_aiSeaPlotYield = new int[NUM_YIELD_TYPES];
 	m_aiRiverPlotYield = new int[NUM_YIELD_TYPES];
 	m_aiBaseYieldRate = new int[NUM_YIELD_TYPES];
@@ -94,7 +98,7 @@ CvCity::CvCity()
 
 	m_paTradeCities = NULL;
 
-	CvDLLEntity::createCityEntity(this);		// create and attach entity to city
+	shimCreateEntity();		// create and attach entity to city
 
 	m_aiBaseYieldRank = new int[NUM_YIELD_TYPES];
 	m_abBaseYieldRankValid = new bool[NUM_YIELD_TYPES];
@@ -122,7 +126,7 @@ CvCity::CvCity()
 CvCity::~CvCity()
 {
 	CvDLLEntity::removeEntity();			// remove entity from engine
-	CvDLLEntity::destroyEntity();			// delete CvCityEntity and detach from us
+	shimDestroyEntity();			// delete CvCityEntity and detach from us
 
 	uninit();
 
@@ -175,6 +179,63 @@ CvCity::~CvCity()
 /*************************************************************************************************/
 /**	END	                                        												**/
 /*************************************************************************************************/
+
+	shimDestroyProxy(SHIMFAM_City, m_pShimProxy);
+	m_pShimProxy = NULL;
+}
+
+int CvCity::shimProxyOffset()
+{
+	const CvCity* p = (const CvCity*)0x1000;
+	return (int)((const char*)&p->m_pShimProxy - (const char*)p);
+}
+
+int CvCity::shimEntityOffset()
+{
+	const CvCity* p = (const CvCity*)0x1000;
+	return (int)((const char*)&p->m_pEntity - (const char*)p);
+}
+
+int CvCity::shimEntityBase()
+{
+	CvCity* p = (CvCity*)0x1000;
+	return (int)((const char*)static_cast<CvDLLEntity*>(p) - (const char*)p);
+}
+
+// Mirror the fields the exe can read inline (vanilla getX_INLINE/getY_INLINE) into the stand-in.
+void CvCity::shimSyncProxy()
+{
+	if (m_pShimProxy != NULL)
+	{
+		ShimCityProxy* pProxy = (ShimCityProxy*)m_pShimProxy;
+		pProxy->iX = m_iX;
+		pProxy->iY = m_iY;
+	}
+}
+
+// The exe creates the entity and stores it in the city it was given (the stand-in), so take it from there.
+void CvCity::shimCreateEntity()
+{
+	CvDLLEntity::createCityEntity(this);
+	if (m_pShimProxy != NULL)
+	{
+		m_pEntity = (CvEntity*)((ShimCityProxy*)m_pShimProxy)->pEntity;
+	}
+}
+
+// destroyEntity clears the pointer through a reference: hand the exe the stand-in's copy, then mirror it.
+void CvCity::shimDestroyEntity()
+{
+	if (m_pShimProxy != NULL)
+	{
+		ShimCityProxy* pProxy = (ShimCityProxy*)m_pShimProxy;
+		gDLL->getEntityIFace()->destroyEntity(*(CvEntity**)&pProxy->pEntity);
+		m_pEntity = (CvEntity*)pProxy->pEntity;
+	}
+	else
+	{
+		CvDLLEntity::destroyEntity();
+	}
 }
 
 void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, bool bUpdatePlotGroups)
@@ -440,6 +501,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iID = iID;
 	m_iX = iX;
 	m_iY = iY;
+	shimSyncProxy();
 	m_iRallyX = INVALID_PLOT_COORD;
 	m_iRallyY = INVALID_PLOT_COORD;
 	m_iGameTurnFounded = 0;
@@ -881,7 +943,7 @@ void CvCity::setupGraphical()
 
 	if (getEntity() == NULL )
 	{
-		createCityEntity(this);
+		shimCreateEntity();
 	}
 /*************************************************************************************************/
 /**	END Viewport C2C			                                        						**/
@@ -14397,6 +14459,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iID);
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
+	shimSyncProxy();
 	pStream->Read(&m_iRallyX);
 	pStream->Read(&m_iRallyY);
 	pStream->Read(&m_iGameTurnFounded);

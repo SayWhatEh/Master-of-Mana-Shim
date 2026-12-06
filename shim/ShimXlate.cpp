@@ -1,5 +1,5 @@
 // See ShimXlate.h.
-//   Proxied families (3b.3b; Plot, Unit): stand-in <-> core object, O(1) both ways (ShimCoreAbi.h).
+//   Proxied families (3b.3b; Plot, Unit, City): stand-in <-> core object, O(1) both ways (ShimCoreAbi.h).
 //   Other families (3b.3a): identity mapping + provenance check.
 //
 // Anything unexpected is logged to <Assets>\shim_audit.log (at most 5 lines per site), counted, and
@@ -127,17 +127,17 @@ static void* __fastcall proxySlot0(void* self, int /*edx*/, unsigned /*flags*/)
 
 static void healEntity(int family, void* pProxy, void* pCore, int site);
 
-// Unit slot 1: CvDLLEntity::setup(), __thiscall with no arguments. Forward to the core object.
-static void __fastcall unitSlot1(void* self, int /*edx*/)
+// Slot 1 of units and cities: CvDLLEntity::setup(), __thiscall with no arguments. Forward to the core.
+static void entitySlot1(int family, void* self, void* pCore)
 {
-	ShimUnitProxy* px = (ShimUnitProxy*)self;
-	ringAdd(-1, 'V', SHIMFAM_Unit, self, px->pCore);
-	if (px->pCore == NULL)
+	ringAdd(-1, 'V', family, self, pCore);
+	if (pCore == NULL)
 	{
 		if (s_vcalls++ < 20)
 		{
-			char sz[128];
-			_snprintf(sz, sizeof(sz), "DEAD Unit %p: exe called setup() (vtable slot 1) after the unit was destroyed; ignored", self);
+			char sz[160];
+			_snprintf(sz, sizeof(sz), "DEAD %s %p: exe called setup() (vtable slot 1) after the object was destroyed; ignored",
+				s_famNames[family], self);
 			sz[sizeof(sz) - 1] = 0;
 			logLine(sz);
 		}
@@ -145,13 +145,65 @@ static void __fastcall unitSlot1(void* self, int /*edx*/)
 	}
 	if (s_pfnEntitySetup != NULL)
 	{
-		healEntity(SHIMFAM_Unit, px, px->pCore, -1);
-		s_pfnEntitySetup(SHIMFAM_Unit, px->pCore);
+		healEntity(family, self, pCore, -1);
+		s_pfnEntitySetup(family, pCore);
 	}
 }
+static void __fastcall unitSlot1(void* self, int /*edx*/)
+{
+	entitySlot1(SHIMFAM_Unit, self, ((ShimUnitProxy*)self)->pCore);
+}
+static void __fastcall citySlot1(void* self, int /*edx*/)
+{
+	entitySlot1(SHIMFAM_City, self, ((ShimCityProxy*)self)->pCore);
+}
+
+// City slots 2-8 (AI_init ... AI_specialistValue): MoM kept them in place, so the exe could call them.
+// Jump to the same slot of the core object with this = the core city; the stack is untouched, so
+// arguments and cleanup are the core function's own. Calls are counted (s_cityVcalls, in the summary).
+// A destroyed city: log, return 0, pop the slot's arguments.
+static unsigned long s_cityVcalls[9];
+static void __cdecl cityDeadVcall(int iSlot, void* self)
+{
+	if (s_vcalls++ < 20)
+	{
+		char sz[160];
+		_snprintf(sz, sizeof(sz), "DEAD City %p: exe called vtable slot %d after the city was destroyed; ignored", self, iSlot);
+		sz[sizeof(sz) - 1] = 0;
+		logLine(sz);
+	}
+}
+#define CITY_SLOT(k, popbytes) \
+	static __declspec(naked) void citySlot##k() \
+	{ \
+		__asm inc dword ptr [s_cityVcalls + 4 * k] \
+		__asm mov eax, [ecx]ShimCityProxy.pCore \
+		__asm test eax, eax \
+		__asm jz dead \
+		__asm mov ecx, eax \
+		__asm mov eax, [ecx] \
+		__asm jmp dword ptr [eax + 4 * k] \
+		__asm dead: \
+		__asm push ecx \
+		__asm push k \
+		__asm call cityDeadVcall \
+		__asm add esp, 8 \
+		__asm xor eax, eax \
+		__asm ret popbytes \
+	}
+CITY_SLOT(2, 0)    // AI_init()
+CITY_SLOT(3, 0)    // AI_reset()
+CITY_SLOT(4, 0)    // AI_doTurn()
+CITY_SLOT(5, 0)    // AI_assignWorkingPlots()
+CITY_SLOT(6, 0)    // AI_updateAssignWork()
+CITY_SLOT(7, 0)    // bool AI_avoidGrowth()
+CITY_SLOT(8, 12)   // int AI_specialistValue(SpecialistTypes, bool, bool)
 
 static const void* const s_plotVtbl[1] = { (const void*)&proxySlot0 };
 static const void* const s_unitVtbl[2] = { (const void*)&proxySlot0, (const void*)&unitSlot1 };
+static const void* const s_cityVtbl[9] = { (const void*)&proxySlot0, (const void*)&citySlot1,
+	(const void*)&citySlot2, (const void*)&citySlot3, (const void*)&citySlot4, (const void*)&citySlot5,
+	(const void*)&citySlot6, (const void*)&citySlot7, (const void*)&citySlot8 };
 
 // Per-family stand-in shape.
 struct ProxyKind
@@ -169,7 +221,9 @@ static void initKinds()
 	ProxyKind plot = { s_plotVtbl, sizeof(ShimPlotProxy), offsetof(ShimPlotProxy, pCore), -1 };
 	ProxyKind unit = { s_unitVtbl, sizeof(ShimUnitProxy), offsetof(ShimUnitProxy, pCore), offsetof(ShimUnitProxy, pEntity) };
 	s_kind[SHIMFAM_Plot] = plot;
+	ProxyKind city = { s_cityVtbl, sizeof(ShimCityProxy), offsetof(ShimCityProxy, pCore), offsetof(ShimCityProxy, pEntity) };
 	s_kind[SHIMFAM_Unit] = unit;
+	s_kind[SHIMFAM_City] = city;
 }
 
 static inline void* proxyCore(int family, void* px)
@@ -288,7 +342,7 @@ static void describeAddr(const void* a, char* out, int n)
 				{
 					if (s_kind[f].pVtbl != NULL && vt == (const void*)s_kind[f].pVtbl)
 					{
-						szWhat = (f == SHIMFAM_Unit) ? "Unit stand-in" : "Plot stand-in";
+						szWhat = (f == SHIMFAM_Unit) ? "Unit stand-in" : (f == SHIMFAM_City) ? "City stand-in" : "Plot stand-in";
 					}
 				}
 			}
@@ -622,6 +676,15 @@ extern "C" void shimXlateReport()
 		{
 			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, core object destroyed %lu, core objects passed back %lu, entity fixes %lu",
 				s_famNames[f], s_proxyMade[f], s_proxyFreed[f], s_coreBack[f], s_entityHeals[f]);
+			sz[sizeof(sz) - 1] = 0;
+			logLine(sz);
+		}
+	}
+	for (int k = 2; k < 9; ++k)
+	{
+		if (s_cityVcalls[k] > 0)
+		{
+			_snprintf(sz, sizeof(sz), "exe called City vtable slot %d: %lu times", k, s_cityVcalls[k]);
 			sz[sizeof(sz) - 1] = 0;
 			logLine(sz);
 		}

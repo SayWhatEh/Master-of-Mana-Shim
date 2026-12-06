@@ -30,6 +30,11 @@ class CvCity : public CvDLLEntity
 {
 
 public:
+
+	// Shim stand-in (ShimHooks.h): offsets reported to the shim at attach time.
+	static int shimProxyOffset();
+	static int shimEntityOffset();
+	static int shimEntityBase();
 	CvCity();
 	virtual ~CvCity();
 
@@ -1537,6 +1542,16 @@ protected:
 
 	virtual bool AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPlot = NULL, SpecialistTypes* peBestSpecialist = NULL) = 0;
 	virtual bool AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist = NO_SPECIALIST) = 0;
+
+private:
+	// Shim stand-in (ShimHooks.h). NULL without the shim. Last, so the vanilla-visible prefix is unchanged.
+	void* m_pShimProxy;
+	void shimSyncProxy();
+	void shimCreateEntity();
+	void shimDestroyEntity();
+	// Not copyable: a copy would share the stand-in. (Declared, never defined.)
+	CvCity(const CvCity&);
+	CvCity& operator=(const CvCity&);
 };
 
 #endif
