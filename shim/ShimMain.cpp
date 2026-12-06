@@ -16,6 +16,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include "ShimTable.h"
+#include "ShimXlate.h"
 #include "generated/symbols.inc"
 
 extern "C" void* g_shimTable[SHIM_NUM_SYMBOLS] = { 0 };
@@ -50,6 +51,8 @@ static BOOL shimLoadCore(HMODULE hSelf)
 		return FALSE;
 	}
 	pSlash[1] = 0;   // keep the trailing backslash
+
+	shimXlateInit(szDir);
 
 	char szCore[MAX_PATH * 2];
 	_snprintf(szCore, sizeof(szCore), "%sMoMCore.dll", szDir);
@@ -112,6 +115,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD dwReason, LPVOID /*lpReserved*/)
 		DisableThreadLibraryCalls(hModule);
 		return shimLoadCore(hModule);
 	case DLL_PROCESS_DETACH:
+		shimXlateReport();
 		// The core is unloaded by the OS at process exit. Freeing it here would run its destructors
 		// while the exe may still hold pointers into it.
 		break;

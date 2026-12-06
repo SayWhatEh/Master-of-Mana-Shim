@@ -38,7 +38,7 @@ echo "== shim (CvGameCoreDLL.dll)"
 mkdir -p "$OUT/obj"
 cd "$ROOT/shim"
 CFLAGS=(/nologo /MD /O2 /W3 /EHsc /DWIN32 /D_WINDOWS /DNDEBUG /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")")
-for src in ShimMain.cpp generated/forwarders.cpp; do
+for src in ShimMain.cpp ShimXlate.cpp generated/forwarders.cpp; do
   obj="$OUT/obj/$(basename "${src%.cpp}").obj"
   "$WINE" "$VC71/bin/cl.exe" "${CFLAGS[@]}" /c /Fo"$(w "$obj")" "$src" > "$obj.log" 2>&1 || { cat "$obj.log"; exit 1; }
 done
@@ -59,7 +59,7 @@ ${CLANG:-clang-18} --target=i686-pc-windows-msvc -c -o "$OUT/obj/stubs.obj" gene
 "$WINE" "$VC71/bin/link.exe" /nologo /DLL /SUBSYSTEM:WINDOWS /LARGEADDRESSAWARE /OPT:REF /INCREMENTAL:NO \
   /MAP:"$(w "$OUT/CvGameCoreDLL.map")" @"$(w "$ROOT/shim/generated/exports.rsp")" /out:"$(w "$OUT/CvGameCoreDLL.dll")" \
   /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" /LIBPATH:"$(w "$ROOT/sdk/Python24/libs")" \
-  "$(w "$OUT/obj/ShimMain.obj")" "$(w "$OUT/obj/forwarders.obj")" "$(w "$OUT/obj/ifaces.obj")" \
+  "$(w "$OUT/obj/ShimMain.obj")" "$(w "$OUT/obj/ShimXlate.obj")" "$(w "$OUT/obj/forwarders.obj")" "$(w "$OUT/obj/ifaces.obj")" \
   "$(w "$OUT/obj/stubs.obj")" kernel32.lib user32.lib \
   > "$OUT/shim_link.log" 2>&1 || { cat "$OUT/shim_link.log"; exit 1; }
 grep -iE 'warning|error' "$OUT/shim_link.log" | grep -v LNK4197 | head -20 || true

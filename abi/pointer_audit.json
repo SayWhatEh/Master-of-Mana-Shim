@@ -1,0 +1,7562 @@
+[
+ {
+  "side": "export",
+  "where": "CvSelectionGroupAI::CvSelectionGroupAI",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "CvSelectionGroupAI()"
+ },
+ {
+  "side": "export",
+  "where": "CyCity::CyCity param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "CyCity(CvCity *)"
+ },
+ {
+  "side": "export",
+  "where": "CyPlot::CyPlot param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "CyPlot(CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CyUnit::CyUnit param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "CyUnit(CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayerAI::AI_getGreeting",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "AI_getGreeting(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::IsGraphicsInitialized",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "IsGraphicsInitialized()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::NotifyEntity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "NotifyEntity(MissionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::NotifyEntity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "NotifyEntity(MissionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::SetGraphicsInitialized",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "SetGraphicsInitialized(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CyArgsList::add param 0",
+  "dir": "exe->core",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "add(void *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::addDiplomacy",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "addDiplomacy(CvDiploParameters *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::addMessage",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "addMessage(const CvTalkingHeadMessage &)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::addPopup",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "addPopup(CvPopupInfo *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::addUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "addUnit(CvUnit *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::addUnit param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "addUnit(CvUnit *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::airCurrCombatStrFloat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "airCurrCombatStrFloat(const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::airCurrCombatStrFloat param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "airCurrCombatStrFloat(const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::airMaxCombatStrFloat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "airMaxCombatStrFloat(const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::airMaxCombatStrFloat param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "airMaxCombatStrFloat(const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::applyFlyoutMenu",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "applyFlyoutMenu(const CvFlyoutMenuData &)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::atPlot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "atPlot(const CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::atPlot param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "atPlot(const CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::buildCityBillboardCityNameString param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "buildCityBillboardCityNameString(CvWStringBuffer &, CvCity *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::buildCityBillboardCitySizeString param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "buildCityBillboardCitySizeString(CvWStringBuffer &, CvCity *, const NiColorA &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::buildCityBillboardIconString param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "buildCityBillboardIconString(CvWStringBuffer &, CvCity *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::buildCityBillboardProductionString param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "buildCityBillboardProductionString(CvWStringBuffer &, CvCity *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::buildTradeTable",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "buildTradeTable(PlayerTypes, CLinkList<TradeData> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::calculateOptionsChecksum",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "calculateOptionsChecksum()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::calculateSyncChecksum",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "calculateSyncChecksum()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::canAirAttack",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "canAirAttack()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canAllMove",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "canAllMove()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::canBeSelected",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "canBeSelected()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::canContact",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "canContact(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::canDeclareWar",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "canDeclareWar(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canDoInterfaceMode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "canDoInterfaceMode(InterfaceModeTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canDoInterfaceModeAt",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "canDoInterfaceModeAt(InterfaceModeTypes, CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canDoInterfaceModeAt param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "canDoInterfaceModeAt(InterfaceModeTypes, CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::canDoPing",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "canDoPing(CvPlot *, PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::canDoPing param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "canDoPing(CvPlot *, PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::canFight",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "canFight()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::canFound",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "canFound(int, int, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::canHandleAction",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "canHandleAction(int, CvPlot *, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::canHandleAction param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "canHandleAction(int, CvPlot *, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::canMove",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "canMove()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canMoveInto",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "canMoveInto(CvPlot *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canMoveInto param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "canMoveInto(CvPlot *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canMoveOrAttackInto",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "canMoveOrAttackInto(CvPlot *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::canMoveOrAttackInto param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "canMoveOrAttackInto(CvPlot *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::canTradeItem",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "canTradeItem(PlayerTypes, TradeData, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::changeGold",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "changeGold(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::cheat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "cheat(bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::cheat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "cheat(bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::cheat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "cheat(bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::cheatSpaceship",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "cheatSpaceship()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::checkLateEra",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "checkLateEra()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::clearSpaceShipPopups",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "clearSpaceShipPopups()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::clearUnits",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "clearUnits()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::countNumHumanGameTurnActive",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "countNumHumanGameTurnActive()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::currCombatStrFloat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "currCombatStrFloat(const CvPlot *, const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::currCombatStrFloat param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "currCombatStrFloat(const CvPlot *, const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::currCombatStrFloat param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "currCombatStrFloat(const CvPlot *, const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::cycleCities",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "cycleCities(bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::cyclePlotUnits",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "cyclePlotUnits(CvPlot *, bool, bool, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::cyclePlotUnits param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "cyclePlotUnits(CvPlot *, bool, bool, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::deleteUnitNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "deleteUnitNode(CLLNode<IDInfo> *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::enableDLLProfiler",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "enableDLLProfiler(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::erasePlots",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "erasePlots()"
+ },
+ {
+  "side": "export",
+  "where": "estimateDirection param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "estimateDirection(const CvPlot *, const CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "estimateDirection param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "estimateDirection(const CvPlot *, const CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::finalizeProjectArtTypes",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "finalizeProjectArtTypes()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::findCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "findCity(int, int, PlayerTypes, TeamTypes, bool, bool, TeamTypes, DirectionTypes, CvCity *)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::findCity param 8",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "findCity(int, int, PlayerTypes, TeamTypes, bool, bool, TeamTypes, DirectionTypes, CvCity *)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::findCity return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "findCity(int, int, PlayerTypes, TeamTypes, bool, bool, TeamTypes, DirectionTypes, CvCity *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::firstCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "firstCity(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::firstCity return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "firstCity(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::firstUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "firstUnit(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::firstUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "firstUnit(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::get3DAudioScriptFootstepIndex",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "get3DAudioScriptFootstepIndex(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getAIR_BOMB_HEIGHT",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getAIR_BOMB_HEIGHT()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getASyncRand",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getASyncRand()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getActionInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getActionInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getActiveLandscapeID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getActiveLandscapeID()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getActivePlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getActivePlayer()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getActiveTeam",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getActiveTeam()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getAnimationCategoryInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getAnimationCategoryInfo(AnimationCategoryTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getAnimationMaxSpeed",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getAnimationMaxSpeed()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getAnimationPadTime",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getAnimationPadTime()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getAnimationPathInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getAnimationPathInfo(AnimationPathTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getAqueductSourceWeight",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getAqueductSourceWeight()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getAreaFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getAreaFinder()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getAreaIdForGreatWall",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getAreaIdForGreatWall()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getArtInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getArtInfo(int, EraTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getArtStyleType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getArtStyleType()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getArtStyleType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getArtStyleType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getArtStyleTypes",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getArtStyleTypes(ArtStyleTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getAttachableInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getAttachableInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getBarBackgroundColor",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getBarBackgroundColor()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getBestDefender",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getBestDefender(PlayerTypes, PlayerTypes, const CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getBestDefender param 2",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getBestDefender(PlayerTypes, PlayerTypes, const CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getBestDefender return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getBestDefender(PlayerTypes, PlayerTypes, const CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getBonusInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getBonusInfo(BonusTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getBonusType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getBonusType(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getBorderFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getBorderFinder()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getBuildInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getBuildInfo(BuildTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getBuildQueue",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getBuildQueue(std::vector<std::string> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getBuildType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getBuildType()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getBuildingArtInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getBuildingArtInfo(BuildingTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getBuildingArtInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getBuildingArtInfo(BuildingTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getBuildingVisibilityPriority",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getBuildingVisibilityPriority(BuildingTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getButton",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getButton()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_FAR_CLIP_Z_HEIGHT",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_FAR_CLIP_Z_HEIGHT()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_LOWER_PITCH",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_LOWER_PITCH()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_MAX_TRAVEL_DISTANCE",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_MAX_TRAVEL_DISTANCE()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_MAX_TURN_OFFSET",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_MAX_TURN_OFFSET()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_MAX_YAW",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_MAX_YAW()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_MIN_DISTANCE",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_MIN_DISTANCE()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_MIN_YAW",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_MIN_YAW()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_SPECIAL_PITCH",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_SPECIAL_PITCH()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_START_DISTANCE",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_START_DISTANCE()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCAMERA_UPPER_PITCH",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCAMERA_UPPER_PITCH()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCameraOverlayInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCameraOverlayInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getCapitalCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getCapitalCity()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getCapitalCity return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getCapitalCity()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getCenterUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getCenterUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getCenterUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getCenterUnit()"
+ },
+ {
+  "side": "export",
+  "where": "getCity return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getCity(IDInfo)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getCity(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getCity return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getCity(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::getCityBillboardFoodbarColors param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getCityBillboardFoodbarColors(CvCity *, std::vector<NiColorA> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getCityBillboardProductionIcon",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getCityBillboardProductionIcon()"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::getCityBillboardProductionbarColors param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getCityBillboardProductionbarColors(CvCity *, std::vector<NiColorA> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getCityBillboardSizeIconColors",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getCityBillboardSizeIconColors(NiColorA &, NiColorA &)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getCivilizationDescription",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getCivilizationDescription(uint)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCivilizationInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCivilizationInfo(CivilizationTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getCivilizationType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getCivilizationType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getClimateInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getClimateInfo(ClimateTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getColorInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getColorInfo(ColorTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getCombatTimer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getCombatTimer()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getCombatUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getCombatUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getCombatUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getCombatUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::getCompletedSpaceshipProjects",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "getCompletedSpaceshipProjects(std::map<ProjectTypes, int> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getCurrentEra",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getCurrentEra()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getCursorInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getCursorInfo(CursorTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getDLLIFaceNonInl",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getDLLIFaceNonInl()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getDamage",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getDamage()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getDeal",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getDeal(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getDeal return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Deal",
+  "path": "",
+  "sig": "getDeal(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getDebugCenterUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getDebugCenterUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getDebugCenterUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getDebugCenterUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getDefineFLOAT",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getDefineFLOAT(const char *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getDefineINT",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getDefineINT(const char *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getDefineSTRING",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getDefineSTRING(const char *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getDefinesVarSystem",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getDefinesVarSystem()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getDiplomacy",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getDiplomacy()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getDiplomacyScreen",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getDiplomacyScreen()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getDomainType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getDomainType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getDropMgr",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getDropMgr()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getEVENT_MESSAGE_TIME",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getEVENT_MESSAGE_TIME()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getEffectInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getEffectInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getEndTurnState",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getEndTurnState()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getEntityEventInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getEntityEventInfo(EntityEventTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getEraInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getEraInfo(EraTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getFIELD_OF_VIEW",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getFIELD_OF_VIEW()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getFMPMgrPtr",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getFMPMgrPtr()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getFacingDirection",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getFacingDirection(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getFeatureInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getFeatureInfo(FeatureTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getFeatureType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getFeatureType()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getFeatureVariety",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getFeatureVariety()"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::getFirstPlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "getFirstPlayer()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getFlagDecal",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getFlagDecal()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getFlagSymbol",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getFlagSymbol()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getFoodBarPercentages",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getFoodBarPercentages(std::vector<float> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getFootstepAudioTags",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getFootstepAudioTags(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getFormationType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getFormationType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getGame",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getGame()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getGame return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Game",
+  "path": "",
+  "sig": "getGame()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getGameMessages",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getGameMessages()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getGameOptionInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getGameOptionInfo(GameOptionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getGamePointer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getGamePointer()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getGamePointer return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Game",
+  "path": "",
+  "sig": "getGamePointer()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getGameSpeedInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getGameSpeedInfo(GameSpeedTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getGameState",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getGameState()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getGameTurn",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getGameTurn()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getGlobeLayerColors",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getGlobeLayerColors(GlobeLayerTypes, int, std::vector<NiColorA> &, std::vector<CvPlotIndicatorData> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getGlobeLayers",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getGlobeLayers(std::vector<CvGlobeLayerData> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getGlobeviewConfigurationParameters",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getGlobeviewConfigurationParameters(TeamTypes, bool &, bool &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getGraphicOptionInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getGraphicOptionInfo(GraphicOptionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::getGridHeight",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "getGridHeight()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::getGridWidth",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "getGridWidth()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getGroup",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getGroup()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getGroup return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Group",
+  "path": "",
+  "sig": "getGroup()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getGroupDefinitions",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getGroupDefinitions()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getGroupSize",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getGroupSize()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getHandicapInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getHandicapInfo(HandicapTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getHandicapType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getHandicapType()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::getHeadUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "getHeadUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::getHeadUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getHeadUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getHeadingTradeString",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getHeadingTradeString(PlayerTypes, TradeableItems, CvWString &, CvString &)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getHealthBarModifier",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getHealthBarModifier()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getHints",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getHints(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getHotKeyNumber",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getHotKeyNumber()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getHotMessageQueue",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getHotMessageQueue()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getHotPbemBetweenTurns",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getHotPbemBetweenTurns()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getID()"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::getID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "getID()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getID()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getID()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getIDInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getIDInfo()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getIDInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getIDInfo()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getImprovementInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getImprovementInfo(ImprovementTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getImprovementType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getImprovementType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getIndexAfterLastDeal",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getIndexAfterLastDeal()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInfoTypeForString",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInfoTypeForString(const char *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getIniInitCore",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getIniInitCore()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInitCore",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInitCore()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInstance return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInstance()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInterface",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInterface()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInterfaceModeInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInterfaceModeInfo()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInterfaceModeInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInterfaceModeInfo(InterfaceModeTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInterfacePathFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInterfacePathFinder()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getInterfacePtr",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getInterfacePtr()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getIntroMusicScriptId",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getIntroMusicScriptId(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getItemTradeString",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getItemTradeString(PlayerTypes, bool, bool, const TradeData &, CvWString &, CvString &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getLandscapeInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getLandscapeInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getLayerAnimationPaths",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getLayerAnimationPaths(std::vector<AnimationPathTypes> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getLeaderHeadInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getLeaderHeadInfo(LeaderHeadTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getLeaderType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getLeaderType()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getLeaderUnitType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getLeaderUnitType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getLoadedInitCore",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getLoadedInitCore()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getLogging",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getLogging()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMAX_CIV_PLAYERS",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMAX_CIV_PLAYERS()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMAX_PLOT_LIST_ROWS",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMAX_PLOT_LIST_ROWS()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMPDiplomacyScreen",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMPDiplomacyScreen()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMPOptionInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMPOptionInfo(MultiplayerOptionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMainMenus",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMainMenus(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMap",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMap()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMap return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Map",
+  "path": "",
+  "sig": "getMap()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMaxCivPlayers",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMaxCivPlayers()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMaxNumSymbols",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMaxNumSymbols()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMessageCodes",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMessageCodes()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMessageControl",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMessageControl()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMessageQueue",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMessageQueue()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getMissionInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getMissionInfo(MissionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getMusicScriptId",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getMusicScriptId()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getMusicScriptId",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getMusicScriptId(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNUM_ENGINE_DIRTY_BITS",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNUM_ENGINE_DIRTY_BITS()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNUM_FORCECONTROL_TYPES",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNUM_FORCECONTROL_TYPES()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNUM_HEALTHBAR_TYPES",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNUM_HEALTHBAR_TYPES()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNUM_INFOBAR_TYPES",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNUM_INFOBAR_TYPES()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNUM_INTERFACE_DIRTY_BITS",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNUM_INTERFACE_DIRTY_BITS()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNUM_LEADERANIM_TYPES",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNUM_LEADERANIM_TYPES()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNUM_YIELD_TYPES",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNUM_YIELD_TYPES()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getName",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getName(uint)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getName",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getName()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getName",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getName(uint)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getName",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getName(uint)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getNameKey",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getNameKey()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getNameKey",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getNameKey()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getNetID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getNetID()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getNewHighlightPlot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getNewHighlightPlot()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getNewHighlightPlot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getNewHighlightPlot()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getNextSoundtrack",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getNextSoundtrack(EraTypes, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumAIPlayableCivilizationInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumAIPlayableCivilizationInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumActionInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumActionInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumArtStyleTypes",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumArtStyleTypes()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumBasicItems",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumBasicItems()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumBonusInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumBonusInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumCameraOverlayInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumCameraOverlayInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getNumCities",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getNumCities()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumCivilizationInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumCivilizationInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumClimateInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumClimateInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumCursorInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumCursorInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumDirections",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumDirections()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumEraInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumEraInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumFeatureInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumFeatureInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumFootstepAudioTypes",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumFootstepAudioTypes()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumGameOptions",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumGameOptions()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumGameSpeedInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumGameSpeedInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumGraphicLevels",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumGraphicLevels()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumGraphicOptions",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumGraphicOptions()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumHandicapInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumHandicapInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumHints",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumHints()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getNumHumanPlayers",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getNumHumanPlayers()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumImprovementInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumImprovementInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumLeaderHeadInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumLeaderHeadInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumMPOptions",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumMPOptions()"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::getNumMembers",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "getNumMembers()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getNumOrdersQueued",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getNumOrdersQueued()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumPlayableCivilizationInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumPlayableCivilizationInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumPlayerColorInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumPlayerColorInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumPlayerOptionInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumPlayerOptionInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumRiverModelInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumRiverModelInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumRouteInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumRouteInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumRouteModelInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumRouteModelInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumSeaLevelInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumSeaLevelInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumSlideShowInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumSlideShowInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumSlideShowRandomInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumSlideShowRandomInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumSpaceShipInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumSpaceShipInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumSpecialOptions",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumSpecialOptions()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumTerrainInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumTerrainInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumTerrainPlaneInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumTerrainPlaneInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumThroneRoomInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumThroneRoomInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumThroneRoomStyleInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumThroneRoomStyleInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumTradeableHeadings",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumTradeableHeadings()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumTradeableItems",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumTradeableItems()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumTurnTimerInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumTurnTimerInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumUnitFormationInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumUnitFormationInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getNumUnits",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getNumUnits()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::getNumUnits",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "getNumUnits()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumVictoryInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumVictoryInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getNumVisibleUnits",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getNumVisibleUnits(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumWorldInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumWorldInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getNumWorldPickerInfos",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getNumWorldPickerInfos()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getOrderData",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getOrderData(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getOwner",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getOwner()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getOwner",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getOwner()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getOwner",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getOwner()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPLOT_SIZE",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPLOT_SIZE()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPathFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPathFinder()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPausePlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getPausePlayer()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getPbemEmailAddress",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getPbemEmailAddress()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getPlayerColor",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getPlayerColor()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPlayerColorInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPlayerColorInfo(PlayerColorTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayerAI::getPlayerNonInl return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Player",
+  "path": "",
+  "sig": "getPlayerNonInl(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPlayerOptionInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPlayerOptionInfo(PlayerOptionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getPlayerTextColorB",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getPlayerTextColorB()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getPlayerTextColorG",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getPlayerTextColorG()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getPlayerTextColorR",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getPlayerTextColorR()"
+ },
+ {
+  "side": "export",
+  "where": "CvMissionDefinition::getPlot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlot()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPlotCardinalDirectionX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPlotCardinalDirectionX()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPlotCardinalDirectionY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPlotCardinalDirectionY()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getPlotCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlotCity()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getPlotCity return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getPlotCity()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPlotDirectionX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPlotDirectionX()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPlotDirectionY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPlotDirectionY()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPlotGroupFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPlotGroupFinder()"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::getPlotHelp param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlotHelp(CvPlot *, CvCity *, CvPlot *, bool, CvWStringBuffer &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::getPlotHelp param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getPlotHelp(CvPlot *, CvCity *, CvPlot *, bool, CvWStringBuffer &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGameTextMgr::getPlotHelp param 2",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlotHelp(CvPlot *, CvCity *, CvPlot *, bool, CvWStringBuffer &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPlotHighlightColor",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getPlotHighlightColor(CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPlotHighlightColor param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlotHighlightColor(CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPlotUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getPlotUnit(const CvPlot *, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPlotUnit param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlotUnit(const CvPlot *, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPlotUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getPlotUnit(const CvPlot *, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPlotUnits",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getPlotUnits(const CvPlot *, std::vector<CvUnit *> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getPlotUnits param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlotUnits(const CvPlot *, std::vector<CvUnit *> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getPoint",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPoint()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getPointX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPointX()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getPointY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPointY()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getPopups",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getPopups()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getPortal",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getPortal()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getProductionBarPercentages",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getProductionBarPercentages(std::vector<float> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::getProjectArtType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "getProjectArtType(ProjectTypes, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::getProjectDefaultArtType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "getProjectDefaultArtType(ProjectTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::getProjectPartNumber",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "getProjectPartNumber(ProjectTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getRandLogging",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getRandLogging()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getRenderPriority",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getRenderPriority(UnitSubEntityTypes, int, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getRevealedOwner",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getRevealedOwner(TeamTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getRiverModelInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getRiverModelInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getRiverNSDirection",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getRiverNSDirection()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getRiverSymbol",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getRiverSymbol()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getRiverWEDirection",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getRiverWEDirection()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getRouteFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getRouteFinder()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getRouteModelInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getRouteModelInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getRouteSymbol",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getRouteSymbol()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getSHADOW_SCALE",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getSHADOW_SCALE()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getSeaLevelInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getSeaLevelInfo(SeaLevelTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::getSecondPlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "getSecondPlayer()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getSelectionSoundScript",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getSelectionSoundScript()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getSetupData",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getSetupData()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getSlideShowInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getSlideShowInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getSlideShowRandomInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getSlideShowRandomInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getSmtpHost",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getSmtpHost()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getSoundScriptId",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getSoundScriptId()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getSoundscapeScriptId",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getSoundscapeScriptId()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getSoundtrackSpace",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getSoundtrackSpace()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getSpaceShipInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getSpaceShipInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getSpaceVictory",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getSpaceVictory()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getStatsReporter",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getStatsReporter()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getStepFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getStepFinder()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getSubUnitsAlive",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getSubUnitsAlive()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getSymbolOffsetX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getSymbolOffsetX(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getSymbolOffsetY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getSymbolOffsetY(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getSynchLogging",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getSynchLogging()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getTeam",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getTeam()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getTeam",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getTeam()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getTeam",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getTeam()"
+ },
+ {
+  "side": "export",
+  "where": "CvTeamAI::getTeamNonInl return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Team",
+  "path": "",
+  "sig": "getTeamNonInl(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getTeamScore",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getTeamScore(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getTerrainInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getTerrainInfo(TerrainTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getTerrainPlaneInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getTerrainPlaneInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getTerrainType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getTerrainType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getThroneRoomCamera",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getThroneRoomCamera(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getThroneRoomInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getThroneRoomInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getThroneRoomStyleInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getThroneRoomStyleInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getTradeDenial",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getTradeDenial(PlayerTypes, TradeData)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getTurnSlice",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getTurnSlice()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getTurnTimerInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getTurnTimerInfo(TurnTimerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getTypesEnum",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getTypesEnum(const char *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getUNIT_MULTISELECT_DISTANCE",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getUNIT_MULTISELECT_DISTANCE()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getUNIT_MULTISELECT_MAX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getUNIT_MULTISELECT_MAX()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getUSE_FINISH_TEXT_CALLBACK",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getUSE_FINISH_TEXT_CALLBACK()"
+ },
+ {
+  "side": "export",
+  "where": "getUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getUnit(IDInfo)"
+ },
+ {
+  "side": "export",
+  "where": "CvMissionDefinition::getUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getUnit(BattleUnitTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::getUnitArtInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "getUnitArtInfo(UnitTypes, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getUnitDomain",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getUnitDomain(UnitTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getUnitFormationInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getUnitFormationInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getUnitGroupRequired",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getUnitGroupRequired(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::getUnitIndex",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "getUnitIndex(CvUnit *, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::getUnitIndex param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getUnitIndex(CvUnit *, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getUnitType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getUnitType()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getVictoryInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getVictoryInfo(VictoryTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getVisibleBonusState",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getVisibleBonusState(BonusTypes &, bool &, bool &)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getVisibleBuildings",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getVisibleBuildings(std::list<BuildingTypes> &, int &)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getVisibleEffects",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getVisibleEffects(ZoomLevelTypes, std::vector<const TCHAR *> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getVisibleImprovementState",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getVisibleImprovementState(ImprovementTypes &, bool &)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getVisualOwner",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getVisualOwner(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getWallOverridePoints",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getWallOverridePoints()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getWaterPlaneInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getWaterPlaneInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getWidgetShow",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getWidgetShow(BonusTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::getWidgetShow",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "getWidgetShow(ImprovementTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getWorldInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getWorldInfo(WorldSizeTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getWorldPickerInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getWorldPickerInfo(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::getWorldSize",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "getWorldSize()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getX()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getX()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getX()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::getXYDirection",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "getXYDirection(int, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::getY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "getY()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getY()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::getY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "getY()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::getYield",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "getYield(YieldTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvEventReporter::gotoPlotSet param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "gotoPlotSet(CvPlot *, PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleAction",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "handleAction(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityPlotRightPicked",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "handleCityPlotRightPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityPlotRightPicked param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "handleCityPlotRightPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityPlotRightPicked param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "handleCityPlotRightPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotDoublePicked",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "handleCityScreenPlotDoublePicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotDoublePicked param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "handleCityScreenPlotDoublePicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotDoublePicked param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "handleCityScreenPlotDoublePicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotPicked",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "handleCityScreenPlotPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotPicked param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "handleCityScreenPlotPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotPicked param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "handleCityScreenPlotPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotRightPicked",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "handleCityScreenPlotRightPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotRightPicked param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "handleCityScreenPlotRightPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleCityScreenPlotRightPicked param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "handleCityScreenPlotRightPicked(CvCity *, CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::handleDiploEvent",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "handleDiploEvent(DiploEventTypes, PlayerTypes, int, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleDiplomacySetAIComment",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "handleDiplomacySetAIComment(DiploCommentTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::handleMiddleMouse",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "handleMiddleMouse(bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::hasBusyUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "hasBusyUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::hasLaunched",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "hasLaunched()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::hasMoved",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "hasMoved()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::hasSpaceshipArrived",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "hasSpaceshipArrived()"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::headFirstTradesNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "headFirstTradesNode()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::headMissionQueueNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "headMissionQueueNode()"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::headSecondTradesNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "headSecondTradesNode()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::headUnitNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "headUnitNode()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::headUnitNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "headUnitNode()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::implementDeal",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "implementDeal(PlayerTypes, PlayerTypes, CLinkList<TradeData> *, CLinkList<TradeData> *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::infoTypeFromStringReset",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "infoTypeFromStringReset()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::infosReset",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "infosReset()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::init",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "init(HandicapTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::init",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "init()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::init",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "init(CvMapInitData *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::init",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "init(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::init",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "init(int, PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::init",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "init(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::initDiplomacy",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "initDiplomacy()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::initEvents",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "initEvents()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::initFreeUnits",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "initFreeUnits()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::initScoreCalculation",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "initScoreCalculation()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::initSelection",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "initSelection()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isActiveVisible",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isActiveVisible(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isAlive",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isAlive()"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::isAtWar",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "isAtWar(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isAttacking",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isAttacking()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isBarbarian",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isBarbarian()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::isBusy",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "isBusy()"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::isCancelable",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "isCancelable(PlayerTypes, CvWString *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isCity(bool, TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isDead",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isDead()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isDebugMode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isDebugMode()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isDefending",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isDefending()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isFighting",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isFighting()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isFighting",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isFighting()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isFinalInitialized",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isFinalInitialized()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isGameMultiPlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isGameMultiPlayer()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isGoody",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isGoody(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isHills",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isHills()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isHotSeat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isHotSeat()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isHuman",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isHuman()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isInfoBarDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isInfoBarDirty()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::isInfoDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "isInfoDirty()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isInvisible",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isInvisible(TeamTypes, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isIrrigationAvailable",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isIrrigationAvailable(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isLake",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isLake()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::isLayoutDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "isLayoutDirty()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isLayoutDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isLayoutDirty()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isLayoutStateDifferent",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isLayoutStateDifferent()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isMPOption",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isMPOption(MultiplayerOptionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isMechUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isMechUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isNOfRiver",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isNOfRiver()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isNetworkMultiPlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isNetworkMultiPlayer()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isOption",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isOption(PlayerOptionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isPaused",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isPaused()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isPbem",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isPbem()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isPbemNewTurn",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isPbemNewTurn()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isPeak",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isPeak()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isPitboss",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isPitboss()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::isPlot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "isPlot(int, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::isProjectAndArtMaxedOut",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "isProjectAndArtMaxedOut(ProjectTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isPromotionReady",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isPromotionReady()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isRanged",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isRanged()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isRenderAlways",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isRenderAlways()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isRenderBelowWater",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isRenderBelowWater()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::isRevealed",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "isRevealed(TeamTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isRevealed",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isRevealed(TeamTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isRiverCrossing",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isRiverCrossing(DirectionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isRiverCrossingFlowClockwise",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isRiverCrossingFlowClockwise(DirectionTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isRoute",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isRoute()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isSoundtrackOverride",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isSoundtrackOverride(CvString &)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::isStarCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "isStarCity()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isSuicide",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isSuicide()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isTeamGame",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isTeamGame()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isTurnActive",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isTurnActive()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isTurnDone",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isTurnDone()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::isVisible",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "isVisible(TeamTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isVisibleEnemyUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isVisibleEnemyUnit(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isWOfRiver",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isWOfRiver()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::isWaiting",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "isWaiting()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::isWallOverride",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "isWallOverride()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::isWater",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "isWater()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::isWaterBuilding",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "isWaterBuilding(BuildingTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::isWhiteFlag",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "isWhiteFlag()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::isWrap",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "isWrap()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::isWrapX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "isWrapX()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::isWrapY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "isWrapY()"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::kill",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "kill(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::lastMissionPlot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "lastMissionPlot()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::lastMissionPlot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "lastMissionPlot()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::loadBuildQueue",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "loadBuildQueue(const CvString &)"
+ },
+ {
+  "side": "export",
+  "where": "CyArgsList::makeFunctionArgs return",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "makeFunctionArgs()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::maxCombatStrFloat",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "maxCombatStrFloat(const CvPlot *, const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::maxCombatStrFloat param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "maxCombatStrFloat(const CvPlot *, const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::maxCombatStrFloat param 1",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "maxCombatStrFloat(const CvPlot *, const CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::maxHitPoints",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "maxHitPoints()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::nextActivePlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "nextActivePlayer(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::nextCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "nextCity(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::nextCity return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "nextCity(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::nextFirstTradesNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "nextFirstTradesNode(CLLNode<TradeData> *)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::nextMissionQueueNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "nextMissionQueueNode(CLLNode<MissionData> *)"
+ },
+ {
+  "side": "export",
+  "where": "CvDeal::nextSecondTradesNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Deal",
+  "path": "",
+  "sig": "nextSecondTradesNode(CLLNode<TradeData> *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::nextUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "nextUnit(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::nextUnit return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "nextUnit(int *, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::nextUnitNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "nextUnitNode(CLLNode<IDInfo> *)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::nextUnitNode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "nextUnitNode(CLLNode<IDInfo> *)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::numPlots",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "numPlots()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::overwriteLogs",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "overwriteLogs()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::plot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "plot()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::plot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plot()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::plot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "plot(int, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::plot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plot(int, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::plot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "plot()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::plot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plot()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::plot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "plot()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::plot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plot()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::plotByIndex",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "plotByIndex(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::plotByIndex return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plotByIndex(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvEventReporter::plotPicked param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plotPicked(CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::plotXToPointX",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "plotXToPointX(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::plotYToPointY",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "plotYToPointY(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::pointToPlot",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "pointToPlot(float, float)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::pointToPlot return",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "pointToPlot(float, float)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::popFrontDiplomacy",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "popFrontDiplomacy()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::popFrontPopup",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "popFrontPopup()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readBonusInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readBonusInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readBuildingInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readBuildingInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readCivicInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readCivicInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readCivilizationInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readCivilizationInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readDiplomacyInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readDiplomacyInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readEventInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readEventInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readEventTriggerInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readEventTriggerInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readHandicapInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readHandicapInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readImprovementInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readImprovementInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readLeaderHeadInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readLeaderHeadInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readPromotionInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readPromotionInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readTechInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readTechInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::readUnitInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "readUnitInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::readyToSelect",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "readyToSelect(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::regenerateMap",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "regenerateMap()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::reset",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "reset(HandicapTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::reset",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "reset(CvMapInitData *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::reset",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "reset(PlayerTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::reset",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "reset(int, PlayerTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::reset",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "reset(TeamTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::reviveActivePlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "reviveActivePlayer()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectAll",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectAll(CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectAll param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "selectAll(CvPlot *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectCity(CvCity *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectCity param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "selectCity(CvCity *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectGroup",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectGroup(CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectGroup param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "selectGroup(CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectUnit(CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectUnit param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "selectUnit(CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectedCitiesGameNetMessage",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectedCitiesGameNetMessage(int, int, int, int, bool, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectionListGameNetMessage",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectionListGameNetMessage(int, int, int, int, int, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectionListIgnoreBuildingDefense",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectionListIgnoreBuildingDefense()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectionListMove",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "selectionListMove(CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::selectionListMove param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "selectionListMove(CvPlot *, bool, bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setAIAutoPlay",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setAIAutoPlay(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setActiveLandscapeID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setActiveLandscapeID(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setActivePlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setActivePlayer(PlayerTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setAreaFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setAreaFinder(FAStar *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setBorderFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setBorderFinder(FAStar *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setDLLIFace",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setDLLIFace(CvDLLUtilityIFaceBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setDLLProfiler",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setDLLProfiler(FProfiler *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setDiplomacyScreen",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setDiplomacyScreen(CvDiplomacyScreen *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setDropMgr",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setDropMgr(CvDropMgr *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setEndTurn",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setEndTurn(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setFinalInitialized",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setFinalInitialized(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setGameState",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setGameState(GameStateTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setGold",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setGold(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setHotJoinMessageQueue",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setHotJoinMessageQueue(CMessageQueue *)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::setInfoBarDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "setInfoBarDirty(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::setInfoDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "setInfoDirty(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setInitialItems",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setInitialItems()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setInitialTime",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setInitialTime(unsigned int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setInterface",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setInterface(CvInterface *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setInterfacePathFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setInterfacePathFinder(FAStar *)"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::setLayoutDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "setLayoutDirty(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::setLayoutDirty",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "setLayoutDirty(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::setLayoutStateToCurrent",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "setLayoutStateToCurrent()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setMPDiplomacyScreen",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setMPDiplomacyScreen(CMPDiplomacyScreen *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setMessageCodeTranslator",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setMessageCodeTranslator(CvMessageCodeTranslator *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setMessageControl",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setMessageControl(CMessageControl *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setMessageQueue",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setMessageQueue(CMessageQueue *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setNetID",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setNetID(int)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setOption",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setOption(PlayerOptionTypes, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setPathFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setPathFinder(FAStar *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setPausePlayer",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setPausePlayer(PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setPbemEmailAddress",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setPbemEmailAddress(const char *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setPbemNewTurn",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setPbemNewTurn(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setPbemTurnSent",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setPbemTurnSent(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setPlotGroupFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setPlotGroupFinder(FAStar *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setPortal",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setPortal(CvPortal *)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::setProjectArtType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "setProjectArtType(ProjectTypes, int, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvTeam::setProjectDefaultArtType",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Team",
+  "path": "",
+  "sig": "setProjectDefaultArtType(ProjectTypes, int)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setReplayInfo",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setReplayInfo(CvReplayInfo *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setRouteFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setRouteFinder(FAStar *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setSetupData",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setSetupData(CvSetupData *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setStartTime",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setStartTime(uint)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setStatsReport",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setStatsReport(CvStatsReporter *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::setStepFinder",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "setStepFinder(FAStar *)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setTurnActive",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setTurnActive(bool, bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setTurnActiveForPbem",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setTurnActiveForPbem(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::setupActionCache",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "setupActionCache()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::setupGraphical",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "setupGraphical()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::setupGraphical",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "setupGraphical()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldCenterMinimap",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldCenterMinimap()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::shouldDisplayBridge",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "shouldDisplayBridge(CvPlot *, PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::shouldDisplayBridge param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "shouldDisplayBridge(CvPlot *, PlayerTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldDisplayEndTurn",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldDisplayEndTurn()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldDisplayEndTurnButton",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldDisplayEndTurnButton()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldDisplayFlag",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldDisplayFlag()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldDisplayReturn",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldDisplayReturn()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldDisplayUnitModel",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldDisplayUnitModel()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldDisplayWaitingOthers",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldDisplayWaitingOthers()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldDisplayWaitingYou",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldDisplayWaitingYou()"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::shouldShowEnemyGlow",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "shouldShowEnemyGlow(TeamTypes)"
+ },
+ {
+  "side": "export",
+  "where": "CvUnit::shouldShowFoundBorders",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Unit",
+  "path": "",
+  "sig": "shouldShowFoundBorders()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::shouldShowResearchButtons",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "shouldShowResearchButtons()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::showSpaceShip",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "showSpaceShip()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::startFlyoutMenu",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "startFlyoutMenu(const CvPlot *, std::vector<CvFlyoutMenuData> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::startFlyoutMenu param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "startFlyoutMenu(const CvPlot *, std::vector<CvFlyoutMenuData> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::testExtendedGame",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "testExtendedGame()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::toggleDebugMode",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "toggleDebugMode()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::uninit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "uninit()"
+ },
+ {
+  "side": "export",
+  "where": "CvSelectionGroup::uninit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Group",
+  "path": "",
+  "sig": "uninit()"
+ },
+ {
+  "side": "export",
+  "where": "CvEventReporter::unitSelected param 0",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitSelected(CvUnit *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::update",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "update()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::updateBlockadedPlots",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "updateBlockadedPlots()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::updateCenterUnit",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "updateCenterUnit()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::updateColoredPlots",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "updateColoredPlots()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::updateDebugModeCache",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "updateDebugModeCache()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlot::updateFlagSymbol",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Plot",
+  "path": "",
+  "sig": "updateFlagSymbol()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::updateFlagSymbols",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "updateFlagSymbols()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::updateFog",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "updateFog()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::updateHuman",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "updateHuman()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::updateMinimapColor",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "updateMinimapColor()"
+ },
+ {
+  "side": "export",
+  "where": "CvCity::updateSelectedCity",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "City",
+  "path": "",
+  "sig": "updateSelectedCity(bool)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::updateSelectionList",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "updateSelectionList()"
+ },
+ {
+  "side": "export",
+  "where": "CvMap::updateSymbolVisibility",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Map",
+  "path": "",
+  "sig": "updateSymbolVisibility()"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::updateTestEndTurn",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "updateTestEndTurn()"
+ },
+ {
+  "side": "export",
+  "where": "CvPlayer::updateTradeList",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Player",
+  "path": "",
+  "sig": "updateTradeList(PlayerTypes, CLinkList<TradeData> &, const CLinkList<TradeData> &, const CLinkList<TradeData> &)"
+ },
+ {
+  "side": "export",
+  "where": "CvGame::updateUnitEnemyGlow",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Game",
+  "path": "",
+  "sig": "updateUnitEnemyGlow()"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeBonusInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeBonusInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeBuildingInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeBuildingInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeCivicInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeCivicInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeCivilizationInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeCivilizationInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeDiplomacyInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeDiplomacyInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeEventInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeEventInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeEventTriggerInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeEventTriggerInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeHandicapInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeHandicapInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeImprovementInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeImprovementInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeLeaderHeadInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeLeaderHeadInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writePromotionInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writePromotionInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeTechInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeTechInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "export",
+  "where": "CvGlobals::writeUnitInfoArray",
+  "dir": "exe->core",
+  "kind": "this",
+  "family": "Globals",
+  "path": "",
+  "sig": "writeUnitInfoArray(FDataStreamBase *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::delMem param 0",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "delMem(void *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::newMem return",
+  "dir": "exe->core",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "newMem(size_t)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::delMem param 0",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "delMem(void *, const char *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::newMem return",
+  "dir": "exe->core",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "newMem(size_t, const char *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::delMemArray param 0",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "delMemArray(void *, const char *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::newMemArray return",
+  "dir": "exe->core",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "newMemArray(size_t, const char *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::reallocMem param 0",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "reallocMem(void *, unsigned int, const char *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::reallocMem return",
+  "dir": "exe->core",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "reallocMem(void *, unsigned int, const char *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLUtilityIFaceBase::memSize param 0",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "memSize(void *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::createCityEntity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "createCityEntity(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::createUnitEntity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "createUnitEntity(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::MoveTo param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "MoveTo(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::QueueMove param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "QueueMove(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::SetPosition param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "SetPosition(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::AddMission param 0",
+  "dir": "core->exe",
+  "kind": "struct",
+  "family": "Unit",
+  "path": "CvMissionDefinition::m_aUnits",
+  "sig": "AddMission(const CvMissionDefinition *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::AddMission param 0",
+  "dir": "core->exe",
+  "kind": "struct",
+  "family": "Plot",
+  "path": "CvMissionDefinition::m_pPlot",
+  "sig": "AddMission(const CvMissionDefinition *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEntityIFaceBase::RemoveUnitFromBattle param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "RemoveUnitFromBattle(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::MakeFunctionArgs return",
+  "dir": "exe->core",
+  "kind": "void",
+  "family": null,
+  "path": "_object::ob_type._typeobject::tp_getset.PyGetSetDef::closure",
+  "sig": "MakeFunctionArgs(void **, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *, long *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *, CvString *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *, CvWString *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *, std::vector<byte> *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *, std::vector<int> *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *, int *, int *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPythonIFaceBase::callFunction param 2",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "callFunction(const char *, const char *, void *, std::vector<float> *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEngineIFaceBase::addLandmark param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "addLandmark(CvPlot *, const wchar *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEngineIFaceBase::pickPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "pickPlot(int, int, NiPoint3 &)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEngineIFaceBase::AddGreatWall param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "AddGreatWall(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEngineIFaceBase::RemoveGreatWall param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "RemoveGreatWall(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::genericEvent param 1",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "genericEvent(const char *, void *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::combatResult param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "combatResult(CvUnit *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::combatResult param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "combatResult(CvUnit *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::plotRevealed param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plotRevealed(CvPlot *, TeamTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::plotFeatureRemoved param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plotFeatureRemoved(CvPlot *, FeatureTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::plotFeatureRemoved param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "plotFeatureRemoved(CvPlot *, FeatureTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::plotPicked param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "plotPicked(CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::nukeExplosion param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "nukeExplosion(CvPlot *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::nukeExplosion param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "nukeExplosion(CvPlot *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::gotoPlotSet param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "gotoPlotSet(CvPlot *, PlayerTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityBuilt param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityBuilt(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityRazed param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityRazed(CvCity *, PlayerTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityAcquired param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityAcquired(PlayerTypes, PlayerTypes, CvCity *, bool, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityAcquiredAndKept param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityAcquiredAndKept(PlayerTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityLost param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityLost(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cultureExpansion param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cultureExpansion(CvCity *, PlayerTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityGrowth param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityGrowth(CvCity *, PlayerTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityDoTurn param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityDoTurn(CvCity *, PlayerTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityBuildingUnit param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityBuildingUnit(CvCity *, UnitTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityBuildingBuilding param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityBuildingBuilding(CvCity *, BuildingTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityRename param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityRename(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::cityHurry param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "cityHurry(CvCity *, HurryTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::selectionGroupPushMission param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Group",
+  "path": "",
+  "sig": "selectionGroupPushMission(CvSelectionGroup *, MissionTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitMove param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "unitMove(CvPlot *, CvUnit *, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitMove param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitMove(CvPlot *, CvUnit *, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitMove param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "unitMove(CvPlot *, CvUnit *, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitSetXY param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "unitSetXY(CvPlot *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitSetXY param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitSetXY(CvPlot *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitCreated param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitCreated(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitBuilt param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "unitBuilt(CvCity *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitBuilt param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitBuilt(CvCity *, CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitKilled param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitKilled(CvUnit *, PlayerTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitLost param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitLost(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitPromoted param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitPromoted(CvUnit *, PromotionTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitSelected param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitSelected(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitRename param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitRename(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitPillage param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitPillage(CvUnit *, ImprovementTypes, RouteTypes, PlayerTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitSpreadReligionAttempt param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitSpreadReligionAttempt(CvUnit *, ReligionTypes, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitGifted param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitGifted(CvUnit *, PlayerTypes, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitGifted param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "unitGifted(CvUnit *, PlayerTypes, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::unitBuildImprovement param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "unitBuildImprovement(CvUnit *, BuildTypes, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::goodyReceived param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "goodyReceived(PlayerTypes, CvPlot *, CvUnit *, GoodyTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::goodyReceived param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "goodyReceived(PlayerTypes, CvPlot *, CvUnit *, GoodyTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::greatPersonBorn param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "greatPersonBorn(CvUnit *, PlayerTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::greatPersonBorn param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "greatPersonBorn(CvUnit *, PlayerTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::buildingBuilt param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "buildingBuilt(CvCity *, BuildingTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::projectBuilt param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "projectBuilt(CvCity *, ProjectTypes)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::religionSpread param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "religionSpread(ReligionTypes, PlayerTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::religionRemove param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "religionRemove(ReligionTypes, PlayerTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::corporationSpread param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "corporationSpread(CorporationTypes, PlayerTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLEventReporterIFaceBase::corporationRemove param 2",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "corporationRemove(CorporationTypes, PlayerTypes, CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFAStarIFaceBase::Initialize param 11",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "Initialize(FAStar *, int, int, bool, bool, FAPointFunc, FAHeuristic, FAStarFunc, FAStarFunc, FAStarFunc, FAStarFunc, void *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFAStarIFaceBase::SetData param 1",
+  "dir": "core->exe",
+  "kind": "void",
+  "family": null,
+  "path": "",
+  "sig": "SetData(FAStar *, const void *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::getPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getPlot(CvFlagEntity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::setPlot param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "setPlot(CvFlagEntity *, CvPlot *, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::updateUnitInfo param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "updateUnitInfo(CvFlagEntity *, const CvPlot *, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::createCityEntity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "createCityEntity(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::createUnitEntity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "createUnitEntity(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::MoveTo param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "MoveTo(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::QueueMove param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "QueueMove(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::SetPosition param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "SetPosition(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::AddMission param 0",
+  "dir": "core->exe",
+  "kind": "struct",
+  "family": "Unit",
+  "path": "CvMissionDefinition::m_aUnits",
+  "sig": "AddMission(const CvMissionDefinition *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::AddMission param 0",
+  "dir": "core->exe",
+  "kind": "struct",
+  "family": "Plot",
+  "path": "CvMissionDefinition::m_pPlot",
+  "sig": "AddMission(const CvMissionDefinition *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFlagEntityIFaceBase::RemoveUnitFromBattle param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "RemoveUnitFromBattle(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::canHandleAction param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "canHandleAction(int, CvPlot *, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::canDoInterfaceMode param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Group",
+  "path": "",
+  "sig": "canDoInterfaceMode(InterfaceModeTypes, CvSelectionGroup *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getLookAtPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getLookAtPlot()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getSelectionPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getSelectionPlot()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getInterfacePlotUnit param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getInterfacePlotUnit(const CvPlot *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getInterfacePlotUnit return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getInterfacePlotUnit(const CvPlot *, int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getSelectionUnit return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getSelectionUnit(int)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getHeadSelectedUnit return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getHeadSelectedUnit()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::selectUnit param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "selectUnit(CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::selectGroup param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "selectGroup(CvUnit *, bool, bool, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::selectAll param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "selectAll(CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::removeFromSelectionList param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "removeFromSelectionList(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getLastSelectedUnit return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "getLastSelectedUnit()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::setLastSelectedUnit param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "setLastSelectedUnit(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getGotoPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getGotoPlot()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getSingleMoveGotoPlot()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getOriginalPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getOriginalPlot()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getSelectionList return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Group",
+  "path": "",
+  "sig": "getSelectionList()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::insertIntoSelectionList param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "insertIntoSelectionList(CvUnit *, bool, bool, bool, bool, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::selectCity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "selectCity(CvCity *, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::addSelectedCity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "addSelectedCity(CvCity *, bool)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::isCitySelected param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "isCitySelected(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getHeadSelectedCity return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "getHeadSelectedCity()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::centerCamera param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "centerCamera(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLInterfaceIFaceBase::getMouseOverPlot return",
+  "dir": "exe->core",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "getMouseOverPlot()"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::init param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "init(CvPlotBuilder *, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::createCityEntity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "City",
+  "path": "",
+  "sig": "createCityEntity(CvCity *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::createUnitEntity param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "createUnitEntity(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::MoveTo param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "MoveTo(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::QueueMove param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "QueueMove(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::SetPosition param 1",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "SetPosition(CvUnitEntity *, const CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::AddMission param 0",
+  "dir": "core->exe",
+  "kind": "struct",
+  "family": "Unit",
+  "path": "CvMissionDefinition::m_aUnits",
+  "sig": "AddMission(const CvMissionDefinition *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::AddMission param 0",
+  "dir": "core->exe",
+  "kind": "struct",
+  "family": "Plot",
+  "path": "CvMissionDefinition::m_pPlot",
+  "sig": "AddMission(const CvMissionDefinition *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLPlotBuilderIFaceBase::RemoveUnitFromBattle param 0",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Unit",
+  "path": "",
+  "sig": "RemoveUnitFromBattle(CvUnit *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLSymbolIFaceBase::init param 4",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "init(CvSymbol *, int, int, int, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLFeatureIFaceBase::init param 4",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "init(CvFeature *, int, int, int, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLRouteIFaceBase::init param 4",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "init(CvRoute *, int, int, int, CvPlot *)"
+ },
+ {
+  "side": "iface",
+  "where": "CvDLLRiverIFaceBase::init param 4",
+  "dir": "core->exe",
+  "kind": "ptr",
+  "family": "Plot",
+  "path": "",
+  "sig": "init(CvRiver *, int, int, int, CvPlot *)"
+ }
+]

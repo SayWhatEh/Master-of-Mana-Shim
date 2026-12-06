@@ -83,6 +83,8 @@ SHIM_CTYPE = {"i4": "int", "f4": "float", "f8": "double", "i8": "__int64", "void
 def analyze(manifest, src):
     import clang.cindex as ci
     import dump_layouts as dl
+    global shimtypes
+    import shimtypes
     ci.Config.set_library_file(os.environ.get("LIBCLANG", "/usr/lib/llvm-18/lib/libclang-18.so.1"))
     K = ci.CursorKind
     syms = json.load(open(manifest))["symbols"]
@@ -134,7 +136,8 @@ def analyze(manifest, src):
                 bad = f"takes {a.type.spelling} by value"; break
             ct = a.type.get_canonical()
             pointee = ct.get_pointee().get_declaration().spelling if ct.kind.name == "POINTER" else None
-            params.append({"cls": k, "type": cxx03_spelling(a.type), "pointee": pointee})
+            params.append({"cls": k, "type": cxx03_spelling(a.type), "pointee": pointee,
+                           "family": shimtypes.family_ptr(a.type)})
         if bad:
             e["why"] = bad; continue
         cc = calling_conv(c.type)
@@ -151,6 +154,9 @@ def analyze(manifest, src):
             "const": c.kind == K.CXX_METHOD and c.is_const_method(),
             "name": c.spelling,
             "ret": ret, "ret_type": cxx03_spelling(c.result_type),
+            "ret_family": shimtypes.family_ptr(c.result_type),
+            "this_family": shimtypes.family_of_decl(c.semantic_parent) if is_member else None,
+            "where": (c.semantic_parent.spelling + "::" if c.kind == K.CXX_METHOD else "") + c.spelling,
             "params": params,
         })
     return out
@@ -199,10 +205,14 @@ def emit(entries, outdir, manifest):
     # ---- shim side ----
     with open(os.path.join(outdir, "forwarders.cpp"), "w") as f:
         f.write(f"// {hdr}\n// Typed forwarders: exe -> stub -> shimfwd_<i> -> momcore_<i> in MoMCore.dll.\n")
-        f.write('#include "../ShimTable.h"\n')
+        f.write('#include "../ShimTable.h"\n#include "../ShimXlate.h"\n')
         if ifaces:
             f.write('#include "ifaces_wrap.h"\n')
         f.write('\n#pragma warning(disable: 4100)\n\n')
+        sites = []
+        def site(name):
+            sites.append(name)
+            return f"SHIM_SITE_FWD({len(sites) - 1})"
         for e in FWD:
             i = e["index"]
             ret = SHIM_CTYPE[e["ret"]]
@@ -221,10 +231,26 @@ def emit(entries, outdir, manifest):
                 f.write(f"static {ret} __cdecl shimfwd_{i}({fargs if fargs else 'void'})\n")
             wraps = "".join(f"a{j} = (int)shimWrapIFace_{p['pointee']}((void*)a{j}); "
                             for j, p in enumerate(e["params"]) if p.get("pointee") in ifaces)
+            # game-object translation (DESIGN §4.4): exe -> core for `this` and params, core -> exe for returns
+            if e.get("this_family"):
+                wraps += (f"self = shimToCore(SHIMFAM_{e['this_family']}, self, "
+                          f"{site('export ' + e['where'] + ' this')}); ")
+            for j, p in enumerate(e["params"]):
+                if p.get("family"):
+                    wraps += (f"a{j} = (int)shimToCore(SHIMFAM_{p['family']}, (void*)a{j}, "
+                              f"{site('export ' + e['where'] + ' param ' + str(j))}); ")
+            if e.get("ret_family"):
+                call = (f"(int)shimToExe(SHIMFAM_{e['ret_family']}, (void*){call}, "
+                        f"{site('export ' + e['where'] + ' return')})")
             f.write("{ " + wraps + ("" if ret == "void" else "return ") + call + "; }\n")
         f.write(f"\nextern \"C\" void* const g_shimFwd[{N}] = {{\n")
         for e in entries:
             f.write(f"\t(void*)&shimfwd_{e['index']},\n" if e["mode"] == "FWD" else "\t0,\n")
+        f.write("};\n")
+        f.write(f"\n// Translation site names (ShimXlate audit log).\nextern \"C\" const int g_xlateSitesFwdCount = {len(sites)};\n"
+                f"extern \"C\" const char* const g_xlateSitesFwd[{max(len(sites), 1)}] = {{\n")
+        for nm in sites or ["(none)"]:
+            f.write(f'\t"{nm}",\n')
         f.write("};\n")
 
     # ---- core side ----

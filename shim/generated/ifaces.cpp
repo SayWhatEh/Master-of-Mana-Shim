@@ -20,6 +20,7 @@ static CvDLLUtilityIFaceBase* shimNoDLL() { return 0; }
 #include "CvDLLUtilityIFaceBase.h"
 #include "CvDLLXMLIFaceBase.h"
 #include "ifaces_wrap.h"
+#include "../ShimXlate.h"
 
 #pragma warning(disable: 4100 4702)
 
@@ -238,8 +239,8 @@ public:
 	virtual void addEntity(CvEntity * a0, unsigned int a1) { m_p->addEntity(a0, a1); }
 	virtual void setup(CvEntity * a0) { m_p->setup(a0); }
 	virtual void setVisible(CvEntity * a0, bool a1) { m_p->setVisible(a0, a1); }
-	virtual void createCityEntity(CvCity * a0) { m_p->createCityEntity(a0); }
-	virtual void createUnitEntity(CvUnit * a0) { m_p->createUnitEntity(a0); }
+	virtual void createCityEntity(CvCity * a0) { m_p->createCityEntity((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(0))); }
+	virtual void createUnitEntity(CvUnit * a0) { m_p->createUnitEntity((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(1))); }
 	virtual void destroyEntity(CvEntity *& a0, bool a1) { m_p->destroyEntity(a0, a1); }
 	virtual void updatePosition(CvEntity * a0) { m_p->updatePosition(a0); }
 	virtual void setupFloodPlains(CvRiver * a0) { m_p->setupFloodPlains(a0); }
@@ -248,12 +249,12 @@ public:
 	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { m_p->StopAnimation(a0, a1); }
 	virtual void StopAnimation(CvEntity * a0) { m_p->StopAnimation(a0); }
 	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { m_p->NotifyEntity(a0, a1); }
-	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { m_p->MoveTo(a0, a1); }
-	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { m_p->QueueMove(a0, a1); }
+	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { m_p->MoveTo(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(2))); }
+	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { m_p->QueueMove(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(3))); }
 	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { m_p->ExecuteMove(a0, a1, a2); }
-	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { m_p->SetPosition(a0, a1); }
+	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { m_p->SetPosition(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(4))); }
 	virtual void AddMission(const CvMissionDefinition * a0) { m_p->AddMission(a0); }
-	virtual void RemoveUnitFromBattle(CvUnit * a0) { m_p->RemoveUnitFromBattle(a0); }
+	virtual void RemoveUnitFromBattle(CvUnit * a0) { m_p->RemoveUnitFromBattle((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(5))); }
 	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { m_p->showPromotionGlow(a0, a1); }
 	virtual void updateEnemyGlow(CvUnitEntity * a0) { m_p->updateEnemyGlow(a0); }
 	virtual void updatePromotionLayers(CvUnitEntity * a0) { m_p->updatePromotionLayers(a0); }
@@ -344,11 +345,11 @@ public:
 	virtual void fillAreaBorderPlot(int a0, int a1, const NiColorA & a2, AreaBorderLayers a3) { m_p->fillAreaBorderPlot(a0, a1, a2, a3); }
 	virtual void clearAreaBorderPlots(AreaBorderLayers a0) { m_p->clearAreaBorderPlots(a0); }
 	virtual void updateFoundingBorder() { m_p->updateFoundingBorder(); }
-	virtual void addLandmark(CvPlot * a0, const unsigned short * a1) { m_p->addLandmark(a0, a1); }
+	virtual void addLandmark(CvPlot * a0, const unsigned short * a1) { m_p->addLandmark((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(6)), a1); }
 	virtual void TriggerEffect(int a0, NiPoint3 a1, float a2) { m_p->TriggerEffect(a0, a1, a2); }
 	virtual void printProfileText() { m_p->printProfileText(); }
 	virtual void clearSigns() { m_p->clearSigns(); }
-	virtual CvPlot * pickPlot(int a0, int a1, NiPoint3 & a2) { return m_p->pickPlot(a0, a1, a2); }
+	virtual CvPlot * pickPlot(int a0, int a1, NiPoint3 & a2) { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->pickPlot(a0, a1, a2), SHIM_SITE_IFACE(7)); }
 	virtual void SetDirty(EngineDirtyBits a0, bool a1) { m_p->SetDirty(a0, a1); }
 	virtual bool IsDirty(EngineDirtyBits a0) { return m_p->IsDirty(a0); }
 	virtual void PushFogOfWar(FogOfWarModeTypes a0) { m_p->PushFogOfWar(a0); }
@@ -356,8 +357,8 @@ public:
 	virtual void setFogOfWarFromStack() { m_p->setFogOfWarFromStack(); }
 	virtual void MarkBridgesDirty() { m_p->MarkBridgesDirty(); }
 	virtual void AddLaunch(PlayerTypes a0) { m_p->AddLaunch(a0); }
-	virtual void AddGreatWall(CvCity * a0) { m_p->AddGreatWall(a0); }
-	virtual void RemoveGreatWall(CvCity * a0) { m_p->RemoveGreatWall(a0); }
+	virtual void AddGreatWall(CvCity * a0) { m_p->AddGreatWall((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(8))); }
+	virtual void RemoveGreatWall(CvCity * a0) { m_p->RemoveGreatWall((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(9))); }
 	virtual void MarkPlotTextureAsDirty(int a0, int a1) { m_p->MarkPlotTextureAsDirty(a0, a1); }
 };
 
@@ -375,53 +376,53 @@ public:
 	virtual void beginPlayerTurn(int a0, PlayerTypes a1) { m_p->beginPlayerTurn(a0, a1); }
 	virtual void endPlayerTurn(int a0, PlayerTypes a1) { m_p->endPlayerTurn(a0, a1); }
 	virtual void firstContact(TeamTypes a0, TeamTypes a1) { m_p->firstContact(a0, a1); }
-	virtual void combatResult(CvUnit * a0, CvUnit * a1) { m_p->combatResult(a0, a1); }
+	virtual void combatResult(CvUnit * a0, CvUnit * a1) { m_p->combatResult((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(10)), (CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_IFACE(11))); }
 	virtual void improvementBuilt(int a0, int a1, int a2, bool a3) { m_p->improvementBuilt(a0, a1, a2, a3); }
 	virtual void improvementDestroyed(int a0, int a1, int a2, int a3) { m_p->improvementDestroyed(a0, a1, a2, a3); }
 	virtual void routeBuilt(int a0, int a1, int a2) { m_p->routeBuilt(a0, a1, a2); }
-	virtual void plotRevealed(CvPlot * a0, TeamTypes a1) { m_p->plotRevealed(a0, a1); }
-	virtual void plotFeatureRemoved(CvPlot * a0, FeatureTypes a1, CvCity * a2) { m_p->plotFeatureRemoved(a0, a1, a2); }
-	virtual void plotPicked(CvPlot * a0) { m_p->plotPicked(a0); }
-	virtual void nukeExplosion(CvPlot * a0, CvUnit * a1) { m_p->nukeExplosion(a0, a1); }
-	virtual void gotoPlotSet(CvPlot * a0, PlayerTypes a1) { m_p->gotoPlotSet(a0, a1); }
-	virtual void cityBuilt(CvCity * a0) { m_p->cityBuilt(a0); }
-	virtual void cityRazed(CvCity * a0, PlayerTypes a1) { m_p->cityRazed(a0, a1); }
-	virtual void cityAcquired(PlayerTypes a0, PlayerTypes a1, CvCity * a2, bool a3, bool a4) { m_p->cityAcquired(a0, a1, a2, a3, a4); }
-	virtual void cityAcquiredAndKept(PlayerTypes a0, CvCity * a1) { m_p->cityAcquiredAndKept(a0, a1); }
-	virtual void cityLost(CvCity * a0) { m_p->cityLost(a0); }
-	virtual void cultureExpansion(CvCity * a0, PlayerTypes a1) { m_p->cultureExpansion(a0, a1); }
-	virtual void cityGrowth(CvCity * a0, PlayerTypes a1) { m_p->cityGrowth(a0, a1); }
-	virtual void cityDoTurn(CvCity * a0, PlayerTypes a1) { m_p->cityDoTurn(a0, a1); }
-	virtual void cityBuildingUnit(CvCity * a0, UnitTypes a1) { m_p->cityBuildingUnit(a0, a1); }
-	virtual void cityBuildingBuilding(CvCity * a0, BuildingTypes a1) { m_p->cityBuildingBuilding(a0, a1); }
-	virtual void cityRename(CvCity * a0) { m_p->cityRename(a0); }
-	virtual void cityHurry(CvCity * a0, HurryTypes a1) { m_p->cityHurry(a0, a1); }
-	virtual void selectionGroupPushMission(CvSelectionGroup * a0, MissionTypes a1) { m_p->selectionGroupPushMission(a0, a1); }
-	virtual void unitMove(CvPlot * a0, CvUnit * a1, CvPlot * a2) { m_p->unitMove(a0, a1, a2); }
-	virtual void unitSetXY(CvPlot * a0, CvUnit * a1) { m_p->unitSetXY(a0, a1); }
-	virtual void unitCreated(CvUnit * a0) { m_p->unitCreated(a0); }
-	virtual void unitBuilt(CvCity * a0, CvUnit * a1) { m_p->unitBuilt(a0, a1); }
-	virtual void unitKilled(CvUnit * a0, PlayerTypes a1) { m_p->unitKilled(a0, a1); }
-	virtual void unitLost(CvUnit * a0) { m_p->unitLost(a0); }
-	virtual void unitPromoted(CvUnit * a0, PromotionTypes a1) { m_p->unitPromoted(a0, a1); }
-	virtual void unitSelected(CvUnit * a0) { m_p->unitSelected(a0); }
-	virtual void unitRename(CvUnit * a0) { m_p->unitRename(a0); }
-	virtual void unitPillage(CvUnit * a0, ImprovementTypes a1, RouteTypes a2, PlayerTypes a3) { m_p->unitPillage(a0, a1, a2, a3); }
-	virtual void unitSpreadReligionAttempt(CvUnit * a0, ReligionTypes a1, bool a2) { m_p->unitSpreadReligionAttempt(a0, a1, a2); }
-	virtual void unitGifted(CvUnit * a0, PlayerTypes a1, CvPlot * a2) { m_p->unitGifted(a0, a1, a2); }
-	virtual void unitBuildImprovement(CvUnit * a0, BuildTypes a1, bool a2) { m_p->unitBuildImprovement(a0, a1, a2); }
-	virtual void goodyReceived(PlayerTypes a0, CvPlot * a1, CvUnit * a2, GoodyTypes a3) { m_p->goodyReceived(a0, a1, a2, a3); }
-	virtual void greatPersonBorn(CvUnit * a0, PlayerTypes a1, CvCity * a2) { m_p->greatPersonBorn(a0, a1, a2); }
-	virtual void buildingBuilt(CvCity * a0, BuildingTypes a1) { m_p->buildingBuilt(a0, a1); }
-	virtual void projectBuilt(CvCity * a0, ProjectTypes a1) { m_p->projectBuilt(a0, a1); }
+	virtual void plotRevealed(CvPlot * a0, TeamTypes a1) { m_p->plotRevealed((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(12)), a1); }
+	virtual void plotFeatureRemoved(CvPlot * a0, FeatureTypes a1, CvCity * a2) { m_p->plotFeatureRemoved((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(13)), a1, (CvCity *)shimToExe(SHIMFAM_City, (void*)a2, SHIM_SITE_IFACE(14))); }
+	virtual void plotPicked(CvPlot * a0) { m_p->plotPicked((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(15))); }
+	virtual void nukeExplosion(CvPlot * a0, CvUnit * a1) { m_p->nukeExplosion((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(16)), (CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_IFACE(17))); }
+	virtual void gotoPlotSet(CvPlot * a0, PlayerTypes a1) { m_p->gotoPlotSet((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(18)), a1); }
+	virtual void cityBuilt(CvCity * a0) { m_p->cityBuilt((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(19))); }
+	virtual void cityRazed(CvCity * a0, PlayerTypes a1) { m_p->cityRazed((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(20)), a1); }
+	virtual void cityAcquired(PlayerTypes a0, PlayerTypes a1, CvCity * a2, bool a3, bool a4) { m_p->cityAcquired(a0, a1, (CvCity *)shimToExe(SHIMFAM_City, (void*)a2, SHIM_SITE_IFACE(21)), a3, a4); }
+	virtual void cityAcquiredAndKept(PlayerTypes a0, CvCity * a1) { m_p->cityAcquiredAndKept(a0, (CvCity *)shimToExe(SHIMFAM_City, (void*)a1, SHIM_SITE_IFACE(22))); }
+	virtual void cityLost(CvCity * a0) { m_p->cityLost((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(23))); }
+	virtual void cultureExpansion(CvCity * a0, PlayerTypes a1) { m_p->cultureExpansion((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(24)), a1); }
+	virtual void cityGrowth(CvCity * a0, PlayerTypes a1) { m_p->cityGrowth((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(25)), a1); }
+	virtual void cityDoTurn(CvCity * a0, PlayerTypes a1) { m_p->cityDoTurn((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(26)), a1); }
+	virtual void cityBuildingUnit(CvCity * a0, UnitTypes a1) { m_p->cityBuildingUnit((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(27)), a1); }
+	virtual void cityBuildingBuilding(CvCity * a0, BuildingTypes a1) { m_p->cityBuildingBuilding((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(28)), a1); }
+	virtual void cityRename(CvCity * a0) { m_p->cityRename((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(29))); }
+	virtual void cityHurry(CvCity * a0, HurryTypes a1) { m_p->cityHurry((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(30)), a1); }
+	virtual void selectionGroupPushMission(CvSelectionGroup * a0, MissionTypes a1) { m_p->selectionGroupPushMission((CvSelectionGroup *)shimToExe(SHIMFAM_Group, (void*)a0, SHIM_SITE_IFACE(31)), a1); }
+	virtual void unitMove(CvPlot * a0, CvUnit * a1, CvPlot * a2) { m_p->unitMove((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(32)), (CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_IFACE(33)), (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a2, SHIM_SITE_IFACE(34))); }
+	virtual void unitSetXY(CvPlot * a0, CvUnit * a1) { m_p->unitSetXY((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(35)), (CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_IFACE(36))); }
+	virtual void unitCreated(CvUnit * a0) { m_p->unitCreated((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(37))); }
+	virtual void unitBuilt(CvCity * a0, CvUnit * a1) { m_p->unitBuilt((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(38)), (CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_IFACE(39))); }
+	virtual void unitKilled(CvUnit * a0, PlayerTypes a1) { m_p->unitKilled((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(40)), a1); }
+	virtual void unitLost(CvUnit * a0) { m_p->unitLost((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(41))); }
+	virtual void unitPromoted(CvUnit * a0, PromotionTypes a1) { m_p->unitPromoted((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(42)), a1); }
+	virtual void unitSelected(CvUnit * a0) { m_p->unitSelected((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(43))); }
+	virtual void unitRename(CvUnit * a0) { m_p->unitRename((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(44))); }
+	virtual void unitPillage(CvUnit * a0, ImprovementTypes a1, RouteTypes a2, PlayerTypes a3) { m_p->unitPillage((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(45)), a1, a2, a3); }
+	virtual void unitSpreadReligionAttempt(CvUnit * a0, ReligionTypes a1, bool a2) { m_p->unitSpreadReligionAttempt((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(46)), a1, a2); }
+	virtual void unitGifted(CvUnit * a0, PlayerTypes a1, CvPlot * a2) { m_p->unitGifted((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(47)), a1, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a2, SHIM_SITE_IFACE(48))); }
+	virtual void unitBuildImprovement(CvUnit * a0, BuildTypes a1, bool a2) { m_p->unitBuildImprovement((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(49)), a1, a2); }
+	virtual void goodyReceived(PlayerTypes a0, CvPlot * a1, CvUnit * a2, GoodyTypes a3) { m_p->goodyReceived(a0, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(50)), (CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a2, SHIM_SITE_IFACE(51)), a3); }
+	virtual void greatPersonBorn(CvUnit * a0, PlayerTypes a1, CvCity * a2) { m_p->greatPersonBorn((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(52)), a1, (CvCity *)shimToExe(SHIMFAM_City, (void*)a2, SHIM_SITE_IFACE(53))); }
+	virtual void buildingBuilt(CvCity * a0, BuildingTypes a1) { m_p->buildingBuilt((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(54)), a1); }
+	virtual void projectBuilt(CvCity * a0, ProjectTypes a1) { m_p->projectBuilt((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(55)), a1); }
 	virtual void techAcquired(TechTypes a0, TeamTypes a1, PlayerTypes a2, bool a3) { m_p->techAcquired(a0, a1, a2, a3); }
 	virtual void techSelected(TechTypes a0, PlayerTypes a1) { m_p->techSelected(a0, a1); }
 	virtual void religionFounded(ReligionTypes a0, PlayerTypes a1) { m_p->religionFounded(a0, a1); }
-	virtual void religionSpread(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { m_p->religionSpread(a0, a1, a2); }
-	virtual void religionRemove(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { m_p->religionRemove(a0, a1, a2); }
+	virtual void religionSpread(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { m_p->religionSpread(a0, a1, (CvCity *)shimToExe(SHIMFAM_City, (void*)a2, SHIM_SITE_IFACE(56))); }
+	virtual void religionRemove(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { m_p->religionRemove(a0, a1, (CvCity *)shimToExe(SHIMFAM_City, (void*)a2, SHIM_SITE_IFACE(57))); }
 	virtual void corporationFounded(CorporationTypes a0, PlayerTypes a1) { m_p->corporationFounded(a0, a1); }
-	virtual void corporationSpread(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { m_p->corporationSpread(a0, a1, a2); }
-	virtual void corporationRemove(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { m_p->corporationRemove(a0, a1, a2); }
+	virtual void corporationSpread(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { m_p->corporationSpread(a0, a1, (CvCity *)shimToExe(SHIMFAM_City, (void*)a2, SHIM_SITE_IFACE(58))); }
+	virtual void corporationRemove(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { m_p->corporationRemove(a0, a1, (CvCity *)shimToExe(SHIMFAM_City, (void*)a2, SHIM_SITE_IFACE(59))); }
 	virtual void goldenAge(PlayerTypes a0) { m_p->goldenAge(a0); }
 	virtual void endGoldenAge(PlayerTypes a0) { m_p->endGoldenAge(a0); }
 	virtual void changeWar(bool a0, TeamTypes a1, TeamTypes a2) { m_p->changeWar(a0, a1, a2); }
@@ -461,9 +462,9 @@ public:
 	ShimW_CvDLLFlagEntityIFaceBase() : m_p(0) {}
 	virtual CvFlagEntity * create(PlayerTypes a0) { return m_p->create(a0); }
 	virtual PlayerTypes getPlayer(CvFlagEntity * a0) const { return m_p->getPlayer(a0); }
-	virtual CvPlot * getPlot(CvFlagEntity * a0) const { return m_p->getPlot(a0); }
-	virtual void setPlot(CvFlagEntity * a0, CvPlot * a1, bool a2) { m_p->setPlot(a0, a1, a2); }
-	virtual void updateUnitInfo(CvFlagEntity * a0, const CvPlot * a1, bool a2) { m_p->updateUnitInfo(a0, a1, a2); }
+	virtual CvPlot * getPlot(CvFlagEntity * a0) const { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->getPlot(a0), SHIM_SITE_IFACE(60)); }
+	virtual void setPlot(CvFlagEntity * a0, CvPlot * a1, bool a2) { m_p->setPlot(a0, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(61)), a2); }
+	virtual void updateUnitInfo(CvFlagEntity * a0, const CvPlot * a1, bool a2) { m_p->updateUnitInfo(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(62)), a2); }
 	virtual void updateGraphicEra(CvFlagEntity * a0) { m_p->updateGraphicEra(a0); }
 	virtual void setVisible(CvFlagEntity * a0, bool a1) { m_p->setVisible(a0, a1); }
 	virtual void destroy(CvFlagEntity *& a0, bool a1) { m_p->destroy(a0, a1); }
@@ -471,8 +472,8 @@ public:
 	virtual void addEntity(CvEntity * a0, unsigned int a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->addEntity(a0, a1); }
 	virtual void setup(CvEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->setup(a0); }
 	virtual void setVisible(CvEntity * a0, bool a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->setVisible(a0, a1); }
-	virtual void createCityEntity(CvCity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createCityEntity(a0); }
-	virtual void createUnitEntity(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createUnitEntity(a0); }
+	virtual void createCityEntity(CvCity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createCityEntity((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(63))); }
+	virtual void createUnitEntity(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createUnitEntity((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(64))); }
 	virtual void destroyEntity(CvEntity *& a0, bool a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->destroyEntity(a0, a1); }
 	virtual void updatePosition(CvEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->updatePosition(a0); }
 	virtual void setupFloodPlains(CvRiver * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->setupFloodPlains(a0); }
@@ -481,12 +482,12 @@ public:
 	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->StopAnimation(a0, a1); }
 	virtual void StopAnimation(CvEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->StopAnimation(a0); }
 	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->NotifyEntity(a0, a1); }
-	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->MoveTo(a0, a1); }
-	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->QueueMove(a0, a1); }
+	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->MoveTo(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(65))); }
+	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->QueueMove(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(66))); }
 	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { static_cast<CvDLLEntityIFaceBase*>(m_p)->ExecuteMove(a0, a1, a2); }
-	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->SetPosition(a0, a1); }
+	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->SetPosition(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(67))); }
 	virtual void AddMission(const CvMissionDefinition * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->AddMission(a0); }
-	virtual void RemoveUnitFromBattle(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->RemoveUnitFromBattle(a0); }
+	virtual void RemoveUnitFromBattle(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->RemoveUnitFromBattle((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(68))); }
 	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->showPromotionGlow(a0, a1); }
 	virtual void updateEnemyGlow(CvUnitEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->updateEnemyGlow(a0); }
 	virtual void updatePromotionLayers(CvUnitEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->updatePromotionLayers(a0); }
@@ -516,17 +517,17 @@ public:
 	CvDLLInterfaceIFaceBase* m_p;
 	ShimW_CvDLLInterfaceIFaceBase() : m_p(0) {}
 	virtual void lookAtSelectionPlot(bool a0) { m_p->lookAtSelectionPlot(a0); }
-	virtual bool canHandleAction(int a0, CvPlot * a1, bool a2) { return m_p->canHandleAction(a0, a1, a2); }
-	virtual bool canDoInterfaceMode(InterfaceModeTypes a0, CvSelectionGroup * a1) { return m_p->canDoInterfaceMode(a0, a1); }
-	virtual CvPlot * getLookAtPlot() { return m_p->getLookAtPlot(); }
-	virtual CvPlot * getSelectionPlot() { return m_p->getSelectionPlot(); }
-	virtual CvUnit * getInterfacePlotUnit(const CvPlot * a0, int a1) { return m_p->getInterfacePlotUnit(a0, a1); }
-	virtual CvUnit * getSelectionUnit(int a0) { return m_p->getSelectionUnit(a0); }
-	virtual CvUnit * getHeadSelectedUnit() { return m_p->getHeadSelectedUnit(); }
-	virtual void selectUnit(CvUnit * a0, bool a1, bool a2, bool a3) { m_p->selectUnit(a0, a1, a2, a3); }
-	virtual void selectGroup(CvUnit * a0, bool a1, bool a2, bool a3) { m_p->selectGroup(a0, a1, a2, a3); }
-	virtual void selectAll(CvPlot * a0) { m_p->selectAll(a0); }
-	virtual bool removeFromSelectionList(CvUnit * a0) { return m_p->removeFromSelectionList(a0); }
+	virtual bool canHandleAction(int a0, CvPlot * a1, bool a2) { return m_p->canHandleAction(a0, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(69)), a2); }
+	virtual bool canDoInterfaceMode(InterfaceModeTypes a0, CvSelectionGroup * a1) { return m_p->canDoInterfaceMode(a0, (CvSelectionGroup *)shimToExe(SHIMFAM_Group, (void*)a1, SHIM_SITE_IFACE(70))); }
+	virtual CvPlot * getLookAtPlot() { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->getLookAtPlot(), SHIM_SITE_IFACE(71)); }
+	virtual CvPlot * getSelectionPlot() { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->getSelectionPlot(), SHIM_SITE_IFACE(72)); }
+	virtual CvUnit * getInterfacePlotUnit(const CvPlot * a0, int a1) { return (CvUnit *)shimToCore(SHIMFAM_Unit, (void*)m_p->getInterfacePlotUnit((const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(73)), a1), SHIM_SITE_IFACE(74)); }
+	virtual CvUnit * getSelectionUnit(int a0) { return (CvUnit *)shimToCore(SHIMFAM_Unit, (void*)m_p->getSelectionUnit(a0), SHIM_SITE_IFACE(75)); }
+	virtual CvUnit * getHeadSelectedUnit() { return (CvUnit *)shimToCore(SHIMFAM_Unit, (void*)m_p->getHeadSelectedUnit(), SHIM_SITE_IFACE(76)); }
+	virtual void selectUnit(CvUnit * a0, bool a1, bool a2, bool a3) { m_p->selectUnit((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(77)), a1, a2, a3); }
+	virtual void selectGroup(CvUnit * a0, bool a1, bool a2, bool a3) { m_p->selectGroup((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(78)), a1, a2, a3); }
+	virtual void selectAll(CvPlot * a0) { m_p->selectAll((CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a0, SHIM_SITE_IFACE(79))); }
+	virtual bool removeFromSelectionList(CvUnit * a0) { return m_p->removeFromSelectionList((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(80))); }
 	virtual void makeSelectionListDirty() { m_p->makeSelectionListDirty(); }
 	virtual bool mirrorsSelectionGroup() { return m_p->mirrorsSelectionGroup(); }
 	virtual bool canSelectionListFound() { return m_p->canSelectionListFound(); }
@@ -534,18 +535,18 @@ public:
 	virtual bool isPopupUp() { return m_p->isPopupUp(); }
 	virtual bool isPopupQueued() { return m_p->isPopupQueued(); }
 	virtual bool isDiploOrPopupWaiting() { return m_p->isDiploOrPopupWaiting(); }
-	virtual CvUnit * getLastSelectedUnit() { return m_p->getLastSelectedUnit(); }
-	virtual void setLastSelectedUnit(CvUnit * a0) { m_p->setLastSelectedUnit(a0); }
+	virtual CvUnit * getLastSelectedUnit() { return (CvUnit *)shimToCore(SHIMFAM_Unit, (void*)m_p->getLastSelectedUnit(), SHIM_SITE_IFACE(81)); }
+	virtual void setLastSelectedUnit(CvUnit * a0) { m_p->setLastSelectedUnit((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(82))); }
 	virtual void changePlotListColumn(int a0) { m_p->changePlotListColumn(a0); }
-	virtual CvPlot * getGotoPlot() { return m_p->getGotoPlot(); }
-	virtual CvPlot * getSingleMoveGotoPlot() { return m_p->getSingleMoveGotoPlot(); }
-	virtual CvPlot * getOriginalPlot() { return m_p->getOriginalPlot(); }
+	virtual CvPlot * getGotoPlot() { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->getGotoPlot(), SHIM_SITE_IFACE(83)); }
+	virtual CvPlot * getSingleMoveGotoPlot() { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->getSingleMoveGotoPlot(), SHIM_SITE_IFACE(84)); }
+	virtual CvPlot * getOriginalPlot() { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->getOriginalPlot(), SHIM_SITE_IFACE(85)); }
 	virtual void playGeneralSound(const char * a0, NiPoint3 a1) { m_p->playGeneralSound(a0, a1); }
 	virtual void playGeneralSound(int a0, int a1, NiPoint3 a2) { m_p->playGeneralSound(a0, a1, a2); }
 	virtual void clearQueuedPopups() { m_p->clearQueuedPopups(); }
-	virtual CvSelectionGroup * getSelectionList() { return m_p->getSelectionList(); }
+	virtual CvSelectionGroup * getSelectionList() { return (CvSelectionGroup *)shimToCore(SHIMFAM_Group, (void*)m_p->getSelectionList(), SHIM_SITE_IFACE(86)); }
 	virtual void clearSelectionList() { m_p->clearSelectionList(); }
-	virtual void insertIntoSelectionList(CvUnit * a0, bool a1, bool a2, bool a3, bool a4, bool a5) { m_p->insertIntoSelectionList(a0, a1, a2, a3, a4, a5); }
+	virtual void insertIntoSelectionList(CvUnit * a0, bool a1, bool a2, bool a3, bool a4, bool a5) { m_p->insertIntoSelectionList((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(87)), a1, a2, a3, a4, a5); }
 	virtual void selectionListPostChange() { m_p->selectionListPostChange(); }
 	virtual void selectionListPreChange() { m_p->selectionListPreChange(); }
 	virtual int getSymbolID(int a0) { return m_p->getSymbolID(a0); }
@@ -553,12 +554,12 @@ public:
 	virtual CLLNode<IDInfo> * nextSelectionListNode(CLLNode<IDInfo> * a0) { return m_p->nextSelectionListNode(a0); }
 	virtual int getLengthSelectionList() { return m_p->getLengthSelectionList(); }
 	virtual CLLNode<IDInfo> * headSelectionListNode() { return m_p->headSelectionListNode(); }
-	virtual void selectCity(CvCity * a0, bool a1) { m_p->selectCity(a0, a1); }
+	virtual void selectCity(CvCity * a0, bool a1) { m_p->selectCity((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(88)), a1); }
 	virtual void selectLookAtCity(bool a0) { m_p->selectLookAtCity(a0); }
-	virtual void addSelectedCity(CvCity * a0, bool a1) { m_p->addSelectedCity(a0, a1); }
+	virtual void addSelectedCity(CvCity * a0, bool a1) { m_p->addSelectedCity((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(89)), a1); }
 	virtual void clearSelectedCities() { m_p->clearSelectedCities(); }
-	virtual bool isCitySelected(CvCity * a0) { return m_p->isCitySelected(a0); }
-	virtual CvCity * getHeadSelectedCity() { return m_p->getHeadSelectedCity(); }
+	virtual bool isCitySelected(CvCity * a0) { return m_p->isCitySelected((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(90))); }
+	virtual CvCity * getHeadSelectedCity() { return (CvCity *)shimToCore(SHIMFAM_City, (void*)m_p->getHeadSelectedCity(), SHIM_SITE_IFACE(91)); }
 	virtual bool isCitySelection() { return m_p->isCitySelection(); }
 	virtual CLLNode<IDInfo> * nextSelectedCitiesNode(CLLNode<IDInfo> * a0) { return m_p->nextSelectedCitiesNode(a0); }
 	virtual CLLNode<IDInfo> * headSelectedCitiesNode() { return m_p->headSelectedCitiesNode(); }
@@ -585,7 +586,7 @@ public:
 	virtual bool updateCursorType() { return m_p->updateCursorType(); }
 	virtual void updatePythonScreens() { m_p->updatePythonScreens(); }
 	virtual void lookAt(NiPoint3 a0, CameraLookAtTypes a1, NiPoint3 a2) { m_p->lookAt(a0, a1, a2); }
-	virtual void centerCamera(CvUnit * a0) { m_p->centerCamera(a0); }
+	virtual void centerCamera(CvUnit * a0) { m_p->centerCamera((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(92))); }
 	virtual void releaseLockedCamera() { m_p->releaseLockedCamera(); }
 	virtual bool isFocusedWidget() { return m_p->isFocusedWidget(); }
 	virtual bool isFocused() { return m_p->isFocused(); }
@@ -604,7 +605,7 @@ public:
 	virtual void setInterfaceMode(InterfaceModeTypes a0) { m_p->setInterfaceMode(a0); }
 	virtual InterfaceModeTypes getInterfaceMode() { return m_p->getInterfaceMode(); }
 	virtual InterfaceVisibility getShowInterface() { return m_p->getShowInterface(); }
-	virtual CvPlot * getMouseOverPlot() { return m_p->getMouseOverPlot(); }
+	virtual CvPlot * getMouseOverPlot() { return (CvPlot *)shimToCore(SHIMFAM_Plot, (void*)m_p->getMouseOverPlot(), SHIM_SITE_IFACE(93)); }
 	virtual void setFlashing(PlayerTypes a0, bool a1) { m_p->setFlashing(a0, a1); }
 	virtual bool isFlashing(PlayerTypes a0) { return m_p->isFlashing(a0); }
 	virtual void setDiplomacyLocked(bool a0) { m_p->setDiplomacyLocked(a0); }
@@ -670,15 +671,15 @@ class ShimW_CvDLLPlotBuilderIFaceBase : public CvDLLPlotBuilderIFaceBase
 public:
 	CvDLLPlotBuilderIFaceBase* m_p;
 	ShimW_CvDLLPlotBuilderIFaceBase() : m_p(0) {}
-	virtual void init(CvPlotBuilder * a0, CvPlot * a1) { m_p->init(a0, a1); }
+	virtual void init(CvPlotBuilder * a0, CvPlot * a1) { m_p->init(a0, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(94))); }
 	virtual CvPlotBuilder * create() { return m_p->create(); }
 	virtual void destroy(CvPlotBuilder *& a0, bool a1) { m_p->destroy(a0, a1); }
 	virtual void removeEntity(CvEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->removeEntity(a0); }
 	virtual void addEntity(CvEntity * a0, unsigned int a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->addEntity(a0, a1); }
 	virtual void setup(CvEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->setup(a0); }
 	virtual void setVisible(CvEntity * a0, bool a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->setVisible(a0, a1); }
-	virtual void createCityEntity(CvCity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createCityEntity(a0); }
-	virtual void createUnitEntity(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createUnitEntity(a0); }
+	virtual void createCityEntity(CvCity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createCityEntity((CvCity *)shimToExe(SHIMFAM_City, (void*)a0, SHIM_SITE_IFACE(95))); }
+	virtual void createUnitEntity(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->createUnitEntity((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(96))); }
 	virtual void destroyEntity(CvEntity *& a0, bool a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->destroyEntity(a0, a1); }
 	virtual void updatePosition(CvEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->updatePosition(a0); }
 	virtual void setupFloodPlains(CvRiver * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->setupFloodPlains(a0); }
@@ -687,12 +688,12 @@ public:
 	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->StopAnimation(a0, a1); }
 	virtual void StopAnimation(CvEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->StopAnimation(a0); }
 	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->NotifyEntity(a0, a1); }
-	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->MoveTo(a0, a1); }
-	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->QueueMove(a0, a1); }
+	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->MoveTo(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(97))); }
+	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->QueueMove(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(98))); }
 	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { static_cast<CvDLLEntityIFaceBase*>(m_p)->ExecuteMove(a0, a1, a2); }
-	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->SetPosition(a0, a1); }
+	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->SetPosition(a0, (const CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a1, SHIM_SITE_IFACE(99))); }
 	virtual void AddMission(const CvMissionDefinition * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->AddMission(a0); }
-	virtual void RemoveUnitFromBattle(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->RemoveUnitFromBattle(a0); }
+	virtual void RemoveUnitFromBattle(CvUnit * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->RemoveUnitFromBattle((CvUnit *)shimToExe(SHIMFAM_Unit, (void*)a0, SHIM_SITE_IFACE(100))); }
 	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { static_cast<CvDLLEntityIFaceBase*>(m_p)->showPromotionGlow(a0, a1); }
 	virtual void updateEnemyGlow(CvUnitEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->updateEnemyGlow(a0); }
 	virtual void updatePromotionLayers(CvUnitEntity * a0) { static_cast<CvDLLEntityIFaceBase*>(m_p)->updatePromotionLayers(a0); }
@@ -706,7 +707,7 @@ class ShimW_CvDLLSymbolIFaceBase : public CvDLLSymbolIFaceBase
 public:
 	CvDLLSymbolIFaceBase* m_p;
 	ShimW_CvDLLSymbolIFaceBase() : m_p(0) {}
-	virtual void init(CvSymbol * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, a4); }
+	virtual void init(CvSymbol * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a4, SHIM_SITE_IFACE(101))); }
 	virtual CvSymbol * createSymbol() { return m_p->createSymbol(); }
 	virtual void destroy(CvSymbol *& a0, bool a1) { m_p->destroy(a0, a1); }
 	virtual void setAlpha(CvSymbol * a0, float a1) { m_p->setAlpha(a0, a1); }
@@ -725,7 +726,7 @@ public:
 	CvDLLFeatureIFaceBase* m_p;
 	ShimW_CvDLLFeatureIFaceBase() : m_p(0) {}
 	virtual CvFeature * createFeature() { return m_p->createFeature(); }
-	virtual void init(CvFeature * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, a4); }
+	virtual void init(CvFeature * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a4, SHIM_SITE_IFACE(102))); }
 	virtual FeatureTypes getFeature(CvFeature * a0) { return m_p->getFeature(a0); }
 	virtual void setDummyVisibility(CvFeature * a0, const char * a1, bool a2) { m_p->setDummyVisibility(a0, a1, a2); }
 	virtual void addDummyModel(CvFeature * a0, const char * a1, const char * a2) { m_p->addDummyModel(a0, a1, a2); }
@@ -744,7 +745,7 @@ public:
 	CvDLLRouteIFaceBase* m_p;
 	ShimW_CvDLLRouteIFaceBase() : m_p(0) {}
 	virtual CvRoute * createRoute() { return m_p->createRoute(); }
-	virtual void init(CvRoute * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, a4); }
+	virtual void init(CvRoute * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a4, SHIM_SITE_IFACE(103))); }
 	virtual RouteTypes getRoute(CvRoute * a0) { return m_p->getRoute(a0); }
 	virtual void destroy(CvRoute *& a0, bool a1) { m_p->destroy(a0, a1); }
 	virtual void Hide(CvRoute * a0, bool a1) { m_p->Hide(a0, a1); }
@@ -760,7 +761,7 @@ public:
 	CvDLLRiverIFaceBase* m_p;
 	ShimW_CvDLLRiverIFaceBase() : m_p(0) {}
 	virtual CvRiver * createRiver() { return m_p->createRiver(); }
-	virtual void init(CvRiver * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, a4); }
+	virtual void init(CvRiver * a0, int a1, int a2, int a3, CvPlot * a4) { m_p->init(a0, a1, a2, a3, (CvPlot *)shimToExe(SHIMFAM_Plot, (void*)a4, SHIM_SITE_IFACE(104))); }
 	virtual void destroy(CvRiver *& a0, bool a1) { m_p->destroy(a0, a1); }
 	virtual void Hide(CvRiver * a0, bool a1) { m_p->Hide(a0, a1); }
 	virtual bool IsHidden(CvRiver * a0) { return m_p->IsHidden(a0); }
@@ -987,3 +988,112 @@ __declspec(naked) CvWString ShimW_CvDLLUtilityIFaceBase::getText(CvWString, ...)
 	}
 }
 
+// Translation site names (ShimXlate audit log).
+extern "C" const int g_xlateSitesIfaceCount = 105;
+extern "C" const char* const g_xlateSitesIface[105] = {
+	"iface CvDLLEntityIFaceBase::createCityEntity param 0",
+	"iface CvDLLEntityIFaceBase::createUnitEntity param 0",
+	"iface CvDLLEntityIFaceBase::MoveTo param 1",
+	"iface CvDLLEntityIFaceBase::QueueMove param 1",
+	"iface CvDLLEntityIFaceBase::SetPosition param 1",
+	"iface CvDLLEntityIFaceBase::RemoveUnitFromBattle param 0",
+	"iface CvDLLEngineIFaceBase::addLandmark param 0",
+	"iface CvDLLEngineIFaceBase::pickPlot return",
+	"iface CvDLLEngineIFaceBase::AddGreatWall param 0",
+	"iface CvDLLEngineIFaceBase::RemoveGreatWall param 0",
+	"iface CvDLLEventReporterIFaceBase::combatResult param 0",
+	"iface CvDLLEventReporterIFaceBase::combatResult param 1",
+	"iface CvDLLEventReporterIFaceBase::plotRevealed param 0",
+	"iface CvDLLEventReporterIFaceBase::plotFeatureRemoved param 0",
+	"iface CvDLLEventReporterIFaceBase::plotFeatureRemoved param 2",
+	"iface CvDLLEventReporterIFaceBase::plotPicked param 0",
+	"iface CvDLLEventReporterIFaceBase::nukeExplosion param 0",
+	"iface CvDLLEventReporterIFaceBase::nukeExplosion param 1",
+	"iface CvDLLEventReporterIFaceBase::gotoPlotSet param 0",
+	"iface CvDLLEventReporterIFaceBase::cityBuilt param 0",
+	"iface CvDLLEventReporterIFaceBase::cityRazed param 0",
+	"iface CvDLLEventReporterIFaceBase::cityAcquired param 2",
+	"iface CvDLLEventReporterIFaceBase::cityAcquiredAndKept param 1",
+	"iface CvDLLEventReporterIFaceBase::cityLost param 0",
+	"iface CvDLLEventReporterIFaceBase::cultureExpansion param 0",
+	"iface CvDLLEventReporterIFaceBase::cityGrowth param 0",
+	"iface CvDLLEventReporterIFaceBase::cityDoTurn param 0",
+	"iface CvDLLEventReporterIFaceBase::cityBuildingUnit param 0",
+	"iface CvDLLEventReporterIFaceBase::cityBuildingBuilding param 0",
+	"iface CvDLLEventReporterIFaceBase::cityRename param 0",
+	"iface CvDLLEventReporterIFaceBase::cityHurry param 0",
+	"iface CvDLLEventReporterIFaceBase::selectionGroupPushMission param 0",
+	"iface CvDLLEventReporterIFaceBase::unitMove param 0",
+	"iface CvDLLEventReporterIFaceBase::unitMove param 1",
+	"iface CvDLLEventReporterIFaceBase::unitMove param 2",
+	"iface CvDLLEventReporterIFaceBase::unitSetXY param 0",
+	"iface CvDLLEventReporterIFaceBase::unitSetXY param 1",
+	"iface CvDLLEventReporterIFaceBase::unitCreated param 0",
+	"iface CvDLLEventReporterIFaceBase::unitBuilt param 0",
+	"iface CvDLLEventReporterIFaceBase::unitBuilt param 1",
+	"iface CvDLLEventReporterIFaceBase::unitKilled param 0",
+	"iface CvDLLEventReporterIFaceBase::unitLost param 0",
+	"iface CvDLLEventReporterIFaceBase::unitPromoted param 0",
+	"iface CvDLLEventReporterIFaceBase::unitSelected param 0",
+	"iface CvDLLEventReporterIFaceBase::unitRename param 0",
+	"iface CvDLLEventReporterIFaceBase::unitPillage param 0",
+	"iface CvDLLEventReporterIFaceBase::unitSpreadReligionAttempt param 0",
+	"iface CvDLLEventReporterIFaceBase::unitGifted param 0",
+	"iface CvDLLEventReporterIFaceBase::unitGifted param 2",
+	"iface CvDLLEventReporterIFaceBase::unitBuildImprovement param 0",
+	"iface CvDLLEventReporterIFaceBase::goodyReceived param 1",
+	"iface CvDLLEventReporterIFaceBase::goodyReceived param 2",
+	"iface CvDLLEventReporterIFaceBase::greatPersonBorn param 0",
+	"iface CvDLLEventReporterIFaceBase::greatPersonBorn param 2",
+	"iface CvDLLEventReporterIFaceBase::buildingBuilt param 0",
+	"iface CvDLLEventReporterIFaceBase::projectBuilt param 0",
+	"iface CvDLLEventReporterIFaceBase::religionSpread param 2",
+	"iface CvDLLEventReporterIFaceBase::religionRemove param 2",
+	"iface CvDLLEventReporterIFaceBase::corporationSpread param 2",
+	"iface CvDLLEventReporterIFaceBase::corporationRemove param 2",
+	"iface CvDLLFlagEntityIFaceBase::getPlot return",
+	"iface CvDLLFlagEntityIFaceBase::setPlot param 1",
+	"iface CvDLLFlagEntityIFaceBase::updateUnitInfo param 1",
+	"iface CvDLLFlagEntityIFaceBase::createCityEntity param 0",
+	"iface CvDLLFlagEntityIFaceBase::createUnitEntity param 0",
+	"iface CvDLLFlagEntityIFaceBase::MoveTo param 1",
+	"iface CvDLLFlagEntityIFaceBase::QueueMove param 1",
+	"iface CvDLLFlagEntityIFaceBase::SetPosition param 1",
+	"iface CvDLLFlagEntityIFaceBase::RemoveUnitFromBattle param 0",
+	"iface CvDLLInterfaceIFaceBase::canHandleAction param 1",
+	"iface CvDLLInterfaceIFaceBase::canDoInterfaceMode param 1",
+	"iface CvDLLInterfaceIFaceBase::getLookAtPlot return",
+	"iface CvDLLInterfaceIFaceBase::getSelectionPlot return",
+	"iface CvDLLInterfaceIFaceBase::getInterfacePlotUnit param 0",
+	"iface CvDLLInterfaceIFaceBase::getInterfacePlotUnit return",
+	"iface CvDLLInterfaceIFaceBase::getSelectionUnit return",
+	"iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit return",
+	"iface CvDLLInterfaceIFaceBase::selectUnit param 0",
+	"iface CvDLLInterfaceIFaceBase::selectGroup param 0",
+	"iface CvDLLInterfaceIFaceBase::selectAll param 0",
+	"iface CvDLLInterfaceIFaceBase::removeFromSelectionList param 0",
+	"iface CvDLLInterfaceIFaceBase::getLastSelectedUnit return",
+	"iface CvDLLInterfaceIFaceBase::setLastSelectedUnit param 0",
+	"iface CvDLLInterfaceIFaceBase::getGotoPlot return",
+	"iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot return",
+	"iface CvDLLInterfaceIFaceBase::getOriginalPlot return",
+	"iface CvDLLInterfaceIFaceBase::getSelectionList return",
+	"iface CvDLLInterfaceIFaceBase::insertIntoSelectionList param 0",
+	"iface CvDLLInterfaceIFaceBase::selectCity param 0",
+	"iface CvDLLInterfaceIFaceBase::addSelectedCity param 0",
+	"iface CvDLLInterfaceIFaceBase::isCitySelected param 0",
+	"iface CvDLLInterfaceIFaceBase::getHeadSelectedCity return",
+	"iface CvDLLInterfaceIFaceBase::centerCamera param 0",
+	"iface CvDLLInterfaceIFaceBase::getMouseOverPlot return",
+	"iface CvDLLPlotBuilderIFaceBase::init param 1",
+	"iface CvDLLPlotBuilderIFaceBase::createCityEntity param 0",
+	"iface CvDLLPlotBuilderIFaceBase::createUnitEntity param 0",
+	"iface CvDLLPlotBuilderIFaceBase::MoveTo param 1",
+	"iface CvDLLPlotBuilderIFaceBase::QueueMove param 1",
+	"iface CvDLLPlotBuilderIFaceBase::SetPosition param 1",
+	"iface CvDLLPlotBuilderIFaceBase::RemoveUnitFromBattle param 0",
+	"iface CvDLLSymbolIFaceBase::init param 4",
+	"iface CvDLLFeatureIFaceBase::init param 4",
+	"iface CvDLLRouteIFaceBase::init param 4",
+	"iface CvDLLRiverIFaceBase::init param 4",
+};
