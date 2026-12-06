@@ -1,9 +1,19 @@
 // See ShimHooks.h.
 #include "CvGameCoreDLL.h"
 #include "CvPlot.h"
+#include "CvUnit.h"
 #include "ShimHooks.h"
 
 const ShimHooks* g_pShimHooks = NULL;
+
+// Stand-in vtable slot 1: the exe calling CvDLLEntity::setup() (virtual) on a unit.
+static void __cdecl shimEntitySetup(int iFamily, void* pCore)
+{
+	if (iFamily == SHIMFAM_Unit && pCore != NULL)
+	{
+		static_cast<CvDLLEntity*>((CvUnit*)pCore)->setup();
+	}
+}
 
 // Exported through shim/generated/core_api.def (the core build behind the shim only).
 extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo* pInfo)
@@ -21,7 +31,13 @@ extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo*
 	for (int i = 0; i < SHIMFAM_COUNT; ++i)
 	{
 		pInfo->aiProxyOffset[i] = -1;
+		pInfo->aiEntityOffset[i] = -1;
+		pInfo->aiEntityBase[i] = -1;
 	}
 	pInfo->aiProxyOffset[SHIMFAM_Plot] = CvPlot::shimProxyOffset();
+	pInfo->aiProxyOffset[SHIMFAM_Unit] = CvUnit::shimProxyOffset();
+	pInfo->aiEntityOffset[SHIMFAM_Unit] = CvUnit::shimEntityOffset();
+	pInfo->aiEntityBase[SHIMFAM_Unit] = CvUnit::shimEntityBase();
+	pInfo->pfnEntitySetup = &shimEntitySetup;
 	return 1;
 }

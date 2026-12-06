@@ -77,6 +77,11 @@ class CvUnit : public CvDLLEntity
 
 public:
 
+	// Shim stand-in (ShimHooks.h): offsets reported to the shim at attach time.
+	static int shimProxyOffset();
+	static int shimEntityOffset();
+	static int shimEntityBase();
+
 	CvUnit();
 	virtual ~CvUnit();
 
@@ -1428,6 +1433,15 @@ protected:
 	void resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition& kBattle);
 	void resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionDefinition& kBattle);
 	void checkRemoveSelectionAfterAttack();
+
+	// Shim stand-in (ShimHooks.h). NULL without the shim. Last, so the vanilla-visible prefix is unchanged.
+	void* m_pShimProxy;
+	void shimSyncProxy();
+	void shimCreateEntity();
+	void shimDestroyEntity();
+	// Not copyable: a copy would share the stand-in. (Declared, never defined.)
+	CvUnit(const CvUnit&);
+	CvUnit& operator=(const CvUnit&);
 };
 
 #endif

@@ -1,6 +1,7 @@
 // unit.cpp
 
 #include "CvGameCoreDLL.h"
+#include "ShimHooks.h"
 #include "CvUnit.h"
 #include "CvArea.h"
 #include "CvPlot.h"
@@ -83,6 +84,9 @@ void perFormanceTest()
 
 CvUnit::CvUnit()
 {
+	// First: the exe gets this unit (as its stand-in) in createUnitEntity below.
+	m_pShimProxy = shimCreateProxy(SHIMFAM_Unit, this);
+
 	m_aiExtraDomainModifier = new int[NUM_DOMAIN_TYPES];
 
 /*************************************************************************************************/
@@ -115,7 +119,7 @@ CvUnit::CvUnit()
 	m_paiExtraFeatureDefensePercent = NULL;
 	m_paiExtraUnitCombatModifier = NULL;
 
-	CvDLLEntity::createUnitEntity(this);		// create and attach entity to unit
+	shimCreateEntity();		// create and attach entity to unit
 
 	reset(0, NO_UNIT, NO_PLAYER, true);
 }
@@ -129,11 +133,68 @@ CvUnit::~CvUnit()
 		CvDLLEntity::removeEntity();		// remove entity from engine
 	}
 
-	CvDLLEntity::destroyEntity();			// delete CvUnitEntity and detach from us
+	shimDestroyEntity();			// delete CvUnitEntity and detach from us
 
 	uninit();
 
 	SAFE_DELETE_ARRAY(m_aiExtraDomainModifier);
+
+	shimDestroyProxy(SHIMFAM_Unit, m_pShimProxy);
+	m_pShimProxy = NULL;
+}
+
+int CvUnit::shimProxyOffset()
+{
+	const CvUnit* p = (const CvUnit*)0x1000;
+	return (int)((const char*)&p->m_pShimProxy - (const char*)p);
+}
+
+int CvUnit::shimEntityOffset()
+{
+	const CvUnit* p = (const CvUnit*)0x1000;
+	return (int)((const char*)&p->m_pEntity - (const char*)p);
+}
+
+int CvUnit::shimEntityBase()
+{
+	CvUnit* p = (CvUnit*)0x1000;
+	return (int)((const char*)static_cast<CvDLLEntity*>(p) - (const char*)p);
+}
+
+// Mirror the fields the exe can read inline (vanilla getX_INLINE/getY_INLINE) into the stand-in.
+void CvUnit::shimSyncProxy()
+{
+	if (m_pShimProxy != NULL)
+	{
+		ShimUnitProxy* pProxy = (ShimUnitProxy*)m_pShimProxy;
+		pProxy->iX = m_iX;
+		pProxy->iY = m_iY;
+	}
+}
+
+// The exe creates the entity and stores it in the unit it was given (the stand-in), so take it from there.
+void CvUnit::shimCreateEntity()
+{
+	CvDLLEntity::createUnitEntity(this);
+	if (m_pShimProxy != NULL)
+	{
+		m_pEntity = (CvEntity*)((ShimUnitProxy*)m_pShimProxy)->pEntity;
+	}
+}
+
+// destroyEntity clears the pointer through a reference: hand the exe the stand-in's copy, then mirror it.
+void CvUnit::shimDestroyEntity()
+{
+	if (m_pShimProxy != NULL)
+	{
+		ShimUnitProxy* pProxy = (ShimUnitProxy*)m_pShimProxy;
+		gDLL->getEntityIFace()->destroyEntity(*(CvEntity**)&pProxy->pEntity);
+		m_pEntity = (CvEntity*)pProxy->pEntity;
+	}
+	else
+	{
+		CvDLLEntity::destroyEntity();
+	}
 }
 
 void CvUnit::reloadEntity()
@@ -150,10 +211,10 @@ void CvUnit::reloadEntity()
 		CvDLLEntity::removeEntity();		// remove entity from engine
 	}
 
-	CvDLLEntity::destroyEntity();			// delete CvUnitEntity and detach from us
+	shimDestroyEntity();			// delete CvUnitEntity and detach from us
 
 	//creat new one
-	CvDLLEntity::createUnitEntity(this);		// create and attach entity to unit
+	shimCreateEntity();		// create and attach entity to unit
 	setupGraphical();
 
 
@@ -547,6 +608,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iHotKeyNumber = -1;
 	m_iX = INVALID_PLOT_COORD;
 	m_iY = INVALID_PLOT_COORD;
+	shimSyncProxy();
 	m_iLastMoveTurn = 0;
 	m_iReconX = INVALID_PLOT_COORD;
 	m_iReconY = INVALID_PLOT_COORD;
@@ -14278,6 +14340,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		m_iX = INVALID_PLOT_COORD;
 		m_iY = INVALID_PLOT_COORD;
 	}
+	shimSyncProxy();
 
 	FAssertMsg(plot() == pNewPlot, "plot is expected to equal pNewPlot");
 
@@ -22490,6 +22553,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iHotKeyNumber);
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
+	shimSyncProxy();
 	pStream->Read(&m_iLastMoveTurn);
 	pStream->Read(&m_iReconX);
 	pStream->Read(&m_iReconY);

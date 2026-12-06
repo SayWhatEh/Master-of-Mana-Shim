@@ -1,5 +1,5 @@
 // See ShimXlate.h.
-//   Proxied families (3b.3b; Plot so far): stand-in <-> core object, O(1) both ways (ShimCoreAbi.h).
+//   Proxied families (3b.3b; Plot, Unit): stand-in <-> core object, O(1) both ways (ShimCoreAbi.h).
 //   Other families (3b.3a): identity mapping + provenance check.
 //
 // Anything unexpected is logged to <Assets>\shim_audit.log (at most 5 lines per site), counted, and
@@ -12,13 +12,17 @@
 //              reads them), counted, and logged once per site as information.
 //   NOTPROXY   proxied family: the exe passed something that is neither a stand-in nor a core object
 //   STALE      proxied family: a stand-in whose core object no longer points back at it
-//   VCALL      the exe called a virtual function on a stand-in
+//   VCALL      the exe called an unexpected virtual function on a stand-in (destructor)
+//   ENTITY     a unit's stand-in and core object disagreed on the entity pointer when the stand-in came
+//              back from the exe; the stand-in's copy (written by the exe) was copied to the core
 // Passing through keeps the game running where it can: in this build (core still VC7.1, same layout)
 // a core CvPlot pointer is still readable by the exe. Once the core's layout diverges it won't be.
 #include <windows.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <set>
+#include <vector>
 #include "ShimXlate.h"
 
 // Site names, generated alongside the code that uses them.
@@ -40,6 +44,10 @@ static unsigned long s_unknown[SHIMFAM_COUNT];
 static unsigned long s_proxyMade[SHIMFAM_COUNT];
 static unsigned long s_proxyFreed[SHIMFAM_COUNT];
 static unsigned long s_vcalls = 0;
+static int s_entOff[SHIMFAM_COUNT];               // offset of m_pEntity in the core object; else -1
+static int s_entBase[SHIMFAM_COUNT];              // offset of the CvDLLEntity base in the core object
+static void (__cdecl* s_pfnEntitySetup)(int, void*) = NULL;
+static unsigned long s_entityHeals[SHIMFAM_COUNT];
 static unsigned long s_coreBack[SHIMFAM_COUNT];   // genuine core objects coming back (CORE)
 static unsigned char* s_coreSeen[2] = { 0, 0 };     // per-site: CORE already logged
 static unsigned short* s_unknownPerSite[2] = { 0, 0 };   // per-site counters, to cap the log
@@ -80,36 +88,97 @@ static void report(const char* szKind, int family, void* p, int site)
 
 // ---- stand-ins ----
 
-// The exe may call vtable slot 0 (the destructor) of a CvPlot: it never should, since the core owns
-// plots. If it does, log it and do nothing. The slot is __thiscall(unsigned flags): ecx = this, one
-// stack argument, callee pops it; __fastcall with an unused edx has the same shape.
-static void* __fastcall plotProxySlot0(void* self, int /*edx*/, unsigned /*flags*/)
+// Unexpected virtual call on a stand-in: vtable slot 0, the destructor. The core owns these objects; the
+// exe should never destroy one. Log and do nothing. __thiscall(unsigned flags): ecx = this, one stack
+// argument popped by the callee; __fastcall with an unused edx has the same shape.
+static void* __fastcall proxySlot0(void* self, int /*edx*/, unsigned /*flags*/)
 {
 	if (s_vcalls++ < 20)
 	{
 		char sz[128];
-		_snprintf(sz, sizeof(sz), "VCALL Plot %p slot 0 (destructor) ignored", self);
+		_snprintf(sz, sizeof(sz), "VCALL %p slot 0 (destructor) ignored", self);
 		sz[sizeof(sz) - 1] = 0;
 		logLine(sz);
 	}
 	return self;
 }
-static const void* const s_plotVtbl[1] = { (const void*)&plotProxySlot0 };
+
+static void healEntity(int family, void* pProxy, void* pCore, int site);
+
+// Unit slot 1: CvDLLEntity::setup(), __thiscall with no arguments. Forward to the core object.
+static void __fastcall unitSlot1(void* self, int /*edx*/)
+{
+	ShimUnitProxy* px = (ShimUnitProxy*)self;
+	if (px->pCore != NULL && s_pfnEntitySetup != NULL)
+	{
+		healEntity(SHIMFAM_Unit, px, px->pCore, -1);
+		s_pfnEntitySetup(SHIMFAM_Unit, px->pCore);
+	}
+}
+
+static const void* const s_plotVtbl[1] = { (const void*)&proxySlot0 };
+static const void* const s_unitVtbl[2] = { (const void*)&proxySlot0, (const void*)&unitSlot1 };
+
+// Per-family stand-in shape.
+struct ProxyKind
+{
+	const void* const* pVtbl;   // NULL: family not proxied by the shim
+	int iSize;
+	int iCoreOff;               // offset of pCore in the stand-in
+	int iEntOff;                // offset of pEntity in the stand-in; -1: none
+};
+static ProxyKind s_kind[SHIMFAM_COUNT];
+
+static void initKinds()
+{
+	memset(s_kind, 0, sizeof(s_kind));
+	ProxyKind plot = { s_plotVtbl, sizeof(ShimPlotProxy), offsetof(ShimPlotProxy, pCore), -1 };
+	ProxyKind unit = { s_unitVtbl, sizeof(ShimUnitProxy), offsetof(ShimUnitProxy, pCore), offsetof(ShimUnitProxy, pEntity) };
+	s_kind[SHIMFAM_Plot] = plot;
+	s_kind[SHIMFAM_Unit] = unit;
+}
+
+static inline void* proxyCore(int family, void* px)
+{
+	return *(void**)((char*)px + s_kind[family].iCoreOff);
+}
+
+static void healEntity(int family, void* pProxy, void* pCore, int site)
+{
+	int iEnt = s_kind[family].iEntOff, iCoreEnt = s_entOff[family];
+	if (iEnt < 0 || iCoreEnt < 0)
+	{
+		return;
+	}
+	void* pEntExe = *(void**)((char*)pProxy + iEnt);
+	void** ppEntCore = (void**)((char*)pCore + iCoreEnt);
+	if (*ppEntCore != pEntExe)
+	{
+		if (s_entityHeals[family]++ < 20)
+		{
+			char sz[512];
+			_snprintf(sz, sizeof(sz), "ENTITY %s %p: core had %p, stand-in %p (taken) at %s",
+				s_famNames[family], pProxy, *ppEntCore, pEntExe, site >= 0 ? siteName(site) : "vtable slot 1");
+			sz[sizeof(sz) - 1] = 0;
+			logLine(sz);
+		}
+		*ppEntCore = pEntExe;
+	}
+}
 
 static void* __cdecl hookCreateProxy(int family, void* pCore)
 {
-	if (family == SHIMFAM_Plot)
+	if (family >= 0 && family < SHIMFAM_COUNT && s_kind[family].pVtbl != NULL)
 	{
-		ShimPlotProxy* px = (ShimPlotProxy*)malloc(sizeof(ShimPlotProxy));
+		void* px = malloc(s_kind[family].iSize);
 		if (px == NULL)
 		{
-			logLine("FATAL out of memory for a Plot stand-in");
+			logLine("FATAL out of memory for a stand-in");
 			abort();
 		}
-		px->pVtbl = s_plotVtbl;
-		px->iX = 0;
-		px->iY = 0;
-		px->pCore = pCore;
+		memset(px, 0, s_kind[family].iSize);
+		*(const void* const**)px = s_kind[family].pVtbl;
+		*(void**)((char*)px + s_kind[family].iCoreOff) = pCore;
 		++s_proxyMade[family];
 		return px;
 	}
@@ -123,12 +192,11 @@ static void* __cdecl hookCreateProxy(int family, void* pCore)
 
 static void __cdecl hookDestroyProxy(int family, void* pProxy)
 {
-	if (family == SHIMFAM_Plot && pProxy != NULL)
+	if (family >= 0 && family < SHIMFAM_COUNT && s_kind[family].pVtbl != NULL && pProxy != NULL)
 	{
-		ShimPlotProxy* px = (ShimPlotProxy*)pProxy;
-		px->pVtbl = NULL;   // a stale stand-in no longer passes as one
-		px->pCore = NULL;
-		free(px);
+		*(const void**)pProxy = NULL;   // a stale stand-in no longer passes as one
+		*(void**)((char*)pProxy + s_kind[family].iCoreOff) = NULL;
+		free(pProxy);
 		++s_proxyFreed[family];
 	}
 }
@@ -145,7 +213,10 @@ extern "C" void shimXlateInit(const char* szDir)
 	{
 		s_known[f] = new std::set<void*>();
 		s_proxyOff[f] = -1;
+		s_entOff[f] = -1;
+		s_entBase[f] = -1;
 	}
+	initKinds();
 	s_unknownPerSite[0] = new unsigned short[g_xlateSitesFwdCount + 1];
 	s_unknownPerSite[1] = new unsigned short[g_xlateSitesIfaceCount + 1];
 	memset(s_unknownPerSite[0], 0, sizeof(unsigned short) * (g_xlateSitesFwdCount + 1));
@@ -179,6 +250,14 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 	for (int f = 0; f < SHIMFAM_COUNT; ++f)
 	{
 		s_proxyOff[f] = info.aiProxyOffset[f];
+		s_entOff[f] = info.aiEntityOffset[f];
+		s_entBase[f] = info.aiEntityBase[f];
+		if (s_proxyOff[f] >= 0 && s_kind[f].pVtbl == NULL)
+		{
+			_snprintf(szErr, cchErr, "Shim: MoMCore.dll proxies %s, which this shim doesn't support", s_famNames[f]);
+			szErr[cchErr - 1] = 0;
+			return 0;
+		}
 		if (s_proxyOff[f] >= 0)
 		{
 			_snprintf(sz, sizeof(sz), "# proxied: %s (stand-in pointer at core offset %d)", s_famNames[f], s_proxyOff[f]);
@@ -186,6 +265,7 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 			logLine(sz);
 		}
 	}
+	s_pfnEntitySetup = info.pfnEntitySetup;
 	return 1;
 }
 
@@ -223,20 +303,20 @@ extern "C" void* shimToCore(int family, void* p, int site)
 	int off = s_proxyOff[family];
 	if (off >= 0)
 	{
-		ShimPlotProxy* px = (ShimPlotProxy*)p;   // only Plot is proxied so far
-		if (px->pVtbl == s_plotVtbl)
+		if (*(const void**)p == (const void*)s_kind[family].pVtbl)
 		{
-			void* pCore = px->pCore;
+			void* pCore = proxyCore(family, p);
 			if (pCore != NULL && *(void**)((char*)pCore + off) == p)
 			{
+				healEntity(family, p, pCore, site);
 				return pCore;
 			}
 			report("STALE", family, p, site);
 			return (pCore != NULL) ? pCore : p;
 		}
 		// A genuine core object links to a stand-in that links back to it.
-		ShimPlotProxy* pBack = *(ShimPlotProxy**)((char*)p + off);
-		if (pBack != NULL && pBack->pVtbl == s_plotVtbl && pBack->pCore == p)
+		void* pBack = *(void**)((char*)p + off);
+		if (pBack != NULL && *(const void**)pBack == (const void*)s_kind[family].pVtbl && proxyCore(family, pBack) == p)
 		{
 			++s_coreBack[family];
 			int t = site >> 16, i = site & 0xffff;
@@ -249,6 +329,7 @@ extern "C" void* shimToCore(int family, void* p, int site)
 				sz[sizeof(sz) - 1] = 0;
 				logLine(sz);
 			}
+			healEntity(family, pBack, p, site);
 			return p;
 		}
 		report("NOTPROXY", family, p, site);
@@ -261,6 +342,46 @@ extern "C" void* shimToCore(int family, void* p, int site)
 		s_known[family]->insert(p);
 	}
 	return p;
+}
+
+// CvDLLEntity* from the exe (CvDLLEntity::IsSelected): a unit stand-in, or an object the exe got
+// directly (a city, until cities have stand-ins).
+extern "C" void* shimEntityToCore(void* p, int site)
+{
+	if (p == NULL)
+	{
+		return p;
+	}
+	for (int f = 0; f < SHIMFAM_COUNT; ++f)
+	{
+		if (s_kind[f].pVtbl != NULL && s_proxyOff[f] >= 0 && s_entBase[f] >= 0
+			&& *(const void**)p == (const void*)s_kind[f].pVtbl)
+		{
+			void* pCore = shimToCore(f, p, site);
+			return (char*)pCore + s_entBase[f];
+		}
+	}
+	return p;
+}
+
+// std::vector<Family*>& filled by the core and read by the exe (CvGame::getPlotUnits). Same layout in the
+// shim and the exe (both VC7.1 msvcp71), so any pointer element type can be walked as void*.
+extern "C" void shimVecToCore(int family, void* pVec, int site)
+{
+	std::vector<void*>& v = *(std::vector<void*>*)pVec;
+	for (size_t i = 0; i < v.size(); ++i)
+	{
+		v[i] = shimToCore(family, v[i], site);
+	}
+}
+
+extern "C" void shimVecToExe(int family, void* pVec, int site)
+{
+	std::vector<void*>& v = *(std::vector<void*>*)pVec;
+	for (size_t i = 0; i < v.size(); ++i)
+	{
+		v[i] = shimToExe(family, v[i], site);
+	}
 }
 
 extern "C" void shimXlateReport()
@@ -280,8 +401,8 @@ extern "C" void shimXlateReport()
 	{
 		if (s_proxyOff[f] >= 0)
 		{
-			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, destroyed %lu, core objects passed back %lu",
-				s_famNames[f], s_proxyMade[f], s_proxyFreed[f], s_coreBack[f]);
+			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, destroyed %lu, core objects passed back %lu, entity fixes %lu",
+				s_famNames[f], s_proxyMade[f], s_proxyFreed[f], s_coreBack[f], s_entityHeals[f]);
 			sz[sizeof(sz) - 1] = 0;
 			logLine(sz);
 		}

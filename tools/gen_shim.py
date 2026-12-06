@@ -120,8 +120,15 @@ def parse_params(c):
             return params, f"takes {a.type.spelling} by value"
         ct = a.type.get_canonical()
         pointee = ct.get_pointee().get_declaration().spelling if ct.kind.name == "POINTER" else None
+        # std::vector<Family*>& : the elements are game-object pointers (CvGame::getPlotUnits)
+        vec_family, vec_out = None, False
+        if ct.kind.name == "LVALUEREFERENCE":
+            r = ct.get_pointee()
+            if r.spelling.replace("const ", "").startswith("std::vector<") and r.get_num_template_arguments() >= 1:
+                vec_family = shimtypes.family_ptr(r.get_template_argument_type(0))
+                vec_out = not r.is_const_qualified()
         params.append({"cls": k, "type": cxx03_spelling(a.type), "pointee": pointee,
-                       "family": shimtypes.family_ptr(a.type)})
+                       "family": shimtypes.family_ptr(a.type), "vec_family": vec_family, "vec_out": vec_out})
     return params, None
 
 
@@ -209,6 +216,7 @@ def analyze(manifest, src):
             "ret": ret, "ret_type": cxx03_spelling(c.result_type),
             "ret_family": shimtypes.family_ptr(c.result_type) if form == "plain" else None,
             "this_family": shimtypes.family_of_decl(c.semantic_parent) if is_member else None,
+            "entity_this": is_member and c.semantic_parent.spelling == "CvDLLEntity",
             "where": (c.semantic_parent.spelling + "::" if c.kind == K.CXX_METHOD else "") + c.spelling,
             "params": params,
         })
@@ -312,14 +320,26 @@ def emit(entries, outdir, manifest):
             if e.get("this_family"):
                 wraps += (f"self = shimToCore(SHIMFAM_{e['this_family']}, self, "
                           f"{site('export ' + e['where'] + ' this')}); ")
+            if e.get("entity_this"):
+                wraps += f"self = shimEntityToCore(self, {site('export ' + e['where'] + ' this')}); "
+            post = ""
             for j, p in enumerate(e["params"]):
                 if p.get("family"):
                     wraps += (f"a{j} = (int)shimToCore(SHIMFAM_{p['family']}, (void*)a{j}, "
                               f"{site('export ' + e['where'] + ' param ' + str(j))}); ")
+                if p.get("vec_family"):
+                    sid = site('export ' + e['where'] + ' param ' + str(j) + ' elements')
+                    wraps += f"shimVecToCore(SHIMFAM_{p['vec_family']}, (void*)a{j}, {sid}); "
+                    if p.get("vec_out"):
+                        post += f"shimVecToExe(SHIMFAM_{p['vec_family']}, (void*)a{j}, {sid}); "
             if e.get("ret_family"):
                 call = (f"(int)shimToExe(SHIMFAM_{e['ret_family']}, (void*){call}, "
                         f"{site('export ' + e['where'] + ' return')})")
-            f.write("{ " + wraps + ("" if ret == "void" else "return ") + call + "; }\n")
+            if post:
+                body = (call + "; " + post) if ret == "void" else f"{ret} r_ = {call}; {post}return r_;"
+                f.write("{ " + wraps + body + " }\n")
+            else:
+                f.write("{ " + wraps + ("" if ret == "void" else "return ") + call + "; }\n")
         f.write(f"\nextern \"C\" void* const g_shimFwd[{N}] = {{\n")
         for e in entries:
             f.write(f"\t(void*)&shimfwd_{e['index']},\n" if e["mode"] == "FWD" else "\t0,\n")

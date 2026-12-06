@@ -21,6 +21,9 @@
 
 extern "C" void* shimToExe(int family, void* p, int site);
 extern "C" void* shimToCore(int family, void* p, int site);
+extern "C" void* shimEntityToCore(void* p, int site);            // CvDLLEntity* from the exe
+extern "C" void shimVecToCore(int family, void* pVec, int site);   // std::vector<Family*>&, in place
+extern "C" void shimVecToExe(int family, void* pVec, int site);
 extern "C" void shimXlateInit(const char* szDir);   // called from DllMain with the shim's folder
 extern "C" void shimXlateReport();                 // called at DLL_PROCESS_DETACH
 // Hands the core the proxy hooks and learns where it keeps the stand-in pointers. Returns 0 (and fills

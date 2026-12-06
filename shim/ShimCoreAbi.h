@@ -13,7 +13,7 @@
 #ifndef SHIM_CORE_ABI_H
 #define SHIM_CORE_ABI_H
 
-#define SHIM_CORE_ABI_VERSION 1
+#define SHIM_CORE_ABI_VERSION 2
 
 // Game-object families. Must match FAMILIES in tools/shimtypes.py (sorted).
 enum ShimFamily
@@ -32,6 +32,23 @@ struct ShimPlotProxy
 	void* pCore;         // the core CvPlot
 };
 
+// CvUnit as the exe can see it: vtable slots 0 (destructor) and 1 (CvDLLEntity::setup), CvDLLEntity's
+// m_pEntity @4, int m_iX @20, int m_iY @24.
+// The entity pointer is written by the exe (it creates the entity in createUnitEntity and stores it with
+// the inline CvDLLEntity::setEntity; destroyEntity clears it through a reference). For a unit with a
+// stand-in, the stand-in's pEntity is the authoritative copy: the core destroys entities through it, pulls
+// it into CvDLLEntity::m_pEntity after creating one, and the shim copies it over whenever a stand-in comes
+// back from the exe and the two differ (logged as ENTITY).
+struct ShimUnitProxy
+{
+	const void* pVtbl;
+	void* pEntity;       // CvEntity*
+	int aiUnused[3];     // vanilla m_iID, m_iGroupID, m_iHotKeyNumber: not read inline by the exe
+	int iX;              // mirrored by the core (CvUnit::reset, setXY, read)
+	int iY;
+	void* pCore;         // the core CvUnit
+};
+
 // Shim -> core: services the core calls.
 struct ShimHooks
 {
@@ -45,6 +62,10 @@ struct ShimCoreInfo
 {
 	int iVersion;                        // SHIM_CORE_ABI_VERSION
 	int aiProxyOffset[SHIMFAM_COUNT];    // offset of the stand-in pointer in the core object; -1: not proxied
+	int aiEntityOffset[SHIMFAM_COUNT];   // offset of CvDLLEntity::m_pEntity in the core object; -1: none
+	int aiEntityBase[SHIMFAM_COUNT];     // offset of the CvDLLEntity base in the core object; -1: none
+	// Calls the core object's virtual CvDLLEntity::setup() (stand-in vtable slot 1).
+	void (__cdecl* pfnEntitySetup)(int iFamily, void* pCore);
 };
 
 // Exported by MoMCore.dll. Returns 1 on success. Called once from the shim's DllMain, before any export.
