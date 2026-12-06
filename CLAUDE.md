@@ -43,4 +43,7 @@ build as `CvGameCoreDLL.dll`, plus the original as `CvGameCoreDLL.dll.shipped`.
 
 1. Get two AIAutoPlay runs (Ctrl+Shift+X) of the oracle build from the same save; fetch
    `Shim\Oracle\oracle.log` and diff. Identical = deterministic baseline (Phase 2 exit).
+   The first attempt diverged because of the New Random Seed reseed on load. Oracle builds now skip it
+   (see `docs/ORACLE.md`). If it still diverges, look at UI-driven RNG use next (hover help that calls
+   AI code that rolls Soren), and at Python's `random`.
 2. Then Phase 3: the generator and the shim/core split, both still on VC7.1.

@@ -27,6 +27,10 @@ def runs_of(path):
             if cur is None:  # log written before headers existed
                 cur = {"build": "?", "turns": {}, "order": []}
                 runs.append(cur)
+            if line.startswith("L "):  # load line: compared as turn -1
+                cur["turns"][-1] = [line]
+                cur["order"].append(-1)
+                continue
             if line.startswith("T "):
                 turn = int(line.split()[1])
                 cur["turns"][turn] = [line]

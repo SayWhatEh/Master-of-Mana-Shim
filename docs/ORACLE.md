@@ -11,6 +11,11 @@ At the end of every `CvGame::doTurn()` it appends to `<mod folder>\Oracle\oracle
   research progress, and FNV hashes over every unit (id, type, x, y, damage, XP) and every city
   (id, pop, food, production).
 
+At load (`CvGame::read`) it also writes an `L` line: whether the **New Random Seed** game option is on,
+and the Soren seed stored in the save. With that option on, the original code reseeds the Soren RNG from
+`timeGetTime()` on every single-player load. That makes two runs from one save different from the first
+turn on. **Oracle builds skip that reseed** and keep the saved seed. Normal builds are unchanged.
+
 The logger is read-only and writes with plain stdio, so it doesn't need logging enabled in
 `CivilizationIV.ini`. Each game session starts with a `# run start, build=<tag>` line.
 
@@ -32,4 +37,8 @@ Shim folder (only the length-prefixed string at offset 4 changed).
 |---|---|---|
 | 2026-12-06 | Shipped DLL, copied with the folder | Loads, 4 turns played by hand, no issues (checks the test setup) |
 | 2026-12-06 | `vc71-release` rebuild of `c3d8c5a` (no oracle) | Loads, 4 turns played by hand, no errors or oddities noticed |
-| | `vc71-release-oracle` | Pending: two AIAutoPlay runs from the same save (Phase 2 exit: identical) |
+| 2026-12-06 | oracle build of `b7154d8` | 2 AIAutoPlay runs: diverged at turn 980 (first turn). Soren seed differed, map seed matched. Cause: the New Random Seed reseed on load. Run 2 crashed after turn 984 on the different random path (cause unknown). Log: `docs/oracle-runs/2026-12-06-run1-2-reseeded.log` |
+| | oracle build with the reseed skipped | Pending: two AIAutoPlay runs (Phase 2 exit: identical) |
+
+Not a cause: the mod's `ThreadOrganizer` worker threads. Their only call site
+(`CvImprovementSystem.cpp:364`) is commented out.

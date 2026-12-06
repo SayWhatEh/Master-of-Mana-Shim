@@ -10513,6 +10513,14 @@ void CvGame::read(FDataStreamBase* pStream)
 		addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getActivePlayer(), gDLL->getText("TXT_KEY_MISC_RELOAD", m_iNumSessions));
 	}
 
+#ifdef ORACLE_LOG
+	// Shim project oracle builds: keep the saved seed so repeated runs from one save are comparable.
+	// The "New Random Seed" option would otherwise reseed from the clock on every load (DESIGN.md §8).
+	{
+		extern void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed);
+		oracleLogLoad(isOption(GAMEOPTION_NEW_RANDOM_SEED), m_sorenRand.getSeed());
+	}
+#else
 	if (isOption(GAMEOPTION_NEW_RANDOM_SEED))
 	{
 		if (!isNetworkMultiPlayer())
@@ -10520,6 +10528,7 @@ void CvGame::read(FDataStreamBase* pStream)
 			m_sorenRand.reseed(timeGetTime());
 		}
 	}
+#endif
 
 	pStream->Read(&m_iShrineBuildingCount);
 	pStream->Read(GC.getNumBuildingInfos(), m_aiShrineBuilding);

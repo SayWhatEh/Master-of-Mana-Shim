@@ -55,6 +55,33 @@ namespace
 	}
 }
 
+static bool s_bHeaderWritten = false;
+
+static void writeHeaderOnce(FILE* f)
+{
+	if (!s_bHeaderWritten)
+	{
+		// Lines starting with '#' are ignored by tools/oracle_diff.py (they differ between runs).
+		fprintf(f, "# run start, build=%s\n", ORACLE_BUILD_TAG);
+		s_bHeaderWritten = true;
+	}
+}
+
+// Called from CvGame::read. In oracle builds the "New Random Seed" reseed is skipped (see CvGame.cpp).
+void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed)
+{
+	FILE* f = openLog();
+	if (f == NULL)
+	{
+		return;
+	}
+	s_bHeaderWritten = false;   // a load inside the same session starts a new run
+	writeHeaderOnce(f);
+	fprintf(f, "L new_random_seed_option=%d soren_from_save=%lu reseed_skipped=%d\n",
+		bNewRandomSeedOption ? 1 : 0, ulSavedSorenSeed, bNewRandomSeedOption ? 1 : 0);
+	fclose(f);
+}
+
 void oracleLogTurn()
 {
 	FILE* f = openLog();
@@ -64,13 +91,7 @@ void oracleLogTurn()
 	}
 
 	CvGame& kGame = GC.getGameINLINE();
-	static bool s_bHeaderWritten = false;
-	if (!s_bHeaderWritten)
-	{
-		// Lines starting with '#' are ignored by tools/oracle_diff.py (they differ between runs).
-		fprintf(f, "# run start, build=%s\n", ORACLE_BUILD_TAG);
-		s_bHeaderWritten = true;
-	}
+	writeHeaderOnce(f);
 
 	fprintf(f, "T %d checksum=%d soren=%lu map=%lu cities=%d pop=%d deals=%d\n",
 		kGame.getGameTurn(), kGame.calculateSyncChecksum(),
