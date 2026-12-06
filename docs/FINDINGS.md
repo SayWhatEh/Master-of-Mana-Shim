@@ -237,6 +237,26 @@ Consequences for the proxies:
 - Plot (~3k), Unit (~2k) and City lookups must be O(1): the proxy holds the core handle, and the core
   object holds its proxy pointer. No maps.
 
+## Phase 3b.3b-1: plot stand-ins (2026-12-06)
+
+- The exe now only sees shim-owned 12-byte `CvPlot` stand-ins (`shim/ShimCoreAbi.h`). Two AIAutoPlay runs:
+  oracle identical to the baseline; 2,992 stand-ins (the whole map) created at load and destroyed at
+  exit; ~3.5 M core→exe and ~6 M exe→core plot crossings per run, none stale or missing; no virtual
+  call on a stand-in.
+- The core never copies a `CvPlot` (copying is now a compile error and the build passed).
+- **One untranslated route exists, and it's in the vanilla headers:** `CyPlot::getPlot()` is inline
+  (`return m_pPlot;`) and so are `setPlot`/`isNone`. A `CyPlot` holds the *core* plot, because the core's
+  Python methods use it. When the exe reads one, it gets the core plot. Seen once per run, at
+  `CvGame::getPlotUnits param 0`. It's the only route the audit leaves open (mission definitions are
+  read through the exported, translated `getPlot`).
+- That's harmless, now and after the compiler switch: the core `CvPlot` keeps its vtable at 0 and the
+  shorts X/Y at 4/6 (MoM didn't move them, and any compiler using the Microsoft x86 C++ ABI lays them out
+  the same way). So the shim now accepts a genuine core plot coming back (its stand-in links back to it),
+  counts it, and logs it once per site as `CORE`. Anything else is still `NOTPROXY`.
+- Same pattern to expect for `CyCity`/`CyUnit` (`getCity()`/`getUnit()` are inline too). For those, the
+  core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
+  only in the stand-in.
+
 ## Determinism (Phase 2, 2026-12-06)
 
 - The maintainer's save has the **New Random Seed** option on. With it, `CvGame::read` reseeds the

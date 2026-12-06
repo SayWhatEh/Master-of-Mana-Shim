@@ -81,7 +81,12 @@ all of them through `shim/ShimXlate.cpp` (`shimToExe`/`shimToCore`, identity + p
 in `<Assets>\shim_audit.log`). The oracle was identical, and there were 0 untranslated pointers apart from
 the exe-owned selection group. Volumes and consequences are in `docs/FINDINGS.md`.
 
-1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot first, then Unit, City, Map, with O(1) mapping
+Phase 3b.3b-1 is done (2026-12-06): plot stand-ins (`shim/ShimCoreAbi.h`, `Dev Source/ShimHooks.*`,
+`CvPlot` creates/mirrors/destroys its stand-in). The oracle was identical. The exe still reaches a core
+plot through the inline `CyPlot::getPlot()`. The shim accepts that as `CORE` (FINDINGS). The CORE
+handling is built but not yet deployed.
+
+1. Phase 3b.3b: real header proxies (DESIGN §4.4), Plot done, then Unit, City, Map, with O(1) mapping
    both ways. The core must keep the proxy's mirrored fields (X/Y, entity) in sync and create/destroy
    proxies with its objects. Exe-owned selection groups stay exe objects. RAW exports and `Cy*`
    constructors that take or return proxied families need typed forwarders first.

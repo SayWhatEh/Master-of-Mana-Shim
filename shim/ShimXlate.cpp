@@ -6,8 +6,11 @@
 // passed through unchanged:
 //   UNKNOWN    identity family: a pointer coming back from the exe that was never handed to it
 //   NOPROXY    proxied family: a core object without a stand-in (created before attach, or a copy)
-//   NOTPROXY   proxied family: the exe passed something that isn't a stand-in (it got a core pointer
-//              through an untranslated path, e.g. a struct field or an inline getter)
+//   CORE       proxied family: the exe passed a genuine core object (its stand-in links back to it).
+//              Expected through one route the shim can't see: the vanilla inline CyPlot::getPlot() reads
+//              the wrapper's core pointer. Accepted (the core keeps the vtable and X/Y where the exe
+//              reads them), counted, and logged once per site as information.
+//   NOTPROXY   proxied family: the exe passed something that is neither a stand-in nor a core object
 //   STALE      proxied family: a stand-in whose core object no longer points back at it
 //   VCALL      the exe called a virtual function on a stand-in
 // Passing through keeps the game running where it can: in this build (core still VC7.1, same layout)
@@ -37,6 +40,8 @@ static unsigned long s_unknown[SHIMFAM_COUNT];
 static unsigned long s_proxyMade[SHIMFAM_COUNT];
 static unsigned long s_proxyFreed[SHIMFAM_COUNT];
 static unsigned long s_vcalls = 0;
+static unsigned long s_coreBack[SHIMFAM_COUNT];   // genuine core objects coming back (CORE)
+static unsigned char* s_coreSeen[2] = { 0, 0 };     // per-site: CORE already logged
 static unsigned short* s_unknownPerSite[2] = { 0, 0 };   // per-site counters, to cap the log
 
 static const char* siteName(int site)
@@ -145,6 +150,10 @@ extern "C" void shimXlateInit(const char* szDir)
 	s_unknownPerSite[1] = new unsigned short[g_xlateSitesIfaceCount + 1];
 	memset(s_unknownPerSite[0], 0, sizeof(unsigned short) * (g_xlateSitesFwdCount + 1));
 	memset(s_unknownPerSite[1], 0, sizeof(unsigned short) * (g_xlateSitesIfaceCount + 1));
+	s_coreSeen[0] = new unsigned char[g_xlateSitesFwdCount + 1];
+	s_coreSeen[1] = new unsigned char[g_xlateSitesIfaceCount + 1];
+	memset(s_coreSeen[0], 0, g_xlateSitesFwdCount + 1);
+	memset(s_coreSeen[1], 0, g_xlateSitesIfaceCount + 1);
 	logLine("# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)");
 }
 
@@ -225,6 +234,23 @@ extern "C" void* shimToCore(int family, void* p, int site)
 			report("STALE", family, p, site);
 			return (pCore != NULL) ? pCore : p;
 		}
+		// A genuine core object links to a stand-in that links back to it.
+		ShimPlotProxy* pBack = *(ShimPlotProxy**)((char*)p + off);
+		if (pBack != NULL && pBack->pVtbl == s_plotVtbl && pBack->pCore == p)
+		{
+			++s_coreBack[family];
+			int t = site >> 16, i = site & 0xffff;
+			if ((t == 0 || t == 1) && !s_coreSeen[t][i])
+			{
+				s_coreSeen[t][i] = 1;
+				char sz[512];
+				_snprintf(sz, sizeof(sz), "CORE %s %p at %s (core object from an inline getter; accepted)",
+					s_famNames[family], p, siteName(site));
+				sz[sizeof(sz) - 1] = 0;
+				logLine(sz);
+			}
+			return p;
+		}
 		report("NOTPROXY", family, p, site);
 		return p;
 	}
@@ -254,7 +280,8 @@ extern "C" void shimXlateReport()
 	{
 		if (s_proxyOff[f] >= 0)
 		{
-			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, destroyed %lu", s_famNames[f], s_proxyMade[f], s_proxyFreed[f]);
+			_snprintf(sz, sizeof(sz), "stand-ins %s: created %lu, destroyed %lu, core objects passed back %lu",
+				s_famNames[f], s_proxyMade[f], s_proxyFreed[f], s_coreBack[f]);
 			sz[sizeof(sz) - 1] = 0;
 			logLine(sz);
 		}
