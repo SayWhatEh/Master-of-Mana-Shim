@@ -1,7 +1,8 @@
 # Master of Mana Shim: Design
 
-Status: **Phase 0 (recon) done. No build yet.** Written 2026-12-05 from the planning
-session; recon data in `abi/` and `docs/FINDINGS.md`.
+Status (2026-12-06): **Phases 0–2 done. Phase 3 recon done, §4.4 decided.** The VC7.1 toolchain
+rebuilds `Dev Source` under wine (`docs/TOOLCHAIN.md`). The oracle is deterministic and has a baseline
+(`docs/ORACLE.md`). Recon data is in `abi/` and `docs/FINDINGS.md`.
 
 ## 1. Goal
 
@@ -49,9 +50,9 @@ Further facts:
   the `msvcr71` heap.
 - Platform: 32-bit, large-address-aware. Address space is already tight for big mods. A second
   CRT heap costs some of it.
-- The Steam exe has a SteamStub `.bind` section. Names in `.rdata` can be read, but the code
-  may be encrypted, which makes disassembly harder. An older non-Steam exe would help with the
-  open questions in §10.
+- The Steam exe has a SteamStub `.bind` section, and **its `.text` is encrypted** (entropy 8.0). Names in
+  `.rdata` can be read, but the code can't be disassembled as shipped. The exe's direct use of DLL
+  objects was worked out from the SDK headers instead (`docs/FINDINGS.md`, Phase 3 recon).
 
 ## 3. Prior art and options
 
@@ -103,17 +104,40 @@ Python 2.4 ──(boost.python 1.32)──►        │  generated trampolines 
 3. Strings and containers cross the boundary as copies, written into caller-provided buffers or
    produced by a "query size, then fill" call.
 
-### 4.4 Object identity (decision still open)
+### 4.4 Object identity (decided 2026-12-06: header proxies)
 
 The exe holds pointers to `CvUnit`, `CvCity`, `CvPlot` and so on, and calls exported methods on them.
+The Phase 3 recon (`docs/FINDINGS.md`) shows the exe *may* also read a few fields and call a few
+virtual slots directly, through inline code from the vanilla headers. MoM left exactly those in place
+while it moved nearly everything else. So:
 
-- **Option A, opaque `this`.** The shim's exported `CvUnit::foo()` treats `this` as a core handle and
-  forwards it. This works only if the exe never reads object layout or calls their vtables directly.
-  The manifest suggests it doesn't, apart from the frozen types.
-- **Option B, proxy objects.** The shim keeps a thin VC7.1 proxy for each core object, with the
-  original vtable order. Safer, but costs memory and bookkeeping.
+- **Option A (opaque `this`) is out** for the main game objects. The exe could dereference the pointer.
+- **Option B (a full VC7.1 proxy with the original layout) is unnecessary.** MoM proves that everything
+  past the first few fields is free.
+- **Chosen: header proxies.** For every core object the exe can see, the shim allocates (on the
+  `msvcr71` heap) a small VC7.1 object that reproduces only the prefix the exe might touch, followed by a
+  core handle:
 
-Plan: start with A, verify by testing, and fall back to B for specific classes if needed.
+  | Proxy | Must match vanilla | Then |
+  |---|---|---|
+  | `CvUnit` | vptr (slot 0 dtor, slot 1 `setup`), `m_pEntity` @4, `m_iID` @8, `m_iX` @20, `m_iY` @24 | core handle |
+  | `CvCity` | vptr (slots 0–1), `m_pEntity` @4, `m_iID` @8, `m_iX` @12, `m_iY` @16 | core handle |
+  | `CvPlot` | vptr (slot 0), `short m_iX` @4, `short m_iY` @6 | core handle |
+  | `CvMap` | `m_iGridWidth` @4, `m_iGridHeight` @8 | core handle |
+
+  The exported methods take the handle from the proxy and forward to the core. The core pushes changes
+  of the mirrored fields (position, entity) to the proxy on the main thread. That's a handful of setters.
+- **Keep in the shim with their full VC7.1 layout:** the 18 frozen types, `CvSelectionGroupAI` instances
+  the exe allocates (the UI selection; it forwards to the core for the actual unit list), `CvInitCore`
+  (50 inline getters, setup data), `CvArtFileMgr` and the art/info objects the exe reads, and the
+  `CLLNode`/`CLinkList` lists the exe walks (`headUnitNode`/`nextUnitNode`, …). These are UI and setup
+  data, not AI hot paths.
+- `CvGame`, `CvGlobals`, `CvPlayer`, `CvTeam`: MoM moved their early fields, so the exe doesn't read
+  them. They get **handle-only proxies**: a vptr in the vanilla vtable order, since those vtables are
+  unchanged and virtual calls can't be ruled out, plus the handle.
+- Still to verify at runtime: whether the exe really uses the "may read" fields. A canary build that
+  moves `m_iX`/`m_iY` would show it, via misplaced unit graphics or an oracle diff. That only matters
+  for shrinking the proxies, so it's optional.
 
 ## 5. Toolchain plan
 
@@ -201,16 +225,30 @@ Goal: no human has to judge whether the game "looks right".
 
 ## 10. Open questions and risks
 
-- Does the exe rely on the layout or vtable of `CvUnit`, `CvCity`, `CvPlot` and the like beyond the
-  exported methods? This decides between Option A and B in §4.4.
-- The exe **constructs `CvSelectionGroupAI`**, a real game object, not a value struct. Find out where
-  and why.
-- How much of **`CvXMLLoadUtility`** the exe drives during XML loading.
-- 32-bit address-space pressure from a second heap plus the core's data.
+Answered 2026-12-06 (details in `docs/FINDINGS.md`):
+
+- ~~Does the exe rely on layout or vtables beyond exports?~~ Only on a small prefix of `CvUnit`, `CvCity`,
+  `CvPlot` and `CvMap`, plus `CvInitCore`, info/art and UI types. Decision in §4.4.
+- ~~Why does the exe construct `CvSelectionGroupAI`?~~ It's the interface selection. The exe allocates it
+  at the vanilla size (116 bytes) and drives it through exports. MoM's version is 120 bytes: a latent
+  overflow (see §11).
+- ~~How much of `CvXMLLoadUtility` does the exe drive?~~ Only the order of the 14 load phases. All
+  parsing is in the DLL, which reads through `gDLL->getXMLIFace()`.
+
+Still open:
+
+- **Info data across the boundary.** The exe reads info objects (`CvInfoBase` subclasses, art infos)
+  through `CvGlobals` getters, and the AI reads them constantly. They probably stay in the shim for the
+  exe, with the core keeping its own copy built from the same XML pass. Decide when the generator
+  reaches `CvGlobals`.
+- 32-bit address-space pressure from a second heap plus the core's data, and now a second copy of
+  the info data. Measure after the split.
 - Speed of the Boost.Python bindings once every call forwards through the C API. They're probably
   fine, but measure.
-- Licensing and sourcing of the VC++ Toolkit 2003. Microsoft no longer distributes it; the modding
-  community uses archived copies.
+- The crash seen in a reseeded AIAutoPlay run (`docs/FINDINGS.md`, Determinism). It's probably a mod
+  bug, not the toolchain. Reproduce it with a fixed seed if it shows up again.
+- Licensing and sourcing of the VC++ Toolkit 2003. Microsoft no longer distributes it. We use the
+  archived, Microsoft-signed installer (`docs/TOOLCHAIN.md`).
 
 ## 11. Quick wins (no port needed)
 
@@ -219,3 +257,7 @@ Goal: no human has to judge whether the game "looks right".
   the call or gate it behind a flag.
 - `AI_chooseTech` always returns `NO_TECH`. Same treatment.
 - The pathCost re-weighting and area fixes from §7.
+- **`CvSelectionGroupAI` overflow (a real bug in the shipped mod).** Move `m_lastPlotVisible` and
+  `m_lastPlotRevealed` from the front of `CvSelectionGroup` into the padding after `m_bIsBusyCache`.
+  That restores the vanilla 116-byte size the exe allocates. Behavior and saves are unaffected. Confirm
+  with the oracle.

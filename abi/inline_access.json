@@ -1,0 +1,5280 @@
+{
+ "errors": [],
+ "functions": {
+  "NiPoint3::operator==(const NiPoint3 &)": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 62,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::operator+(const NiPoint3 &)": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 65,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::operator-(const NiPoint3 &)": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 68,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::operator*(const NiPoint3 &)": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 71,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::operator*(float)": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 74,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::operator/(float)": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 77,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::operator-()": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 83,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::Length()": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 86,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "NiPoint3::Unitize()": {
+   "class": "NiPoint3",
+   "file": "CvGameCoreDLL.h",
+   "line": 89,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "NiPoint3",
+     "field": "x",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "y",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "NiPoint3",
+     "field": "z",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::CvWStringBuffer()": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 92,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iCapacity",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iLength",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::~CvWStringBuffer()": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 99,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::append(wchar)": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 104,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iLength",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::append(const wchar *)": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 113,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iLength",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::append(const CvWStringBuffer &)": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 132,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::clear()": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 148,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iLength",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::isEmpty()": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 157,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iLength",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::getCString()": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 165,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvWStringBuffer::ensureCapacity(int)": {
+   "class": "CvWStringBuffer",
+   "file": "CvString.h",
+   "line": 172,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iCapacity",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_iLength",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CvWStringBuffer",
+     "field": "m_pBuffer",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "XYCoords::operator<(const XYCoords)": {
+   "class": "XYCoords",
+   "file": "CvStructs.h",
+   "line": 19,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "XYCoords",
+     "field": "iX",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "XYCoords",
+     "field": "iY",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "XYCoords::operator<=(const XYCoords)": {
+   "class": "XYCoords",
+   "file": "CvStructs.h",
+   "line": 20,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "XYCoords",
+     "field": "iX",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "XYCoords",
+     "field": "iY",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "XYCoords::operator!=(const XYCoords)": {
+   "class": "XYCoords",
+   "file": "CvStructs.h",
+   "line": 21,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "XYCoords",
+     "field": "iX",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "XYCoords",
+     "field": "iY",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "XYCoords::operator==(const XYCoords)": {
+   "class": "XYCoords",
+   "file": "CvStructs.h",
+   "line": 22,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "XYCoords",
+     "field": "iX",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "XYCoords",
+     "field": "iY",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "XYCoords::operator>=(const XYCoords)": {
+   "class": "XYCoords",
+   "file": "CvStructs.h",
+   "line": 23,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "XYCoords",
+     "field": "iX",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "XYCoords",
+     "field": "iY",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "XYCoords::operator>(const XYCoords)": {
+   "class": "XYCoords",
+   "file": "CvStructs.h",
+   "line": 24,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "XYCoords",
+     "field": "iX",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "XYCoords",
+     "field": "iY",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "IDInfo::operator==(const IDInfo &)": {
+   "class": "IDInfo",
+   "file": "CvStructs.h",
+   "line": 34,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "IDInfo",
+     "field": "eOwner",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "IDInfo",
+     "field": "iID",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "IDInfo::reset()": {
+   "class": "IDInfo",
+   "file": "CvStructs.h",
+   "line": 39,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "IDInfo",
+     "field": "eOwner",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "IDInfo",
+     "field": "iID",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "EventMessage::getDescription()": {
+   "class": "EventMessage",
+   "file": "CvStructs.h",
+   "line": 142,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "EventMessage",
+     "field": "szDescription",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FOWVis::getOffsets(int)": {
+   "class": "FOWVis",
+   "file": "CvStructs.h",
+   "line": 194,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FOWVis",
+     "field": "pOffsets",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBGameSetupData::getCustomMapOption(int)": {
+   "class": "PBGameSetupData",
+   "file": "CvStructs.h",
+   "line": 214,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBGameSetupData",
+     "field": "aiCustomMapOptions",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBGameSetupData::getVictory(int)": {
+   "class": "PBGameSetupData",
+   "file": "CvStructs.h",
+   "line": 218,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBGameSetupData",
+     "field": "abVictories",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBGameSetupData::getMapName()": {
+   "class": "PBGameSetupData",
+   "file": "CvStructs.h",
+   "line": 221,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBGameSetupData",
+     "field": "szMapName",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBGameSetupData::getOptionAt(int)": {
+   "class": "PBGameSetupData",
+   "file": "CvStructs.h",
+   "line": 224,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBGameSetupData",
+     "field": "abOptions",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBGameSetupData::getMPOptionAt(int)": {
+   "class": "PBGameSetupData",
+   "file": "CvStructs.h",
+   "line": 227,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBGameSetupData",
+     "field": "abMPOptions",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBPlayerSetupData::getStatusText()": {
+   "class": "PBPlayerSetupData",
+   "file": "CvStructs.h",
+   "line": 239,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBPlayerSetupData",
+     "field": "szStatusText",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBPlayerAdminData::getName()": {
+   "class": "PBPlayerAdminData",
+   "file": "CvStructs.h",
+   "line": 245,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBPlayerAdminData",
+     "field": "szName",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBPlayerAdminData::getPing()": {
+   "class": "PBPlayerAdminData",
+   "file": "CvStructs.h",
+   "line": 247,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBPlayerAdminData",
+     "field": "szPing",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PBPlayerAdminData::getScore()": {
+   "class": "PBPlayerAdminData",
+   "file": "CvStructs.h",
+   "line": 249,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PBPlayerAdminData",
+     "field": "szScore",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvDLLEntity::getEntity()": {
+   "class": "CvDLLEntity",
+   "file": "CvDLLEntity.h",
+   "line": 32,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvDLLEntity",
+     "field": "m_pEntity",
+     "off_vanilla": 4,
+     "off_mod": 4,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvDLLEntity::getUnitEntity()": {
+   "class": "CvDLLEntity",
+   "file": "CvDLLEntity.h",
+   "line": 35,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvDLLEntity",
+     "field": "m_pEntity",
+     "off_vanilla": 4,
+     "off_mod": 4,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvDLLEntity::getCityEntity()": {
+   "class": "CvDLLEntity",
+   "file": "CvDLLEntity.h",
+   "line": 36,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvDLLEntity",
+     "field": "m_pEntity",
+     "off_vanilla": 4,
+     "off_mod": 4,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvDLLEntity::setEntity(CvEntity *)": {
+   "class": "CvDLLEntity",
+   "file": "CvDLLEntity.h",
+   "line": 38,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvDLLEntity",
+     "field": "m_pEntity",
+     "off_vanilla": 4,
+     "off_mod": 4,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvCity::getX_INLINE()": {
+   "class": "CvCity",
+   "file": "CvCity.h",
+   "line": 229,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvCity",
+     "field": "m_iX",
+     "off_vanilla": 12,
+     "off_mod": 12,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvCity::getY_INLINE()": {
+   "class": "CvCity",
+   "file": "CvCity.h",
+   "line": 236,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvCity",
+     "field": "m_iY",
+     "off_vanilla": 16,
+     "off_mod": 16,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvCity::getOwnerINLINE()": {
+   "class": "CvCity",
+   "file": "CvCity.h",
+   "line": 555,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvCity",
+     "field": "m_eOwner",
+     "off_vanilla": 368,
+     "off_mod": 376,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvUnit::getX_INLINE()": {
+   "class": "CvUnit",
+   "file": "CvUnit.h",
+   "line": 434,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvUnit",
+     "field": "m_iX",
+     "off_vanilla": 20,
+     "off_mod": 20,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvUnit::getY_INLINE()": {
+   "class": "CvUnit",
+   "file": "CvUnit.h",
+   "line": 441,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvUnit",
+     "field": "m_iY",
+     "off_vanilla": 24,
+     "off_mod": 24,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvUnit::getOwnerINLINE()": {
+   "class": "CvUnit",
+   "file": "CvUnit.h",
+   "line": 641,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvUnit",
+     "field": "m_eOwner",
+     "off_vanilla": 248,
+     "off_mod": 632,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvSelectionGroup::getOwnerINLINE()": {
+   "class": "CvSelectionGroup",
+   "file": "CvSelectionGroup.h",
+   "line": 125,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvSelectionGroup",
+     "field": "m_eOwner",
+     "off_vanilla": 16,
+     "off_mod": 20,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvPlotGroup::getOwnerINLINE()": {
+   "class": "CvPlotGroup",
+   "file": "CvPlotGroup.h",
+   "line": 33,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvPlotGroup",
+     "field": "m_eOwner",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvGlobals::getMapINLINE()": {
+   "class": "CvGlobals",
+   "file": "CvGlobals.h",
+   "line": 165,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvGlobals",
+     "field": "m_map",
+     "off_vanilla": 100,
+     "off_mod": 136,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvGlobals::getGameINLINE()": {
+   "class": "CvGlobals",
+   "file": "CvGlobals.h",
+   "line": 166,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvGlobals",
+     "field": "m_game",
+     "off_vanilla": 44,
+     "off_mod": 72,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvGlobals::getDLLIFace()": {
+   "class": "CvGlobals",
+   "file": "CvGlobals.h",
+   "line": 784,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvGlobals",
+     "field": "m_pDLL",
+     "off_vanilla": 2472,
+     "off_mod": 3256,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvPlot::getX_INLINE()": {
+   "class": "CvPlot",
+   "file": "CvPlot.h",
+   "line": 199,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvPlot",
+     "field": "m_iX",
+     "off_vanilla": 4,
+     "off_mod": 4,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvPlot::getY_INLINE()": {
+   "class": "CvPlot",
+   "file": "CvPlot.h",
+   "line": 206,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvPlot",
+     "field": "m_iY",
+     "off_vanilla": 6,
+     "off_mod": 6,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvPlot::getOwnerINLINE()": {
+   "class": "CvPlot",
+   "file": "CvPlot.h",
+   "line": 277,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvPlot",
+     "field": "m_eOwner",
+     "off_vanilla": 40,
+     "off_mod": 55,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvPlot::getPlotBuilder()": {
+   "class": "CvPlot",
+   "file": "CvPlot.h",
+   "line": 417,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvPlot",
+     "field": "m_pPlotBuilder",
+     "off_vanilla": 164,
+     "off_mod": 184,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::getGridWidthINLINE()": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 161,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_iGridWidth",
+     "off_vanilla": 4,
+     "off_mod": 4,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::getGridHeightINLINE()": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 168,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_iGridHeight",
+     "off_vanilla": 8,
+     "off_mod": 8,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::isWrapXINLINE()": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 187,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_bWrapX",
+     "off_vanilla": 32,
+     "off_mod": 36,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::isWrapYINLINE()": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 194,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_bWrapY",
+     "off_vanilla": 33,
+     "off_mod": 37,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::isWrapINLINE()": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 201,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_bWrapX",
+     "off_vanilla": 32,
+     "off_mod": 36,
+     "changed": true
+    },
+    {
+     "class": "CvMap",
+     "field": "m_bWrapY",
+     "off_vanilla": 33,
+     "off_mod": 37,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::plotByIndexINLINE(int)": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 221,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_pMapPlots",
+     "off_vanilla": 44,
+     "off_mod": 48,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::plotINLINE(int, int)": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 228,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_pMapPlots",
+     "off_vanilla": 44,
+     "off_mod": 48,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "CvMap::plotSorenINLINE(int, int)": {
+   "class": "CvMap",
+   "file": "CvMap.h",
+   "line": 238,
+   "exe_class": true,
+   "verdict": "SAFE-BY-MOD",
+   "fields": [
+    {
+     "class": "CvMap",
+     "field": "m_pMapPlots",
+     "off_vanilla": 44,
+     "off_mod": 48,
+     "changed": true
+    }
+   ],
+   "virtuals": []
+  },
+  "ProfileSample::ProfileSample(char *)": {
+   "class": "ProfileSample",
+   "file": "FProfiler.h",
+   "line": 26,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "ProfileSample",
+     "field": "Added",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "ProfileSample",
+     "field": "Name",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "ProfileSample",
+     "field": "Parent",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CProfileScope::CProfileScope()": {
+   "class": "CProfileScope",
+   "file": "FProfiler.h",
+   "line": 47,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CProfileScope",
+     "field": "bValid",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CProfileScope::CProfileScope(ProfileSample *)": {
+   "class": "CProfileScope",
+   "file": "FProfiler.h",
+   "line": 48,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CProfileScope",
+     "field": "bValid",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CProfileScope",
+     "field": "m_pSample",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": [
+    {
+     "class": "CvDLLUtilityIFaceBase",
+     "method": "BeginSample",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    }
+   ]
+  },
+  "CProfileScope::~CProfileScope()": {
+   "class": "CProfileScope",
+   "file": "FProfiler.h",
+   "line": 54,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CProfileScope",
+     "field": "bValid",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "CProfileScope",
+     "field": "m_pSample",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": [
+    {
+     "class": "CvDLLUtilityIFaceBase",
+     "method": "EndSample",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    }
+   ]
+  },
+  "CyCity::getCity()": {
+   "class": "CyCity",
+   "file": "CyCity.h",
+   "line": 24,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyCity",
+     "field": "m_pCity",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyCity::isNone()": {
+   "class": "CyCity",
+   "file": "CyCity.h",
+   "line": 25,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyCity",
+     "field": "m_pCity",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureArtModel::FeatureArtModel(const CvString &, RotationTypes)": {
+   "class": "FeatureArtModel",
+   "file": "CvInfos.h",
+   "line": 4879,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureArtModel",
+     "field": "m_eRotation",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FeatureArtModel",
+     "field": "m_szModelFile",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureArtModel::getModelFile()": {
+   "class": "FeatureArtModel",
+   "file": "CvInfos.h",
+   "line": 4885,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureArtModel",
+     "field": "m_szModelFile",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureArtModel::getRotation()": {
+   "class": "FeatureArtModel",
+   "file": "CvInfos.h",
+   "line": 4890,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureArtModel",
+     "field": "m_eRotation",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureArtPiece::FeatureArtPiece(int)": {
+   "class": "FeatureArtPiece",
+   "file": "CvInfos.h",
+   "line": 4903,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureArtPiece",
+     "field": "m_iConnectionMask",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureArtPiece::getConnectionMask()": {
+   "class": "FeatureArtPiece",
+   "file": "CvInfos.h",
+   "line": 4908,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureArtPiece",
+     "field": "m_iConnectionMask",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureArtPiece::getNumArtModels()": {
+   "class": "FeatureArtPiece",
+   "file": "CvInfos.h",
+   "line": 4913,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureArtPiece",
+     "field": "m_aArtModels",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureArtPiece::getArtModel(int)": {
+   "class": "FeatureArtPiece",
+   "file": "CvInfos.h",
+   "line": 4918,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureArtPiece",
+     "field": "m_aArtModels",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureDummyNode::FeatureDummyNode(const CvString &, const CvString &)": {
+   "class": "FeatureDummyNode",
+   "file": "CvInfos.h",
+   "line": 4934,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureDummyNode",
+     "field": "m_szName",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FeatureDummyNode",
+     "field": "m_szTag",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureDummyNode::getTagName()": {
+   "class": "FeatureDummyNode",
+   "file": "CvInfos.h",
+   "line": 4940,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureDummyNode",
+     "field": "m_szTag",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureDummyNode::getNodeName()": {
+   "class": "FeatureDummyNode",
+   "file": "CvInfos.h",
+   "line": 4945,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureDummyNode",
+     "field": "m_szName",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureVariety::getVarietyButton()": {
+   "class": "FeatureVariety",
+   "file": "CvInfos.h",
+   "line": 4962,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureVariety",
+     "field": "m_szVarietyButton",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureVariety::getFeatureArtPiece(int)": {
+   "class": "FeatureVariety",
+   "file": "CvInfos.h",
+   "line": 4967,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureVariety",
+     "field": "m_aFeatureArtPieces",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureVariety::getFeatureArtPieceFromConnectionMask(int)": {
+   "class": "FeatureVariety",
+   "file": "CvInfos.h",
+   "line": 4973,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureVariety",
+     "field": "m_aFeatureArtPieces",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureVariety::getFeatureDummyNodeName(const CvString &)": {
+   "class": "FeatureVariety",
+   "file": "CvInfos.h",
+   "line": 4983,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureVariety",
+     "field": "m_aFeatureDummyNodes",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureVariety::getFeatureDummyTag(const CvString &)": {
+   "class": "FeatureVariety",
+   "file": "CvInfos.h",
+   "line": 4995,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureVariety",
+     "field": "m_aFeatureDummyNodes",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureVariety::createFeatureArtPieceFromConnectionMask(int)": {
+   "class": "FeatureVariety",
+   "file": "CvInfos.h",
+   "line": 5006,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureVariety",
+     "field": "m_aFeatureArtPieces",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FeatureVariety::createFeatureDummyNode(const CvString &, const CvString &)": {
+   "class": "FeatureVariety",
+   "file": "CvInfos.h",
+   "line": 5016,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FeatureVariety",
+     "field": "m_aFeatureDummyNodes",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvGameText::setGender(const wchar *)": {
+   "class": "CvGameText",
+   "file": "CvInfos.h",
+   "line": 5385,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvGameText",
+     "field": "m_szGender",
+     "off_vanilla": 348,
+     "off_mod": 348,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvGameText::getGender()": {
+   "class": "CvGameText",
+   "file": "CvInfos.h",
+   "line": 5386,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvGameText",
+     "field": "m_szGender",
+     "off_vanilla": 348,
+     "off_mod": 348,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvGameText::setPlural(const wchar *)": {
+   "class": "CvGameText",
+   "file": "CvInfos.h",
+   "line": 5388,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvGameText",
+     "field": "m_szPlural",
+     "off_vanilla": 376,
+     "off_mod": 376,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvGameText::getPlural()": {
+   "class": "CvGameText",
+   "file": "CvInfos.h",
+   "line": 5389,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvGameText",
+     "field": "m_szPlural",
+     "off_vanilla": 376,
+     "off_mod": 376,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "Response::~Response()": {
+   "class": "Response",
+   "file": "CvInfos.h",
+   "line": 5427,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "Response",
+     "field": "m_paszDiplomacyText",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "Response",
+     "field": "m_pbAttitudeTypes",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "Response",
+     "field": "m_pbCivilizationTypes",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "Response",
+     "field": "m_pbDiplomacyPowerTypes",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "Response",
+     "field": "m_pbLeaderHeadTypes",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvDiplomacyTextInfo::getResponse(int)": {
+   "class": "CvDiplomacyTextInfo",
+   "file": "CvInfos.h",
+   "line": 5454,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvDiplomacyTextInfo",
+     "field": "m_pResponses",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::getPath()": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5493,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_szPath",
+     "off_vanilla": 328,
+     "off_mod": 328,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::setPath(const TCHAR *)": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5494,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_szPath",
+     "off_vanilla": 328,
+     "off_mod": 328,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::getUpdateRate()": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5495,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_fUpdateRate",
+     "off_vanilla": 356,
+     "off_mod": 356,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::setUpdateRate(float)": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5496,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_fUpdateRate",
+     "off_vanilla": 356,
+     "off_mod": 356,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::isProjectile()": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5497,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_bProjectile",
+     "off_vanilla": 360,
+     "off_mod": 360,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::getProjectileSpeed()": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5498,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_fProjectileSpeed",
+     "off_vanilla": 364,
+     "off_mod": 364,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::getProjectileArc()": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5499,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_fProjectileArc",
+     "off_vanilla": 368,
+     "off_mod": 368,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvEffectInfo::isSticky()": {
+   "class": "CvEffectInfo",
+   "file": "CvInfos.h",
+   "line": 5500,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvEffectInfo",
+     "field": "m_bSticky",
+     "off_vanilla": 361,
+     "off_mod": 361,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvAttachableInfo::getPath()": {
+   "class": "CvAttachableInfo",
+   "file": "CvInfos.h",
+   "line": 5529,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvAttachableInfo",
+     "field": "m_szPath",
+     "off_vanilla": 328,
+     "off_mod": 328,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvAttachableInfo::setPath(const TCHAR *)": {
+   "class": "CvAttachableInfo",
+   "file": "CvInfos.h",
+   "line": 5530,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvAttachableInfo",
+     "field": "m_szPath",
+     "off_vanilla": 328,
+     "off_mod": 328,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvCameraInfo::getPath()": {
+   "class": "CvCameraInfo",
+   "file": "CvInfos.h",
+   "line": 5555,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvCameraInfo",
+     "field": "m_szPath",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvCameraInfo::setPath(const TCHAR *)": {
+   "class": "CvCameraInfo",
+   "file": "CvInfos.h",
+   "line": 5556,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvCameraInfo",
+     "field": "m_szPath",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::addArtInfoItem(CvArtFileMgr::ArtInfoItem *)": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 84,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_artInfoItems",
+     "off_vanilla": 244,
+     "off_mod": 244,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumAssetArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 94,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paAssetArtInfo",
+     "off_vanilla": 8,
+     "off_mod": 8,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getAssetArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 94,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paAssetArtInfo",
+     "off_vanilla": 8,
+     "off_mod": 8,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumMiscArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 95,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paMiscArtInfo",
+     "off_vanilla": 28,
+     "off_mod": 28,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getMiscArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 95,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paMiscArtInfo",
+     "off_vanilla": 28,
+     "off_mod": 28,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumUnitArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 96,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paUnitArtInfo",
+     "off_vanilla": 48,
+     "off_mod": 48,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getUnitArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 96,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paUnitArtInfo",
+     "off_vanilla": 48,
+     "off_mod": 48,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumBuildingArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 97,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paBuildingArtInfo",
+     "off_vanilla": 68,
+     "off_mod": 68,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getBuildingArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 97,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paBuildingArtInfo",
+     "off_vanilla": 68,
+     "off_mod": 68,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumCivilizationArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 98,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paCivilizationArtInfo",
+     "off_vanilla": 88,
+     "off_mod": 88,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getCivilizationArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 98,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paCivilizationArtInfo",
+     "off_vanilla": 88,
+     "off_mod": 88,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumLeaderheadArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 99,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paLeaderheadArtInfo",
+     "off_vanilla": 108,
+     "off_mod": 108,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getLeaderheadArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 99,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paLeaderheadArtInfo",
+     "off_vanilla": 108,
+     "off_mod": 108,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumBonusArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 100,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paBonusArtInfo",
+     "off_vanilla": 128,
+     "off_mod": 128,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getBonusArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 100,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paBonusArtInfo",
+     "off_vanilla": 128,
+     "off_mod": 128,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumImprovementArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 101,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paImprovementArtInfo",
+     "off_vanilla": 148,
+     "off_mod": 148,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getImprovementArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 101,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paImprovementArtInfo",
+     "off_vanilla": 148,
+     "off_mod": 148,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumTerrainArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 102,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paTerrainArtInfo",
+     "off_vanilla": 168,
+     "off_mod": 168,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getTerrainArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 102,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paTerrainArtInfo",
+     "off_vanilla": 168,
+     "off_mod": 168,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumFeatureArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 103,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paFeatureArtInfo",
+     "off_vanilla": 188,
+     "off_mod": 188,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getFeatureArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 103,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paFeatureArtInfo",
+     "off_vanilla": 188,
+     "off_mod": 188,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumMovieArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 104,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paMovieArtInfo",
+     "off_vanilla": 208,
+     "off_mod": 208,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getMovieArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 104,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paMovieArtInfo",
+     "off_vanilla": 208,
+     "off_mod": 208,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getNumInterfaceArtInfos()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 105,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paInterfaceArtInfo",
+     "off_vanilla": 228,
+     "off_mod": 228,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvArtFileMgr::getInterfaceArtInfo()": {
+   "class": "CvArtFileMgr",
+   "file": "CvArtFileMgr.h",
+   "line": 105,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvArtFileMgr",
+     "field": "m_paInterfaceArtInfo",
+     "off_vanilla": 228,
+     "off_mod": 228,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setSelectedRadioButton(int, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 33,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSelectedRadioButton",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getSelectedRadioButton(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 40,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSelectedRadioButton",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getRadioButtonSize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 46,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSelectedRadioButton",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setCheckboxBitfield(int, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 52,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiBitField",
+     "off_vanilla": 16,
+     "off_mod": 16,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getCheckboxBitfield(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 59,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiBitField",
+     "off_vanilla": 16,
+     "off_mod": 16,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getCheckboxSize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 65,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiBitField",
+     "off_vanilla": 16,
+     "off_mod": 16,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setEditBoxString(CvWString, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 71,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aszEditBoxString",
+     "off_vanilla": 32,
+     "off_mod": 32,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getEditBoxString(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 78,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aszEditBoxString",
+     "off_vanilla": 32,
+     "off_mod": 32,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getEditboxSize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 87,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aszEditBoxString",
+     "off_vanilla": 32,
+     "off_mod": 32,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setSpinnerWidgetValue(const int, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 93,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSpinnerWidgetValues",
+     "off_vanilla": 48,
+     "off_mod": 48,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getSpinnerWidgetValue(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 100,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSpinBoxID",
+     "off_vanilla": 112,
+     "off_mod": 112,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getSpinnerWidsize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 106,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSpinnerWidgetValues",
+     "off_vanilla": 48,
+     "off_mod": 48,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setSelectedPulldownValue(int, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 112,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiPulldownID",
+     "off_vanilla": 64,
+     "off_mod": 64,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getSelectedPullDownValue(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 118,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiPulldownID",
+     "off_vanilla": 64,
+     "off_mod": 64,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getPulldownSize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 124,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiPulldownID",
+     "off_vanilla": 64,
+     "off_mod": 64,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setSelectedListBoxValue(int, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 130,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiListBoxID",
+     "off_vanilla": 80,
+     "off_mod": 80,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getSelectedListBoxValue(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 136,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiListBoxID",
+     "off_vanilla": 80,
+     "off_mod": 80,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getListBoxSize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 142,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiListBoxID",
+     "off_vanilla": 80,
+     "off_mod": 80,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setCurrentSpinBoxValue(int, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 148,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSpinBoxID",
+     "off_vanilla": 112,
+     "off_mod": 112,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getCurrentSpinBoxValue(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 154,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSpinBoxID",
+     "off_vanilla": 112,
+     "off_mod": 112,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getSpinBoxSize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 160,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiSpinBoxID",
+     "off_vanilla": 112,
+     "off_mod": 112,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::setButtonClicked(int, int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 166,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiButtonID",
+     "off_vanilla": 96,
+     "off_mod": 96,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getButtonClicked(int)": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 172,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiButtonID",
+     "off_vanilla": 96,
+     "off_mod": 96,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "PopupReturn::getButtonSize()": {
+   "class": "PopupReturn",
+   "file": "CvPopupReturn.h",
+   "line": 178,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "PopupReturn",
+     "field": "m_aiButtonID",
+     "off_vanilla": 96,
+     "off_mod": 96,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariable::~FVariable()": {
+   "class": "FVariable",
+   "file": "FVariableSystem.inl",
+   "line": 22,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_szValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_wszValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariable::CopyFrom(const FVariable &)": {
+   "class": "FVariable",
+   "file": "FVariableSystem.inl",
+   "line": 40,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_dValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_szValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_wszValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariable::Read(FDataStreamBase *)": {
+   "class": "FVariable",
+   "file": "FVariableSystem.inl",
+   "line": 64,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_dValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_szValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_wszValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": [
+    {
+     "class": "FDataStreamBase",
+     "method": "Read",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FDataStreamBase",
+     "method": "ReadString",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FDataStreamBase",
+     "method": "ReadWideString",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    }
+   ]
+  },
+  "FVariable::Write(FDataStreamBase *)": {
+   "class": "FVariable",
+   "file": "FVariableSystem.inl",
+   "line": 79,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_dValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_szValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_wszValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": [
+    {
+     "class": "FDataStreamBase",
+     "method": "Write",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FDataStreamBase",
+     "method": "WriteString",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    }
+   ]
+  },
+  "FVariableSystem::UnInit()": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 107,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetSize()": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 126,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::Read(FDataStreamBase *)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 135,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": [
+    {
+     "class": "FDataStreamBase",
+     "method": "Read",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FDataStreamBase",
+     "method": "ReadString",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    }
+   ]
+  },
+  "FVariableSystem::Write(FDataStreamBase *)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 165,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "first",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": [
+    {
+     "class": "FDataStreamBase",
+     "method": "Write",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FDataStreamBase",
+     "method": "WriteString",
+     "slot_vanilla": null,
+     "slot_mod": null,
+     "changed": false
+    }
+   ]
+  },
+  "FVariableSystem::GetValue(const char *, bool &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 200,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_bValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, char &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 223,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_cValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, byte &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 246,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_ucValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, short &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 269,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_wValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, word &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 292,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_uwValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, int &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 315,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_iValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, uint &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 338,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_uiValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, float &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 361,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_dValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_fValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, double &)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 416,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_dValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": null,
+     "field": "m_fValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, const char *&)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 471,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_szValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetValue(const char *, const wchar *&)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 494,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_wszValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetVariable(const char *)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 516,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, bool)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 531,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_bValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, char)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 553,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_cValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, byte)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 575,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_ucValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, short)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 597,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_wValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, word)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 619,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_uwValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, int)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 641,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_iValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, uint)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 663,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_uiValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, float)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 685,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_fValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, double)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 707,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_dValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, const char *)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 729,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_szValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::SetValue(const char *, const wchar *)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 751,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": null,
+     "field": "m_wszValue",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariable",
+     "field": "m_eType",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::RemValue(const char *)": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 773,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "second",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetFirstVariableName()": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 788,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "first",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "FVariableSystem::GetNextVariableName()": {
+   "class": "FVariableSystem",
+   "file": "FVariableSystem.inl",
+   "line": 803,
+   "exe_class": false,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "FVariableSystem",
+     "field": "m_iVariableIterator",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "FVariableSystem",
+     "field": "m_mapVariableMap",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    },
+    {
+     "class": "pair",
+     "field": "first",
+     "off_vanilla": null,
+     "off_mod": null,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvDiploParameters::getDiploCommentArgs()": {
+   "class": "CvDiploParameters",
+   "file": "CvDiploParameters.h",
+   "line": 50,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvDiploParameters",
+     "field": "m_diploCommentArgs",
+     "off_vanilla": 84,
+     "off_mod": 84,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getGameName()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 78,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_szGameName",
+     "off_vanilla": 8,
+     "off_mod": 8,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setGameName(const CvWString &)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 79,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_szGameName",
+     "off_vanilla": 8,
+     "off_mod": 8,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getGamePassword()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 81,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_szGamePassword",
+     "off_vanilla": 36,
+     "off_mod": 36,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setGamePassword(const CvWString &)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 82,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_szGamePassword",
+     "off_vanilla": 36,
+     "off_mod": 36,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getAdminPassword()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 84,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_szAdminPassword",
+     "off_vanilla": 64,
+     "off_mod": 64,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getWBMapNoPlayers()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 91,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_bWBMapNoPlayers",
+     "off_vanilla": 120,
+     "off_mod": 120,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setWBMapNoPlayers(bool)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 92,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_bWBMapNoPlayers",
+     "off_vanilla": 120,
+     "off_mod": 120,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getWorldSize()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 94,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eWorldSize",
+     "off_vanilla": 124,
+     "off_mod": 124,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setWorldSize(WorldSizeTypes)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 95,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eWorldSize",
+     "off_vanilla": 124,
+     "off_mod": 124,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getClimate()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 99,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eClimate",
+     "off_vanilla": 128,
+     "off_mod": 128,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setClimate(ClimateTypes)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 100,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eClimate",
+     "off_vanilla": 128,
+     "off_mod": 128,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getSeaLevel()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 104,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eSeaLevel",
+     "off_vanilla": 132,
+     "off_mod": 132,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setSeaLevel(SeaLevelTypes)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 105,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eSeaLevel",
+     "off_vanilla": 132,
+     "off_mod": 132,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getEra()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 109,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eEra",
+     "off_vanilla": 136,
+     "off_mod": 136,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setEra(EraTypes)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 110,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eEra",
+     "off_vanilla": 136,
+     "off_mod": 136,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getGameSpeed()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 114,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eGameSpeed",
+     "off_vanilla": 140,
+     "off_mod": 140,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setGameSpeed(GameSpeedTypes)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 115,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eGameSpeed",
+     "off_vanilla": 140,
+     "off_mod": 140,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getTurnTimer()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 119,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eTurnTimer",
+     "off_vanilla": 144,
+     "off_mod": 144,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setTurnTimer(TurnTimerTypes)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 120,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eTurnTimer",
+     "off_vanilla": 144,
+     "off_mod": 144,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getCalendar()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 124,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eCalendar",
+     "off_vanilla": 148,
+     "off_mod": 148,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setCalendar(CalendarTypes)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 125,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eCalendar",
+     "off_vanilla": 148,
+     "off_mod": 148,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getNumCustomMapOptions()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 130,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iNumCustomMapOptions",
+     "off_vanilla": 152,
+     "off_mod": 152,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getNumHiddenCustomMapOptions()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 131,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iNumHiddenCustomMapOptions",
+     "off_vanilla": 156,
+     "off_mod": 156,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getCustomMapOptions()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 133,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_aeCustomMapOptions",
+     "off_vanilla": 160,
+     "off_mod": 160,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getNumVictories()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 140,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iNumVictories",
+     "off_vanilla": 180,
+     "off_mod": 180,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getVictories()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 142,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_abVictories",
+     "off_vanilla": 184,
+     "off_mod": 184,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getOptions()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 149,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_abOptions",
+     "off_vanilla": 164,
+     "off_mod": 164,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getMPOptions()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 153,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_abMPOptions",
+     "off_vanilla": 168,
+     "off_mod": 168,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getStatReporting()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 157,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_bStatReporting",
+     "off_vanilla": 172,
+     "off_mod": 172,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setStatReporting(bool)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 158,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_bStatReporting",
+     "off_vanilla": 172,
+     "off_mod": 172,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getForceControls()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 160,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_abForceControls",
+     "off_vanilla": 176,
+     "off_mod": 176,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getGameTurn()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 165,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iGameTurn",
+     "off_vanilla": 188,
+     "off_mod": 188,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setGameTurn(int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 166,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iGameTurn",
+     "off_vanilla": 188,
+     "off_mod": 188,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getMaxTurns()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 168,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iMaxTurns",
+     "off_vanilla": 192,
+     "off_mod": 192,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setMaxTurns(int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 169,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iMaxTurns",
+     "off_vanilla": 192,
+     "off_mod": 192,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getPitbossTurnTime()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 171,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iPitbossTurnTime",
+     "off_vanilla": 196,
+     "off_mod": 196,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setPitbossTurnTime(int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 172,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iPitbossTurnTime",
+     "off_vanilla": 196,
+     "off_mod": 196,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getTargetScore()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 174,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iTargetScore",
+     "off_vanilla": 200,
+     "off_mod": 200,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setTargetScore(int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 175,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iTargetScore",
+     "off_vanilla": 200,
+     "off_mod": 200,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getMaxCityElimination()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 178,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iMaxCityElimination",
+     "off_vanilla": 204,
+     "off_mod": 204,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setMaxCityElimination(int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 179,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iMaxCityElimination",
+     "off_vanilla": 204,
+     "off_mod": 204,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getNumAdvancedStartPoints()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 181,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iNumAdvancedStartPoints",
+     "off_vanilla": 208,
+     "off_mod": 208,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setNumAdvancedStartPoints(int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 182,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_iNumAdvancedStartPoints",
+     "off_vanilla": 208,
+     "off_mod": 208,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getSyncRandSeed()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 184,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_uiSyncRandSeed",
+     "off_vanilla": 212,
+     "off_mod": 212,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setSyncRandSeed(unsigned int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 185,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_uiSyncRandSeed",
+     "off_vanilla": 212,
+     "off_mod": 212,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getMapRandSeed()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 187,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_uiMapRandSeed",
+     "off_vanilla": 216,
+     "off_mod": 216,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::setMapRandSeed(unsigned int)": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 188,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_uiMapRandSeed",
+     "off_vanilla": 216,
+     "off_mod": 216,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getActivePlayer()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 190,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eActivePlayer",
+     "off_vanilla": 220,
+     "off_mod": 220,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getType()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 193,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eType",
+     "off_vanilla": 4,
+     "off_mod": 4,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvInitCore::getMode()": {
+   "class": "CvInitCore",
+   "file": "CvInitCore.h",
+   "line": 197,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvInitCore",
+     "field": "m_eMode",
+     "off_vanilla": 224,
+     "off_mod": 224,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvXMLLoadUtility::RegisterProgressCB(ProgressCB)": {
+   "class": "CvXMLLoadUtility",
+   "file": "CvXMLLoadUtility.h",
+   "line": 77,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvXMLLoadUtility",
+     "field": "m_pCBFxn",
+     "off_vanilla": 12,
+     "off_mod": 12,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CvXMLLoadUtility::GetXML()": {
+   "class": "CvXMLLoadUtility",
+   "file": "CvXMLLoadUtility.h",
+   "line": 160,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CvXMLLoadUtility",
+     "field": "m_pFXml",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyArgsList::size()": {
+   "class": "CyArgsList",
+   "file": "CyArgsList.h",
+   "line": 28,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyArgsList",
+     "field": "m_iCnt",
+     "off_vanilla": 80,
+     "off_mod": 80,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyArgsList::push_back(void *)": {
+   "class": "CyArgsList",
+   "file": "CyArgsList.h",
+   "line": 29,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyArgsList",
+     "field": "m_aList",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    },
+    {
+     "class": "CyArgsList",
+     "field": "m_iCnt",
+     "off_vanilla": 80,
+     "off_mod": 80,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyArgsList::clear()": {
+   "class": "CyArgsList",
+   "file": "CyArgsList.h",
+   "line": 30,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyArgsList",
+     "field": "m_iCnt",
+     "off_vanilla": 80,
+     "off_mod": 80,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyPlot::getPlot()": {
+   "class": "CyPlot",
+   "file": "CyPlot.h",
+   "line": 20,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyPlot",
+     "field": "m_pPlot",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyPlot::setPlot(CvPlot *)": {
+   "class": "CyPlot",
+   "file": "CyPlot.h",
+   "line": 21,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyPlot",
+     "field": "m_pPlot",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyPlot::isNone()": {
+   "class": "CyPlot",
+   "file": "CyPlot.h",
+   "line": 22,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyPlot",
+     "field": "m_pPlot",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyUnit::getUnit()": {
+   "class": "CyUnit",
+   "file": "CyUnit.h",
+   "line": 24,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyUnit",
+     "field": "m_pUnit",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  },
+  "CyUnit::isNone()": {
+   "class": "CyUnit",
+   "file": "CyUnit.h",
+   "line": 25,
+   "exe_class": true,
+   "verdict": "POSSIBLE",
+   "fields": [
+    {
+     "class": "CyUnit",
+     "field": "m_pUnit",
+     "off_vanilla": 0,
+     "off_mod": 0,
+     "changed": false
+    }
+   ],
+   "virtuals": []
+  }
+ }
+}

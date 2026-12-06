@@ -1,0 +1,8599 @@
+{
+ "source": "vanilla BTS SDK (dguenms/beyond-the-sword-sdk 3c14d26)",
+ "clang_rc": 0,
+ "errors": [],
+ "classes": {
+  "CvActionInfo": {
+   "size": 12,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvActionInfo vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iOriginalIndex"
+    },
+    {
+     "offset": 8,
+     "decl": "ActionSubTypes m_eSubType"
+    }
+   ],
+   "vftable": [
+    "CvActionInfo::~CvActionInfo() [scalar deleting]",
+    "const TCHAR *CvActionInfo::getButton() const"
+   ]
+  },
+  "CvAirMissionDefinition": {
+   "size": 28,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvMissionDefinition (base)"
+    },
+    {
+     "offset": 20,
+     "decl": "int[2] m_aDamage"
+    }
+   ],
+   "vftable": []
+  },
+  "CvAnimationCategoryInfo": {
+   "size": 356,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "struct std::pair<int, int> m_kCategory"
+    },
+    {
+     "offset": 328,
+     "decl": "class CvString m_szDefaultTo"
+    }
+   ],
+   "vftable": [
+    "CvAnimationCategoryInfo::~CvAnimationCategoryInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvAnimationCategoryInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvAnimationPathInfo": {
+   "size": 340,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class std::vector<struct std::pair<int, float> > m_vctPathDefinition"
+    },
+    {
+     "offset": 336,
+     "decl": "_Bool m_bMissionPath"
+    }
+   ],
+   "vftable": [
+    "CvAnimationPathInfo::~CvAnimationPathInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvAnimationPathInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtFileMgr": {
+   "size": 260,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvArtFileMgr vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "ArtInfoAssetMapType * m_mapAssetArtInfos"
+    },
+    {
+     "offset": 8,
+     "decl": "class std::vector<class CvArtInfoAsset *> m_paAssetArtInfo"
+    },
+    {
+     "offset": 24,
+     "decl": "ArtInfoMiscMapType * m_mapMiscArtInfos"
+    },
+    {
+     "offset": 28,
+     "decl": "class std::vector<class CvArtInfoMisc *> m_paMiscArtInfo"
+    },
+    {
+     "offset": 44,
+     "decl": "ArtInfoUnitMapType * m_mapUnitArtInfos"
+    },
+    {
+     "offset": 48,
+     "decl": "class std::vector<class CvArtInfoUnit *> m_paUnitArtInfo"
+    },
+    {
+     "offset": 64,
+     "decl": "ArtInfoBuildingMapType * m_mapBuildingArtInfos"
+    },
+    {
+     "offset": 68,
+     "decl": "class std::vector<class CvArtInfoBuilding *> m_paBuildingArtInfo"
+    },
+    {
+     "offset": 84,
+     "decl": "ArtInfoCivilizationMapType * m_mapCivilizationArtInfos"
+    },
+    {
+     "offset": 88,
+     "decl": "class std::vector<class CvArtInfoCivilization *> m_paCivilizationArtInfo"
+    },
+    {
+     "offset": 104,
+     "decl": "ArtInfoLeaderheadMapType * m_mapLeaderheadArtInfos"
+    },
+    {
+     "offset": 108,
+     "decl": "class std::vector<class CvArtInfoLeaderhead *> m_paLeaderheadArtInfo"
+    },
+    {
+     "offset": 124,
+     "decl": "ArtInfoBonusMapType * m_mapBonusArtInfos"
+    },
+    {
+     "offset": 128,
+     "decl": "class std::vector<class CvArtInfoBonus *> m_paBonusArtInfo"
+    },
+    {
+     "offset": 144,
+     "decl": "ArtInfoImprovementMapType * m_mapImprovementArtInfos"
+    },
+    {
+     "offset": 148,
+     "decl": "class std::vector<class CvArtInfoImprovement *> m_paImprovementArtInfo"
+    },
+    {
+     "offset": 164,
+     "decl": "ArtInfoTerrainMapType * m_mapTerrainArtInfos"
+    },
+    {
+     "offset": 168,
+     "decl": "class std::vector<class CvArtInfoTerrain *> m_paTerrainArtInfo"
+    },
+    {
+     "offset": 184,
+     "decl": "ArtInfoFeatureMapType * m_mapFeatureArtInfos"
+    },
+    {
+     "offset": 188,
+     "decl": "class std::vector<class CvArtInfoFeature *> m_paFeatureArtInfo"
+    },
+    {
+     "offset": 204,
+     "decl": "ArtInfoMovieMapType * m_mapMovieArtInfos"
+    },
+    {
+     "offset": 208,
+     "decl": "class std::vector<class CvArtInfoMovie *> m_paMovieArtInfo"
+    },
+    {
+     "offset": 224,
+     "decl": "ArtInfoInterfaceMapType * m_mapInterfaceArtInfos"
+    },
+    {
+     "offset": 228,
+     "decl": "class std::vector<class CvArtInfoInterface *> m_paInterfaceArtInfo"
+    },
+    {
+     "offset": 244,
+     "decl": "class std::vector<class CvArtFileMgr::ArtInfoItem *> m_artInfoItems"
+    }
+   ],
+   "vftable": [
+    "CvArtFileMgr::~CvArtFileMgr() [scalar deleting]"
+   ]
+  },
+  "CvArtInfoAsset": {
+   "size": 404,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvAssetInfoBase (primary base)"
+    },
+    {
+     "offset": 348,
+     "decl": "class CvString m_szKFM"
+    },
+    {
+     "offset": 376,
+     "decl": "class CvString m_szNIF"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoAsset::~CvArtInfoAsset() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoAsset::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtInfoBonus": {
+   "size": 444,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvArtInfoScalableAsset (primary base)"
+    },
+    {
+     "offset": 412,
+     "decl": "class CvString m_szShaderNIF"
+    },
+    {
+     "offset": 440,
+     "decl": "int m_iFontButtonIndex"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoBonus::~CvArtInfoBonus() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoBonus::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtInfoBuilding": {
+   "size": 444,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvArtInfoScalableAsset (primary base)"
+    },
+    {
+     "offset": 412,
+     "decl": "_Bool m_bAnimated"
+    },
+    {
+     "offset": 416,
+     "decl": "class CvString m_szLSystemName"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoBuilding::~CvArtInfoBuilding() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoBuilding::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtInfoFeature": {
+   "size": 440,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvArtInfoScalableAsset (primary base)"
+    },
+    {
+     "offset": 412,
+     "decl": "_Bool m_bAnimated"
+    },
+    {
+     "offset": 413,
+     "decl": "_Bool m_bRiverArt"
+    },
+    {
+     "offset": 416,
+     "decl": "TileArtTypes m_eTileArtType"
+    },
+    {
+     "offset": 420,
+     "decl": "LightTypes m_eLightType"
+    },
+    {
+     "offset": 424,
+     "decl": "class std::vector<class CvArtInfoFeature::FeatureVariety> m_aFeatureVarieties"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoFeature::~CvArtInfoFeature() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoFeature::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtInfoImprovement": {
+   "size": 444,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvArtInfoScalableAsset (primary base)"
+    },
+    {
+     "offset": 412,
+     "decl": "class CvString m_szShaderNIF"
+    },
+    {
+     "offset": 440,
+     "decl": "_Bool m_bExtraAnimations"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoImprovement::~CvArtInfoImprovement() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoImprovement::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtInfoLeaderhead": {
+   "size": 460,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvArtInfoAsset (primary base)"
+    },
+    {
+     "offset": 404,
+     "decl": "class CvString m_szNoShaderNIF"
+    },
+    {
+     "offset": 432,
+     "decl": "class CvString m_szBackgroundKFM"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoLeaderhead::~CvArtInfoLeaderhead() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoLeaderhead::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtInfoTerrain": {
+   "size": 476,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvArtInfoAsset (primary base)"
+    },
+    {
+     "offset": 404,
+     "decl": "class CvString m_szDetailTexture"
+    },
+    {
+     "offset": 432,
+     "decl": "class CvString m_szGridTexture"
+    },
+    {
+     "offset": 460,
+     "decl": "int m_iLayerOrder"
+    },
+    {
+     "offset": 464,
+     "decl": "_Bool m_bAlphaShader"
+    },
+    {
+     "offset": 468,
+     "decl": "int m_numTextureBlends"
+    },
+    {
+     "offset": 472,
+     "decl": "CvTextureBlendSlotList ** m_pTextureSlots"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoTerrain::~CvArtInfoTerrain() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoTerrain::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvArtInfoUnit": {
+   "size": 628,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvArtInfoScalableAsset (primary base)"
+    },
+    {
+     "offset": 412,
+     "decl": "class CvString m_szShaderNIF"
+    },
+    {
+     "offset": 440,
+     "decl": "class CvString m_szShadowNIF"
+    },
+    {
+     "offset": 468,
+     "decl": "class CvString m_szShadowAttach"
+    },
+    {
+     "offset": 496,
+     "decl": "float m_fShadowScale"
+    },
+    {
+     "offset": 500,
+     "decl": "int m_iDamageStates"
+    },
+    {
+     "offset": 504,
+     "decl": "_Bool m_bActAsRanged"
+    },
+    {
+     "offset": 505,
+     "decl": "_Bool m_bActAsLand"
+    },
+    {
+     "offset": 506,
+     "decl": "_Bool m_bActAsAir"
+    },
+    {
+     "offset": 507,
+     "decl": "_Bool m_bCombatExempt"
+    },
+    {
+     "offset": 508,
+     "decl": "_Bool m_bSmoothMove"
+    },
+    {
+     "offset": 512,
+     "decl": "class CvString m_szTrailTexture"
+    },
+    {
+     "offset": 540,
+     "decl": "float m_fTrailWidth"
+    },
+    {
+     "offset": 544,
+     "decl": "float m_fTrailLength"
+    },
+    {
+     "offset": 548,
+     "decl": "float m_fTrailTaper"
+    },
+    {
+     "offset": 552,
+     "decl": "float m_fTrailFadeStartTime"
+    },
+    {
+     "offset": 556,
+     "decl": "float m_fTrailFadeFalloff"
+    },
+    {
+     "offset": 560,
+     "decl": "float m_fBattleDistance"
+    },
+    {
+     "offset": 564,
+     "decl": "float m_fRangedDeathTime"
+    },
+    {
+     "offset": 568,
+     "decl": "float m_fExchangeAngle"
+    },
+    {
+     "offset": 572,
+     "decl": "float m_fAngleInterRate"
+    },
+    {
+     "offset": 576,
+     "decl": "float m_fBankRate"
+    },
+    {
+     "offset": 580,
+     "decl": "class CvString m_szTrainSound"
+    },
+    {
+     "offset": 608,
+     "decl": "int m_iRunLoopSoundTag"
+    },
+    {
+     "offset": 612,
+     "decl": "int m_iRunEndSoundTag"
+    },
+    {
+     "offset": 616,
+     "decl": "int m_iPatrolSoundTag"
+    },
+    {
+     "offset": 620,
+     "decl": "int m_iSelectionSoundScriptId"
+    },
+    {
+     "offset": 624,
+     "decl": "int m_iActionSoundScriptId"
+    }
+   ],
+   "vftable": [
+    "CvArtInfoUnit::~CvArtInfoUnit() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvArtInfoUnit::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvAssetInfoBase": {
+   "size": 348,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szPath"
+    }
+   ],
+   "vftable": [
+    "CvAssetInfoBase::~CvAssetInfoBase() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvAssetInfoBase::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvAttachableInfo": {
+   "size": 360,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvScalableInfo (base)"
+    },
+    {
+     "offset": 328,
+     "decl": "class CvString m_szPath"
+    },
+    {
+     "offset": 356,
+     "decl": "float m_fUpdateRate"
+    }
+   ],
+   "vftable": [
+    "CvAttachableInfo::~CvAttachableInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvAttachableInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvBattleDefinition": {
+   "size": 80,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvMissionDefinition (base)"
+    },
+    {
+     "offset": 20,
+     "decl": "int[2][3] m_aDamage"
+    },
+    {
+     "offset": 44,
+     "decl": "int[2] m_aFirstStrikes"
+    },
+    {
+     "offset": 52,
+     "decl": "int m_iNumRangedRounds"
+    },
+    {
+     "offset": 56,
+     "decl": "int m_iNumMeleeRounds"
+    },
+    {
+     "offset": 60,
+     "decl": "_Bool m_bAdvanceSquare"
+    },
+    {
+     "offset": 64,
+     "decl": "class std::vector<class CvBattleRound> m_aBattleRounds"
+    }
+   ],
+   "vftable": []
+  },
+  "CvBattleRound": {
+   "size": 24,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "int[2] m_aNumKilled"
+    },
+    {
+     "offset": 8,
+     "decl": "int[2] m_aNumAlive"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iWaveSize"
+    },
+    {
+     "offset": 20,
+     "decl": "_Bool m_bRangedRound"
+    }
+   ],
+   "vftable": []
+  },
+  "CvBonusInfo": {
+   "size": 472,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iBonusClassType"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iChar"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iTechReveal"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iTechCityTrade"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iTechObsolete"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iAITradeModifier"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iAIObjective"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iHealth"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iHappiness"
+    },
+    {
+     "offset": 356,
+     "decl": "int m_iMinAreaSize"
+    },
+    {
+     "offset": 360,
+     "decl": "int m_iMinLatitude"
+    },
+    {
+     "offset": 364,
+     "decl": "int m_iMaxLatitude"
+    },
+    {
+     "offset": 368,
+     "decl": "int m_iPlacementOrder"
+    },
+    {
+     "offset": 372,
+     "decl": "int m_iConstAppearance"
+    },
+    {
+     "offset": 376,
+     "decl": "int m_iRandAppearance1"
+    },
+    {
+     "offset": 380,
+     "decl": "int m_iRandAppearance2"
+    },
+    {
+     "offset": 384,
+     "decl": "int m_iRandAppearance3"
+    },
+    {
+     "offset": 388,
+     "decl": "int m_iRandAppearance4"
+    },
+    {
+     "offset": 392,
+     "decl": "int m_iPercentPerPlayer"
+    },
+    {
+     "offset": 396,
+     "decl": "int m_iTilesPer"
+    },
+    {
+     "offset": 400,
+     "decl": "int m_iMinLandPercent"
+    },
+    {
+     "offset": 404,
+     "decl": "int m_iUniqueRange"
+    },
+    {
+     "offset": 408,
+     "decl": "int m_iGroupRange"
+    },
+    {
+     "offset": 412,
+     "decl": "int m_iGroupRand"
+    },
+    {
+     "offset": 416,
+     "decl": "_Bool m_bOneArea"
+    },
+    {
+     "offset": 417,
+     "decl": "_Bool m_bHills"
+    },
+    {
+     "offset": 418,
+     "decl": "_Bool m_bFlatlands"
+    },
+    {
+     "offset": 419,
+     "decl": "_Bool m_bNoRiverSide"
+    },
+    {
+     "offset": 420,
+     "decl": "_Bool m_bNormalize"
+    },
+    {
+     "offset": 424,
+     "decl": "class CvString m_szArtDefineTag"
+    },
+    {
+     "offset": 452,
+     "decl": "int * m_piYieldChange"
+    },
+    {
+     "offset": 456,
+     "decl": "int * m_piImprovementChange"
+    },
+    {
+     "offset": 460,
+     "decl": "_Bool * m_pbTerrain"
+    },
+    {
+     "offset": 464,
+     "decl": "_Bool * m_pbFeature"
+    },
+    {
+     "offset": 468,
+     "decl": "_Bool * m_pbFeatureTerrain"
+    }
+   ],
+   "vftable": [
+    "CvBonusInfo::~CvBonusInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvBonusInfo::getButton() const",
+    "bool CvBonusInfo::read(CvXMLLoadUtility *)",
+    "void CvBonusInfo::read(FDataStreamBase *)",
+    "void CvBonusInfo::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvBuildInfo": {
+   "size": 512,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvHotkeyInfo (primary base)"
+    },
+    {
+     "offset": 464,
+     "decl": "int m_iTime"
+    },
+    {
+     "offset": 468,
+     "decl": "int m_iCost"
+    },
+    {
+     "offset": 472,
+     "decl": "int m_iTechPrereq"
+    },
+    {
+     "offset": 476,
+     "decl": "int m_iImprovement"
+    },
+    {
+     "offset": 480,
+     "decl": "int m_iRoute"
+    },
+    {
+     "offset": 484,
+     "decl": "int m_iEntityEvent"
+    },
+    {
+     "offset": 488,
+     "decl": "int m_iMissionType"
+    },
+    {
+     "offset": 492,
+     "decl": "_Bool m_bKill"
+    },
+    {
+     "offset": 496,
+     "decl": "int * m_paiFeatureTech"
+    },
+    {
+     "offset": 500,
+     "decl": "int * m_paiFeatureTime"
+    },
+    {
+     "offset": 504,
+     "decl": "int * m_paiFeatureProduction"
+    },
+    {
+     "offset": 508,
+     "decl": "_Bool * m_pabFeatureRemove"
+    }
+   ],
+   "vftable": [
+    "CvBuildInfo::~CvBuildInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvBuildInfo::read(CvXMLLoadUtility *)",
+    "void CvHotkeyInfo::read(FDataStreamBase *)",
+    "void CvHotkeyInfo::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvCameraOverlayInfo": {
+   "size": 356,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "_Bool m_bVisible"
+    },
+    {
+     "offset": 324,
+     "decl": "class CvString m_szBaseTexture"
+    },
+    {
+     "offset": 352,
+     "decl": "CameraOverlayTypes m_eCameraOverlayType"
+    }
+   ],
+   "vftable": [
+    "CvCameraOverlayInfo::~CvCameraOverlayInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvCameraOverlayInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvCity": {
+   "size": 796,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvDLLEntity (primary base)"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iID"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iX"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iY"
+    },
+    {
+     "offset": 20,
+     "decl": "int m_iRallyX"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iRallyY"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iGameTurnFounded"
+    },
+    {
+     "offset": 32,
+     "decl": "int m_iGameTurnAcquired"
+    },
+    {
+     "offset": 36,
+     "decl": "int m_iPopulation"
+    },
+    {
+     "offset": 40,
+     "decl": "int m_iHighestPopulation"
+    },
+    {
+     "offset": 44,
+     "decl": "int m_iWorkingPopulation"
+    },
+    {
+     "offset": 48,
+     "decl": "int m_iSpecialistPopulation"
+    },
+    {
+     "offset": 52,
+     "decl": "int m_iNumGreatPeople"
+    },
+    {
+     "offset": 56,
+     "decl": "int m_iBaseGreatPeopleRate"
+    },
+    {
+     "offset": 60,
+     "decl": "int m_iGreatPeopleRateModifier"
+    },
+    {
+     "offset": 64,
+     "decl": "int m_iGreatPeopleProgress"
+    },
+    {
+     "offset": 68,
+     "decl": "int m_iNumWorldWonders"
+    },
+    {
+     "offset": 72,
+     "decl": "int m_iNumTeamWonders"
+    },
+    {
+     "offset": 76,
+     "decl": "int m_iNumNationalWonders"
+    },
+    {
+     "offset": 80,
+     "decl": "int m_iNumBuildings"
+    },
+    {
+     "offset": 84,
+     "decl": "int m_iGovernmentCenterCount"
+    },
+    {
+     "offset": 88,
+     "decl": "int m_iMaintenance"
+    },
+    {
+     "offset": 92,
+     "decl": "int m_iMaintenanceModifier"
+    },
+    {
+     "offset": 96,
+     "decl": "int m_iWarWearinessModifier"
+    },
+    {
+     "offset": 100,
+     "decl": "int m_iHurryAngerModifier"
+    },
+    {
+     "offset": 104,
+     "decl": "int m_iHealRate"
+    },
+    {
+     "offset": 108,
+     "decl": "int m_iEspionageHealthCounter"
+    },
+    {
+     "offset": 112,
+     "decl": "int m_iEspionageHappinessCounter"
+    },
+    {
+     "offset": 116,
+     "decl": "int m_iFreshWaterGoodHealth"
+    },
+    {
+     "offset": 120,
+     "decl": "int m_iFreshWaterBadHealth"
+    },
+    {
+     "offset": 124,
+     "decl": "int m_iFeatureGoodHealth"
+    },
+    {
+     "offset": 128,
+     "decl": "int m_iFeatureBadHealth"
+    },
+    {
+     "offset": 132,
+     "decl": "int m_iBuildingGoodHealth"
+    },
+    {
+     "offset": 136,
+     "decl": "int m_iBuildingBadHealth"
+    },
+    {
+     "offset": 140,
+     "decl": "int m_iPowerGoodHealth"
+    },
+    {
+     "offset": 144,
+     "decl": "int m_iPowerBadHealth"
+    },
+    {
+     "offset": 148,
+     "decl": "int m_iBonusGoodHealth"
+    },
+    {
+     "offset": 152,
+     "decl": "int m_iBonusBadHealth"
+    },
+    {
+     "offset": 156,
+     "decl": "int m_iHurryAngerTimer"
+    },
+    {
+     "offset": 160,
+     "decl": "int m_iConscriptAngerTimer"
+    },
+    {
+     "offset": 164,
+     "decl": "int m_iDefyResolutionAngerTimer"
+    },
+    {
+     "offset": 168,
+     "decl": "int m_iHappinessTimer"
+    },
+    {
+     "offset": 172,
+     "decl": "int m_iMilitaryHappinessUnits"
+    },
+    {
+     "offset": 176,
+     "decl": "int m_iBuildingGoodHappiness"
+    },
+    {
+     "offset": 180,
+     "decl": "int m_iBuildingBadHappiness"
+    },
+    {
+     "offset": 184,
+     "decl": "int m_iExtraBuildingGoodHappiness"
+    },
+    {
+     "offset": 188,
+     "decl": "int m_iExtraBuildingBadHappiness"
+    },
+    {
+     "offset": 192,
+     "decl": "int m_iExtraBuildingGoodHealth"
+    },
+    {
+     "offset": 196,
+     "decl": "int m_iExtraBuildingBadHealth"
+    },
+    {
+     "offset": 200,
+     "decl": "int m_iFeatureGoodHappiness"
+    },
+    {
+     "offset": 204,
+     "decl": "int m_iFeatureBadHappiness"
+    },
+    {
+     "offset": 208,
+     "decl": "int m_iBonusGoodHappiness"
+    },
+    {
+     "offset": 212,
+     "decl": "int m_iBonusBadHappiness"
+    },
+    {
+     "offset": 216,
+     "decl": "int m_iReligionGoodHappiness"
+    },
+    {
+     "offset": 220,
+     "decl": "int m_iReligionBadHappiness"
+    },
+    {
+     "offset": 224,
+     "decl": "int m_iExtraHappiness"
+    },
+    {
+     "offset": 228,
+     "decl": "int m_iExtraHealth"
+    },
+    {
+     "offset": 232,
+     "decl": "int m_iNoUnhappinessCount"
+    },
+    {
+     "offset": 236,
+     "decl": "int m_iNoUnhealthyPopulationCount"
+    },
+    {
+     "offset": 240,
+     "decl": "int m_iBuildingOnlyHealthyCount"
+    },
+    {
+     "offset": 244,
+     "decl": "int m_iFood"
+    },
+    {
+     "offset": 248,
+     "decl": "int m_iFoodKept"
+    },
+    {
+     "offset": 252,
+     "decl": "int m_iMaxFoodKeptPercent"
+    },
+    {
+     "offset": 256,
+     "decl": "int m_iOverflowProduction"
+    },
+    {
+     "offset": 260,
+     "decl": "int m_iFeatureProduction"
+    },
+    {
+     "offset": 264,
+     "decl": "int m_iMilitaryProductionModifier"
+    },
+    {
+     "offset": 268,
+     "decl": "int m_iSpaceProductionModifier"
+    },
+    {
+     "offset": 272,
+     "decl": "int m_iExtraTradeRoutes"
+    },
+    {
+     "offset": 276,
+     "decl": "int m_iTradeRouteModifier"
+    },
+    {
+     "offset": 280,
+     "decl": "int m_iForeignTradeRouteModifier"
+    },
+    {
+     "offset": 284,
+     "decl": "int m_iBuildingDefense"
+    },
+    {
+     "offset": 288,
+     "decl": "int m_iBuildingBombardDefense"
+    },
+    {
+     "offset": 292,
+     "decl": "int m_iFreeExperience"
+    },
+    {
+     "offset": 296,
+     "decl": "int m_iCurrAirlift"
+    },
+    {
+     "offset": 300,
+     "decl": "int m_iMaxAirlift"
+    },
+    {
+     "offset": 304,
+     "decl": "int m_iAirModifier"
+    },
+    {
+     "offset": 308,
+     "decl": "int m_iAirUnitCapacity"
+    },
+    {
+     "offset": 312,
+     "decl": "int m_iNukeModifier"
+    },
+    {
+     "offset": 316,
+     "decl": "int m_iFreeSpecialist"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iPowerCount"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iDirtyPowerCount"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iDefenseDamage"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iLastDefenseDamage"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iOccupationTimer"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iCultureUpdateTimer"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iCitySizeBoost"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iSpecialistFreeExperience"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iEspionageDefenseModifier"
+    },
+    {
+     "offset": 356,
+     "decl": "_Bool m_bNeverLost"
+    },
+    {
+     "offset": 357,
+     "decl": "_Bool m_bBombarded"
+    },
+    {
+     "offset": 358,
+     "decl": "_Bool m_bDrafted"
+    },
+    {
+     "offset": 359,
+     "decl": "_Bool m_bAirliftTargeted"
+    },
+    {
+     "offset": 360,
+     "decl": "_Bool m_bWeLoveTheKingDay"
+    },
+    {
+     "offset": 361,
+     "decl": "_Bool m_bCitizensAutomated"
+    },
+    {
+     "offset": 362,
+     "decl": "_Bool m_bProductionAutomated"
+    },
+    {
+     "offset": 363,
+     "decl": "_Bool m_bWallOverride"
+    },
+    {
+     "offset": 364,
+     "decl": "_Bool m_bInfoDirty"
+    },
+    {
+     "offset": 365,
+     "decl": "_Bool m_bLayoutDirty"
+    },
+    {
+     "offset": 366,
+     "decl": "_Bool m_bPlundered"
+    },
+    {
+     "offset": 368,
+     "decl": "PlayerTypes m_eOwner"
+    },
+    {
+     "offset": 372,
+     "decl": "PlayerTypes m_ePreviousOwner"
+    },
+    {
+     "offset": 376,
+     "decl": "PlayerTypes m_eOriginalOwner"
+    },
+    {
+     "offset": 380,
+     "decl": "CultureLevelTypes m_eCultureLevel"
+    },
+    {
+     "offset": 384,
+     "decl": "int * m_aiSeaPlotYield"
+    },
+    {
+     "offset": 388,
+     "decl": "int * m_aiRiverPlotYield"
+    },
+    {
+     "offset": 392,
+     "decl": "int * m_aiBaseYieldRate"
+    },
+    {
+     "offset": 396,
+     "decl": "int * m_aiYieldRateModifier"
+    },
+    {
+     "offset": 400,
+     "decl": "int * m_aiPowerYieldRateModifier"
+    },
+    {
+     "offset": 404,
+     "decl": "int * m_aiBonusYieldRateModifier"
+    },
+    {
+     "offset": 408,
+     "decl": "int * m_aiTradeYield"
+    },
+    {
+     "offset": 412,
+     "decl": "int * m_aiCorporationYield"
+    },
+    {
+     "offset": 416,
+     "decl": "int * m_aiExtraSpecialistYield"
+    },
+    {
+     "offset": 420,
+     "decl": "int * m_aiCommerceRate"
+    },
+    {
+     "offset": 424,
+     "decl": "int * m_aiProductionToCommerceModifier"
+    },
+    {
+     "offset": 428,
+     "decl": "int * m_aiBuildingCommerce"
+    },
+    {
+     "offset": 432,
+     "decl": "int * m_aiSpecialistCommerce"
+    },
+    {
+     "offset": 436,
+     "decl": "int * m_aiReligionCommerce"
+    },
+    {
+     "offset": 440,
+     "decl": "int * m_aiCorporationCommerce"
+    },
+    {
+     "offset": 444,
+     "decl": "int * m_aiCommerceRateModifier"
+    },
+    {
+     "offset": 448,
+     "decl": "int * m_aiCommerceHappinessPer"
+    },
+    {
+     "offset": 452,
+     "decl": "int * m_aiDomainFreeExperience"
+    },
+    {
+     "offset": 456,
+     "decl": "int * m_aiDomainProductionModifier"
+    },
+    {
+     "offset": 460,
+     "decl": "int * m_aiCulture"
+    },
+    {
+     "offset": 464,
+     "decl": "int * m_aiNumRevolts"
+    },
+    {
+     "offset": 468,
+     "decl": "_Bool * m_abEverOwned"
+    },
+    {
+     "offset": 472,
+     "decl": "_Bool * m_abTradeRoute"
+    },
+    {
+     "offset": 476,
+     "decl": "_Bool * m_abRevealed"
+    },
+    {
+     "offset": 480,
+     "decl": "_Bool * m_abEspionageVisibility"
+    },
+    {
+     "offset": 484,
+     "decl": "class CvWString m_szName"
+    },
+    {
+     "offset": 512,
+     "decl": "class CvString m_szScriptData"
+    },
+    {
+     "offset": 540,
+     "decl": "int * m_paiNoBonus"
+    },
+    {
+     "offset": 544,
+     "decl": "int * m_paiFreeBonus"
+    },
+    {
+     "offset": 548,
+     "decl": "int * m_paiNumBonuses"
+    },
+    {
+     "offset": 552,
+     "decl": "int * m_paiNumCorpProducedBonuses"
+    },
+    {
+     "offset": 556,
+     "decl": "int * m_paiProjectProduction"
+    },
+    {
+     "offset": 560,
+     "decl": "int * m_paiBuildingProduction"
+    },
+    {
+     "offset": 564,
+     "decl": "int * m_paiBuildingProductionTime"
+    },
+    {
+     "offset": 568,
+     "decl": "int * m_paiBuildingOriginalOwner"
+    },
+    {
+     "offset": 572,
+     "decl": "int * m_paiBuildingOriginalTime"
+    },
+    {
+     "offset": 576,
+     "decl": "int * m_paiUnitProduction"
+    },
+    {
+     "offset": 580,
+     "decl": "int * m_paiUnitProductionTime"
+    },
+    {
+     "offset": 584,
+     "decl": "int * m_paiGreatPeopleUnitRate"
+    },
+    {
+     "offset": 588,
+     "decl": "int * m_paiGreatPeopleUnitProgress"
+    },
+    {
+     "offset": 592,
+     "decl": "int * m_paiSpecialistCount"
+    },
+    {
+     "offset": 596,
+     "decl": "int * m_paiMaxSpecialistCount"
+    },
+    {
+     "offset": 600,
+     "decl": "int * m_paiForceSpecialistCount"
+    },
+    {
+     "offset": 604,
+     "decl": "int * m_paiFreeSpecialistCount"
+    },
+    {
+     "offset": 608,
+     "decl": "int * m_paiImprovementFreeSpecialists"
+    },
+    {
+     "offset": 612,
+     "decl": "int * m_paiReligionInfluence"
+    },
+    {
+     "offset": 616,
+     "decl": "int * m_paiStateReligionHappiness"
+    },
+    {
+     "offset": 620,
+     "decl": "int * m_paiUnitCombatFreeExperience"
+    },
+    {
+     "offset": 624,
+     "decl": "int * m_paiFreePromotionCount"
+    },
+    {
+     "offset": 628,
+     "decl": "int * m_paiNumRealBuilding"
+    },
+    {
+     "offset": 632,
+     "decl": "int * m_paiNumFreeBuilding"
+    },
+    {
+     "offset": 636,
+     "decl": "_Bool * m_pabWorkingPlot"
+    },
+    {
+     "offset": 640,
+     "decl": "_Bool * m_pabHasReligion"
+    },
+    {
+     "offset": 644,
+     "decl": "_Bool * m_pabHasCorporation"
+    },
+    {
+     "offset": 648,
+     "decl": "IDInfo * m_paTradeCities"
+    },
+    {
+     "offset": 652,
+     "decl": "class CLinkList<struct OrderData> m_orderQueue"
+    },
+    {
+     "offset": 668,
+     "decl": "class std::vector<struct std::pair<float, float> > m_kWallOverridePoints"
+    },
+    {
+     "offset": 684,
+     "decl": "class std::vector<enum EventTypes> m_aEventsOccured"
+    },
+    {
+     "offset": 700,
+     "decl": "class std::vector<struct BuildingYieldChange> m_aBuildingYieldChange"
+    },
+    {
+     "offset": 716,
+     "decl": "class std::vector<struct BuildingCommerceChange> m_aBuildingCommerceChange"
+    },
+    {
+     "offset": 732,
+     "decl": "class std::vector<struct std::pair<enum BuildingClassTypes, int> > m_aBuildingHappyChange"
+    },
+    {
+     "offset": 748,
+     "decl": "class std::vector<struct std::pair<enum BuildingClassTypes, int> > m_aBuildingHealthChange"
+    },
+    {
+     "offset": 764,
+     "decl": "int m_iPopulationRank"
+    },
+    {
+     "offset": 768,
+     "decl": "_Bool m_bPopulationRankValid"
+    },
+    {
+     "offset": 772,
+     "decl": "int * m_aiBaseYieldRank"
+    },
+    {
+     "offset": 776,
+     "decl": "_Bool * m_abBaseYieldRankValid"
+    },
+    {
+     "offset": 780,
+     "decl": "int * m_aiYieldRank"
+    },
+    {
+     "offset": 784,
+     "decl": "_Bool * m_abYieldRankValid"
+    },
+    {
+     "offset": 788,
+     "decl": "int * m_aiCommerceRank"
+    },
+    {
+     "offset": 792,
+     "decl": "_Bool * m_abCommerceRankValid"
+    }
+   ],
+   "vftable": [
+    "CvCity::~CvCity() [scalar deleting]",
+    "void CvDLLEntity::setup()",
+    "void CvCity::AI_init() [pure]",
+    "void CvCity::AI_reset() [pure]",
+    "void CvCity::AI_doTurn() [pure]",
+    "void CvCity::AI_assignWorkingPlots() [pure]",
+    "void CvCity::AI_updateAssignWork() [pure]",
+    "bool CvCity::AI_avoidGrowth() [pure]",
+    "int CvCity::AI_specialistValue(SpecialistTypes, bool, bool) [pure]",
+    "void CvCity::AI_chooseProduction() [pure]",
+    "UnitTypes CvCity::AI_bestUnit(bool, AdvisorTypes, UnitAITypes *) [pure]",
+    "UnitTypes CvCity::AI_bestUnitAI(UnitAITypes, bool, AdvisorTypes) [pure]",
+    "BuildingTypes CvCity::AI_bestBuilding(int, int, bool, AdvisorTypes) [pure]",
+    "int CvCity::AI_buildingValue(BuildingTypes, int) [pure]",
+    "int CvCity::AI_projectValue(ProjectTypes) [pure]",
+    "int CvCity::AI_neededSeaWorkers() [pure]",
+    "bool CvCity::AI_isDefended(int) [pure]",
+    "bool CvCity::AI_isAirDefended(int) [pure]",
+    "bool CvCity::AI_isDanger() [pure]",
+    "int CvCity::AI_neededDefenders() [pure]",
+    "int CvCity::AI_neededAirDefenders() [pure]",
+    "int CvCity::AI_minDefenders() [pure]",
+    "bool CvCity::AI_isEmphasizeAvoidGrowth() [pure]",
+    "bool CvCity::AI_isAssignWorkDirty() [pure]",
+    "CvCity *CvCity::AI_getRouteToCity() const [pure]",
+    "void CvCity::AI_setAssignWorkDirty(bool) [pure]",
+    "bool CvCity::AI_isChooseProductionDirty() [pure]",
+    "void CvCity::AI_setChooseProductionDirty(bool) [pure]",
+    "bool CvCity::AI_isEmphasize(EmphasizeTypes) [pure]",
+    "void CvCity::AI_setEmphasize(EmphasizeTypes, bool) [pure]",
+    "int CvCity::AI_getBestBuildValue(int) [pure]",
+    "int CvCity::AI_totalBestBuildValue(CvArea *) [pure]",
+    "int CvCity::AI_countBestBuilds(CvArea *) [pure]",
+    "BuildTypes CvCity::AI_getBestBuild(int) [pure]",
+    "void CvCity::AI_updateBestBuild() [pure]",
+    "int CvCity::AI_cityValue() const [pure]",
+    "int CvCity::AI_clearFeatureValue(int) [pure]",
+    "int CvCity::AI_calculateCulturePressure(bool) [pure]",
+    "int CvCity::AI_calculateWaterWorldPercent() [pure]",
+    "int CvCity::AI_countNumBonuses(BonusTypes, bool, bool, int, bool, bool) [pure]",
+    "int CvCity::AI_yieldMultiplier(YieldTypes) [pure]",
+    "int CvCity::AI_playerCloseness(PlayerTypes, int) [pure]",
+    "int CvCity::AI_cityThreat(bool) [pure]",
+    "BuildingTypes CvCity::AI_bestAdvancedStartBuilding(int) [pure]",
+    "int CvCity::AI_getWorkersHave() [pure]",
+    "int CvCity::AI_getWorkersNeeded() [pure]",
+    "void CvCity::AI_changeWorkersHave(int) [pure]",
+    "bool CvCity::AI_addBestCitizen(bool, bool, int *, SpecialistTypes *) [pure]",
+    "bool CvCity::AI_removeWorstCitizen(SpecialistTypes) [pure]"
+   ]
+  },
+  "CvCivilizationInfo": {
+   "size": 508,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iDefaultPlayerColor"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iArtStyleType"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iUnitArtStyleType"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iNumCityNames"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iNumLeaders"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iSelectionSoundScriptId"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iActionSoundScriptId"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iDerivativeCiv"
+    },
+    {
+     "offset": 352,
+     "decl": "_Bool m_bAIPlayable"
+    },
+    {
+     "offset": 353,
+     "decl": "_Bool m_bPlayable"
+    },
+    {
+     "offset": 356,
+     "decl": "class CvString m_szArtDefineTag"
+    },
+    {
+     "offset": 384,
+     "decl": "class CvWString m_szShortDescriptionKey"
+    },
+    {
+     "offset": 412,
+     "decl": "class CvWString m_szAdjectiveKey"
+    },
+    {
+     "offset": 440,
+     "decl": "int * m_piCivilizationBuildings"
+    },
+    {
+     "offset": 444,
+     "decl": "int * m_piCivilizationUnits"
+    },
+    {
+     "offset": 448,
+     "decl": "int * m_piCivilizationFreeUnitsClass"
+    },
+    {
+     "offset": 452,
+     "decl": "int * m_piCivilizationInitialCivics"
+    },
+    {
+     "offset": 456,
+     "decl": "_Bool * m_pbLeaders"
+    },
+    {
+     "offset": 460,
+     "decl": "_Bool * m_pbCivilizationFreeBuildingClass"
+    },
+    {
+     "offset": 464,
+     "decl": "_Bool * m_pbCivilizationFreeTechs"
+    },
+    {
+     "offset": 468,
+     "decl": "_Bool * m_pbCivilizationDisableTechs"
+    },
+    {
+     "offset": 472,
+     "decl": "CvString * m_paszCityNames"
+    },
+    {
+     "offset": 476,
+     "decl": "class std::vector<class CvWString> m_aszShortDescription"
+    },
+    {
+     "offset": 492,
+     "decl": "class std::vector<class CvWString> m_aszAdjective"
+    }
+   ],
+   "vftable": [
+    "CvCivilizationInfo::~CvCivilizationInfo() [scalar deleting]",
+    "void CvCivilizationInfo::reset()",
+    "const TCHAR *CvCivilizationInfo::getButton() const",
+    "bool CvCivilizationInfo::read(CvXMLLoadUtility *)",
+    "void CvCivilizationInfo::read(FDataStreamBase *)",
+    "void CvCivilizationInfo::write(FDataStreamBase *)",
+    "bool CvCivilizationInfo::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvColorInfo": {
+   "size": 336,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class NiColorA m_Color"
+    }
+   ],
+   "vftable": [
+    "CvColorInfo::~CvColorInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvColorInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvCursorInfo": {
+   "size": 348,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szPath"
+    }
+   ],
+   "vftable": [
+    "CvCursorInfo::~CvCursorInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvCursorInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvDLLButtonPopup": {
+   "size": 4,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvDLLButtonPopup vftable pointer)"
+    }
+   ],
+   "vftable": [
+    "CvDLLButtonPopup::~CvDLLButtonPopup() [scalar deleting]",
+    "void CvDLLButtonPopup::OnOkClicked(CvPopup *, PopupReturn *, CvPopupInfo &)",
+    "void CvDLLButtonPopup::OnAltExecute(CvPopup &, const PopupReturn &, CvPopupInfo &)",
+    "void CvDLLButtonPopup::OnFocus(CvPopup *, CvPopupInfo &)"
+   ]
+  },
+  "CvDLLEntity": {
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvDLLEntity vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "CvEntity * m_pEntity"
+    }
+   ],
+   "vftable": [
+    "CvDLLEntity::~CvDLLEntity() [scalar deleting]",
+    "void CvDLLEntity::setup()"
+   ]
+  },
+  "CvDLLWidgetData": {
+   "size": 1,
+   "align": 1,
+   "fields": [],
+   "vftable": []
+  },
+  "CvDeal": {
+   "size": 52,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvDeal vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iID"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iInitialGameTurn"
+    },
+    {
+     "offset": 12,
+     "decl": "PlayerTypes m_eFirstPlayer"
+    },
+    {
+     "offset": 16,
+     "decl": "PlayerTypes m_eSecondPlayer"
+    },
+    {
+     "offset": 20,
+     "decl": "class CLinkList<struct TradeData> m_firstTrades"
+    },
+    {
+     "offset": 36,
+     "decl": "class CLinkList<struct TradeData> m_secondTrades"
+    }
+   ],
+   "vftable": [
+    "CvDeal::~CvDeal() [scalar deleting]"
+   ]
+  },
+  "CvDiploParameters": {
+   "size": 100,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvDiploParameters vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "PlayerTypes m_eWhoTalkingTo"
+    },
+    {
+     "offset": 8,
+     "decl": "DiploCommentTypes m_eCommentType"
+    },
+    {
+     "offset": 12,
+     "decl": "class CLinkList<struct TradeData> m_ourOffer"
+    },
+    {
+     "offset": 28,
+     "decl": "class CLinkList<struct TradeData> m_theirOffer"
+    },
+    {
+     "offset": 44,
+     "decl": "_Bool m_bRenegotiate"
+    },
+    {
+     "offset": 45,
+     "decl": "_Bool m_bAIContact"
+    },
+    {
+     "offset": 46,
+     "decl": "_Bool m_bPendingDelete"
+    },
+    {
+     "offset": 48,
+     "decl": "int m_iData"
+    },
+    {
+     "offset": 52,
+     "decl": "_Bool m_bHumanDiplo"
+    },
+    {
+     "offset": 53,
+     "decl": "_Bool m_bOurOffering"
+    },
+    {
+     "offset": 54,
+     "decl": "_Bool m_bTheirOffering"
+    },
+    {
+     "offset": 56,
+     "decl": "class CvWString m_szChatText"
+    },
+    {
+     "offset": 84,
+     "decl": "class std::vector<class FVariable> m_diploCommentArgs"
+    }
+   ],
+   "vftable": [
+    "CvDiploParameters::~CvDiploParameters() [scalar deleting]"
+   ]
+  },
+  "CvDllTranslator": {
+   "size": 1,
+   "align": 1,
+   "fields": [],
+   "vftable": []
+  },
+  "CvEffectInfo": {
+   "size": 372,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvScalableInfo (base)"
+    },
+    {
+     "offset": 328,
+     "decl": "class CvString m_szPath"
+    },
+    {
+     "offset": 356,
+     "decl": "float m_fUpdateRate"
+    },
+    {
+     "offset": 360,
+     "decl": "_Bool m_bProjectile"
+    },
+    {
+     "offset": 361,
+     "decl": "_Bool m_bSticky"
+    },
+    {
+     "offset": 364,
+     "decl": "float m_fProjectileSpeed"
+    },
+    {
+     "offset": 368,
+     "decl": "float m_fProjectileArc"
+    }
+   ],
+   "vftable": [
+    "CvEffectInfo::~CvEffectInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvEffectInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvEntityEventInfo": {
+   "size": 356,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class std::vector<enum AnimationPathTypes> m_vctAnimationPathType"
+    },
+    {
+     "offset": 336,
+     "decl": "class std::vector<enum EffectTypes> m_vctEffectTypes"
+    },
+    {
+     "offset": 352,
+     "decl": "_Bool m_bUpdateFormation"
+    }
+   ],
+   "vftable": [
+    "CvEntityEventInfo::~CvEntityEventInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvEntityEventInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvEventReporter": {
+   "size": 60,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvDllPythonEvents m_kPythonEventMgr (empty)"
+    },
+    {
+     "offset": 4,
+     "decl": "class CvStatistics m_kStatistics"
+    }
+   ],
+   "vftable": []
+  },
+  "CvFeatureInfo": {
+   "size": 480,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iMovementCost"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iSeeThroughChange"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iHealthPercent"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iAppearanceProbability"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iDisappearanceProbability"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iGrowthProbability"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iDefenseModifier"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iAdvancedStartRemoveCost"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iTurnDamage"
+    },
+    {
+     "offset": 356,
+     "decl": "_Bool m_bNoCoast"
+    },
+    {
+     "offset": 357,
+     "decl": "_Bool m_bNoRiver"
+    },
+    {
+     "offset": 358,
+     "decl": "_Bool m_bNoAdjacent"
+    },
+    {
+     "offset": 359,
+     "decl": "_Bool m_bRequiresFlatlands"
+    },
+    {
+     "offset": 360,
+     "decl": "_Bool m_bRequiresRiver"
+    },
+    {
+     "offset": 361,
+     "decl": "_Bool m_bAddsFreshWater"
+    },
+    {
+     "offset": 362,
+     "decl": "_Bool m_bImpassable"
+    },
+    {
+     "offset": 363,
+     "decl": "_Bool m_bNoCity"
+    },
+    {
+     "offset": 364,
+     "decl": "_Bool m_bNoImprovement"
+    },
+    {
+     "offset": 365,
+     "decl": "_Bool m_bVisibleAlways"
+    },
+    {
+     "offset": 366,
+     "decl": "_Bool m_bNukeImmune"
+    },
+    {
+     "offset": 368,
+     "decl": "class CvString m_szOnUnitChangeTo"
+    },
+    {
+     "offset": 396,
+     "decl": "int m_iWorldSoundscapeScriptId"
+    },
+    {
+     "offset": 400,
+     "decl": "class CvString m_szEffectType"
+    },
+    {
+     "offset": 428,
+     "decl": "int m_iEffectProbability"
+    },
+    {
+     "offset": 432,
+     "decl": "int * m_piYieldChange"
+    },
+    {
+     "offset": 436,
+     "decl": "int * m_piRiverYieldChange"
+    },
+    {
+     "offset": 440,
+     "decl": "int * m_piHillsYieldChange"
+    },
+    {
+     "offset": 444,
+     "decl": "int * m_pi3DAudioScriptFootstepIndex"
+    },
+    {
+     "offset": 448,
+     "decl": "_Bool * m_pbTerrain"
+    },
+    {
+     "offset": 452,
+     "decl": "class CvString m_szArtDefineTag"
+    }
+   ],
+   "vftable": [
+    "CvFeatureInfo::~CvFeatureInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvFeatureInfo::getButton() const",
+    "bool CvFeatureInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvFlyoutMenuData": {
+   "size": 44,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "FlyoutTypes m_eFlyout"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iID"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iX"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iY"
+    },
+    {
+     "offset": 16,
+     "decl": "class CvWString m_strTitle"
+    }
+   ],
+   "vftable": []
+  },
+  "CvFractal": {
+   "size": 44,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvFractal vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iXs"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iYs"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iFlags"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iFracX"
+    },
+    {
+     "offset": 20,
+     "decl": "int m_iFracY"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iFracXExp"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iFracYExp"
+    },
+    {
+     "offset": 32,
+     "decl": "int m_iXInc"
+    },
+    {
+     "offset": 36,
+     "decl": "int m_iYInc"
+    },
+    {
+     "offset": 40,
+     "decl": "int ** m_aaiFrac"
+    }
+   ],
+   "vftable": [
+    "CvFractal::~CvFractal() [scalar deleting]"
+   ]
+  },
+  "CvGame": {
+   "size": 520,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvGame vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iElapsedGameTurns"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iStartTurn"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iStartYear"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iEstimateEndTurn"
+    },
+    {
+     "offset": 20,
+     "decl": "int m_iTurnSlice"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iCutoffSlice"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iNumGameTurnActive"
+    },
+    {
+     "offset": 32,
+     "decl": "int m_iNumCities"
+    },
+    {
+     "offset": 36,
+     "decl": "int m_iTotalPopulation"
+    },
+    {
+     "offset": 40,
+     "decl": "int m_iTradeRoutes"
+    },
+    {
+     "offset": 44,
+     "decl": "int m_iFreeTradeCount"
+    },
+    {
+     "offset": 48,
+     "decl": "int m_iNoNukesCount"
+    },
+    {
+     "offset": 52,
+     "decl": "int m_iNukesExploded"
+    },
+    {
+     "offset": 56,
+     "decl": "int m_iMaxPopulation"
+    },
+    {
+     "offset": 60,
+     "decl": "int m_iMaxLand"
+    },
+    {
+     "offset": 64,
+     "decl": "int m_iMaxTech"
+    },
+    {
+     "offset": 68,
+     "decl": "int m_iMaxWonders"
+    },
+    {
+     "offset": 72,
+     "decl": "int m_iInitPopulation"
+    },
+    {
+     "offset": 76,
+     "decl": "int m_iInitLand"
+    },
+    {
+     "offset": 80,
+     "decl": "int m_iInitTech"
+    },
+    {
+     "offset": 84,
+     "decl": "int m_iInitWonders"
+    },
+    {
+     "offset": 88,
+     "decl": "int m_iAIAutoPlay"
+    },
+    {
+     "offset": 92,
+     "decl": "unsigned int m_uiInitialTime"
+    },
+    {
+     "offset": 96,
+     "decl": "_Bool m_bScoreDirty"
+    },
+    {
+     "offset": 97,
+     "decl": "_Bool m_bCircumnavigated"
+    },
+    {
+     "offset": 98,
+     "decl": "_Bool m_bDebugMode"
+    },
+    {
+     "offset": 99,
+     "decl": "_Bool m_bDebugModeCache"
+    },
+    {
+     "offset": 100,
+     "decl": "_Bool m_bFinalInitialized"
+    },
+    {
+     "offset": 101,
+     "decl": "_Bool m_bPbemTurnSent"
+    },
+    {
+     "offset": 102,
+     "decl": "_Bool m_bHotPbemBetweenTurns"
+    },
+    {
+     "offset": 103,
+     "decl": "_Bool m_bPlayerOptionsSent"
+    },
+    {
+     "offset": 104,
+     "decl": "_Bool m_bNukesValid"
+    },
+    {
+     "offset": 108,
+     "decl": "HandicapTypes m_eHandicap"
+    },
+    {
+     "offset": 112,
+     "decl": "PlayerTypes m_ePausePlayer"
+    },
+    {
+     "offset": 116,
+     "decl": "UnitTypes m_eBestLandUnit"
+    },
+    {
+     "offset": 120,
+     "decl": "TeamTypes m_eWinner"
+    },
+    {
+     "offset": 124,
+     "decl": "VictoryTypes m_eVictory"
+    },
+    {
+     "offset": 128,
+     "decl": "GameStateTypes m_eGameState"
+    },
+    {
+     "offset": 132,
+     "decl": "PlayerTypes m_eEventPlayer"
+    },
+    {
+     "offset": 136,
+     "decl": "class CvString m_szScriptData"
+    },
+    {
+     "offset": 164,
+     "decl": "int * m_aiRankPlayer"
+    },
+    {
+     "offset": 168,
+     "decl": "int * m_aiPlayerRank"
+    },
+    {
+     "offset": 172,
+     "decl": "int * m_aiPlayerScore"
+    },
+    {
+     "offset": 176,
+     "decl": "int * m_aiRankTeam"
+    },
+    {
+     "offset": 180,
+     "decl": "int * m_aiTeamRank"
+    },
+    {
+     "offset": 184,
+     "decl": "int * m_aiTeamScore"
+    },
+    {
+     "offset": 188,
+     "decl": "int * m_paiUnitCreatedCount"
+    },
+    {
+     "offset": 192,
+     "decl": "int * m_paiUnitClassCreatedCount"
+    },
+    {
+     "offset": 196,
+     "decl": "int * m_paiBuildingClassCreatedCount"
+    },
+    {
+     "offset": 200,
+     "decl": "int * m_paiProjectCreatedCount"
+    },
+    {
+     "offset": 204,
+     "decl": "int * m_paiForceCivicCount"
+    },
+    {
+     "offset": 208,
+     "decl": "PlayerVoteTypes * m_paiVoteOutcome"
+    },
+    {
+     "offset": 212,
+     "decl": "int * m_paiReligionGameTurnFounded"
+    },
+    {
+     "offset": 216,
+     "decl": "int * m_paiCorporationGameTurnFounded"
+    },
+    {
+     "offset": 220,
+     "decl": "int * m_aiSecretaryGeneralTimer"
+    },
+    {
+     "offset": 224,
+     "decl": "int * m_aiVoteTimer"
+    },
+    {
+     "offset": 228,
+     "decl": "int * m_aiDiploVote"
+    },
+    {
+     "offset": 232,
+     "decl": "_Bool * m_pabSpecialUnitValid"
+    },
+    {
+     "offset": 236,
+     "decl": "_Bool * m_pabSpecialBuildingValid"
+    },
+    {
+     "offset": 240,
+     "decl": "_Bool * m_abReligionSlotTaken"
+    },
+    {
+     "offset": 244,
+     "decl": "IDInfo * m_paHolyCity"
+    },
+    {
+     "offset": 248,
+     "decl": "IDInfo * m_paHeadquarters"
+    },
+    {
+     "offset": 252,
+     "decl": "int ** m_apaiPlayerVote"
+    },
+    {
+     "offset": 256,
+     "decl": "class std::vector<class CvWString> m_aszDestroyedCities"
+    },
+    {
+     "offset": 272,
+     "decl": "class std::vector<class CvWString> m_aszGreatPeopleBorn"
+    },
+    {
+     "offset": 288,
+     "decl": "class FFreeListTrashArray<class CvDeal> m_deals"
+    },
+    {
+     "offset": 316,
+     "decl": "class FFreeListTrashArray<struct VoteSelectionData> m_voteSelections"
+    },
+    {
+     "offset": 344,
+     "decl": "class FFreeListTrashArray<struct VoteTriggeredData> m_votesTriggered"
+    },
+    {
+     "offset": 372,
+     "decl": "class CvRandom m_mapRand"
+    },
+    {
+     "offset": 380,
+     "decl": "class CvRandom m_sorenRand"
+    },
+    {
+     "offset": 388,
+     "decl": "class std::vector<const class CvReplayMessage *> m_listReplayMessages"
+    },
+    {
+     "offset": 404,
+     "decl": "CvReplayInfo * m_pReplayInfo"
+    },
+    {
+     "offset": 408,
+     "decl": "int m_iNumSessions"
+    },
+    {
+     "offset": 412,
+     "decl": "class std::vector<struct PlotExtraYield> m_aPlotExtraYields"
+    },
+    {
+     "offset": 428,
+     "decl": "class std::vector<struct PlotExtraCost> m_aPlotExtraCosts"
+    },
+    {
+     "offset": 444,
+     "decl": "class stdext::hash_map<enum VoteSourceTypes, enum ReligionTypes> m_mapVoteSourceReligions"
+    },
+    {
+     "offset": 484,
+     "decl": "class std::vector<enum EventTriggerTypes> m_aeInactiveTriggers"
+    },
+    {
+     "offset": 500,
+     "decl": "int m_iShrineBuildingCount"
+    },
+    {
+     "offset": 504,
+     "decl": "int * m_aiShrineBuilding"
+    },
+    {
+     "offset": 508,
+     "decl": "int * m_aiShrineReligion"
+    },
+    {
+     "offset": 512,
+     "decl": "int m_iNumCultureVictoryCities"
+    },
+    {
+     "offset": 516,
+     "decl": "int m_eCultureVictoryCultureLevel"
+    }
+   ],
+   "vftable": [
+    "CvGame::~CvGame() [scalar deleting]",
+    "void CvGame::read(FDataStreamBase *)",
+    "void CvGame::write(FDataStreamBase *)",
+    "void CvGame::writeReplay(FDataStreamBase &, PlayerTypes)",
+    "void CvGame::AI_init() [pure]",
+    "void CvGame::AI_reset() [pure]",
+    "void CvGame::AI_makeAssignWorkDirty() [pure]",
+    "void CvGame::AI_updateAssignWork() [pure]",
+    "int CvGame::AI_combatValue(UnitTypes) [pure]"
+   ]
+  },
+  "CvGameOptionInfo": {
+   "size": 324,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "_Bool m_bDefault"
+    },
+    {
+     "offset": 321,
+     "decl": "_Bool m_bVisible"
+    }
+   ],
+   "vftable": [
+    "CvGameOptionInfo::~CvGameOptionInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvGameOptionInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvGameText": {
+   "size": 404,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvWString m_szText"
+    },
+    {
+     "offset": 348,
+     "decl": "class CvWString m_szGender"
+    },
+    {
+     "offset": 376,
+     "decl": "class CvWString m_szPlural"
+    }
+   ],
+   "vftable": [
+    "CvGameText::~CvGameText() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvGameText::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvGameTextMgr": {
+   "size": 20,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvGameTextMgr vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "class std::vector<int *> m_apbPromotion"
+    }
+   ],
+   "vftable": [
+    "CvGameTextMgr::~CvGameTextMgr() [scalar deleting]"
+   ]
+  },
+  "CvGlobals": {
+   "size": 2508,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvGlobals vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "_Bool m_bGraphicsInitialized"
+    },
+    {
+     "offset": 5,
+     "decl": "_Bool m_bDLLProfiler"
+    },
+    {
+     "offset": 6,
+     "decl": "_Bool m_bLogging"
+    },
+    {
+     "offset": 7,
+     "decl": "_Bool m_bRandLogging"
+    },
+    {
+     "offset": 8,
+     "decl": "_Bool m_bSynchLogging"
+    },
+    {
+     "offset": 9,
+     "decl": "_Bool m_bOverwriteLogs"
+    },
+    {
+     "offset": 12,
+     "decl": "class NiPoint3 m_pt3CameraDir"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iNewPlayers"
+    },
+    {
+     "offset": 28,
+     "decl": "CMainMenu * m_pkMainMenu"
+    },
+    {
+     "offset": 32,
+     "decl": "_Bool m_bZoomOut"
+    },
+    {
+     "offset": 33,
+     "decl": "_Bool m_bZoomIn"
+    },
+    {
+     "offset": 34,
+     "decl": "_Bool m_bLoadGameFromFile"
+    },
+    {
+     "offset": 36,
+     "decl": "FMPIManager * m_pFMPMgr"
+    },
+    {
+     "offset": 40,
+     "decl": "CvRandom * m_asyncRand"
+    },
+    {
+     "offset": 44,
+     "decl": "CvGameAI * m_game"
+    },
+    {
+     "offset": 48,
+     "decl": "CMessageQueue * m_messageQueue"
+    },
+    {
+     "offset": 52,
+     "decl": "CMessageQueue * m_hotJoinMsgQueue"
+    },
+    {
+     "offset": 56,
+     "decl": "CMessageControl * m_messageControl"
+    },
+    {
+     "offset": 60,
+     "decl": "CvSetupData * m_setupData"
+    },
+    {
+     "offset": 64,
+     "decl": "CvInitCore * m_iniInitCore"
+    },
+    {
+     "offset": 68,
+     "decl": "CvInitCore * m_loadedInitCore"
+    },
+    {
+     "offset": 72,
+     "decl": "CvInitCore * m_initCore"
+    },
+    {
+     "offset": 76,
+     "decl": "CvMessageCodeTranslator * m_messageCodes"
+    },
+    {
+     "offset": 80,
+     "decl": "CvDropMgr * m_dropMgr"
+    },
+    {
+     "offset": 84,
+     "decl": "CvPortal * m_portal"
+    },
+    {
+     "offset": 88,
+     "decl": "CvStatsReporter * m_statsReporter"
+    },
+    {
+     "offset": 92,
+     "decl": "CvInterface * m_interface"
+    },
+    {
+     "offset": 96,
+     "decl": "CvArtFileMgr * m_pArtFileMgr"
+    },
+    {
+     "offset": 100,
+     "decl": "CvMap * m_map"
+    },
+    {
+     "offset": 104,
+     "decl": "CvDiplomacyScreen * m_diplomacyScreen"
+    },
+    {
+     "offset": 108,
+     "decl": "CMPDiplomacyScreen * m_mpDiplomacyScreen"
+    },
+    {
+     "offset": 112,
+     "decl": "FAStar * m_pathFinder"
+    },
+    {
+     "offset": 116,
+     "decl": "FAStar * m_interfacePathFinder"
+    },
+    {
+     "offset": 120,
+     "decl": "FAStar * m_stepFinder"
+    },
+    {
+     "offset": 124,
+     "decl": "FAStar * m_routeFinder"
+    },
+    {
+     "offset": 128,
+     "decl": "FAStar * m_borderFinder"
+    },
+    {
+     "offset": 132,
+     "decl": "FAStar * m_areaFinder"
+    },
+    {
+     "offset": 136,
+     "decl": "FAStar * m_plotGroupFinder"
+    },
+    {
+     "offset": 140,
+     "decl": "class NiPoint3 m_pt3Origin"
+    },
+    {
+     "offset": 152,
+     "decl": "int * m_aiPlotDirectionX"
+    },
+    {
+     "offset": 156,
+     "decl": "int * m_aiPlotDirectionY"
+    },
+    {
+     "offset": 160,
+     "decl": "int * m_aiPlotCardinalDirectionX"
+    },
+    {
+     "offset": 164,
+     "decl": "int * m_aiPlotCardinalDirectionY"
+    },
+    {
+     "offset": 168,
+     "decl": "int * m_aiCityPlotX"
+    },
+    {
+     "offset": 172,
+     "decl": "int * m_aiCityPlotY"
+    },
+    {
+     "offset": 176,
+     "decl": "int * m_aiCityPlotPriority"
+    },
+    {
+     "offset": 180,
+     "decl": "int[5][5] m_aaiXYCityPlot"
+    },
+    {
+     "offset": 280,
+     "decl": "DirectionTypes * m_aeTurnLeftDirection"
+    },
+    {
+     "offset": 284,
+     "decl": "DirectionTypes * m_aeTurnRightDirection"
+    },
+    {
+     "offset": 288,
+     "decl": "DirectionTypes[3][3] m_aaeXYDirection"
+    },
+    {
+     "offset": 324,
+     "decl": "class std::vector<class CvInterfaceModeInfo *> m_paInterfaceModeInfo"
+    },
+    {
+     "offset": 340,
+     "decl": "class stdext::hash_map<class std::basic_string<char>, int> m_infosMap"
+    },
+    {
+     "offset": 380,
+     "decl": "class std::vector<class std::vector<class CvInfoBase *> *> m_aInfoVectors"
+    },
+    {
+     "offset": 396,
+     "decl": "class std::vector<class CvColorInfo *> m_paColorInfo"
+    },
+    {
+     "offset": 412,
+     "decl": "class std::vector<class CvPlayerColorInfo *> m_paPlayerColorInfo"
+    },
+    {
+     "offset": 428,
+     "decl": "class std::vector<class CvAdvisorInfo *> m_paAdvisorInfo"
+    },
+    {
+     "offset": 444,
+     "decl": "class std::vector<class CvInfoBase *> m_paHints"
+    },
+    {
+     "offset": 460,
+     "decl": "class std::vector<class CvMainMenuInfo *> m_paMainMenus"
+    },
+    {
+     "offset": 476,
+     "decl": "class std::vector<class CvTerrainInfo *> m_paTerrainInfo"
+    },
+    {
+     "offset": 492,
+     "decl": "class std::vector<class CvLandscapeInfo *> m_paLandscapeInfo"
+    },
+    {
+     "offset": 508,
+     "decl": "int m_iActiveLandscapeID"
+    },
+    {
+     "offset": 512,
+     "decl": "class std::vector<class CvWorldInfo *> m_paWorldInfo"
+    },
+    {
+     "offset": 528,
+     "decl": "class std::vector<class CvClimateInfo *> m_paClimateInfo"
+    },
+    {
+     "offset": 544,
+     "decl": "class std::vector<class CvSeaLevelInfo *> m_paSeaLevelInfo"
+    },
+    {
+     "offset": 560,
+     "decl": "class std::vector<class CvYieldInfo *> m_paYieldInfo"
+    },
+    {
+     "offset": 576,
+     "decl": "class std::vector<class CvCommerceInfo *> m_paCommerceInfo"
+    },
+    {
+     "offset": 592,
+     "decl": "class std::vector<class CvRouteInfo *> m_paRouteInfo"
+    },
+    {
+     "offset": 608,
+     "decl": "class std::vector<class CvFeatureInfo *> m_paFeatureInfo"
+    },
+    {
+     "offset": 624,
+     "decl": "class std::vector<class CvBonusClassInfo *> m_paBonusClassInfo"
+    },
+    {
+     "offset": 640,
+     "decl": "class std::vector<class CvBonusInfo *> m_paBonusInfo"
+    },
+    {
+     "offset": 656,
+     "decl": "class std::vector<class CvImprovementInfo *> m_paImprovementInfo"
+    },
+    {
+     "offset": 672,
+     "decl": "class std::vector<class CvGoodyInfo *> m_paGoodyInfo"
+    },
+    {
+     "offset": 688,
+     "decl": "class std::vector<class CvBuildInfo *> m_paBuildInfo"
+    },
+    {
+     "offset": 704,
+     "decl": "class std::vector<class CvHandicapInfo *> m_paHandicapInfo"
+    },
+    {
+     "offset": 720,
+     "decl": "class std::vector<class CvGameSpeedInfo *> m_paGameSpeedInfo"
+    },
+    {
+     "offset": 736,
+     "decl": "class std::vector<class CvTurnTimerInfo *> m_paTurnTimerInfo"
+    },
+    {
+     "offset": 752,
+     "decl": "class std::vector<class CvCivilizationInfo *> m_paCivilizationInfo"
+    },
+    {
+     "offset": 768,
+     "decl": "int m_iNumPlayableCivilizationInfos"
+    },
+    {
+     "offset": 772,
+     "decl": "int m_iNumAIPlayableCivilizationInfos"
+    },
+    {
+     "offset": 776,
+     "decl": "class std::vector<class CvLeaderHeadInfo *> m_paLeaderHeadInfo"
+    },
+    {
+     "offset": 792,
+     "decl": "class std::vector<class CvTraitInfo *> m_paTraitInfo"
+    },
+    {
+     "offset": 808,
+     "decl": "class std::vector<class CvCursorInfo *> m_paCursorInfo"
+    },
+    {
+     "offset": 824,
+     "decl": "class std::vector<class CvThroneRoomCamera *> m_paThroneRoomCamera"
+    },
+    {
+     "offset": 840,
+     "decl": "class std::vector<class CvThroneRoomInfo *> m_paThroneRoomInfo"
+    },
+    {
+     "offset": 856,
+     "decl": "class std::vector<class CvThroneRoomStyleInfo *> m_paThroneRoomStyleInfo"
+    },
+    {
+     "offset": 872,
+     "decl": "class std::vector<class CvSlideShowInfo *> m_paSlideShowInfo"
+    },
+    {
+     "offset": 888,
+     "decl": "class std::vector<class CvSlideShowRandomInfo *> m_paSlideShowRandomInfo"
+    },
+    {
+     "offset": 904,
+     "decl": "class std::vector<class CvWorldPickerInfo *> m_paWorldPickerInfo"
+    },
+    {
+     "offset": 920,
+     "decl": "class std::vector<class CvSpaceShipInfo *> m_paSpaceShipInfo"
+    },
+    {
+     "offset": 936,
+     "decl": "class std::vector<class CvProcessInfo *> m_paProcessInfo"
+    },
+    {
+     "offset": 952,
+     "decl": "class std::vector<class CvVoteInfo *> m_paVoteInfo"
+    },
+    {
+     "offset": 968,
+     "decl": "class std::vector<class CvProjectInfo *> m_paProjectInfo"
+    },
+    {
+     "offset": 984,
+     "decl": "class std::vector<class CvBuildingClassInfo *> m_paBuildingClassInfo"
+    },
+    {
+     "offset": 1000,
+     "decl": "class std::vector<class CvBuildingInfo *> m_paBuildingInfo"
+    },
+    {
+     "offset": 1016,
+     "decl": "class std::vector<class CvSpecialBuildingInfo *> m_paSpecialBuildingInfo"
+    },
+    {
+     "offset": 1032,
+     "decl": "class std::vector<class CvUnitClassInfo *> m_paUnitClassInfo"
+    },
+    {
+     "offset": 1048,
+     "decl": "class std::vector<class CvUnitInfo *> m_paUnitInfo"
+    },
+    {
+     "offset": 1064,
+     "decl": "class std::vector<class CvSpecialUnitInfo *> m_paSpecialUnitInfo"
+    },
+    {
+     "offset": 1080,
+     "decl": "class std::vector<class CvInfoBase *> m_paConceptInfo"
+    },
+    {
+     "offset": 1096,
+     "decl": "class std::vector<class CvInfoBase *> m_paNewConceptInfo"
+    },
+    {
+     "offset": 1112,
+     "decl": "class std::vector<class CvInfoBase *> m_paCityTabInfo"
+    },
+    {
+     "offset": 1128,
+     "decl": "class std::vector<class CvInfoBase *> m_paCalendarInfo"
+    },
+    {
+     "offset": 1144,
+     "decl": "class std::vector<class CvInfoBase *> m_paSeasonInfo"
+    },
+    {
+     "offset": 1160,
+     "decl": "class std::vector<class CvInfoBase *> m_paMonthInfo"
+    },
+    {
+     "offset": 1176,
+     "decl": "class std::vector<class CvInfoBase *> m_paDenialInfo"
+    },
+    {
+     "offset": 1192,
+     "decl": "class std::vector<class CvInfoBase *> m_paInvisibleInfo"
+    },
+    {
+     "offset": 1208,
+     "decl": "class std::vector<class CvVoteSourceInfo *> m_paVoteSourceInfo"
+    },
+    {
+     "offset": 1224,
+     "decl": "class std::vector<class CvInfoBase *> m_paUnitCombatInfo"
+    },
+    {
+     "offset": 1240,
+     "decl": "class std::vector<class CvInfoBase *> m_paDomainInfo"
+    },
+    {
+     "offset": 1256,
+     "decl": "class std::vector<class CvInfoBase *> m_paUnitAIInfos"
+    },
+    {
+     "offset": 1272,
+     "decl": "class std::vector<class CvInfoBase *> m_paAttitudeInfos"
+    },
+    {
+     "offset": 1288,
+     "decl": "class std::vector<class CvInfoBase *> m_paMemoryInfos"
+    },
+    {
+     "offset": 1304,
+     "decl": "class std::vector<class CvInfoBase *> m_paFeatInfos"
+    },
+    {
+     "offset": 1320,
+     "decl": "class std::vector<class CvGameOptionInfo *> m_paGameOptionInfos"
+    },
+    {
+     "offset": 1336,
+     "decl": "class std::vector<class CvMPOptionInfo *> m_paMPOptionInfos"
+    },
+    {
+     "offset": 1352,
+     "decl": "class std::vector<class CvForceControlInfo *> m_paForceControlInfos"
+    },
+    {
+     "offset": 1368,
+     "decl": "class std::vector<class CvPlayerOptionInfo *> m_paPlayerOptionInfos"
+    },
+    {
+     "offset": 1384,
+     "decl": "class std::vector<class CvGraphicOptionInfo *> m_paGraphicOptionInfos"
+    },
+    {
+     "offset": 1400,
+     "decl": "class std::vector<class CvSpecialistInfo *> m_paSpecialistInfo"
+    },
+    {
+     "offset": 1416,
+     "decl": "class std::vector<class CvEmphasizeInfo *> m_paEmphasizeInfo"
+    },
+    {
+     "offset": 1432,
+     "decl": "class std::vector<class CvUpkeepInfo *> m_paUpkeepInfo"
+    },
+    {
+     "offset": 1448,
+     "decl": "class std::vector<class CvCultureLevelInfo *> m_paCultureLevelInfo"
+    },
+    {
+     "offset": 1464,
+     "decl": "class std::vector<class CvReligionInfo *> m_paReligionInfo"
+    },
+    {
+     "offset": 1480,
+     "decl": "class std::vector<class CvCorporationInfo *> m_paCorporationInfo"
+    },
+    {
+     "offset": 1496,
+     "decl": "class std::vector<class CvActionInfo *> m_paActionInfo"
+    },
+    {
+     "offset": 1512,
+     "decl": "class std::vector<class CvMissionInfo *> m_paMissionInfo"
+    },
+    {
+     "offset": 1528,
+     "decl": "class std::vector<class CvControlInfo *> m_paControlInfo"
+    },
+    {
+     "offset": 1544,
+     "decl": "class std::vector<class CvCommandInfo *> m_paCommandInfo"
+    },
+    {
+     "offset": 1560,
+     "decl": "class std::vector<class CvAutomateInfo *> m_paAutomateInfo"
+    },
+    {
+     "offset": 1576,
+     "decl": "class std::vector<class CvPromotionInfo *> m_paPromotionInfo"
+    },
+    {
+     "offset": 1592,
+     "decl": "class std::vector<class CvTechInfo *> m_paTechInfo"
+    },
+    {
+     "offset": 1608,
+     "decl": "class std::vector<class CvCivicOptionInfo *> m_paCivicOptionInfo"
+    },
+    {
+     "offset": 1624,
+     "decl": "class std::vector<class CvCivicInfo *> m_paCivicInfo"
+    },
+    {
+     "offset": 1640,
+     "decl": "class std::vector<class CvDiplomacyInfo *> m_paDiplomacyInfo"
+    },
+    {
+     "offset": 1656,
+     "decl": "class std::vector<class CvEraInfo *> m_aEraInfo"
+    },
+    {
+     "offset": 1672,
+     "decl": "class std::vector<class CvHurryInfo *> m_paHurryInfo"
+    },
+    {
+     "offset": 1688,
+     "decl": "class std::vector<class CvVictoryInfo *> m_paVictoryInfo"
+    },
+    {
+     "offset": 1704,
+     "decl": "class std::vector<class CvRouteModelInfo *> m_paRouteModelInfo"
+    },
+    {
+     "offset": 1720,
+     "decl": "class std::vector<class CvRiverInfo *> m_paRiverInfo"
+    },
+    {
+     "offset": 1736,
+     "decl": "class std::vector<class CvRiverModelInfo *> m_paRiverModelInfo"
+    },
+    {
+     "offset": 1752,
+     "decl": "class std::vector<class CvWaterPlaneInfo *> m_paWaterPlaneInfo"
+    },
+    {
+     "offset": 1768,
+     "decl": "class std::vector<class CvTerrainPlaneInfo *> m_paTerrainPlaneInfo"
+    },
+    {
+     "offset": 1784,
+     "decl": "class std::vector<class CvCameraOverlayInfo *> m_paCameraOverlayInfo"
+    },
+    {
+     "offset": 1800,
+     "decl": "class std::vector<class CvAnimationPathInfo *> m_paAnimationPathInfo"
+    },
+    {
+     "offset": 1816,
+     "decl": "class std::vector<class CvAnimationCategoryInfo *> m_paAnimationCategoryInfo"
+    },
+    {
+     "offset": 1832,
+     "decl": "class std::vector<class CvEntityEventInfo *> m_paEntityEventInfo"
+    },
+    {
+     "offset": 1848,
+     "decl": "class std::vector<class CvUnitFormationInfo *> m_paUnitFormationInfo"
+    },
+    {
+     "offset": 1864,
+     "decl": "class std::vector<class CvEffectInfo *> m_paEffectInfo"
+    },
+    {
+     "offset": 1880,
+     "decl": "class std::vector<class CvAttachableInfo *> m_paAttachableInfo"
+    },
+    {
+     "offset": 1896,
+     "decl": "class std::vector<class CvCameraInfo *> m_paCameraInfo"
+    },
+    {
+     "offset": 1912,
+     "decl": "class std::vector<class CvQuestInfo *> m_paQuestInfo"
+    },
+    {
+     "offset": 1928,
+     "decl": "class std::vector<class CvTutorialInfo *> m_paTutorialInfo"
+    },
+    {
+     "offset": 1944,
+     "decl": "class std::vector<class CvEventTriggerInfo *> m_paEventTriggerInfo"
+    },
+    {
+     "offset": 1960,
+     "decl": "class std::vector<class CvEventInfo *> m_paEventInfo"
+    },
+    {
+     "offset": 1976,
+     "decl": "class std::vector<class CvEspionageMissionInfo *> m_paEspionageMissionInfo"
+    },
+    {
+     "offset": 1992,
+     "decl": "class std::vector<class CvUnitArtStyleTypeInfo *> m_paUnitArtStyleTypeInfo"
+    },
+    {
+     "offset": 2008,
+     "decl": "class std::vector<class CvGameText *> m_paGameTextXML"
+    },
+    {
+     "offset": 2024,
+     "decl": "class stdext::hash_map<class std::basic_string<char>, int> m_typesMap"
+    },
+    {
+     "offset": 2064,
+     "decl": "CvString * m_paszEntityEventTypes2"
+    },
+    {
+     "offset": 2068,
+     "decl": "CvString * m_paszEntityEventTypes"
+    },
+    {
+     "offset": 2072,
+     "decl": "int m_iNumEntityEventTypes"
+    },
+    {
+     "offset": 2076,
+     "decl": "CvString * m_paszAnimationOperatorTypes"
+    },
+    {
+     "offset": 2080,
+     "decl": "int m_iNumAnimationOperatorTypes"
+    },
+    {
+     "offset": 2084,
+     "decl": "CvString * m_paszFunctionTypes"
+    },
+    {
+     "offset": 2088,
+     "decl": "CvString * m_paszFlavorTypes"
+    },
+    {
+     "offset": 2092,
+     "decl": "int m_iNumFlavorTypes"
+    },
+    {
+     "offset": 2096,
+     "decl": "CvString * m_paszArtStyleTypes"
+    },
+    {
+     "offset": 2100,
+     "decl": "int m_iNumArtStyleTypes"
+    },
+    {
+     "offset": 2104,
+     "decl": "CvString * m_paszCitySizeTypes"
+    },
+    {
+     "offset": 2108,
+     "decl": "int m_iNumCitySizeTypes"
+    },
+    {
+     "offset": 2112,
+     "decl": "CvString * m_paszContactTypes"
+    },
+    {
+     "offset": 2116,
+     "decl": "CvString * m_paszDiplomacyPowerTypes"
+    },
+    {
+     "offset": 2120,
+     "decl": "CvString * m_paszAutomateTypes"
+    },
+    {
+     "offset": 2124,
+     "decl": "CvString * m_paszDirectionTypes"
+    },
+    {
+     "offset": 2128,
+     "decl": "CvString * m_paszFootstepAudioTypes"
+    },
+    {
+     "offset": 2132,
+     "decl": "int m_iNumFootstepAudioTypes"
+    },
+    {
+     "offset": 2136,
+     "decl": "CvString * m_paszFootstepAudioTags"
+    },
+    {
+     "offset": 2140,
+     "decl": "int m_iNumFootstepAudioTags"
+    },
+    {
+     "offset": 2144,
+     "decl": "class CvString m_szCurrentXMLFile"
+    },
+    {
+     "offset": 2172,
+     "decl": "FVariableSystem * m_VarSystem"
+    },
+    {
+     "offset": 2176,
+     "decl": "int m_iMOVE_DENOMINATOR"
+    },
+    {
+     "offset": 2180,
+     "decl": "int m_iNUM_UNIT_PREREQ_OR_BONUSES"
+    },
+    {
+     "offset": 2184,
+     "decl": "int m_iNUM_BUILDING_PREREQ_OR_BONUSES"
+    },
+    {
+     "offset": 2188,
+     "decl": "int m_iFOOD_CONSUMPTION_PER_POPULATION"
+    },
+    {
+     "offset": 2192,
+     "decl": "int m_iMAX_HIT_POINTS"
+    },
+    {
+     "offset": 2196,
+     "decl": "int m_iPATH_DAMAGE_WEIGHT"
+    },
+    {
+     "offset": 2200,
+     "decl": "int m_iHILLS_EXTRA_DEFENSE"
+    },
+    {
+     "offset": 2204,
+     "decl": "int m_iRIVER_ATTACK_MODIFIER"
+    },
+    {
+     "offset": 2208,
+     "decl": "int m_iAMPHIB_ATTACK_MODIFIER"
+    },
+    {
+     "offset": 2212,
+     "decl": "int m_iHILLS_EXTRA_MOVEMENT"
+    },
+    {
+     "offset": 2216,
+     "decl": "int m_iMAX_PLOT_LIST_ROWS"
+    },
+    {
+     "offset": 2220,
+     "decl": "int m_iUNIT_MULTISELECT_MAX"
+    },
+    {
+     "offset": 2224,
+     "decl": "int m_iPERCENT_ANGER_DIVISOR"
+    },
+    {
+     "offset": 2228,
+     "decl": "int m_iEVENT_MESSAGE_TIME"
+    },
+    {
+     "offset": 2232,
+     "decl": "int m_iROUTE_FEATURE_GROWTH_MODIFIER"
+    },
+    {
+     "offset": 2236,
+     "decl": "int m_iFEATURE_GROWTH_MODIFIER"
+    },
+    {
+     "offset": 2240,
+     "decl": "int m_iMIN_CITY_RANGE"
+    },
+    {
+     "offset": 2244,
+     "decl": "int m_iCITY_MAX_NUM_BUILDINGS"
+    },
+    {
+     "offset": 2248,
+     "decl": "int m_iNUM_UNIT_AND_TECH_PREREQS"
+    },
+    {
+     "offset": 2252,
+     "decl": "int m_iNUM_AND_TECH_PREREQS"
+    },
+    {
+     "offset": 2256,
+     "decl": "int m_iNUM_OR_TECH_PREREQS"
+    },
+    {
+     "offset": 2260,
+     "decl": "int m_iLAKE_MAX_AREA_SIZE"
+    },
+    {
+     "offset": 2264,
+     "decl": "int m_iNUM_ROUTE_PREREQ_OR_BONUSES"
+    },
+    {
+     "offset": 2268,
+     "decl": "int m_iNUM_BUILDING_AND_TECH_PREREQS"
+    },
+    {
+     "offset": 2272,
+     "decl": "int m_iMIN_WATER_SIZE_FOR_OCEAN"
+    },
+    {
+     "offset": 2276,
+     "decl": "int m_iFORTIFY_MODIFIER_PER_TURN"
+    },
+    {
+     "offset": 2280,
+     "decl": "int m_iMAX_CITY_DEFENSE_DAMAGE"
+    },
+    {
+     "offset": 2284,
+     "decl": "int m_iNUM_CORPORATION_PREREQ_BONUSES"
+    },
+    {
+     "offset": 2288,
+     "decl": "int m_iPEAK_SEE_THROUGH_CHANGE"
+    },
+    {
+     "offset": 2292,
+     "decl": "int m_iHILLS_SEE_THROUGH_CHANGE"
+    },
+    {
+     "offset": 2296,
+     "decl": "int m_iSEAWATER_SEE_FROM_CHANGE"
+    },
+    {
+     "offset": 2300,
+     "decl": "int m_iPEAK_SEE_FROM_CHANGE"
+    },
+    {
+     "offset": 2304,
+     "decl": "int m_iHILLS_SEE_FROM_CHANGE"
+    },
+    {
+     "offset": 2308,
+     "decl": "int m_iUSE_SPIES_NO_ENTER_BORDERS"
+    },
+    {
+     "offset": 2312,
+     "decl": "float m_fCAMERA_MIN_YAW"
+    },
+    {
+     "offset": 2316,
+     "decl": "float m_fCAMERA_MAX_YAW"
+    },
+    {
+     "offset": 2320,
+     "decl": "float m_fCAMERA_FAR_CLIP_Z_HEIGHT"
+    },
+    {
+     "offset": 2324,
+     "decl": "float m_fCAMERA_MAX_TRAVEL_DISTANCE"
+    },
+    {
+     "offset": 2328,
+     "decl": "float m_fCAMERA_START_DISTANCE"
+    },
+    {
+     "offset": 2332,
+     "decl": "float m_fAIR_BOMB_HEIGHT"
+    },
+    {
+     "offset": 2336,
+     "decl": "float m_fPLOT_SIZE"
+    },
+    {
+     "offset": 2340,
+     "decl": "float m_fCAMERA_SPECIAL_PITCH"
+    },
+    {
+     "offset": 2344,
+     "decl": "float m_fCAMERA_MAX_TURN_OFFSET"
+    },
+    {
+     "offset": 2348,
+     "decl": "float m_fCAMERA_MIN_DISTANCE"
+    },
+    {
+     "offset": 2352,
+     "decl": "float m_fCAMERA_UPPER_PITCH"
+    },
+    {
+     "offset": 2356,
+     "decl": "float m_fCAMERA_LOWER_PITCH"
+    },
+    {
+     "offset": 2360,
+     "decl": "float m_fFIELD_OF_VIEW"
+    },
+    {
+     "offset": 2364,
+     "decl": "float m_fSHADOW_SCALE"
+    },
+    {
+     "offset": 2368,
+     "decl": "float m_fUNIT_MULTISELECT_DISTANCE"
+    },
+    {
+     "offset": 2372,
+     "decl": "int m_iUSE_CANNOT_FOUND_CITY_CALLBACK"
+    },
+    {
+     "offset": 2376,
+     "decl": "int m_iUSE_CAN_FOUND_CITIES_ON_WATER_CALLBACK"
+    },
+    {
+     "offset": 2380,
+     "decl": "int m_iUSE_IS_PLAYER_RESEARCH_CALLBACK"
+    },
+    {
+     "offset": 2384,
+     "decl": "int m_iUSE_CAN_RESEARCH_CALLBACK"
+    },
+    {
+     "offset": 2388,
+     "decl": "int m_iUSE_CANNOT_DO_CIVIC_CALLBACK"
+    },
+    {
+     "offset": 2392,
+     "decl": "int m_iUSE_CAN_DO_CIVIC_CALLBACK"
+    },
+    {
+     "offset": 2396,
+     "decl": "int m_iUSE_CANNOT_CONSTRUCT_CALLBACK"
+    },
+    {
+     "offset": 2400,
+     "decl": "int m_iUSE_CAN_CONSTRUCT_CALLBACK"
+    },
+    {
+     "offset": 2404,
+     "decl": "int m_iUSE_CAN_DECLARE_WAR_CALLBACK"
+    },
+    {
+     "offset": 2408,
+     "decl": "int m_iUSE_CANNOT_RESEARCH_CALLBACK"
+    },
+    {
+     "offset": 2412,
+     "decl": "int m_iUSE_GET_UNIT_COST_MOD_CALLBACK"
+    },
+    {
+     "offset": 2416,
+     "decl": "int m_iUSE_GET_BUILDING_COST_MOD_CALLBACK"
+    },
+    {
+     "offset": 2420,
+     "decl": "int m_iUSE_GET_CITY_FOUND_VALUE_CALLBACK"
+    },
+    {
+     "offset": 2424,
+     "decl": "int m_iUSE_CANNOT_HANDLE_ACTION_CALLBACK"
+    },
+    {
+     "offset": 2428,
+     "decl": "int m_iUSE_CAN_BUILD_CALLBACK"
+    },
+    {
+     "offset": 2432,
+     "decl": "int m_iUSE_CANNOT_TRAIN_CALLBACK"
+    },
+    {
+     "offset": 2436,
+     "decl": "int m_iUSE_CAN_TRAIN_CALLBACK"
+    },
+    {
+     "offset": 2440,
+     "decl": "int m_iUSE_UNIT_CANNOT_MOVE_INTO_CALLBACK"
+    },
+    {
+     "offset": 2444,
+     "decl": "int m_iUSE_USE_CANNOT_SPREAD_RELIGION_CALLBACK"
+    },
+    {
+     "offset": 2448,
+     "decl": "int m_iUSE_FINISH_TEXT_CALLBACK"
+    },
+    {
+     "offset": 2452,
+     "decl": "int m_iUSE_ON_UNIT_SET_XY_CALLBACK"
+    },
+    {
+     "offset": 2456,
+     "decl": "int m_iUSE_ON_UNIT_SELECTED_CALLBACK"
+    },
+    {
+     "offset": 2460,
+     "decl": "int m_iUSE_ON_UPDATE_CALLBACK"
+    },
+    {
+     "offset": 2464,
+     "decl": "int m_iUSE_ON_UNIT_CREATED_CALLBACK"
+    },
+    {
+     "offset": 2468,
+     "decl": "int m_iUSE_ON_UNIT_LOST_CALLBACK"
+    },
+    {
+     "offset": 2472,
+     "decl": "CvDLLUtilityIFaceBase * m_pDLL"
+    },
+    {
+     "offset": 2476,
+     "decl": "FProfiler * m_Profiler"
+    },
+    {
+     "offset": 2480,
+     "decl": "class CvString m_szDllProfileText"
+    }
+   ],
+   "vftable": [
+    "CvGlobals::~CvGlobals() [scalar deleting]"
+   ]
+  },
+  "CvGlobeLayerData": {
+   "size": 96,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "GlobeLayerTypes m_eType"
+    },
+    {
+     "offset": 4,
+     "decl": "class CvString m_strName"
+    },
+    {
+     "offset": 32,
+     "decl": "class CvString m_strButtonHelpTag"
+    },
+    {
+     "offset": 60,
+     "decl": "class CvString m_strButtonStyle"
+    },
+    {
+     "offset": 88,
+     "decl": "_Bool m_bGlobeViewRequired"
+    },
+    {
+     "offset": 89,
+     "decl": "_Bool m_bShouldCitiesZoom"
+    },
+    {
+     "offset": 92,
+     "decl": "int m_iNumOptions"
+    }
+   ],
+   "vftable": []
+  },
+  "CvGraphicOptionInfo": {
+   "size": 324,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "_Bool m_bDefault"
+    }
+   ],
+   "vftable": [
+    "CvGraphicOptionInfo::~CvGraphicOptionInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvGraphicOptionInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvImprovementInfo": {
+   "size": 456,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iAdvancedStartCost"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iAdvancedStartCostIncrease"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iTilesPerGoody"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iGoodyUniqueRange"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iFeatureGrowthProbability"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iUpgradeTime"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iAirBombDefense"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iDefenseModifier"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iHappiness"
+    },
+    {
+     "offset": 356,
+     "decl": "int m_iPillageGold"
+    },
+    {
+     "offset": 360,
+     "decl": "int m_iImprovementPillage"
+    },
+    {
+     "offset": 364,
+     "decl": "int m_iImprovementUpgrade"
+    },
+    {
+     "offset": 368,
+     "decl": "_Bool m_bActsAsCity"
+    },
+    {
+     "offset": 369,
+     "decl": "_Bool m_bHillsMakesValid"
+    },
+    {
+     "offset": 370,
+     "decl": "_Bool m_bFreshWaterMakesValid"
+    },
+    {
+     "offset": 371,
+     "decl": "_Bool m_bRiverSideMakesValid"
+    },
+    {
+     "offset": 372,
+     "decl": "_Bool m_bNoFreshWater"
+    },
+    {
+     "offset": 373,
+     "decl": "_Bool m_bRequiresFlatlands"
+    },
+    {
+     "offset": 374,
+     "decl": "_Bool m_bRequiresRiverSide"
+    },
+    {
+     "offset": 375,
+     "decl": "_Bool m_bRequiresIrrigation"
+    },
+    {
+     "offset": 376,
+     "decl": "_Bool m_bCarriesIrrigation"
+    },
+    {
+     "offset": 377,
+     "decl": "_Bool m_bRequiresFeature"
+    },
+    {
+     "offset": 378,
+     "decl": "_Bool m_bWater"
+    },
+    {
+     "offset": 379,
+     "decl": "_Bool m_bGoody"
+    },
+    {
+     "offset": 380,
+     "decl": "_Bool m_bPermanent"
+    },
+    {
+     "offset": 381,
+     "decl": "_Bool m_bOutsideBorders"
+    },
+    {
+     "offset": 384,
+     "decl": "class CvString m_szArtDefineTag"
+    },
+    {
+     "offset": 412,
+     "decl": "int m_iWorldSoundscapeScriptId"
+    },
+    {
+     "offset": 416,
+     "decl": "int * m_piPrereqNatureYield"
+    },
+    {
+     "offset": 420,
+     "decl": "int * m_piYieldChange"
+    },
+    {
+     "offset": 424,
+     "decl": "int * m_piRiverSideYieldChange"
+    },
+    {
+     "offset": 428,
+     "decl": "int * m_piHillsYieldChange"
+    },
+    {
+     "offset": 432,
+     "decl": "int * m_piIrrigatedChange"
+    },
+    {
+     "offset": 436,
+     "decl": "_Bool * m_pbTerrainMakesValid"
+    },
+    {
+     "offset": 440,
+     "decl": "_Bool * m_pbFeatureMakesValid"
+    },
+    {
+     "offset": 444,
+     "decl": "int ** m_ppiTechYieldChanges"
+    },
+    {
+     "offset": 448,
+     "decl": "int ** m_ppiRouteYieldChanges"
+    },
+    {
+     "offset": 452,
+     "decl": "CvImprovementBonusInfo * m_paImprovementBonus"
+    }
+   ],
+   "vftable": [
+    "CvImprovementInfo::~CvImprovementInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvImprovementInfo::getButton() const",
+    "bool CvImprovementInfo::read(CvXMLLoadUtility *)",
+    "void CvImprovementInfo::read(FDataStreamBase *)",
+    "void CvImprovementInfo::write(FDataStreamBase *)",
+    "bool CvImprovementInfo::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvInfoBase": {
+   "size": 320,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvInfoBase vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "_Bool m_bGraphicalOnly"
+    },
+    {
+     "offset": 8,
+     "decl": "class CvString m_szType"
+    },
+    {
+     "offset": 36,
+     "decl": "class CvString m_szButton"
+    },
+    {
+     "offset": 64,
+     "decl": "class CvWString m_szTextKey"
+    },
+    {
+     "offset": 92,
+     "decl": "class CvWString m_szCivilopediaKey"
+    },
+    {
+     "offset": 120,
+     "decl": "class CvWString m_szHelpKey"
+    },
+    {
+     "offset": 148,
+     "decl": "class CvWString m_szStrategyKey"
+    },
+    {
+     "offset": 176,
+     "decl": "class std::vector<class CvString> m_aszExtraXMLforPass3"
+    },
+    {
+     "offset": 192,
+     "decl": "class std::vector<class CvWString> m_aCachedDescriptions"
+    },
+    {
+     "offset": 208,
+     "decl": "class CvWString m_szCachedText"
+    },
+    {
+     "offset": 236,
+     "decl": "class CvWString m_szCachedHelp"
+    },
+    {
+     "offset": 264,
+     "decl": "class CvWString m_szCachedStrategy"
+    },
+    {
+     "offset": 292,
+     "decl": "class CvWString m_szCachedCivilopedia"
+    }
+   ],
+   "vftable": [
+    "CvInfoBase::~CvInfoBase() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvInfoBase::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvInitCore": {
+   "size": 404,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvInitCore vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "GameType m_eType"
+    },
+    {
+     "offset": 8,
+     "decl": "class CvWString m_szGameName"
+    },
+    {
+     "offset": 36,
+     "decl": "class CvWString m_szGamePassword"
+    },
+    {
+     "offset": 64,
+     "decl": "class CvWString m_szAdminPassword"
+    },
+    {
+     "offset": 92,
+     "decl": "class CvWString m_szMapScriptName"
+    },
+    {
+     "offset": 120,
+     "decl": "_Bool m_bWBMapNoPlayers"
+    },
+    {
+     "offset": 124,
+     "decl": "WorldSizeTypes m_eWorldSize"
+    },
+    {
+     "offset": 128,
+     "decl": "ClimateTypes m_eClimate"
+    },
+    {
+     "offset": 132,
+     "decl": "SeaLevelTypes m_eSeaLevel"
+    },
+    {
+     "offset": 136,
+     "decl": "EraTypes m_eEra"
+    },
+    {
+     "offset": 140,
+     "decl": "GameSpeedTypes m_eGameSpeed"
+    },
+    {
+     "offset": 144,
+     "decl": "TurnTimerTypes m_eTurnTimer"
+    },
+    {
+     "offset": 148,
+     "decl": "CalendarTypes m_eCalendar"
+    },
+    {
+     "offset": 152,
+     "decl": "int m_iNumCustomMapOptions"
+    },
+    {
+     "offset": 156,
+     "decl": "int m_iNumHiddenCustomMapOptions"
+    },
+    {
+     "offset": 160,
+     "decl": "CustomMapOptionTypes * m_aeCustomMapOptions"
+    },
+    {
+     "offset": 164,
+     "decl": "_Bool * m_abOptions"
+    },
+    {
+     "offset": 168,
+     "decl": "_Bool * m_abMPOptions"
+    },
+    {
+     "offset": 172,
+     "decl": "_Bool m_bStatReporting"
+    },
+    {
+     "offset": 176,
+     "decl": "_Bool * m_abForceControls"
+    },
+    {
+     "offset": 180,
+     "decl": "int m_iNumVictories"
+    },
+    {
+     "offset": 184,
+     "decl": "_Bool * m_abVictories"
+    },
+    {
+     "offset": 188,
+     "decl": "int m_iGameTurn"
+    },
+    {
+     "offset": 192,
+     "decl": "int m_iMaxTurns"
+    },
+    {
+     "offset": 196,
+     "decl": "int m_iPitbossTurnTime"
+    },
+    {
+     "offset": 200,
+     "decl": "int m_iTargetScore"
+    },
+    {
+     "offset": 204,
+     "decl": "int m_iMaxCityElimination"
+    },
+    {
+     "offset": 208,
+     "decl": "int m_iNumAdvancedStartPoints"
+    },
+    {
+     "offset": 212,
+     "decl": "unsigned int m_uiSyncRandSeed"
+    },
+    {
+     "offset": 216,
+     "decl": "unsigned int m_uiMapRandSeed"
+    },
+    {
+     "offset": 220,
+     "decl": "PlayerTypes m_eActivePlayer"
+    },
+    {
+     "offset": 224,
+     "decl": "GameMode m_eMode"
+    },
+    {
+     "offset": 228,
+     "decl": "class CvWString m_szTemp"
+    },
+    {
+     "offset": 256,
+     "decl": "class CvString m_szTempA"
+    },
+    {
+     "offset": 284,
+     "decl": "CvWString * m_aszLeaderName"
+    },
+    {
+     "offset": 288,
+     "decl": "CvWString * m_aszCivDescription"
+    },
+    {
+     "offset": 292,
+     "decl": "CvWString * m_aszCivShortDesc"
+    },
+    {
+     "offset": 296,
+     "decl": "CvWString * m_aszCivAdjective"
+    },
+    {
+     "offset": 300,
+     "decl": "CvWString * m_aszCivPassword"
+    },
+    {
+     "offset": 304,
+     "decl": "CvString * m_aszEmail"
+    },
+    {
+     "offset": 308,
+     "decl": "CvString * m_aszSmtpHost"
+    },
+    {
+     "offset": 312,
+     "decl": "_Bool * m_abWhiteFlag"
+    },
+    {
+     "offset": 316,
+     "decl": "CvWString * m_aszFlagDecal"
+    },
+    {
+     "offset": 320,
+     "decl": "CivilizationTypes * m_aeCiv"
+    },
+    {
+     "offset": 324,
+     "decl": "LeaderHeadTypes * m_aeLeader"
+    },
+    {
+     "offset": 328,
+     "decl": "TeamTypes * m_aeTeam"
+    },
+    {
+     "offset": 332,
+     "decl": "HandicapTypes * m_aeHandicap"
+    },
+    {
+     "offset": 336,
+     "decl": "PlayerColorTypes * m_aeColor"
+    },
+    {
+     "offset": 340,
+     "decl": "ArtStyleTypes * m_aeArtStyle"
+    },
+    {
+     "offset": 344,
+     "decl": "SlotStatus * m_aeSlotStatus"
+    },
+    {
+     "offset": 348,
+     "decl": "SlotClaim * m_aeSlotClaim"
+    },
+    {
+     "offset": 352,
+     "decl": "_Bool * m_abPlayableCiv"
+    },
+    {
+     "offset": 356,
+     "decl": "_Bool * m_abMinorNationCiv"
+    },
+    {
+     "offset": 360,
+     "decl": "int * m_aiNetID"
+    },
+    {
+     "offset": 364,
+     "decl": "_Bool * m_abReady"
+    },
+    {
+     "offset": 368,
+     "decl": "CvString * m_aszPythonCheck"
+    },
+    {
+     "offset": 372,
+     "decl": "CvString * m_aszXMLCheck"
+    },
+    {
+     "offset": 376,
+     "decl": "class CvString m_szTempCheck"
+    }
+   ],
+   "vftable": [
+    "CvInitCore::~CvInitCore() [scalar deleting]",
+    "void CvInitCore::read(FDataStreamBase *)",
+    "void CvInitCore::write(FDataStreamBase *)"
+   ]
+  },
+  "CvInterfaceModeInfo": {
+   "size": 480,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvHotkeyInfo (primary base)"
+    },
+    {
+     "offset": 464,
+     "decl": "int m_iCursorIndex"
+    },
+    {
+     "offset": 468,
+     "decl": "int m_iMissionType"
+    },
+    {
+     "offset": 472,
+     "decl": "_Bool m_bVisible"
+    },
+    {
+     "offset": 473,
+     "decl": "_Bool m_bGotoPlot"
+    },
+    {
+     "offset": 474,
+     "decl": "_Bool m_bHighlightPlot"
+    },
+    {
+     "offset": 475,
+     "decl": "_Bool m_bSelectType"
+    },
+    {
+     "offset": 476,
+     "decl": "_Bool m_bSelectAll"
+    }
+   ],
+   "vftable": [
+    "CvInterfaceModeInfo::~CvInterfaceModeInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvInterfaceModeInfo::read(CvXMLLoadUtility *)",
+    "void CvHotkeyInfo::read(FDataStreamBase *)",
+    "void CvHotkeyInfo::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvLandscapeInfo": {
+   "size": 524,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iFogR"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iFogG"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iFogB"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iHorizontalGameCell"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iVerticalGameCell"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iPlotsPerCellX"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iPlotsPerCellY"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iHorizontalVertCnt"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iVerticalVertCnt"
+    },
+    {
+     "offset": 356,
+     "decl": "int m_iWaterHeight"
+    },
+    {
+     "offset": 360,
+     "decl": "float m_fTextureScaleX"
+    },
+    {
+     "offset": 364,
+     "decl": "float m_fTextureScaleY"
+    },
+    {
+     "offset": 368,
+     "decl": "float m_fZScale"
+    },
+    {
+     "offset": 372,
+     "decl": "float m_fPeakScale"
+    },
+    {
+     "offset": 376,
+     "decl": "float m_fHillScale"
+    },
+    {
+     "offset": 380,
+     "decl": "_Bool m_bUseTerrainShader"
+    },
+    {
+     "offset": 381,
+     "decl": "_Bool m_bUseLightmap"
+    },
+    {
+     "offset": 382,
+     "decl": "_Bool m_bRandomMap"
+    },
+    {
+     "offset": 384,
+     "decl": "class CvString m_szSkyArt"
+    },
+    {
+     "offset": 412,
+     "decl": "class CvString m_szHeightMap"
+    },
+    {
+     "offset": 440,
+     "decl": "class CvString m_szTerrainMap"
+    },
+    {
+     "offset": 468,
+     "decl": "class CvString m_szNormalMap"
+    },
+    {
+     "offset": 496,
+     "decl": "class CvString m_szBlendMap"
+    }
+   ],
+   "vftable": [
+    "CvLandscapeInfo::~CvLandscapeInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvLandscapeInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvLeaderHeadInfo": {
+   "size": 692,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iWonderConstructRand"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iBaseAttitude"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iBasePeaceWeight"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iPeaceWeightRand"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iWarmongerRespect"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iEspionageWeight"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iRefuseToTalkWarThreshold"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iNoTechTradeThreshold"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iTechTradeKnownPercent"
+    },
+    {
+     "offset": 356,
+     "decl": "int m_iMaxGoldTradePercent"
+    },
+    {
+     "offset": 360,
+     "decl": "int m_iMaxGoldPerTurnTradePercent"
+    },
+    {
+     "offset": 364,
+     "decl": "int m_iMaxWarRand"
+    },
+    {
+     "offset": 368,
+     "decl": "int m_iMaxWarNearbyPowerRatio"
+    },
+    {
+     "offset": 372,
+     "decl": "int m_iMaxWarDistantPowerRatio"
+    },
+    {
+     "offset": 376,
+     "decl": "int m_iMaxWarMinAdjacentLandPercent"
+    },
+    {
+     "offset": 380,
+     "decl": "int m_iLimitedWarRand"
+    },
+    {
+     "offset": 384,
+     "decl": "int m_iLimitedWarPowerRatio"
+    },
+    {
+     "offset": 388,
+     "decl": "int m_iDogpileWarRand"
+    },
+    {
+     "offset": 392,
+     "decl": "int m_iMakePeaceRand"
+    },
+    {
+     "offset": 396,
+     "decl": "int m_iDeclareWarTradeRand"
+    },
+    {
+     "offset": 400,
+     "decl": "int m_iDemandRebukedSneakProb"
+    },
+    {
+     "offset": 404,
+     "decl": "int m_iDemandRebukedWarProb"
+    },
+    {
+     "offset": 408,
+     "decl": "int m_iRazeCityProb"
+    },
+    {
+     "offset": 412,
+     "decl": "int m_iBuildUnitProb"
+    },
+    {
+     "offset": 416,
+     "decl": "int m_iBaseAttackOddsChange"
+    },
+    {
+     "offset": 420,
+     "decl": "int m_iAttackOddsChangeRand"
+    },
+    {
+     "offset": 424,
+     "decl": "int m_iWorseRankDifferenceAttitudeChange"
+    },
+    {
+     "offset": 428,
+     "decl": "int m_iBetterRankDifferenceAttitudeChange"
+    },
+    {
+     "offset": 432,
+     "decl": "int m_iCloseBordersAttitudeChange"
+    },
+    {
+     "offset": 436,
+     "decl": "int m_iLostWarAttitudeChange"
+    },
+    {
+     "offset": 440,
+     "decl": "int m_iAtWarAttitudeDivisor"
+    },
+    {
+     "offset": 444,
+     "decl": "int m_iAtWarAttitudeChangeLimit"
+    },
+    {
+     "offset": 448,
+     "decl": "int m_iAtPeaceAttitudeDivisor"
+    },
+    {
+     "offset": 452,
+     "decl": "int m_iAtPeaceAttitudeChangeLimit"
+    },
+    {
+     "offset": 456,
+     "decl": "int m_iSameReligionAttitudeChange"
+    },
+    {
+     "offset": 460,
+     "decl": "int m_iSameReligionAttitudeDivisor"
+    },
+    {
+     "offset": 464,
+     "decl": "int m_iSameReligionAttitudeChangeLimit"
+    },
+    {
+     "offset": 468,
+     "decl": "int m_iDifferentReligionAttitudeChange"
+    },
+    {
+     "offset": 472,
+     "decl": "int m_iDifferentReligionAttitudeDivisor"
+    },
+    {
+     "offset": 476,
+     "decl": "int m_iDifferentReligionAttitudeChangeLimit"
+    },
+    {
+     "offset": 480,
+     "decl": "int m_iBonusTradeAttitudeDivisor"
+    },
+    {
+     "offset": 484,
+     "decl": "int m_iBonusTradeAttitudeChangeLimit"
+    },
+    {
+     "offset": 488,
+     "decl": "int m_iOpenBordersAttitudeDivisor"
+    },
+    {
+     "offset": 492,
+     "decl": "int m_iOpenBordersAttitudeChangeLimit"
+    },
+    {
+     "offset": 496,
+     "decl": "int m_iDefensivePactAttitudeDivisor"
+    },
+    {
+     "offset": 500,
+     "decl": "int m_iDefensivePactAttitudeChangeLimit"
+    },
+    {
+     "offset": 504,
+     "decl": "int m_iShareWarAttitudeChange"
+    },
+    {
+     "offset": 508,
+     "decl": "int m_iShareWarAttitudeDivisor"
+    },
+    {
+     "offset": 512,
+     "decl": "int m_iShareWarAttitudeChangeLimit"
+    },
+    {
+     "offset": 516,
+     "decl": "int m_iFavoriteCivicAttitudeChange"
+    },
+    {
+     "offset": 520,
+     "decl": "int m_iFavoriteCivicAttitudeDivisor"
+    },
+    {
+     "offset": 524,
+     "decl": "int m_iFavoriteCivicAttitudeChangeLimit"
+    },
+    {
+     "offset": 528,
+     "decl": "int m_iDemandTributeAttitudeThreshold"
+    },
+    {
+     "offset": 532,
+     "decl": "int m_iNoGiveHelpAttitudeThreshold"
+    },
+    {
+     "offset": 536,
+     "decl": "int m_iTechRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 540,
+     "decl": "int m_iStrategicBonusRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 544,
+     "decl": "int m_iHappinessBonusRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 548,
+     "decl": "int m_iHealthBonusRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 552,
+     "decl": "int m_iMapRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 556,
+     "decl": "int m_iDeclareWarRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 560,
+     "decl": "int m_iDeclareWarThemRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 564,
+     "decl": "int m_iStopTradingRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 568,
+     "decl": "int m_iStopTradingThemRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 572,
+     "decl": "int m_iAdoptCivicRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 576,
+     "decl": "int m_iConvertReligionRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 580,
+     "decl": "int m_iOpenBordersRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 584,
+     "decl": "int m_iDefensivePactRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 588,
+     "decl": "int m_iPermanentAllianceRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 592,
+     "decl": "int m_iVassalRefuseAttitudeThreshold"
+    },
+    {
+     "offset": 596,
+     "decl": "int m_iVassalPowerModifier"
+    },
+    {
+     "offset": 600,
+     "decl": "int m_iFreedomAppreciation"
+    },
+    {
+     "offset": 604,
+     "decl": "int m_iFavoriteCivic"
+    },
+    {
+     "offset": 608,
+     "decl": "int m_iFavoriteReligion"
+    },
+    {
+     "offset": 612,
+     "decl": "class CvString m_szArtDefineTag"
+    },
+    {
+     "offset": 640,
+     "decl": "_Bool * m_pbTraits"
+    },
+    {
+     "offset": 644,
+     "decl": "int * m_piFlavorValue"
+    },
+    {
+     "offset": 648,
+     "decl": "int * m_piContactRand"
+    },
+    {
+     "offset": 652,
+     "decl": "int * m_piContactDelay"
+    },
+    {
+     "offset": 656,
+     "decl": "int * m_piMemoryDecayRand"
+    },
+    {
+     "offset": 660,
+     "decl": "int * m_piMemoryAttitudePercent"
+    },
+    {
+     "offset": 664,
+     "decl": "int * m_piNoWarAttitudeProb"
+    },
+    {
+     "offset": 668,
+     "decl": "int * m_piUnitAIWeightModifier"
+    },
+    {
+     "offset": 672,
+     "decl": "int * m_piImprovementWeightModifier"
+    },
+    {
+     "offset": 676,
+     "decl": "int * m_piDiploPeaceIntroMusicScriptIds"
+    },
+    {
+     "offset": 680,
+     "decl": "int * m_piDiploPeaceMusicScriptIds"
+    },
+    {
+     "offset": 684,
+     "decl": "int * m_piDiploWarIntroMusicScriptIds"
+    },
+    {
+     "offset": 688,
+     "decl": "int * m_piDiploWarMusicScriptIds"
+    }
+   ],
+   "vftable": [
+    "CvLeaderHeadInfo::~CvLeaderHeadInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvLeaderHeadInfo::getButton() const",
+    "bool CvLeaderHeadInfo::read(CvXMLLoadUtility *)",
+    "void CvLeaderHeadInfo::read(FDataStreamBase *)",
+    "void CvLeaderHeadInfo::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvMainMenuInfo": {
+   "size": 460,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class std::basic_string<char> m_szScene"
+    },
+    {
+     "offset": 348,
+     "decl": "class std::basic_string<char> m_szSceneNoShader"
+    },
+    {
+     "offset": 376,
+     "decl": "class std::basic_string<char> m_szSoundtrack"
+    },
+    {
+     "offset": 404,
+     "decl": "class std::basic_string<char> m_szLoading"
+    },
+    {
+     "offset": 432,
+     "decl": "class std::basic_string<char> m_szLoadingSlideshow"
+    }
+   ],
+   "vftable": [
+    "CvMainMenuInfo::~CvMainMenuInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvMainMenuInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvMap": {
+   "size": 76,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvMap vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iGridWidth"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iGridHeight"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iLandPlots"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iOwnedPlots"
+    },
+    {
+     "offset": 20,
+     "decl": "int m_iTopLatitude"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iBottomLatitude"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iNextRiverID"
+    },
+    {
+     "offset": 32,
+     "decl": "_Bool m_bWrapX"
+    },
+    {
+     "offset": 33,
+     "decl": "_Bool m_bWrapY"
+    },
+    {
+     "offset": 36,
+     "decl": "int * m_paiNumBonus"
+    },
+    {
+     "offset": 40,
+     "decl": "int * m_paiNumBonusOnLand"
+    },
+    {
+     "offset": 44,
+     "decl": "CvPlot * m_pMapPlots"
+    },
+    {
+     "offset": 48,
+     "decl": "class FFreeListTrashArray<class CvArea> m_areas"
+    }
+   ],
+   "vftable": [
+    "CvMap::~CvMap() [scalar deleting]",
+    "void CvMap::read(FDataStreamBase *)",
+    "void CvMap::write(FDataStreamBase *)"
+   ]
+  },
+  "CvMapGenerator": {
+   "size": 4,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvMapGenerator vftable pointer)"
+    }
+   ],
+   "vftable": [
+    "CvMapGenerator::~CvMapGenerator() [scalar deleting]"
+   ]
+  },
+  "CvMessageControl": {
+   "size": 1,
+   "align": 1,
+   "fields": [],
+   "vftable": []
+  },
+  "CvMessageData": {
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvMessageData vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "GameMessageTypes m_eType"
+    }
+   ],
+   "vftable": [
+    "CvMessageData::~CvMessageData() [scalar deleting]",
+    "void CvMessageData::Debug(char *) [pure]",
+    "void CvMessageData::Execute() [pure]",
+    "void CvMessageData::PutInBuffer(FDataStreamBase *) [pure]",
+    "void CvMessageData::SetFromBuffer(FDataStreamBase *) [pure]"
+   ]
+  },
+  "CvMissionDefinition": {
+   "size": 20,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "MissionTypes m_eMissionType"
+    },
+    {
+     "offset": 4,
+     "decl": "CvUnit *[2] m_aUnits"
+    },
+    {
+     "offset": 12,
+     "decl": "float m_fMissionTime"
+    },
+    {
+     "offset": 16,
+     "decl": "const CvPlot * m_pPlot"
+    }
+   ],
+   "vftable": []
+  },
+  "CvMissionInfo": {
+   "size": 504,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvHotkeyInfo (primary base)"
+    },
+    {
+     "offset": 464,
+     "decl": "int m_iTime"
+    },
+    {
+     "offset": 468,
+     "decl": "_Bool m_bSound"
+    },
+    {
+     "offset": 469,
+     "decl": "_Bool m_bTarget"
+    },
+    {
+     "offset": 470,
+     "decl": "_Bool m_bBuild"
+    },
+    {
+     "offset": 471,
+     "decl": "_Bool m_bVisible"
+    },
+    {
+     "offset": 472,
+     "decl": "EntityEventTypes m_eEntityEvent"
+    },
+    {
+     "offset": 476,
+     "decl": "class CvString m_szWaypoint"
+    }
+   ],
+   "vftable": [
+    "CvMissionInfo::~CvMissionInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvMissionInfo::read(CvXMLLoadUtility *)",
+    "void CvHotkeyInfo::read(FDataStreamBase *)",
+    "void CvHotkeyInfo::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvPlayer": {
+   "size": 1284,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvPlayer vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iStartingX"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iStartingY"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iTotalPopulation"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iTotalLand"
+    },
+    {
+     "offset": 20,
+     "decl": "int m_iTotalLandScored"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iGold"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iGoldPerTurn"
+    },
+    {
+     "offset": 32,
+     "decl": "int m_iAdvancedStartPoints"
+    },
+    {
+     "offset": 36,
+     "decl": "int m_iGoldenAgeTurns"
+    },
+    {
+     "offset": 40,
+     "decl": "int m_iNumUnitGoldenAges"
+    },
+    {
+     "offset": 44,
+     "decl": "int m_iStrikeTurns"
+    },
+    {
+     "offset": 48,
+     "decl": "int m_iAnarchyTurns"
+    },
+    {
+     "offset": 52,
+     "decl": "int m_iMaxAnarchyTurns"
+    },
+    {
+     "offset": 56,
+     "decl": "int m_iAnarchyModifier"
+    },
+    {
+     "offset": 60,
+     "decl": "int m_iGoldenAgeModifier"
+    },
+    {
+     "offset": 64,
+     "decl": "int m_iGlobalHurryModifier"
+    },
+    {
+     "offset": 68,
+     "decl": "int m_iGreatPeopleCreated"
+    },
+    {
+     "offset": 72,
+     "decl": "int m_iGreatGeneralsCreated"
+    },
+    {
+     "offset": 76,
+     "decl": "int m_iGreatPeopleThresholdModifier"
+    },
+    {
+     "offset": 80,
+     "decl": "int m_iGreatGeneralsThresholdModifier"
+    },
+    {
+     "offset": 84,
+     "decl": "int m_iGreatPeopleRateModifier"
+    },
+    {
+     "offset": 88,
+     "decl": "int m_iGreatGeneralRateModifier"
+    },
+    {
+     "offset": 92,
+     "decl": "int m_iDomesticGreatGeneralRateModifier"
+    },
+    {
+     "offset": 96,
+     "decl": "int m_iStateReligionGreatPeopleRateModifier"
+    },
+    {
+     "offset": 100,
+     "decl": "int m_iMaxGlobalBuildingProductionModifier"
+    },
+    {
+     "offset": 104,
+     "decl": "int m_iMaxTeamBuildingProductionModifier"
+    },
+    {
+     "offset": 108,
+     "decl": "int m_iMaxPlayerBuildingProductionModifier"
+    },
+    {
+     "offset": 112,
+     "decl": "int m_iFreeExperience"
+    },
+    {
+     "offset": 116,
+     "decl": "int m_iFeatureProductionModifier"
+    },
+    {
+     "offset": 120,
+     "decl": "int m_iWorkerSpeedModifier"
+    },
+    {
+     "offset": 124,
+     "decl": "int m_iImprovementUpgradeRateModifier"
+    },
+    {
+     "offset": 128,
+     "decl": "int m_iMilitaryProductionModifier"
+    },
+    {
+     "offset": 132,
+     "decl": "int m_iSpaceProductionModifier"
+    },
+    {
+     "offset": 136,
+     "decl": "int m_iCityDefenseModifier"
+    },
+    {
+     "offset": 140,
+     "decl": "int m_iNumNukeUnits"
+    },
+    {
+     "offset": 144,
+     "decl": "int m_iNumOutsideUnits"
+    },
+    {
+     "offset": 148,
+     "decl": "int m_iBaseFreeUnits"
+    },
+    {
+     "offset": 152,
+     "decl": "int m_iBaseFreeMilitaryUnits"
+    },
+    {
+     "offset": 156,
+     "decl": "int m_iFreeUnitsPopulationPercent"
+    },
+    {
+     "offset": 160,
+     "decl": "int m_iFreeMilitaryUnitsPopulationPercent"
+    },
+    {
+     "offset": 164,
+     "decl": "int m_iGoldPerUnit"
+    },
+    {
+     "offset": 168,
+     "decl": "int m_iGoldPerMilitaryUnit"
+    },
+    {
+     "offset": 172,
+     "decl": "int m_iExtraUnitCost"
+    },
+    {
+     "offset": 176,
+     "decl": "int m_iNumMilitaryUnits"
+    },
+    {
+     "offset": 180,
+     "decl": "int m_iHappyPerMilitaryUnit"
+    },
+    {
+     "offset": 184,
+     "decl": "int m_iMilitaryFoodProductionCount"
+    },
+    {
+     "offset": 188,
+     "decl": "int m_iConscriptCount"
+    },
+    {
+     "offset": 192,
+     "decl": "int m_iMaxConscript"
+    },
+    {
+     "offset": 196,
+     "decl": "int m_iHighestUnitLevel"
+    },
+    {
+     "offset": 200,
+     "decl": "int m_iOverflowResearch"
+    },
+    {
+     "offset": 204,
+     "decl": "int m_iNoUnhealthyPopulationCount"
+    },
+    {
+     "offset": 208,
+     "decl": "int m_iExpInBorderModifier"
+    },
+    {
+     "offset": 212,
+     "decl": "int m_iBuildingOnlyHealthyCount"
+    },
+    {
+     "offset": 216,
+     "decl": "int m_iDistanceMaintenanceModifier"
+    },
+    {
+     "offset": 220,
+     "decl": "int m_iNumCitiesMaintenanceModifier"
+    },
+    {
+     "offset": 224,
+     "decl": "int m_iCorporationMaintenanceModifier"
+    },
+    {
+     "offset": 228,
+     "decl": "int m_iTotalMaintenance"
+    },
+    {
+     "offset": 232,
+     "decl": "int m_iUpkeepModifier"
+    },
+    {
+     "offset": 236,
+     "decl": "int m_iLevelExperienceModifier"
+    },
+    {
+     "offset": 240,
+     "decl": "int m_iExtraHealth"
+    },
+    {
+     "offset": 244,
+     "decl": "int m_iBuildingGoodHealth"
+    },
+    {
+     "offset": 248,
+     "decl": "int m_iBuildingBadHealth"
+    },
+    {
+     "offset": 252,
+     "decl": "int m_iExtraHappiness"
+    },
+    {
+     "offset": 256,
+     "decl": "int m_iBuildingHappiness"
+    },
+    {
+     "offset": 260,
+     "decl": "int m_iLargestCityHappiness"
+    },
+    {
+     "offset": 264,
+     "decl": "int m_iWarWearinessPercentAnger"
+    },
+    {
+     "offset": 268,
+     "decl": "int m_iWarWearinessModifier"
+    },
+    {
+     "offset": 272,
+     "decl": "int m_iFreeSpecialist"
+    },
+    {
+     "offset": 276,
+     "decl": "int m_iNoForeignTradeCount"
+    },
+    {
+     "offset": 280,
+     "decl": "int m_iNoCorporationsCount"
+    },
+    {
+     "offset": 284,
+     "decl": "int m_iNoForeignCorporationsCount"
+    },
+    {
+     "offset": 288,
+     "decl": "int m_iCoastalTradeRoutes"
+    },
+    {
+     "offset": 292,
+     "decl": "int m_iTradeRoutes"
+    },
+    {
+     "offset": 296,
+     "decl": "int m_iRevolutionTimer"
+    },
+    {
+     "offset": 300,
+     "decl": "int m_iConversionTimer"
+    },
+    {
+     "offset": 304,
+     "decl": "int m_iStateReligionCount"
+    },
+    {
+     "offset": 308,
+     "decl": "int m_iNoNonStateReligionSpreadCount"
+    },
+    {
+     "offset": 312,
+     "decl": "int m_iStateReligionHappiness"
+    },
+    {
+     "offset": 316,
+     "decl": "int m_iNonStateReligionHappiness"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iStateReligionUnitProductionModifier"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iStateReligionBuildingProductionModifier"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iStateReligionFreeExperience"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iCapitalCityID"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iCitiesLost"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iWinsVsBarbs"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iAssets"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iPower"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iPopulationScore"
+    },
+    {
+     "offset": 356,
+     "decl": "int m_iLandScore"
+    },
+    {
+     "offset": 360,
+     "decl": "int m_iTechScore"
+    },
+    {
+     "offset": 364,
+     "decl": "int m_iWondersScore"
+    },
+    {
+     "offset": 368,
+     "decl": "int m_iCombatExperience"
+    },
+    {
+     "offset": 372,
+     "decl": "int m_iPopRushHurryCount"
+    },
+    {
+     "offset": 376,
+     "decl": "int m_iInflationModifier"
+    },
+    {
+     "offset": 380,
+     "decl": "uint m_uiStartTime"
+    },
+    {
+     "offset": 384,
+     "decl": "_Bool m_bAlive"
+    },
+    {
+     "offset": 385,
+     "decl": "_Bool m_bEverAlive"
+    },
+    {
+     "offset": 386,
+     "decl": "_Bool m_bTurnActive"
+    },
+    {
+     "offset": 387,
+     "decl": "_Bool m_bAutoMoves"
+    },
+    {
+     "offset": 388,
+     "decl": "_Bool m_bEndTurn"
+    },
+    {
+     "offset": 389,
+     "decl": "_Bool m_bPbemNewTurn"
+    },
+    {
+     "offset": 390,
+     "decl": "_Bool m_bExtendedGame"
+    },
+    {
+     "offset": 391,
+     "decl": "_Bool m_bFoundedFirstCity"
+    },
+    {
+     "offset": 392,
+     "decl": "_Bool m_bStrike"
+    },
+    {
+     "offset": 393,
+     "decl": "_Bool m_bHuman"
+    },
+    {
+     "offset": 396,
+     "decl": "PlayerTypes m_eID"
+    },
+    {
+     "offset": 400,
+     "decl": "LeaderHeadTypes m_ePersonalityType"
+    },
+    {
+     "offset": 404,
+     "decl": "EraTypes m_eCurrentEra"
+    },
+    {
+     "offset": 408,
+     "decl": "ReligionTypes m_eLastStateReligion"
+    },
+    {
+     "offset": 412,
+     "decl": "PlayerTypes m_eParent"
+    },
+    {
+     "offset": 416,
+     "decl": "TeamTypes m_eTeamType"
+    },
+    {
+     "offset": 420,
+     "decl": "int * m_aiSeaPlotYield"
+    },
+    {
+     "offset": 424,
+     "decl": "int * m_aiYieldRateModifier"
+    },
+    {
+     "offset": 428,
+     "decl": "int * m_aiCapitalYieldRateModifier"
+    },
+    {
+     "offset": 432,
+     "decl": "int * m_aiExtraYieldThreshold"
+    },
+    {
+     "offset": 436,
+     "decl": "int * m_aiTradeYieldModifier"
+    },
+    {
+     "offset": 440,
+     "decl": "int * m_aiFreeCityCommerce"
+    },
+    {
+     "offset": 444,
+     "decl": "int * m_aiCommercePercent"
+    },
+    {
+     "offset": 448,
+     "decl": "int * m_aiCommerceRate"
+    },
+    {
+     "offset": 452,
+     "decl": "int * m_aiCommerceRateModifier"
+    },
+    {
+     "offset": 456,
+     "decl": "int * m_aiCapitalCommerceRateModifier"
+    },
+    {
+     "offset": 460,
+     "decl": "int * m_aiStateReligionBuildingCommerce"
+    },
+    {
+     "offset": 464,
+     "decl": "int * m_aiSpecialistExtraCommerce"
+    },
+    {
+     "offset": 468,
+     "decl": "int * m_aiCommerceFlexibleCount"
+    },
+    {
+     "offset": 472,
+     "decl": "int * m_aiGoldPerTurnByPlayer"
+    },
+    {
+     "offset": 476,
+     "decl": "int * m_aiEspionageSpendingWeightAgainstTeam"
+    },
+    {
+     "offset": 480,
+     "decl": "_Bool * m_abFeatAccomplished"
+    },
+    {
+     "offset": 484,
+     "decl": "_Bool * m_abOptions"
+    },
+    {
+     "offset": 488,
+     "decl": "class CvString m_szScriptData"
+    },
+    {
+     "offset": 516,
+     "decl": "int * m_paiBonusExport"
+    },
+    {
+     "offset": 520,
+     "decl": "int * m_paiBonusImport"
+    },
+    {
+     "offset": 524,
+     "decl": "int * m_paiImprovementCount"
+    },
+    {
+     "offset": 528,
+     "decl": "int * m_paiFreeBuildingCount"
+    },
+    {
+     "offset": 532,
+     "decl": "int * m_paiExtraBuildingHappiness"
+    },
+    {
+     "offset": 536,
+     "decl": "int * m_paiExtraBuildingHealth"
+    },
+    {
+     "offset": 540,
+     "decl": "int ** m_paiExtraBuildingYield"
+    },
+    {
+     "offset": 544,
+     "decl": "int ** m_paiExtraBuildingCommerce"
+    },
+    {
+     "offset": 548,
+     "decl": "int * m_paiFeatureHappiness"
+    },
+    {
+     "offset": 552,
+     "decl": "int * m_paiUnitClassCount"
+    },
+    {
+     "offset": 556,
+     "decl": "int * m_paiUnitClassMaking"
+    },
+    {
+     "offset": 560,
+     "decl": "int * m_paiBuildingClassCount"
+    },
+    {
+     "offset": 564,
+     "decl": "int * m_paiBuildingClassMaking"
+    },
+    {
+     "offset": 568,
+     "decl": "int * m_paiHurryCount"
+    },
+    {
+     "offset": 572,
+     "decl": "int * m_paiSpecialBuildingNotRequiredCount"
+    },
+    {
+     "offset": 576,
+     "decl": "int * m_paiHasCivicOptionCount"
+    },
+    {
+     "offset": 580,
+     "decl": "int * m_paiNoCivicUpkeepCount"
+    },
+    {
+     "offset": 584,
+     "decl": "int * m_paiHasReligionCount"
+    },
+    {
+     "offset": 588,
+     "decl": "int * m_paiHasCorporationCount"
+    },
+    {
+     "offset": 592,
+     "decl": "int * m_paiUpkeepCount"
+    },
+    {
+     "offset": 596,
+     "decl": "int * m_paiSpecialistValidCount"
+    },
+    {
+     "offset": 600,
+     "decl": "_Bool * m_pabResearchingTech"
+    },
+    {
+     "offset": 604,
+     "decl": "_Bool * m_pabLoyalMember"
+    },
+    {
+     "offset": 608,
+     "decl": "class std::vector<enum EventTriggerTypes> m_triggersFired"
+    },
+    {
+     "offset": 624,
+     "decl": "CivicTypes * m_paeCivics"
+    },
+    {
+     "offset": 628,
+     "decl": "int ** m_ppaaiSpecialistExtraYield"
+    },
+    {
+     "offset": 632,
+     "decl": "int ** m_ppaaiImprovementYieldChange"
+    },
+    {
+     "offset": 636,
+     "decl": "class CLinkList<int> m_groupCycle"
+    },
+    {
+     "offset": 652,
+     "decl": "class CLinkList<enum TechTypes> m_researchQueue"
+    },
+    {
+     "offset": 668,
+     "decl": "class CLinkList<class CvWString> m_cityNames"
+    },
+    {
+     "offset": 684,
+     "decl": "class FFreeListTrashArray<class CvPlotGroup> m_plotGroups"
+    },
+    {
+     "offset": 712,
+     "decl": "class FFreeListTrashArray<class CvCityAI> m_cities"
+    },
+    {
+     "offset": 740,
+     "decl": "class FFreeListTrashArray<class CvUnitAI> m_units"
+    },
+    {
+     "offset": 768,
+     "decl": "class FFreeListTrashArray<class CvSelectionGroupAI> m_selectionGroups"
+    },
+    {
+     "offset": 796,
+     "decl": "class FFreeListTrashArray<struct EventTriggeredData> m_eventsTriggered"
+    },
+    {
+     "offset": 824,
+     "decl": "class stdext::hash_map<enum EventTypes, struct EventTriggeredData> m_mapEventsOccured"
+    },
+    {
+     "offset": 864,
+     "decl": "class stdext::hash_map<enum EventTypes, struct EventTriggeredData> m_mapEventCountdown"
+    },
+    {
+     "offset": 904,
+     "decl": "class std::vector<struct std::pair<enum UnitCombatTypes, enum PromotionTypes> > m_aFreeUnitCombatPromotions"
+    },
+    {
+     "offset": 920,
+     "decl": "class std::vector<struct std::pair<enum UnitClassTypes, enum PromotionTypes> > m_aFreeUnitClassPromotions"
+    },
+    {
+     "offset": 936,
+     "decl": "class std::vector<struct std::pair<int, enum PlayerVoteTypes> > m_aVote"
+    },
+    {
+     "offset": 952,
+     "decl": "class std::vector<struct std::pair<enum UnitClassTypes, int> > m_aUnitExtraCosts"
+    },
+    {
+     "offset": 968,
+     "decl": "class std::list<class CvTalkingHeadMessage> m_listGameMessages"
+    },
+    {
+     "offset": 980,
+     "decl": "class std::list<class CvPopupInfo *> m_listPopups"
+    },
+    {
+     "offset": 992,
+     "decl": "class std::list<class CvDiploParameters *> m_listDiplomacy"
+    },
+    {
+     "offset": 1004,
+     "decl": "class stdext::hash_map<int, int> m_mapScoreHistory"
+    },
+    {
+     "offset": 1044,
+     "decl": "class stdext::hash_map<int, int> m_mapEconomyHistory"
+    },
+    {
+     "offset": 1084,
+     "decl": "class stdext::hash_map<int, int> m_mapIndustryHistory"
+    },
+    {
+     "offset": 1124,
+     "decl": "class stdext::hash_map<int, int> m_mapAgricultureHistory"
+    },
+    {
+     "offset": 1164,
+     "decl": "class stdext::hash_map<int, int> m_mapPowerHistory"
+    },
+    {
+     "offset": 1204,
+     "decl": "class stdext::hash_map<int, int> m_mapCultureHistory"
+    },
+    {
+     "offset": 1244,
+     "decl": "class stdext::hash_map<int, int> m_mapEspionageHistory"
+    }
+   ],
+   "vftable": [
+    "CvPlayer::~CvPlayer() [scalar deleting]",
+    "void CvPlayer::AI_init() [pure]",
+    "void CvPlayer::AI_reset(bool) [pure]",
+    "void CvPlayer::AI_doTurnPre() [pure]",
+    "void CvPlayer::AI_doTurnPost() [pure]",
+    "void CvPlayer::AI_doTurnUnitsPre() [pure]",
+    "void CvPlayer::AI_doTurnUnitsPost() [pure]",
+    "void CvPlayer::AI_updateFoundValues(bool) const [pure]",
+    "void CvPlayer::AI_unitUpdate() [pure]",
+    "void CvPlayer::AI_makeAssignWorkDirty() [pure]",
+    "void CvPlayer::AI_assignWorkingPlots() [pure]",
+    "void CvPlayer::AI_updateAssignWork() [pure]",
+    "void CvPlayer::AI_makeProductionDirty() [pure]",
+    "void CvPlayer::AI_conquerCity(CvCity *) [pure]",
+    "int CvPlayer::AI_foundValue(int, int, int, bool) const [pure]",
+    "bool CvPlayer::AI_isCommercePlot(CvPlot *) const [pure]",
+    "int CvPlayer::AI_getPlotDanger(CvPlot *, int, bool) const [pure]",
+    "bool CvPlayer::AI_isFinancialTrouble() const [pure]",
+    "TechTypes CvPlayer::AI_bestTech(int, bool, bool, TechTypes, AdvisorTypes) const [pure]",
+    "void CvPlayer::AI_chooseFreeTech() [pure]",
+    "void CvPlayer::AI_chooseResearch() [pure]",
+    "bool CvPlayer::AI_isWillingToTalk(PlayerTypes) const [pure]",
+    "bool CvPlayer::AI_demandRebukedSneak(PlayerTypes) const [pure]",
+    "bool CvPlayer::AI_demandRebukedWar(PlayerTypes) const [pure]",
+    "AttitudeTypes CvPlayer::AI_getAttitude(PlayerTypes, bool) const [pure]",
+    "PlayerVoteTypes CvPlayer::AI_diploVote(const VoteSelectionSubData &, VoteSourceTypes, bool) [pure]",
+    "int CvPlayer::AI_dealVal(PlayerTypes, const CLinkList<TradeData> *, bool, int) const [pure]",
+    "bool CvPlayer::AI_considerOffer(PlayerTypes, const CLinkList<TradeData> *, const CLinkList<TradeData> *, int) const [pure]",
+    "bool CvPlayer::AI_counterPropose(PlayerTypes, const CLinkList<TradeData> *, const CLinkList<TradeData> *, CLinkList<TradeData> *, CLinkList<TradeData> *, CLinkList<TradeData> *, CLinkList<TradeData> *) const [pure]",
+    "int CvPlayer::AI_bonusVal(BonusTypes, int) const [pure]",
+    "int CvPlayer::AI_bonusTradeVal(BonusTypes, PlayerTypes, int) const [pure]",
+    "DenialTypes CvPlayer::AI_bonusTrade(BonusTypes, PlayerTypes) const [pure]",
+    "int CvPlayer::AI_cityTradeVal(CvCity *) const [pure]",
+    "DenialTypes CvPlayer::AI_cityTrade(CvCity *, PlayerTypes) const [pure]",
+    "DenialTypes CvPlayer::AI_stopTradingTrade(TeamTypes, PlayerTypes) const [pure]",
+    "DenialTypes CvPlayer::AI_civicTrade(CivicTypes, PlayerTypes) const [pure]",
+    "DenialTypes CvPlayer::AI_religionTrade(ReligionTypes, PlayerTypes) const [pure]",
+    "int CvPlayer::AI_unitValue(UnitTypes, UnitAITypes, CvArea *) const [pure]",
+    "int CvPlayer::AI_totalUnitAIs(UnitAITypes) const [pure]",
+    "int CvPlayer::AI_totalAreaUnitAIs(CvArea *, UnitAITypes) const [pure]",
+    "int CvPlayer::AI_totalWaterAreaUnitAIs(CvArea *, UnitAITypes) const [pure]",
+    "int CvPlayer::AI_plotTargetMissionAIs(CvPlot *, MissionAITypes, CvSelectionGroup *, int) const [pure]",
+    "int CvPlayer::AI_unitTargetMissionAIs(CvUnit *, MissionAITypes, CvSelectionGroup *) const [pure]",
+    "int CvPlayer::AI_civicValue(CivicTypes) const [pure]",
+    "int CvPlayer::AI_getNumAIUnits(UnitAITypes) const [pure]",
+    "void CvPlayer::AI_changePeacetimeTradeValue(PlayerTypes, int) [pure]",
+    "void CvPlayer::AI_changePeacetimeGrantValue(PlayerTypes, int) [pure]",
+    "int CvPlayer::AI_getAttitudeExtra(PlayerTypes) const [pure]",
+    "void CvPlayer::AI_setAttitudeExtra(PlayerTypes, int) [pure]",
+    "void CvPlayer::AI_changeAttitudeExtra(PlayerTypes, int) [pure]",
+    "void CvPlayer::AI_setFirstContact(PlayerTypes, bool) [pure]",
+    "int CvPlayer::AI_getMemoryCount(PlayerTypes, MemoryTypes) const [pure]",
+    "void CvPlayer::AI_changeMemoryCount(PlayerTypes, MemoryTypes, int) [pure]",
+    "void CvPlayer::AI_doCommerce() [pure]",
+    "EventTypes CvPlayer::AI_chooseEvent(int) const [pure]",
+    "void CvPlayer::AI_launch(VictoryTypes) [pure]",
+    "void CvPlayer::AI_doAdvancedStart(bool) [pure]",
+    "void CvPlayer::AI_updateBonusValue(BonusTypes) [pure]",
+    "void CvPlayer::AI_updateBonusValue() [pure]",
+    "ReligionTypes CvPlayer::AI_chooseReligion() [pure]",
+    "int CvPlayer::AI_getExtraGoldTarget() const [pure]",
+    "void CvPlayer::AI_setExtraGoldTarget(int) [pure]",
+    "int CvPlayer::AI_maxGoldPerTurnTrade(PlayerTypes) const [pure]",
+    "int CvPlayer::AI_maxGoldTrade(PlayerTypes) const [pure]",
+    "void CvPlayer::read(FDataStreamBase *)",
+    "void CvPlayer::write(FDataStreamBase *)"
+   ]
+  },
+  "CvPlayerAI": {
+   "size": 1440,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvPlayer (primary base)"
+    },
+    {
+     "offset": 1284,
+     "decl": "int m_iPeaceWeight"
+    },
+    {
+     "offset": 1288,
+     "decl": "int m_iEspionageWeight"
+    },
+    {
+     "offset": 1292,
+     "decl": "int m_iAttackOddsChange"
+    },
+    {
+     "offset": 1296,
+     "decl": "int m_iCivicTimer"
+    },
+    {
+     "offset": 1300,
+     "decl": "int m_iReligionTimer"
+    },
+    {
+     "offset": 1304,
+     "decl": "int m_iExtraGoldTarget"
+    },
+    {
+     "offset": 1308,
+     "decl": "int m_iStrategyHash"
+    },
+    {
+     "offset": 1312,
+     "decl": "int m_iStrategyHashCacheTurn"
+    },
+    {
+     "offset": 1316,
+     "decl": "int m_iAveragesCacheTurn"
+    },
+    {
+     "offset": 1320,
+     "decl": "int m_iAverageGreatPeopleMultiplier"
+    },
+    {
+     "offset": 1324,
+     "decl": "int * m_aiAverageYieldMultiplier"
+    },
+    {
+     "offset": 1328,
+     "decl": "int * m_aiAverageCommerceMultiplier"
+    },
+    {
+     "offset": 1332,
+     "decl": "int * m_aiAverageCommerceExchange"
+    },
+    {
+     "offset": 1336,
+     "decl": "int m_iUpgradeUnitsCacheTurn"
+    },
+    {
+     "offset": 1340,
+     "decl": "int m_iUpgradeUnitsCachedExpThreshold"
+    },
+    {
+     "offset": 1344,
+     "decl": "int m_iUpgradeUnitsCachedGold"
+    },
+    {
+     "offset": 1348,
+     "decl": "int * m_aiNumTrainAIUnits"
+    },
+    {
+     "offset": 1352,
+     "decl": "int * m_aiNumAIUnits"
+    },
+    {
+     "offset": 1356,
+     "decl": "int * m_aiSameReligionCounter"
+    },
+    {
+     "offset": 1360,
+     "decl": "int * m_aiDifferentReligionCounter"
+    },
+    {
+     "offset": 1364,
+     "decl": "int * m_aiFavoriteCivicCounter"
+    },
+    {
+     "offset": 1368,
+     "decl": "int * m_aiBonusTradeCounter"
+    },
+    {
+     "offset": 1372,
+     "decl": "int * m_aiPeacetimeTradeValue"
+    },
+    {
+     "offset": 1376,
+     "decl": "int * m_aiPeacetimeGrantValue"
+    },
+    {
+     "offset": 1380,
+     "decl": "int * m_aiGoldTradedTo"
+    },
+    {
+     "offset": 1384,
+     "decl": "int * m_aiAttitudeExtra"
+    },
+    {
+     "offset": 1388,
+     "decl": "int * m_aiBonusValue"
+    },
+    {
+     "offset": 1392,
+     "decl": "int * m_aiUnitClassWeights"
+    },
+    {
+     "offset": 1396,
+     "decl": "int * m_aiUnitCombatWeights"
+    },
+    {
+     "offset": 1400,
+     "decl": "int * m_aiCloseBordersAttitudeCache"
+    },
+    {
+     "offset": 1404,
+     "decl": "_Bool * m_abFirstContact"
+    },
+    {
+     "offset": 1408,
+     "decl": "int ** m_aaiContactTimer"
+    },
+    {
+     "offset": 1412,
+     "decl": "int ** m_aaiMemoryCount"
+    },
+    {
+     "offset": 1416,
+     "decl": "class std::vector<int> m_aiAICitySites"
+    },
+    {
+     "offset": 1432,
+     "decl": "_Bool m_bWasFinancialTrouble"
+    },
+    {
+     "offset": 1436,
+     "decl": "int m_iTurnLastProductionDirty"
+    }
+   ],
+   "vftable": [
+    "CvPlayerAI::~CvPlayerAI() [scalar deleting]",
+    "void CvPlayerAI::AI_init()",
+    "void CvPlayerAI::AI_reset(bool)",
+    "void CvPlayerAI::AI_doTurnPre()",
+    "void CvPlayerAI::AI_doTurnPost()",
+    "void CvPlayerAI::AI_doTurnUnitsPre()",
+    "void CvPlayerAI::AI_doTurnUnitsPost()",
+    "void CvPlayerAI::AI_updateFoundValues(bool) const",
+    "void CvPlayerAI::AI_unitUpdate()",
+    "void CvPlayerAI::AI_makeAssignWorkDirty()",
+    "void CvPlayerAI::AI_assignWorkingPlots()",
+    "void CvPlayerAI::AI_updateAssignWork()",
+    "void CvPlayerAI::AI_makeProductionDirty()",
+    "void CvPlayerAI::AI_conquerCity(CvCity *)",
+    "int CvPlayerAI::AI_foundValue(int, int, int, bool) const",
+    "bool CvPlayerAI::AI_isCommercePlot(CvPlot *) const",
+    "int CvPlayerAI::AI_getPlotDanger(CvPlot *, int, bool) const",
+    "bool CvPlayerAI::AI_isFinancialTrouble() const",
+    "TechTypes CvPlayerAI::AI_bestTech(int, bool, bool, TechTypes, AdvisorTypes) const",
+    "void CvPlayerAI::AI_chooseFreeTech()",
+    "void CvPlayerAI::AI_chooseResearch()",
+    "bool CvPlayerAI::AI_isWillingToTalk(PlayerTypes) const",
+    "bool CvPlayerAI::AI_demandRebukedSneak(PlayerTypes) const",
+    "bool CvPlayerAI::AI_demandRebukedWar(PlayerTypes) const",
+    "AttitudeTypes CvPlayerAI::AI_getAttitude(PlayerTypes, bool) const",
+    "PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData &, VoteSourceTypes, bool)",
+    "int CvPlayerAI::AI_dealVal(PlayerTypes, const CLinkList<TradeData> *, bool, int) const",
+    "bool CvPlayerAI::AI_considerOffer(PlayerTypes, const CLinkList<TradeData> *, const CLinkList<TradeData> *, int) const",
+    "bool CvPlayerAI::AI_counterPropose(PlayerTypes, const CLinkList<TradeData> *, const CLinkList<TradeData> *, CLinkList<TradeData> *, CLinkList<TradeData> *, CLinkList<TradeData> *, CLinkList<TradeData> *) const",
+    "int CvPlayerAI::AI_bonusVal(BonusTypes, int) const",
+    "int CvPlayerAI::AI_bonusTradeVal(BonusTypes, PlayerTypes, int) const",
+    "DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes, PlayerTypes) const",
+    "int CvPlayerAI::AI_cityTradeVal(CvCity *) const",
+    "DenialTypes CvPlayerAI::AI_cityTrade(CvCity *, PlayerTypes) const",
+    "DenialTypes CvPlayerAI::AI_stopTradingTrade(TeamTypes, PlayerTypes) const",
+    "DenialTypes CvPlayerAI::AI_civicTrade(CivicTypes, PlayerTypes) const",
+    "DenialTypes CvPlayerAI::AI_religionTrade(ReligionTypes, PlayerTypes) const",
+    "int CvPlayerAI::AI_unitValue(UnitTypes, UnitAITypes, CvArea *) const",
+    "int CvPlayerAI::AI_totalUnitAIs(UnitAITypes) const",
+    "int CvPlayerAI::AI_totalAreaUnitAIs(CvArea *, UnitAITypes) const",
+    "int CvPlayerAI::AI_totalWaterAreaUnitAIs(CvArea *, UnitAITypes) const",
+    "int CvPlayerAI::AI_plotTargetMissionAIs(CvPlot *, MissionAITypes, CvSelectionGroup *, int) const",
+    "int CvPlayerAI::AI_unitTargetMissionAIs(CvUnit *, MissionAITypes, CvSelectionGroup *) const",
+    "int CvPlayerAI::AI_civicValue(CivicTypes) const",
+    "int CvPlayerAI::AI_getNumAIUnits(UnitAITypes) const",
+    "void CvPlayerAI::AI_changePeacetimeTradeValue(PlayerTypes, int)",
+    "void CvPlayerAI::AI_changePeacetimeGrantValue(PlayerTypes, int)",
+    "int CvPlayerAI::AI_getAttitudeExtra(PlayerTypes) const",
+    "void CvPlayerAI::AI_setAttitudeExtra(PlayerTypes, int)",
+    "void CvPlayerAI::AI_changeAttitudeExtra(PlayerTypes, int)",
+    "void CvPlayerAI::AI_setFirstContact(PlayerTypes, bool)",
+    "int CvPlayerAI::AI_getMemoryCount(PlayerTypes, MemoryTypes) const",
+    "void CvPlayerAI::AI_changeMemoryCount(PlayerTypes, MemoryTypes, int)",
+    "void CvPlayerAI::AI_doCommerce()",
+    "EventTypes CvPlayerAI::AI_chooseEvent(int) const",
+    "void CvPlayerAI::AI_launch(VictoryTypes)",
+    "void CvPlayerAI::AI_doAdvancedStart(bool)",
+    "void CvPlayerAI::AI_updateBonusValue(BonusTypes)",
+    "void CvPlayerAI::AI_updateBonusValue()",
+    "ReligionTypes CvPlayerAI::AI_chooseReligion()",
+    "int CvPlayerAI::AI_getExtraGoldTarget() const",
+    "void CvPlayerAI::AI_setExtraGoldTarget(int)",
+    "int CvPlayerAI::AI_maxGoldPerTurnTrade(PlayerTypes) const",
+    "int CvPlayerAI::AI_maxGoldTrade(PlayerTypes) const",
+    "void CvPlayerAI::read(FDataStreamBase *)",
+    "void CvPlayerAI::write(FDataStreamBase *)"
+   ]
+  },
+  "CvPlayerColorInfo": {
+   "size": 332,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iColorTypePrimary"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iColorTypeSecondary"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iTextColorType"
+    }
+   ],
+   "vftable": [
+    "CvPlayerColorInfo::~CvPlayerColorInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvPlayerColorInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvPlayerOptionInfo": {
+   "size": 324,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "_Bool m_bDefault"
+    }
+   ],
+   "vftable": [
+    "CvPlayerOptionInfo::~CvPlayerOptionInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvPlayerOptionInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvPlayerRecord": {
+   "size": 52,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvPlayerRecord vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iID"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iTime"
+    },
+    {
+     "offset": 12,
+     "decl": "VictoryTypes m_eVictory"
+    },
+    {
+     "offset": 16,
+     "decl": "LeaderHeadTypes m_eLeader"
+    },
+    {
+     "offset": 20,
+     "decl": "int * m_piNumUnitsBuilt"
+    },
+    {
+     "offset": 24,
+     "decl": "int * m_piNumUnitsKilled"
+    },
+    {
+     "offset": 28,
+     "decl": "int * m_piNumUnitsWasKilled"
+    },
+    {
+     "offset": 32,
+     "decl": "int * m_piNumBuildingsBuilt"
+    },
+    {
+     "offset": 36,
+     "decl": "_Bool * m_pbReligionFounded"
+    },
+    {
+     "offset": 40,
+     "decl": "int m_iNumCitiesBuilt"
+    },
+    {
+     "offset": 44,
+     "decl": "int m_iNumCitiesRazed"
+    },
+    {
+     "offset": 48,
+     "decl": "int m_iNumGoldenAges"
+    }
+   ],
+   "vftable": [
+    "void CvPlayerRecord::read(FDataStreamBase *)",
+    "void CvPlayerRecord::write(FDataStreamBase *)"
+   ]
+  },
+  "CvPlot": {
+   "size": 208,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvPlot vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "short m_iX"
+    },
+    {
+     "offset": 6,
+     "decl": "short m_iY"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iArea"
+    },
+    {
+     "offset": 12,
+     "decl": "CvArea * m_pPlotArea"
+    },
+    {
+     "offset": 16,
+     "decl": "short m_iFeatureVariety"
+    },
+    {
+     "offset": 18,
+     "decl": "short m_iOwnershipDuration"
+    },
+    {
+     "offset": 20,
+     "decl": "short m_iImprovementDuration"
+    },
+    {
+     "offset": 22,
+     "decl": "short m_iUpgradeProgress"
+    },
+    {
+     "offset": 24,
+     "decl": "short m_iForceUnownedTimer"
+    },
+    {
+     "offset": 26,
+     "decl": "short m_iCityRadiusCount"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iRiverID"
+    },
+    {
+     "offset": 32,
+     "decl": "short m_iMinOriginalStartDist"
+    },
+    {
+     "offset": 34,
+     "decl": "short m_iReconCount"
+    },
+    {
+     "offset": 36,
+     "decl": "short m_iRiverCrossingCount"
+    },
+    {
+     "offset": 40,
+     "decl": "char m_eOwner"
+    },
+    {
+     "offset": 42,
+     "decl": "short m_ePlotType"
+    },
+    {
+     "offset": 44,
+     "decl": "short m_eTerrainType"
+    },
+    {
+     "offset": 46,
+     "decl": "short m_eFeatureType"
+    },
+    {
+     "offset": 48,
+     "decl": "short m_eBonusType"
+    },
+    {
+     "offset": 50,
+     "decl": "short m_eImprovementType"
+    },
+    {
+     "offset": 52,
+     "decl": "short m_eRouteType"
+    },
+    {
+     "offset": 54,
+     "decl": "char m_eRiverNSDirection"
+    },
+    {
+     "offset": 55,
+     "decl": "char m_eRiverWEDirection"
+    },
+    {
+     "offset": 56,
+     "decl": "struct IDInfo m_plotCity"
+    },
+    {
+     "offset": 64,
+     "decl": "struct IDInfo m_workingCity"
+    },
+    {
+     "offset": 72,
+     "decl": "struct IDInfo m_workingCityOverride"
+    },
+    {
+     "offset": 80,
+     "decl": "short * m_aiYield"
+    },
+    {
+     "offset": 84,
+     "decl": "int * m_aiCulture"
+    },
+    {
+     "offset": 88,
+     "decl": "short * m_aiFoundValue"
+    },
+    {
+     "offset": 92,
+     "decl": "char * m_aiPlayerCityRadiusCount"
+    },
+    {
+     "offset": 96,
+     "decl": "int * m_aiPlotGroup"
+    },
+    {
+     "offset": 100,
+     "decl": "short * m_aiVisibilityCount"
+    },
+    {
+     "offset": 104,
+     "decl": "short * m_aiStolenVisibilityCount"
+    },
+    {
+     "offset": 108,
+     "decl": "short * m_aiBlockadedCount"
+    },
+    {
+     "offset": 112,
+     "decl": "char * m_aiRevealedOwner"
+    },
+    {
+     "offset": 116,
+     "decl": "_Bool * m_abRiverCrossing"
+    },
+    {
+     "offset": 120,
+     "decl": "_Bool * m_abRevealed"
+    },
+    {
+     "offset": 124,
+     "decl": "short * m_aeRevealedImprovementType"
+    },
+    {
+     "offset": 128,
+     "decl": "short * m_aeRevealedRouteType"
+    },
+    {
+     "offset": 132,
+     "decl": "char * m_szScriptData"
+    },
+    {
+     "offset": 136,
+     "decl": "short * m_paiBuildProgress"
+    },
+    {
+     "offset": 140,
+     "decl": "CvFeature * m_pFeatureSymbol"
+    },
+    {
+     "offset": 144,
+     "decl": "CvRoute * m_pRouteSymbol"
+    },
+    {
+     "offset": 148,
+     "decl": "CvRiver * m_pRiverSymbol"
+    },
+    {
+     "offset": 152,
+     "decl": "CvFlagEntity * m_pFlagSymbol"
+    },
+    {
+     "offset": 156,
+     "decl": "CvFlagEntity * m_pFlagSymbolOffset"
+    },
+    {
+     "offset": 160,
+     "decl": "CvUnit * m_pCenterUnit"
+    },
+    {
+     "offset": 164,
+     "decl": "CvPlotBuilder * m_pPlotBuilder"
+    },
+    {
+     "offset": 168,
+     "decl": "char ** m_apaiCultureRangeCities"
+    },
+    {
+     "offset": 172,
+     "decl": "short ** m_apaiInvisibleVisibilityCount"
+    },
+    {
+     "offset": 176,
+     "decl": "class CLinkList<struct IDInfo> m_units"
+    },
+    {
+     "offset": 192,
+     "decl": "class std::vector<class CvSymbol *> m_symbols"
+    }
+   ],
+   "vftable": [
+    "CvPlot::~CvPlot() [scalar deleting]"
+   ]
+  },
+  "CvPlotIndicatorData": {
+   "size": 120,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvString m_strIcon"
+    },
+    {
+     "offset": 28,
+     "decl": "class CvString m_strLabel"
+    },
+    {
+     "offset": 56,
+     "decl": "class NiColor m_kColor"
+    },
+    {
+     "offset": 68,
+     "decl": "class CvWString m_strHelpText"
+    },
+    {
+     "offset": 96,
+     "decl": "PlotIndicatorVisibilityFlags m_eVisibility"
+    },
+    {
+     "offset": 100,
+     "decl": "_Bool m_bFlashing"
+    },
+    {
+     "offset": 104,
+     "decl": "class NiPoint2 m_Target"
+    },
+    {
+     "offset": 112,
+     "decl": "const CvUnit * m_pUnit"
+    },
+    {
+     "offset": 116,
+     "decl": "_Bool m_bTestEnemyVisibility"
+    },
+    {
+     "offset": 117,
+     "decl": "_Bool m_bVisibleOnlyIfSelected"
+    },
+    {
+     "offset": 118,
+     "decl": "_Bool m_bPersistentRotation"
+    }
+   ],
+   "vftable": []
+  },
+  "CvPopupInfo": {
+   "size": 160,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvPopupInfo vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iData1"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iData2"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iData3"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iFlags"
+    },
+    {
+     "offset": 20,
+     "decl": "_Bool m_bOption1"
+    },
+    {
+     "offset": 21,
+     "decl": "_Bool m_bOption2"
+    },
+    {
+     "offset": 24,
+     "decl": "ButtonPopupTypes m_eButtonPopupType"
+    },
+    {
+     "offset": 28,
+     "decl": "class CvWString m_szText"
+    },
+    {
+     "offset": 56,
+     "decl": "class std::vector<struct CvPopupButtonPython> m_aPythonButtons"
+    },
+    {
+     "offset": 72,
+     "decl": "class CvString m_szOnFocusPythonCallback"
+    },
+    {
+     "offset": 100,
+     "decl": "class CvString m_szOnClickedPythonCallback"
+    },
+    {
+     "offset": 128,
+     "decl": "class CvString m_szPythonModule"
+    },
+    {
+     "offset": 156,
+     "decl": "_Bool m_bPendingDelete"
+    }
+   ],
+   "vftable": [
+    "CvPopupInfo::~CvPopupInfo() [scalar deleting]"
+   ]
+  },
+  "CvRandom": {
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvRandom vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "unsigned long m_ulRandomSeed"
+    }
+   ],
+   "vftable": [
+    "CvRandom::~CvRandom() [scalar deleting]"
+   ]
+  },
+  "CvReplayInfo": {
+   "size": 336,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvReplayInfo vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iActivePlayer"
+    },
+    {
+     "offset": 8,
+     "decl": "HandicapTypes m_eDifficulty"
+    },
+    {
+     "offset": 12,
+     "decl": "class CvWString m_szLeaderName"
+    },
+    {
+     "offset": 40,
+     "decl": "class CvWString m_szCivDescription"
+    },
+    {
+     "offset": 68,
+     "decl": "class CvWString m_szShortCivDescription"
+    },
+    {
+     "offset": 96,
+     "decl": "class CvWString m_szCivAdjective"
+    },
+    {
+     "offset": 124,
+     "decl": "class CvWString m_szMapScriptName"
+    },
+    {
+     "offset": 152,
+     "decl": "WorldSizeTypes m_eWorldSize"
+    },
+    {
+     "offset": 156,
+     "decl": "ClimateTypes m_eClimate"
+    },
+    {
+     "offset": 160,
+     "decl": "SeaLevelTypes m_eSeaLevel"
+    },
+    {
+     "offset": 164,
+     "decl": "EraTypes m_eEra"
+    },
+    {
+     "offset": 168,
+     "decl": "GameSpeedTypes m_eGameSpeed"
+    },
+    {
+     "offset": 172,
+     "decl": "class std::vector<enum GameOptionTypes> m_listGameOptions"
+    },
+    {
+     "offset": 188,
+     "decl": "class std::vector<enum VictoryTypes> m_listVictoryTypes"
+    },
+    {
+     "offset": 204,
+     "decl": "VictoryTypes m_eVictoryType"
+    },
+    {
+     "offset": 208,
+     "decl": "_Bool m_bMultiplayer"
+    },
+    {
+     "offset": 212,
+     "decl": "class std::vector<const class CvReplayMessage *> m_listReplayMessages"
+    },
+    {
+     "offset": 228,
+     "decl": "int m_iInitialTurn"
+    },
+    {
+     "offset": 232,
+     "decl": "int m_iFinalTurn"
+    },
+    {
+     "offset": 236,
+     "decl": "int m_iStartYear"
+    },
+    {
+     "offset": 240,
+     "decl": "class CvWString m_szFinalDate"
+    },
+    {
+     "offset": 268,
+     "decl": "CalendarTypes m_eCalendar"
+    },
+    {
+     "offset": 272,
+     "decl": "int m_iNormalizedScore"
+    },
+    {
+     "offset": 276,
+     "decl": "class std::vector<struct CvReplayInfo::PlayerInfo> m_listPlayerScoreHistory"
+    },
+    {
+     "offset": 292,
+     "decl": "int m_iMapHeight"
+    },
+    {
+     "offset": 296,
+     "decl": "int m_iMapWidth"
+    },
+    {
+     "offset": 300,
+     "decl": "unsigned char * m_pcMinimapPixels"
+    },
+    {
+     "offset": 304,
+     "decl": "int m_nMinimapSize"
+    },
+    {
+     "offset": 308,
+     "decl": "class CvString m_szModName"
+    }
+   ],
+   "vftable": [
+    "CvReplayInfo::~CvReplayInfo() [scalar deleting]"
+   ]
+  },
+  "CvRiverModelInfo": {
+   "size": 476,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szModelFile"
+    },
+    {
+     "offset": 348,
+     "decl": "class CvString m_szBorderFile"
+    },
+    {
+     "offset": 376,
+     "decl": "TCHAR[32] m_szDeltaString"
+    },
+    {
+     "offset": 408,
+     "decl": "TCHAR[32] m_szConnectString"
+    },
+    {
+     "offset": 440,
+     "decl": "TCHAR[32] m_szRotateString"
+    },
+    {
+     "offset": 472,
+     "decl": "int m_iTextureIndex"
+    }
+   ],
+   "vftable": [
+    "CvRiverModelInfo::~CvRiverModelInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvRiverModelInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvRouteModelInfo": {
+   "size": 508,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "RouteTypes m_eRouteType"
+    },
+    {
+     "offset": 324,
+     "decl": "class CvString m_szModelFile"
+    },
+    {
+     "offset": 352,
+     "decl": "class CvString m_szLateModelFile"
+    },
+    {
+     "offset": 380,
+     "decl": "class CvString m_szModelFileKey"
+    },
+    {
+     "offset": 408,
+     "decl": "_Bool m_bAnimated"
+    },
+    {
+     "offset": 409,
+     "decl": "TCHAR[32] m_szConnectString"
+    },
+    {
+     "offset": 441,
+     "decl": "TCHAR[32] m_szModelConnectString"
+    },
+    {
+     "offset": 473,
+     "decl": "TCHAR[32] m_szRotateString"
+    }
+   ],
+   "vftable": [
+    "CvRouteModelInfo::~CvRouteModelInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvRouteModelInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvScalableInfo": {
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "float m_fScale"
+    },
+    {
+     "offset": 4,
+     "decl": "float m_fInterfaceScale"
+    }
+   ],
+   "vftable": []
+  },
+  "CvSelectionGroup": {
+   "size": 80,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvSelectionGroup vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iID"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iMissionTimer"
+    },
+    {
+     "offset": 12,
+     "decl": "_Bool m_bForceUpdate"
+    },
+    {
+     "offset": 16,
+     "decl": "PlayerTypes m_eOwner"
+    },
+    {
+     "offset": 20,
+     "decl": "ActivityTypes m_eActivityType"
+    },
+    {
+     "offset": 24,
+     "decl": "AutomateTypes m_eAutomateType"
+    },
+    {
+     "offset": 28,
+     "decl": "class CLinkList<struct IDInfo> m_units"
+    },
+    {
+     "offset": 44,
+     "decl": "class CLinkList<struct MissionData> m_missionQueue"
+    },
+    {
+     "offset": 60,
+     "decl": "class std::vector<class CvUnit *> m_aDifferentUnitCache"
+    },
+    {
+     "offset": 76,
+     "decl": "_Bool m_bIsBusyCache"
+    }
+   ],
+   "vftable": [
+    "CvSelectionGroup::~CvSelectionGroup() [scalar deleting]",
+    "void CvSelectionGroup::read(FDataStreamBase *)",
+    "void CvSelectionGroup::write(FDataStreamBase *)",
+    "void CvSelectionGroup::AI_init() [pure]",
+    "void CvSelectionGroup::AI_reset() [pure]",
+    "void CvSelectionGroup::AI_separate() [pure]",
+    "bool CvSelectionGroup::AI_update() [pure]",
+    "int CvSelectionGroup::AI_attackOdds(const CvPlot *, bool) const [pure]",
+    "CvUnit *CvSelectionGroup::AI_getBestGroupAttacker(const CvPlot *, bool, int &, bool, bool) const [pure]",
+    "CvUnit *CvSelectionGroup::AI_getBestGroupSacrifice(const CvPlot *, bool, bool, bool) const [pure]",
+    "int CvSelectionGroup::AI_compareStacks(const CvPlot *, bool, bool, bool) const [pure]",
+    "int CvSelectionGroup::AI_sumStrength(const CvPlot *, DomainTypes, bool, bool) const [pure]",
+    "void CvSelectionGroup::AI_queueGroupAttack(int, int) [pure]",
+    "void CvSelectionGroup::AI_cancelGroupAttack() [pure]",
+    "bool CvSelectionGroup::AI_isGroupAttack() [pure]",
+    "bool CvSelectionGroup::AI_isControlled() [pure]",
+    "bool CvSelectionGroup::AI_isDeclareWar(const CvPlot *) [pure]",
+    "CvPlot *CvSelectionGroup::AI_getMissionAIPlot() [pure]",
+    "bool CvSelectionGroup::AI_isForceSeparate() [pure]",
+    "void CvSelectionGroup::AI_makeForceSeparate() [pure]",
+    "MissionAITypes CvSelectionGroup::AI_getMissionAIType() [pure]",
+    "void CvSelectionGroup::AI_setMissionAI(MissionAITypes, CvPlot *, CvUnit *) [pure]",
+    "CvUnit *CvSelectionGroup::AI_getMissionAIUnit() [pure]",
+    "CvUnit *CvSelectionGroup::AI_ejectBestDefender(CvPlot *) [pure]",
+    "void CvSelectionGroup::AI_seperateNonAI(UnitAITypes) [pure]",
+    "void CvSelectionGroup::AI_seperateAI(UnitAITypes) [pure]",
+    "bool CvSelectionGroup::AI_isFull() [pure]"
+   ]
+  },
+  "CvSelectionGroupAI": {
+   "size": 116,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvSelectionGroup (primary base)"
+    },
+    {
+     "offset": 80,
+     "decl": "int m_iMissionAIX"
+    },
+    {
+     "offset": 84,
+     "decl": "int m_iMissionAIY"
+    },
+    {
+     "offset": 88,
+     "decl": "_Bool m_bForceSeparate"
+    },
+    {
+     "offset": 92,
+     "decl": "MissionAITypes m_eMissionAIType"
+    },
+    {
+     "offset": 96,
+     "decl": "struct IDInfo m_missionAIUnit"
+    },
+    {
+     "offset": 104,
+     "decl": "_Bool m_bGroupAttack"
+    },
+    {
+     "offset": 108,
+     "decl": "int m_iGroupAttackX"
+    },
+    {
+     "offset": 112,
+     "decl": "int m_iGroupAttackY"
+    }
+   ],
+   "vftable": [
+    "CvSelectionGroupAI::~CvSelectionGroupAI() [scalar deleting]",
+    "void CvSelectionGroupAI::read(FDataStreamBase *)",
+    "void CvSelectionGroupAI::write(FDataStreamBase *)",
+    "void CvSelectionGroupAI::AI_init()",
+    "void CvSelectionGroupAI::AI_reset()",
+    "void CvSelectionGroupAI::AI_separate()",
+    "bool CvSelectionGroupAI::AI_update()",
+    "int CvSelectionGroupAI::AI_attackOdds(const CvPlot *, bool) const",
+    "CvUnit *CvSelectionGroupAI::AI_getBestGroupAttacker(const CvPlot *, bool, int &, bool, bool) const",
+    "CvUnit *CvSelectionGroupAI::AI_getBestGroupSacrifice(const CvPlot *, bool, bool, bool) const",
+    "int CvSelectionGroupAI::AI_compareStacks(const CvPlot *, bool, bool, bool) const",
+    "int CvSelectionGroupAI::AI_sumStrength(const CvPlot *, DomainTypes, bool, bool) const",
+    "void CvSelectionGroupAI::AI_queueGroupAttack(int, int)",
+    "void CvSelectionGroupAI::AI_cancelGroupAttack()",
+    "bool CvSelectionGroupAI::AI_isGroupAttack()",
+    "bool CvSelectionGroupAI::AI_isControlled()",
+    "bool CvSelectionGroupAI::AI_isDeclareWar(const CvPlot *)",
+    "CvPlot *CvSelectionGroupAI::AI_getMissionAIPlot()",
+    "bool CvSelectionGroupAI::AI_isForceSeparate()",
+    "void CvSelectionGroupAI::AI_makeForceSeparate()",
+    "MissionAITypes CvSelectionGroupAI::AI_getMissionAIType()",
+    "void CvSelectionGroupAI::AI_setMissionAI(MissionAITypes, CvPlot *, CvUnit *)",
+    "CvUnit *CvSelectionGroupAI::AI_getMissionAIUnit()",
+    "CvUnit *CvSelectionGroupAI::AI_ejectBestDefender(CvPlot *)",
+    "void CvSelectionGroupAI::AI_seperateNonAI(UnitAITypes)",
+    "void CvSelectionGroupAI::AI_seperateAI(UnitAITypes)",
+    "bool CvSelectionGroupAI::AI_isFull()"
+   ]
+  },
+  "CvSlideShowInfo": {
+   "size": 380,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "float m_fStartTime"
+    },
+    {
+     "offset": 324,
+     "decl": "class CvString m_szPath"
+    },
+    {
+     "offset": 352,
+     "decl": "class CvString m_szTransitionType"
+    }
+   ],
+   "vftable": [
+    "CvSlideShowInfo::~CvSlideShowInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvSlideShowInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvSlideShowRandomInfo": {
+   "size": 348,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szPath"
+    }
+   ],
+   "vftable": [
+    "CvSlideShowRandomInfo::~CvSlideShowRandomInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvSlideShowRandomInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvSpaceShipInfo": {
+   "size": 400,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szNodeName"
+    },
+    {
+     "offset": 348,
+     "decl": "class CvString m_szProjectName"
+    },
+    {
+     "offset": 376,
+     "decl": "ProjectTypes m_eProjectType"
+    },
+    {
+     "offset": 380,
+     "decl": "AxisTypes m_eCameraUpAxis"
+    },
+    {
+     "offset": 384,
+     "decl": "int m_iPartNumber"
+    },
+    {
+     "offset": 388,
+     "decl": "int m_iArtType"
+    },
+    {
+     "offset": 392,
+     "decl": "int m_iEventCode"
+    },
+    {
+     "offset": 396,
+     "decl": "SpaceShipInfoTypes m_eSpaceShipInfoType"
+    }
+   ],
+   "vftable": [
+    "CvSpaceShipInfo::~CvSpaceShipInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvSpaceShipInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvStatistics": {
+   "size": 56,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvStatistics vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "class CvGameRecord m_GameRecord"
+    },
+    {
+     "offset": 40,
+     "decl": "class std::vector<class CvPlayerRecord *> m_PlayerRecords"
+    }
+   ],
+   "vftable": [
+    "void CvStatistics::read(FDataStreamBase *)",
+    "void CvStatistics::write(FDataStreamBase *)"
+   ]
+  },
+  "CvTalkingHeadMessage": {
+   "size": 128,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvTalkingHeadMessage vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "class CvWString m_szDescription"
+    },
+    {
+     "offset": 32,
+     "decl": "class CvString m_szSound"
+    },
+    {
+     "offset": 60,
+     "decl": "class CvString m_szIcon"
+    },
+    {
+     "offset": 88,
+     "decl": "int m_iLength"
+    },
+    {
+     "offset": 92,
+     "decl": "ColorTypes m_eFlashColor"
+    },
+    {
+     "offset": 96,
+     "decl": "int m_iFlashX"
+    },
+    {
+     "offset": 100,
+     "decl": "int m_iFlashY"
+    },
+    {
+     "offset": 104,
+     "decl": "_Bool m_bOffScreenArrows"
+    },
+    {
+     "offset": 105,
+     "decl": "_Bool m_bOnScreenArrows"
+    },
+    {
+     "offset": 108,
+     "decl": "int m_iTurn"
+    },
+    {
+     "offset": 112,
+     "decl": "InterfaceMessageTypes m_eMessageType"
+    },
+    {
+     "offset": 116,
+     "decl": "PlayerTypes m_eFromPlayer"
+    },
+    {
+     "offset": 120,
+     "decl": "ChatTargetTypes m_eTarget"
+    },
+    {
+     "offset": 124,
+     "decl": "_Bool m_bShown"
+    }
+   ],
+   "vftable": [
+    "CvTalkingHeadMessage::~CvTalkingHeadMessage() [scalar deleting]"
+   ]
+  },
+  "CvTeam": {
+   "size": 252,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "(CvTeam vftable pointer)"
+    },
+    {
+     "offset": 4,
+     "decl": "int m_iNumMembers"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iAliveCount"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iEverAliveCount"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iNumCities"
+    },
+    {
+     "offset": 20,
+     "decl": "int m_iTotalPopulation"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iTotalLand"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iNukeInterception"
+    },
+    {
+     "offset": 32,
+     "decl": "int m_iExtraWaterSeeFromCount"
+    },
+    {
+     "offset": 36,
+     "decl": "int m_iMapTradingCount"
+    },
+    {
+     "offset": 40,
+     "decl": "int m_iTechTradingCount"
+    },
+    {
+     "offset": 44,
+     "decl": "int m_iGoldTradingCount"
+    },
+    {
+     "offset": 48,
+     "decl": "int m_iOpenBordersTradingCount"
+    },
+    {
+     "offset": 52,
+     "decl": "int m_iDefensivePactTradingCount"
+    },
+    {
+     "offset": 56,
+     "decl": "int m_iPermanentAllianceTradingCount"
+    },
+    {
+     "offset": 60,
+     "decl": "int m_iVassalTradingCount"
+    },
+    {
+     "offset": 64,
+     "decl": "int m_iBridgeBuildingCount"
+    },
+    {
+     "offset": 68,
+     "decl": "int m_iIrrigationCount"
+    },
+    {
+     "offset": 72,
+     "decl": "int m_iIgnoreIrrigationCount"
+    },
+    {
+     "offset": 76,
+     "decl": "int m_iWaterWorkCount"
+    },
+    {
+     "offset": 80,
+     "decl": "int m_iVassalPower"
+    },
+    {
+     "offset": 84,
+     "decl": "int m_iMasterPower"
+    },
+    {
+     "offset": 88,
+     "decl": "int m_iEnemyWarWearinessModifier"
+    },
+    {
+     "offset": 92,
+     "decl": "int m_iRiverTradeCount"
+    },
+    {
+     "offset": 96,
+     "decl": "int m_iEspionagePointsEver"
+    },
+    {
+     "offset": 100,
+     "decl": "_Bool m_bMapCentering"
+    },
+    {
+     "offset": 101,
+     "decl": "_Bool m_bCapitulated"
+    },
+    {
+     "offset": 104,
+     "decl": "TeamTypes m_eID"
+    },
+    {
+     "offset": 108,
+     "decl": "int * m_aiStolenVisibilityTimer"
+    },
+    {
+     "offset": 112,
+     "decl": "int * m_aiWarWeariness"
+    },
+    {
+     "offset": 116,
+     "decl": "int * m_aiTechShareCount"
+    },
+    {
+     "offset": 120,
+     "decl": "int * m_aiCommerceFlexibleCount"
+    },
+    {
+     "offset": 124,
+     "decl": "int * m_aiExtraMoves"
+    },
+    {
+     "offset": 128,
+     "decl": "int * m_aiForceTeamVoteEligibilityCount"
+    },
+    {
+     "offset": 132,
+     "decl": "_Bool * m_abAtWar"
+    },
+    {
+     "offset": 136,
+     "decl": "_Bool * m_abHasMet"
+    },
+    {
+     "offset": 140,
+     "decl": "_Bool * m_abPermanentWarPeace"
+    },
+    {
+     "offset": 144,
+     "decl": "_Bool * m_abOpenBorders"
+    },
+    {
+     "offset": 148,
+     "decl": "_Bool * m_abDefensivePact"
+    },
+    {
+     "offset": 152,
+     "decl": "_Bool * m_abForcePeace"
+    },
+    {
+     "offset": 156,
+     "decl": "_Bool * m_abVassal"
+    },
+    {
+     "offset": 160,
+     "decl": "_Bool * m_abCanLaunch"
+    },
+    {
+     "offset": 164,
+     "decl": "int * m_paiRouteChange"
+    },
+    {
+     "offset": 168,
+     "decl": "int * m_paiProjectCount"
+    },
+    {
+     "offset": 172,
+     "decl": "int * m_paiProjectDefaultArtTypes"
+    },
+    {
+     "offset": 176,
+     "decl": "std::vector<int> * m_pavProjectArtTypes"
+    },
+    {
+     "offset": 180,
+     "decl": "int * m_paiProjectMaking"
+    },
+    {
+     "offset": 184,
+     "decl": "int * m_paiUnitClassCount"
+    },
+    {
+     "offset": 188,
+     "decl": "int * m_paiBuildingClassCount"
+    },
+    {
+     "offset": 192,
+     "decl": "int * m_paiObsoleteBuildingCount"
+    },
+    {
+     "offset": 196,
+     "decl": "int * m_paiResearchProgress"
+    },
+    {
+     "offset": 200,
+     "decl": "int * m_paiTechCount"
+    },
+    {
+     "offset": 204,
+     "decl": "int * m_paiTerrainTradeCount"
+    },
+    {
+     "offset": 208,
+     "decl": "int * m_aiVictoryCountdown"
+    },
+    {
+     "offset": 212,
+     "decl": "int * m_aiEspionagePointsAgainstTeam"
+    },
+    {
+     "offset": 216,
+     "decl": "int * m_aiCounterespionageTurnsLeftAgainstTeam"
+    },
+    {
+     "offset": 220,
+     "decl": "int * m_aiCounterespionageModAgainstTeam"
+    },
+    {
+     "offset": 224,
+     "decl": "_Bool * m_pabHasTech"
+    },
+    {
+     "offset": 228,
+     "decl": "_Bool * m_pabNoTradeTech"
+    },
+    {
+     "offset": 232,
+     "decl": "int ** m_ppaaiImprovementYieldChange"
+    },
+    {
+     "offset": 236,
+     "decl": "class std::vector<enum BonusTypes> m_aeRevealedBonuses"
+    }
+   ],
+   "vftable": [
+    "CvTeam::~CvTeam() [scalar deleting]",
+    "void CvTeam::AI_init() [pure]",
+    "void CvTeam::AI_reset(bool) [pure]",
+    "void CvTeam::AI_doTurnPre() [pure]",
+    "void CvTeam::AI_doTurnPost() [pure]",
+    "void CvTeam::AI_makeAssignWorkDirty() [pure]",
+    "void CvTeam::AI_updateAreaStragies(bool) [pure]",
+    "bool CvTeam::AI_shareWar(TeamTypes) const [pure]",
+    "void CvTeam::AI_updateWorstEnemy() [pure]",
+    "int CvTeam::AI_getAtWarCounter(TeamTypes) const [pure]",
+    "void CvTeam::AI_setAtWarCounter(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getAtPeaceCounter(TeamTypes) const [pure]",
+    "void CvTeam::AI_setAtPeaceCounter(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getHasMetCounter(TeamTypes) const [pure]",
+    "void CvTeam::AI_setHasMetCounter(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getOpenBordersCounter(TeamTypes) const [pure]",
+    "void CvTeam::AI_setOpenBordersCounter(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getDefensivePactCounter(TeamTypes) const [pure]",
+    "void CvTeam::AI_setDefensivePactCounter(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getShareWarCounter(TeamTypes) const [pure]",
+    "void CvTeam::AI_setShareWarCounter(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getWarSuccess(TeamTypes) const [pure]",
+    "void CvTeam::AI_setWarSuccess(TeamTypes, int) [pure]",
+    "void CvTeam::AI_changeWarSuccess(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getEnemyPeacetimeTradeValue(TeamTypes) const [pure]",
+    "void CvTeam::AI_setEnemyPeacetimeTradeValue(TeamTypes, int) [pure]",
+    "int CvTeam::AI_getEnemyPeacetimeGrantValue(TeamTypes) const [pure]",
+    "void CvTeam::AI_setEnemyPeacetimeGrantValue(TeamTypes, int) [pure]",
+    "WarPlanTypes CvTeam::AI_getWarPlan(TeamTypes) const [pure]",
+    "bool CvTeam::AI_isChosenWar(TeamTypes) const [pure]",
+    "bool CvTeam::AI_isSneakAttackPreparing(TeamTypes) const [pure]",
+    "bool CvTeam::AI_isSneakAttackReady(TeamTypes) const [pure]",
+    "void CvTeam::AI_setWarPlan(TeamTypes, WarPlanTypes, bool) [pure]",
+    "void CvTeam::read(FDataStreamBase *)",
+    "void CvTeam::write(FDataStreamBase *)"
+   ]
+  },
+  "CvTeamAI": {
+   "size": 300,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvTeam (primary base)"
+    },
+    {
+     "offset": 252,
+     "decl": "TeamTypes m_eWorstEnemy"
+    },
+    {
+     "offset": 256,
+     "decl": "int * m_aiWarPlanStateCounter"
+    },
+    {
+     "offset": 260,
+     "decl": "int * m_aiAtWarCounter"
+    },
+    {
+     "offset": 264,
+     "decl": "int * m_aiAtPeaceCounter"
+    },
+    {
+     "offset": 268,
+     "decl": "int * m_aiHasMetCounter"
+    },
+    {
+     "offset": 272,
+     "decl": "int * m_aiOpenBordersCounter"
+    },
+    {
+     "offset": 276,
+     "decl": "int * m_aiDefensivePactCounter"
+    },
+    {
+     "offset": 280,
+     "decl": "int * m_aiShareWarCounter"
+    },
+    {
+     "offset": 284,
+     "decl": "int * m_aiWarSuccess"
+    },
+    {
+     "offset": 288,
+     "decl": "int * m_aiEnemyPeacetimeTradeValue"
+    },
+    {
+     "offset": 292,
+     "decl": "int * m_aiEnemyPeacetimeGrantValue"
+    },
+    {
+     "offset": 296,
+     "decl": "WarPlanTypes * m_aeWarPlan"
+    }
+   ],
+   "vftable": [
+    "CvTeamAI::~CvTeamAI() [scalar deleting]",
+    "void CvTeamAI::AI_init()",
+    "void CvTeamAI::AI_reset(bool)",
+    "void CvTeamAI::AI_doTurnPre()",
+    "void CvTeamAI::AI_doTurnPost()",
+    "void CvTeamAI::AI_makeAssignWorkDirty()",
+    "void CvTeamAI::AI_updateAreaStragies(bool)",
+    "bool CvTeamAI::AI_shareWar(TeamTypes) const",
+    "void CvTeamAI::AI_updateWorstEnemy()",
+    "int CvTeamAI::AI_getAtWarCounter(TeamTypes) const",
+    "void CvTeamAI::AI_setAtWarCounter(TeamTypes, int)",
+    "int CvTeamAI::AI_getAtPeaceCounter(TeamTypes) const",
+    "void CvTeamAI::AI_setAtPeaceCounter(TeamTypes, int)",
+    "int CvTeamAI::AI_getHasMetCounter(TeamTypes) const",
+    "void CvTeamAI::AI_setHasMetCounter(TeamTypes, int)",
+    "int CvTeamAI::AI_getOpenBordersCounter(TeamTypes) const",
+    "void CvTeamAI::AI_setOpenBordersCounter(TeamTypes, int)",
+    "int CvTeamAI::AI_getDefensivePactCounter(TeamTypes) const",
+    "void CvTeamAI::AI_setDefensivePactCounter(TeamTypes, int)",
+    "int CvTeamAI::AI_getShareWarCounter(TeamTypes) const",
+    "void CvTeamAI::AI_setShareWarCounter(TeamTypes, int)",
+    "int CvTeamAI::AI_getWarSuccess(TeamTypes) const",
+    "void CvTeamAI::AI_setWarSuccess(TeamTypes, int)",
+    "void CvTeamAI::AI_changeWarSuccess(TeamTypes, int)",
+    "int CvTeamAI::AI_getEnemyPeacetimeTradeValue(TeamTypes) const",
+    "void CvTeamAI::AI_setEnemyPeacetimeTradeValue(TeamTypes, int)",
+    "int CvTeamAI::AI_getEnemyPeacetimeGrantValue(TeamTypes) const",
+    "void CvTeamAI::AI_setEnemyPeacetimeGrantValue(TeamTypes, int)",
+    "WarPlanTypes CvTeamAI::AI_getWarPlan(TeamTypes) const",
+    "bool CvTeamAI::AI_isChosenWar(TeamTypes) const",
+    "bool CvTeamAI::AI_isSneakAttackPreparing(TeamTypes) const",
+    "bool CvTeamAI::AI_isSneakAttackReady(TeamTypes) const",
+    "void CvTeamAI::AI_setWarPlan(TeamTypes, WarPlanTypes, bool)",
+    "void CvTeamAI::read(FDataStreamBase *)",
+    "void CvTeamAI::write(FDataStreamBase *)"
+   ]
+  },
+  "CvTerrainInfo": {
+   "size": 396,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iMovementCost"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iSeeFromLevel"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iSeeThroughLevel"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iBuildModifier"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iDefenseModifier"
+    },
+    {
+     "offset": 340,
+     "decl": "_Bool m_bWater"
+    },
+    {
+     "offset": 341,
+     "decl": "_Bool m_bImpassable"
+    },
+    {
+     "offset": 342,
+     "decl": "_Bool m_bFound"
+    },
+    {
+     "offset": 343,
+     "decl": "_Bool m_bFoundCoast"
+    },
+    {
+     "offset": 344,
+     "decl": "_Bool m_bFoundFreshWater"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iWorldSoundscapeScriptId"
+    },
+    {
+     "offset": 352,
+     "decl": "int * m_piYields"
+    },
+    {
+     "offset": 356,
+     "decl": "int * m_piRiverYieldChange"
+    },
+    {
+     "offset": 360,
+     "decl": "int * m_piHillsYieldChange"
+    },
+    {
+     "offset": 364,
+     "decl": "int * m_pi3DAudioScriptFootstepIndex"
+    },
+    {
+     "offset": 368,
+     "decl": "class CvString m_szArtDefineTag"
+    }
+   ],
+   "vftable": [
+    "CvTerrainInfo::~CvTerrainInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvTerrainInfo::getButton() const",
+    "bool CvTerrainInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvTerrainPlaneInfo": {
+   "size": 384,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "_Bool m_bVisible"
+    },
+    {
+     "offset": 321,
+     "decl": "_Bool m_bGroundPlane"
+    },
+    {
+     "offset": 324,
+     "decl": "float m_fMaterialAlpha"
+    },
+    {
+     "offset": 328,
+     "decl": "float m_fCloseAlpha"
+    },
+    {
+     "offset": 332,
+     "decl": "class CvString m_szBaseTexture"
+    },
+    {
+     "offset": 360,
+     "decl": "float m_BaseTextureScaleU"
+    },
+    {
+     "offset": 364,
+     "decl": "float m_BaseTextureScaleV"
+    },
+    {
+     "offset": 368,
+     "decl": "float m_fURate"
+    },
+    {
+     "offset": 372,
+     "decl": "float m_fVRate"
+    },
+    {
+     "offset": 376,
+     "decl": "float m_fZHeight"
+    },
+    {
+     "offset": 380,
+     "decl": "FogTypes m_eFogType"
+    }
+   ],
+   "vftable": [
+    "CvTerrainPlaneInfo::~CvTerrainPlaneInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvTerrainPlaneInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvThroneRoomCamera": {
+   "size": 348,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szFileName"
+    }
+   ],
+   "vftable": [
+    "CvThroneRoomCamera::~CvThroneRoomCamera() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvThroneRoomCamera::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvThroneRoomInfo": {
+   "size": 388,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iFromState"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iToState"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iAnimation"
+    },
+    {
+     "offset": 332,
+     "decl": "class CvString m_szEvent"
+    },
+    {
+     "offset": 360,
+     "decl": "class CvString m_szNodeName"
+    }
+   ],
+   "vftable": [
+    "CvThroneRoomInfo::~CvThroneRoomInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvThroneRoomInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvThroneRoomStyleInfo": {
+   "size": 436,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szArtStyleType"
+    },
+    {
+     "offset": 348,
+     "decl": "class CvString m_szEraType"
+    },
+    {
+     "offset": 376,
+     "decl": "class CvString m_szFileName"
+    },
+    {
+     "offset": 404,
+     "decl": "class std::vector<class CvString> m_aNodeNames"
+    },
+    {
+     "offset": 420,
+     "decl": "class std::vector<class CvString> m_aTextureNames"
+    }
+   ],
+   "vftable": [
+    "CvThroneRoomStyleInfo::~CvThroneRoomStyleInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvThroneRoomStyleInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvUnit": {
+   "size": 376,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvDLLEntity (primary base)"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iID"
+    },
+    {
+     "offset": 12,
+     "decl": "int m_iGroupID"
+    },
+    {
+     "offset": 16,
+     "decl": "int m_iHotKeyNumber"
+    },
+    {
+     "offset": 20,
+     "decl": "int m_iX"
+    },
+    {
+     "offset": 24,
+     "decl": "int m_iY"
+    },
+    {
+     "offset": 28,
+     "decl": "int m_iLastMoveTurn"
+    },
+    {
+     "offset": 32,
+     "decl": "int m_iReconX"
+    },
+    {
+     "offset": 36,
+     "decl": "int m_iReconY"
+    },
+    {
+     "offset": 40,
+     "decl": "int m_iGameTurnCreated"
+    },
+    {
+     "offset": 44,
+     "decl": "int m_iDamage"
+    },
+    {
+     "offset": 48,
+     "decl": "int m_iMoves"
+    },
+    {
+     "offset": 52,
+     "decl": "int m_iExperience"
+    },
+    {
+     "offset": 56,
+     "decl": "int m_iLevel"
+    },
+    {
+     "offset": 60,
+     "decl": "int m_iCargo"
+    },
+    {
+     "offset": 64,
+     "decl": "int m_iCargoCapacity"
+    },
+    {
+     "offset": 68,
+     "decl": "int m_iAttackPlotX"
+    },
+    {
+     "offset": 72,
+     "decl": "int m_iAttackPlotY"
+    },
+    {
+     "offset": 76,
+     "decl": "int m_iCombatTimer"
+    },
+    {
+     "offset": 80,
+     "decl": "int m_iCombatFirstStrikes"
+    },
+    {
+     "offset": 84,
+     "decl": "int m_iCombatDamage"
+    },
+    {
+     "offset": 88,
+     "decl": "int m_iFortifyTurns"
+    },
+    {
+     "offset": 92,
+     "decl": "int m_iBlitzCount"
+    },
+    {
+     "offset": 96,
+     "decl": "int m_iAmphibCount"
+    },
+    {
+     "offset": 100,
+     "decl": "int m_iRiverCount"
+    },
+    {
+     "offset": 104,
+     "decl": "int m_iEnemyRouteCount"
+    },
+    {
+     "offset": 108,
+     "decl": "int m_iAlwaysHealCount"
+    },
+    {
+     "offset": 112,
+     "decl": "int m_iHillsDoubleMoveCount"
+    },
+    {
+     "offset": 116,
+     "decl": "int m_iImmuneToFirstStrikesCount"
+    },
+    {
+     "offset": 120,
+     "decl": "int m_iExtraVisibilityRange"
+    },
+    {
+     "offset": 124,
+     "decl": "int m_iExtraMoves"
+    },
+    {
+     "offset": 128,
+     "decl": "int m_iExtraMoveDiscount"
+    },
+    {
+     "offset": 132,
+     "decl": "int m_iExtraAirRange"
+    },
+    {
+     "offset": 136,
+     "decl": "int m_iExtraIntercept"
+    },
+    {
+     "offset": 140,
+     "decl": "int m_iExtraEvasion"
+    },
+    {
+     "offset": 144,
+     "decl": "int m_iExtraFirstStrikes"
+    },
+    {
+     "offset": 148,
+     "decl": "int m_iExtraChanceFirstStrikes"
+    },
+    {
+     "offset": 152,
+     "decl": "int m_iExtraWithdrawal"
+    },
+    {
+     "offset": 156,
+     "decl": "int m_iExtraCollateralDamage"
+    },
+    {
+     "offset": 160,
+     "decl": "int m_iExtraBombardRate"
+    },
+    {
+     "offset": 164,
+     "decl": "int m_iExtraEnemyHeal"
+    },
+    {
+     "offset": 168,
+     "decl": "int m_iExtraNeutralHeal"
+    },
+    {
+     "offset": 172,
+     "decl": "int m_iExtraFriendlyHeal"
+    },
+    {
+     "offset": 176,
+     "decl": "int m_iSameTileHeal"
+    },
+    {
+     "offset": 180,
+     "decl": "int m_iAdjacentTileHeal"
+    },
+    {
+     "offset": 184,
+     "decl": "int m_iExtraCombatPercent"
+    },
+    {
+     "offset": 188,
+     "decl": "int m_iExtraCityAttackPercent"
+    },
+    {
+     "offset": 192,
+     "decl": "int m_iExtraCityDefensePercent"
+    },
+    {
+     "offset": 196,
+     "decl": "int m_iExtraHillsAttackPercent"
+    },
+    {
+     "offset": 200,
+     "decl": "int m_iExtraHillsDefensePercent"
+    },
+    {
+     "offset": 204,
+     "decl": "int m_iRevoltProtection"
+    },
+    {
+     "offset": 208,
+     "decl": "int m_iCollateralDamageProtection"
+    },
+    {
+     "offset": 212,
+     "decl": "int m_iPillageChange"
+    },
+    {
+     "offset": 216,
+     "decl": "int m_iUpgradeDiscount"
+    },
+    {
+     "offset": 220,
+     "decl": "int m_iExperiencePercent"
+    },
+    {
+     "offset": 224,
+     "decl": "int m_iKamikazePercent"
+    },
+    {
+     "offset": 228,
+     "decl": "int m_iBaseCombat"
+    },
+    {
+     "offset": 232,
+     "decl": "DirectionTypes m_eFacingDirection"
+    },
+    {
+     "offset": 236,
+     "decl": "int m_iImmobileTimer"
+    },
+    {
+     "offset": 240,
+     "decl": "_Bool m_bMadeAttack"
+    },
+    {
+     "offset": 241,
+     "decl": "_Bool m_bMadeInterception"
+    },
+    {
+     "offset": 242,
+     "decl": "_Bool m_bPromotionReady"
+    },
+    {
+     "offset": 243,
+     "decl": "_Bool m_bDeathDelay"
+    },
+    {
+     "offset": 244,
+     "decl": "_Bool m_bCombatFocus"
+    },
+    {
+     "offset": 245,
+     "decl": "_Bool m_bInfoBarDirty"
+    },
+    {
+     "offset": 246,
+     "decl": "_Bool m_bBlockading"
+    },
+    {
+     "offset": 247,
+     "decl": "_Bool m_bAirCombat"
+    },
+    {
+     "offset": 248,
+     "decl": "PlayerTypes m_eOwner"
+    },
+    {
+     "offset": 252,
+     "decl": "PlayerTypes m_eCapturingPlayer"
+    },
+    {
+     "offset": 256,
+     "decl": "UnitTypes m_eUnitType"
+    },
+    {
+     "offset": 260,
+     "decl": "UnitTypes m_eLeaderUnitType"
+    },
+    {
+     "offset": 264,
+     "decl": "CvUnitInfo * m_pUnitInfo"
+    },
+    {
+     "offset": 268,
+     "decl": "struct IDInfo m_combatUnit"
+    },
+    {
+     "offset": 276,
+     "decl": "struct IDInfo m_transportUnit"
+    },
+    {
+     "offset": 284,
+     "decl": "int * m_aiExtraDomainModifier"
+    },
+    {
+     "offset": 288,
+     "decl": "class CvWString m_szName"
+    },
+    {
+     "offset": 316,
+     "decl": "class CvString m_szScriptData"
+    },
+    {
+     "offset": 344,
+     "decl": "_Bool * m_pabHasPromotion"
+    },
+    {
+     "offset": 348,
+     "decl": "int * m_paiTerrainDoubleMoveCount"
+    },
+    {
+     "offset": 352,
+     "decl": "int * m_paiFeatureDoubleMoveCount"
+    },
+    {
+     "offset": 356,
+     "decl": "int * m_paiExtraTerrainAttackPercent"
+    },
+    {
+     "offset": 360,
+     "decl": "int * m_paiExtraTerrainDefensePercent"
+    },
+    {
+     "offset": 364,
+     "decl": "int * m_paiExtraFeatureAttackPercent"
+    },
+    {
+     "offset": 368,
+     "decl": "int * m_paiExtraFeatureDefensePercent"
+    },
+    {
+     "offset": 372,
+     "decl": "int * m_paiExtraUnitCombatModifier"
+    }
+   ],
+   "vftable": [
+    "CvUnit::~CvUnit() [scalar deleting]",
+    "void CvDLLEntity::setup()",
+    "void CvUnit::AI_init(UnitAITypes) [pure]",
+    "void CvUnit::AI_uninit() [pure]",
+    "void CvUnit::AI_reset(UnitAITypes) [pure]",
+    "bool CvUnit::AI_update() [pure]",
+    "bool CvUnit::AI_follow() [pure]",
+    "void CvUnit::AI_upgrade() [pure]",
+    "void CvUnit::AI_promote() [pure]",
+    "int CvUnit::AI_groupFirstVal() [pure]",
+    "int CvUnit::AI_groupSecondVal() [pure]",
+    "int CvUnit::AI_attackOdds(const CvPlot *, bool) const [pure]",
+    "bool CvUnit::AI_bestCityBuild(CvCity *, CvPlot **, BuildTypes *, CvPlot *, CvUnit *) [pure]",
+    "bool CvUnit::AI_isCityAIType() const [pure]",
+    "UnitAITypes CvUnit::AI_getUnitAIType() const [pure]",
+    "void CvUnit::AI_setUnitAIType(UnitAITypes) [pure]",
+    "int CvUnit::AI_sacrificeValue(const CvPlot *) const [pure]"
+   ]
+  },
+  "CvUnitFormationInfo": {
+   "size": 412,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szFormationType"
+    },
+    {
+     "offset": 348,
+     "decl": "class std::vector<enum EntityEventTypes> m_vctEventTypes"
+    },
+    {
+     "offset": 364,
+     "decl": "class std::vector<class CvUnitEntry> m_vctUnitEntries"
+    },
+    {
+     "offset": 380,
+     "decl": "class std::vector<class CvUnitEntry> m_vctGreatUnitEntries"
+    },
+    {
+     "offset": 396,
+     "decl": "class std::vector<class CvUnitEntry> m_vctSiegeUnitEntries"
+    }
+   ],
+   "vftable": [
+    "CvUnitFormationInfo::~CvUnitFormationInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvUnitFormationInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvVictoryInfo": {
+   "size": 388,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iPopulationPercentLead"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iLandPercent"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iMinLandPercent"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iReligionPercent"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iCityCulture"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iNumCultureCities"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iTotalCultureRatio"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iVictoryDelayTurns"
+    },
+    {
+     "offset": 352,
+     "decl": "_Bool m_bTargetScore"
+    },
+    {
+     "offset": 353,
+     "decl": "_Bool m_bEndScore"
+    },
+    {
+     "offset": 354,
+     "decl": "_Bool m_bConquest"
+    },
+    {
+     "offset": 355,
+     "decl": "_Bool m_bDiploVote"
+    },
+    {
+     "offset": 356,
+     "decl": "_Bool m_bPermanent"
+    },
+    {
+     "offset": 360,
+     "decl": "class CvString m_szMovie"
+    }
+   ],
+   "vftable": [
+    "CvVictoryInfo::~CvVictoryInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvVictoryInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvWBData": {
+   "size": 60,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "int m_iId"
+    },
+    {
+     "offset": 4,
+     "decl": "class CvWString m_strHelp"
+    },
+    {
+     "offset": 32,
+     "decl": "class CvString m_strButton"
+    }
+   ],
+   "vftable": []
+  },
+  "CvWaterPlaneInfo": {
+   "size": 428,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class NiColor m_kMaterialDiffuse"
+    },
+    {
+     "offset": 332,
+     "decl": "class NiColor m_kMaterialSpecular"
+    },
+    {
+     "offset": 344,
+     "decl": "class NiColor m_kMaterialEmmisive"
+    },
+    {
+     "offset": 356,
+     "decl": "float m_fMaterialAlpha"
+    },
+    {
+     "offset": 360,
+     "decl": "class CvString m_szBaseTexture"
+    },
+    {
+     "offset": 388,
+     "decl": "class CvString m_szTransitionTexture"
+    },
+    {
+     "offset": 416,
+     "decl": "float m_BaseTextureScale"
+    },
+    {
+     "offset": 420,
+     "decl": "float m_fURate"
+    },
+    {
+     "offset": 424,
+     "decl": "float m_fVRate"
+    }
+   ],
+   "vftable": [
+    "CvWaterPlaneInfo::~CvWaterPlaneInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvWaterPlaneInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvWorldInfo": {
+   "size": 396,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "int m_iDefaultPlayers"
+    },
+    {
+     "offset": 324,
+     "decl": "int m_iUnitNameModifier"
+    },
+    {
+     "offset": 328,
+     "decl": "int m_iTargetNumCities"
+    },
+    {
+     "offset": 332,
+     "decl": "int m_iNumFreeBuildingBonuses"
+    },
+    {
+     "offset": 336,
+     "decl": "int m_iBuildingClassPrereqModifier"
+    },
+    {
+     "offset": 340,
+     "decl": "int m_iMaxConscriptModifier"
+    },
+    {
+     "offset": 344,
+     "decl": "int m_iWarWearinessModifier"
+    },
+    {
+     "offset": 348,
+     "decl": "int m_iGridWidth"
+    },
+    {
+     "offset": 352,
+     "decl": "int m_iGridHeight"
+    },
+    {
+     "offset": 356,
+     "decl": "int m_iTerrainGrainChange"
+    },
+    {
+     "offset": 360,
+     "decl": "int m_iFeatureGrainChange"
+    },
+    {
+     "offset": 364,
+     "decl": "int m_iResearchPercent"
+    },
+    {
+     "offset": 368,
+     "decl": "int m_iTradeProfitPercent"
+    },
+    {
+     "offset": 372,
+     "decl": "int m_iDistanceMaintenancePercent"
+    },
+    {
+     "offset": 376,
+     "decl": "int m_iNumCitiesMaintenancePercent"
+    },
+    {
+     "offset": 380,
+     "decl": "int m_iColonyMaintenancePercent"
+    },
+    {
+     "offset": 384,
+     "decl": "int m_iCorporationMaintenancePercent"
+    },
+    {
+     "offset": 388,
+     "decl": "int m_iNumCitiesAnarchyPercent"
+    },
+    {
+     "offset": 392,
+     "decl": "int m_iAdvancedStartPointsMod"
+    }
+   ],
+   "vftable": [
+    "CvWorldInfo::~CvWorldInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvWorldInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvWorldPickerInfo": {
+   "size": 440,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class CvInfoBase (primary base)"
+    },
+    {
+     "offset": 320,
+     "decl": "class CvString m_szMapName"
+    },
+    {
+     "offset": 348,
+     "decl": "class CvString m_szModelFile"
+    },
+    {
+     "offset": 376,
+     "decl": "class std::vector<float> m_aSizes"
+    },
+    {
+     "offset": 392,
+     "decl": "class std::vector<class CvString> m_aClimates"
+    },
+    {
+     "offset": 408,
+     "decl": "class std::vector<class CvString> m_aWaterLevelDecals"
+    },
+    {
+     "offset": 424,
+     "decl": "class std::vector<class CvString> m_aWaterLevelGloss"
+    }
+   ],
+   "vftable": [
+    "CvWorldPickerInfo::~CvWorldPickerInfo() [scalar deleting]",
+    "void CvInfoBase::reset()",
+    "const TCHAR *CvInfoBase::getButton() const",
+    "bool CvWorldPickerInfo::read(CvXMLLoadUtility *)",
+    "void CvInfoBase::read(FDataStreamBase *)",
+    "void CvInfoBase::write(FDataStreamBase *)",
+    "bool CvInfoBase::readPass2(CvXMLLoadUtility *)",
+    "bool CvInfoBase::readPass3()"
+   ]
+  },
+  "CvXMLLoadUtility": {
+   "size": 16,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "FXml * m_pFXml"
+    },
+    {
+     "offset": 4,
+     "decl": "FXmlSchemaCache * m_pSchemaCache"
+    },
+    {
+     "offset": 8,
+     "decl": "int m_iCurProgressStep"
+    },
+    {
+     "offset": 12,
+     "decl": "ProgressCB m_pCBFxn"
+    }
+   ],
+   "vftable": []
+  },
+  "CyArgsList": {
+   "size": 84,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "void *[20] m_aList"
+    },
+    {
+     "offset": 80,
+     "decl": "int m_iCnt"
+    }
+   ],
+   "vftable": []
+  },
+  "CyCity": {
+   "size": 4,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "CvCity * m_pCity"
+    }
+   ],
+   "vftable": []
+  },
+  "CyPlot": {
+   "size": 4,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "CvPlot * m_pPlot"
+    }
+   ],
+   "vftable": []
+  },
+  "CyUnit": {
+   "size": 4,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "CvUnit * m_pUnit"
+    }
+   ],
+   "vftable": []
+  },
+  "PopupReturn": {
+   "size": 128,
+   "align": 4,
+   "fields": [
+    {
+     "offset": 0,
+     "decl": "class std::vector<int> m_aiSelectedRadioButton"
+    },
+    {
+     "offset": 16,
+     "decl": "class std::vector<int> m_aiBitField"
+    },
+    {
+     "offset": 32,
+     "decl": "class std::vector<class CvWString> m_aszEditBoxString"
+    },
+    {
+     "offset": 48,
+     "decl": "class std::vector<int> m_aiSpinnerWidgetValues"
+    },
+    {
+     "offset": 64,
+     "decl": "class std::vector<int> m_aiPulldownID"
+    },
+    {
+     "offset": 80,
+     "decl": "class std::vector<int> m_aiListBoxID"
+    },
+    {
+     "offset": 96,
+     "decl": "class std::vector<int> m_aiButtonID"
+    },
+    {
+     "offset": 112,
+     "decl": "class std::vector<int> m_aiSpinBoxID"
+    }
+   ],
+   "vftable": []
+  }
+ }
+}

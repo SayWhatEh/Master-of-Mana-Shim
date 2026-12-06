@@ -1,0 +1,64 @@
+96 classes, 61 changed by the mod
+
+class                              size v→m   vft v→m  first layout break / first vtable break
+CvAnimationCategoryInfo             356→356       8→9         - / slot 3
+CvAnimationPathInfo                 340→340       8→9         - / slot 3
+CvArtInfoAsset                      404→404       8→9         - / slot 3
+CvArtInfoBonus                      444→444       8→9         - / slot 3
+CvArtInfoBuilding                   444→444       8→9         - / slot 3
+CvArtInfoFeature                    440→440       8→9         - / slot 3
+CvArtInfoImprovement                444→444       8→9         - / slot 3
+CvArtInfoLeaderhead                 460→460       8→9         - / slot 3
+CvArtInfoTerrain                    476→476       8→9         - / slot 3
+CvArtInfoUnit                       628→628       8→9         - / slot 3
+CvAssetInfoBase                     348→348       8→9         - / slot 3
+CvAttachableInfo                    360→360       8→9         - / slot 3
+CvBonusInfo                         472→544       8→9      @340 / slot 3
+CvBuildInfo                         512→520       8→9      @493 / slot 3
+CvCameraOverlayInfo                 356→356       8→9         - / slot 3
+CvCity                              796→964     49→64       @56 / slot 9
+CvCivilizationInfo                  508→656       8→9      @456 / slot 3
+CvColorInfo                         336→336       8→9         - / slot 3
+CvCursorInfo                        348→348       8→9         - / slot 3
+CvEffectInfo                        372→372       8→9         - / slot 3
+CvEntityEventInfo                   356→356       8→9         - / slot 3
+CvFeatureInfo                       480→532       8→9      @320 / slot 3
+CvGame                              520→672       9→9        @4 / -
+CvGameOptionInfo                    324→324       8→9         - / slot 3
+CvGameText                          404→404       8→9         - / slot 3
+CvGlobals                         2508→3292       1→1        @4 / -
+CvGraphicOptionInfo                 324→324       8→9         - / slot 3
+CvImprovementInfo                   456→684       8→9      @320 / slot 3
+CvInfoBase                          320→320       8→9        @5 / slot 3
+CvInitCore                          404→420       3→3      @376 / -
+CvInterfaceModeInfo                 480→480       8→9         - / slot 3
+CvLandscapeInfo                     524→524       8→9         - / slot 3
+CvLeaderHeadInfo                    692→816       8→9      @640 / slot 3
+CvMainMenuInfo                      460→460       8→9         - / slot 3
+CvMap                                76→108       3→3       @12 / -
+CvMissionInfo                       504→504       8→9         - / slot 3
+CvPlayer                          1284→1796     66→66      @180 / -
+CvPlayerAI                        1440→1996     66→66     @1284 / -
+CvPlayerColorInfo                   332→332       8→9         - / slot 3
+CvPlayerOptionInfo                  324→324       8→9         - / slot 3
+CvPlot                              208→332       1→1       @40 / -
+CvRiverModelInfo                    476→476       8→9         - / slot 3
+CvRouteModelInfo                    508→508       8→9         - / slot 3
+CvSelectionGroup                      80→84     27→32        @4 / slot 1
+CvSelectionGroupAI                  116→120     27→32       @80 / slot 1
+CvSlideShowInfo                     380→380       8→9         - / slot 3
+CvSlideShowRandomInfo               348→348       8→9         - / slot 3
+CvSpaceShipInfo                     400→400       8→9         - / slot 3
+CvTeam                              252→280     35→35      @102 / -
+CvTeamAI                            300→348     35→35      @252 / -
+CvTerrainInfo                       396→432       8→9      @320 / slot 3
+CvTerrainPlaneInfo                  384→384       8→9         - / slot 3
+CvThroneRoomCamera                  348→348       8→9         - / slot 3
+CvThroneRoomInfo                    388→388       8→9         - / slot 3
+CvThroneRoomStyleInfo               436→436       8→9         - / slot 3
+CvUnit                              376→760     17→47      @232 / slot 2
+CvUnitFormationInfo                 412→412       8→9         - / slot 3
+CvVictoryInfo                       388→388       8→9         - / slot 3
+CvWaterPlaneInfo                    428→428       8→9         - / slot 3
+CvWorldInfo                         396→408       8→9      @396 / slot 3
+CvWorldPickerInfo                   440→440       8→9         - / slot 3

@@ -66,7 +66,113 @@ Broken if enabled: semaphore created with initial count 10 (wait returns immedia
 used as signalling (racy), semaphore leaked per call, and the parallel body calls `canBuild`,
 which reaches Python. Remove rather than revive.
 
+## Phase 3 recon: how the exe touches DLL objects (2026-12-06)
+
+Question (DESIGN §10, decides §4.4): besides calling exported functions, does the exe read object
+layout or call vtables directly?
+
+### Method
+
+- **The exe can't be disassembled as shipped.** `.text` has entropy 8.0 (SteamStub-encrypted). The entry
+  point is in `.bind`. We did not decrypt it. The analysis works from the headers instead.
+- The exe was compiled against the published BTS SDK headers. Anything it does to DLL objects without
+  an export is visible in those headers: inline member functions (which it may have compiled in),
+  virtual calls (vtable slots), and public fields.
+- `tools/dump_layouts.py` compiles a probe against a header set with clang-cl (i686-pc-windows-msvc,
+  VC7.1 STL, Server 2003 PSDK) and dumps the record and vftable layout of all 96 classes the exe uses.
+  **Checked against the real VC7.1 compiler: 18/18 class sizes identical**, e.g. `CvUnit` 760,
+  `CvPlayer` 1796, `CvGlobals` 3292.
+- `tools/compare_layouts.py` diffs vanilla vs. MoM. `tools/inline_access.py` (libclang) lists every
+  inline function in the vanilla headers that reads fields or calls virtuals, and checks whether MoM
+  moved what it touches.
+- The logic: **MoM changed a lot and still runs, so the exe can't depend on anything MoM moved.**
+  This proves things are *unused*. It can't prove that the unchanged parts *are* used.
+
+Data: `abi/layouts_vanilla.json`, `abi/layouts_mod.json`, `abi/layout_compare.json`
+(summary: `abi/LAYOUT_COMPARE.txt`), `abi/inline_access.json`.
+
+### Results
+
+**MoM changed 61 of the 96 exe-used classes**, often near the front of the object:
+
+| Class | Size vanilla → MoM | First moved field | First changed vtable slot |
+|---|---|---|---|
+| `CvUnit` | 376 → 760 | byte 232 | slot 2 (of 17 → 47) |
+| `CvCity` | 796 → 964 | byte 56 | slot 9 (of 49 → 64) |
+| `CvPlot` | 208 → 332 | byte 40 | unchanged (1 slot) |
+| `CvSelectionGroup` | 80 → 84 | byte 4 | slot 1 |
+| `CvGame` | 520 → 672 | byte 4 | unchanged (9) |
+| `CvGlobals` | 2508 → 3292 | byte 4 | unchanged (1) |
+| `CvPlayer` | 1284 → 1796 | byte 180 | unchanged (66) |
+| `CvTeam` | 252 → 280 | byte 102 | unchanged (35) |
+| `CvMap` | 76 → 108 | byte 12 | unchanged (3) |
+| all `CvInfoBase` subclasses | mostly same size | byte 5 (fits in padding) | slot 3 |
+
+So the exe:
+- calls **no** `CvUnit` virtual past slot 1, no `CvCity` virtual past slot 8, no `CvSelectionGroup` virtual
+  past slot 0, and no `CvInfoBase` virtual past slot 2 through the vtable.
+- doesn't read `CvGame` or `CvGlobals` fields (`getGameINLINE`/`getMapINLINE`/`getDLLIFace` touch moved
+  fields). It uses exported getters.
+- doesn't use the inline `getOwnerINLINE` of unit, city, plot or group, nor `CvMap::plotINLINE`/`isWrap*`.
+
+**What the exe might still read directly** (inline in the vanilla headers, on fields MoM left in place):
+
+| Object | Fields | Vtable slots | Through |
+|---|---|---|---|
+| `CvUnit` | `m_pEntity` @4, `m_iX` @20, `m_iY` @24 | 0 (dtor), 1 (`CvDLLEntity::setup`) | `getEntity`/`getUnitEntity`, `getX_INLINE`/`getY_INLINE` |
+| `CvCity` | `m_pEntity` @4, `m_iX` @12, `m_iY` @16 | 0, 1 | same |
+| `CvPlot` | `m_iX` @4, `m_iY` @6 (shorts) | 0 | `getX_INLINE`/`getY_INLINE` |
+| `CvMap` | `m_iGridWidth` @4, `m_iGridHeight` @8 | — | `getGrid*INLINE` |
+| `CvInitCore` | nearly all of the first 376 bytes | — | 50 inline getters (game setup data) |
+| Info/art classes, `CvArtFileMgr`, `PopupReturn`, `CyArgsList`, `Cy*`, `CvGameText`, `CvDiploParameters` | various | — | inline getters; most are frozen/UI types the shim keeps anyway |
+
+Templates (`CLLNode`/`CLinkList` from `LinkedList.h`, `FFreeListTrashArray`) aren't covered by the inline
+scan. The exe receives `CLLNode<IDInfo>*` / `CLLNode<MissionData>*` from `headUnitNode`,
+`nextUnitNode` and `headMissionQueueNode`, and almost certainly reads `m_data` from the node directly.
+
+`CvPlayer`, `CvTeam`, `CvGame`, `CvGlobals` and `CvMap` kept their vtables, so virtual calls on them can't
+be ruled out this way. Their inline headers don't make any, though, and the exe only resolves 5
+virtuals by name: the destructors of `CvInfoBase`, `CvPopupInfo`, `CvRandom`, `CvSelectionGroupAI` and
+`CvTalkingHeadMessage`.
+
+### `CvSelectionGroupAI`: the exe owns one, and MoM overflows it
+
+- The exe imports `CvSelectionGroupAI::CvSelectionGroupAI()` and `~CvSelectionGroupAI()` by name, plus
+  plain exports such as `init`, `reset`, `addUnit`, `clearUnits`, `uninit`, `headUnitNode`, `nextUnitNode`
+  and `canDoInterfaceMode*`. That's the pattern for an object **the exe allocates itself** (at the vanilla
+  size) and then constructs and destroys through the DLL. It's the interface selection: the units the
+  player has selected.
+- **Latent bug in the shipped mod:** MoM (via C2C viewport code) inserted `bool m_lastPlotVisible,
+  m_lastPlotRevealed` at byte 4 of `CvSelectionGroup`. That shifts every field by 4, and
+  `CvSelectionGroupAI` grows from 116 to 120 bytes. Its last field (`m_iGroupAttackY`) now lies at
+  bytes 116–119, **past the end of the exe's 116-byte block**. It works today only because the heap rounds
+  allocations up to 8 bytes (116 → 120), or because nothing important sits right after it.
+- **Fix (keeps the behavior, restores the size):** move the two bools into the 3 padding bytes after
+  `m_bIsBusyCache` (vanilla offset 77). `sizeof` goes back to 116 and every vanilla field returns to
+  its vanilla offset. Saves serialize field by field, so the save format is unaffected. Check it with the oracle.
+
+### XML loading (DESIGN §10)
+
+The exe only **sequences** loading: it constructs `CvXMLLoadUtility` (16 bytes, unchanged) and calls 14
+phase functions (`LoadPreMenuGlobals`, `LoadPostMenuGlobals`, `SetGlobalDefines`, `SetGlobalTypes`,
+`LoadBasicInfos`, `LoadGlobalText`, `LoadPlayerOptions`, `LoadGraphicOptions`, `SetGlobalArtDefines`,
+`SetupGlobalLandscapeInfo`, `SetPostGlobalsGlobalDefines`, `ResetLandscapeInfo`, `ResetGlobalEffectInfo`,
+`CleanUpGlobalVariables`). All parsing happens in the DLL, which reads through the exe's XML service
+(`gDLL->getXMLIFace()`).
+
 ## Testing aids already in the mod
 
-- `AIAutoPlay.ini` / Revolution's AIAutoPlay — headless-ish turn running.
+- `AIAutoPlay.ini` / Revolution's AIAutoPlay — headless-ish turn running. Started in game with
+  Ctrl+Shift+X, which asks for a number of turns.
 - `Assets/Python/OOSLogger.py` — dumps sync checksum info; basis for the per-turn oracle log.
+
+## Determinism (Phase 2, 2026-12-06)
+
+- The maintainer's save has the **New Random Seed** option on. With it, `CvGame::read` reseeds the
+  Soren RNG from `timeGetTime()` on every single-player load (`CvGame.cpp`, the
+  `GAMEOPTION_NEW_RANDOM_SEED` block). Two runs from one save then differ from the first turn on. Oracle
+  builds skip that reseed. After that, two runs were identical over 10 AIAutoPlay turns.
+- With the reseed active, a different random path crashed the game after 4 turns (run 2 of the first
+  attempt). Cause unknown. It probably comes from the mod itself, not the build.
+- The mod's `ThreadOrganizer` is dead code. Its only call site, `CvImprovementSystem.cpp:364`, is
+  commented out.

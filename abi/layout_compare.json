@@ -1,0 +1,1184 @@
+[
+ {
+  "class": "CvActionInfo",
+  "size_vanilla": 12,
+  "size_mod": 12,
+  "vft_vanilla": 2,
+  "vft_mod": 2,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvAirMissionDefinition",
+  "size_vanilla": 28,
+  "size_mod": 28,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvAnimationCategoryInfo",
+  "size_vanilla": 356,
+  "size_mod": 356,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvAnimationCategoryInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvAnimationPathInfo",
+  "size_vanilla": 340,
+  "size_mod": 340,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvAnimationPathInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtFileMgr",
+  "size_vanilla": 260,
+  "size_mod": 260,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvArtInfoAsset",
+  "size_vanilla": 404,
+  "size_mod": 404,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoAsset::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtInfoBonus",
+  "size_vanilla": 444,
+  "size_mod": 444,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoBonus::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtInfoBuilding",
+  "size_vanilla": 444,
+  "size_mod": 444,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoBuilding::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtInfoFeature",
+  "size_vanilla": 440,
+  "size_mod": 440,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoFeature::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtInfoImprovement",
+  "size_vanilla": 444,
+  "size_mod": 444,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoImprovement::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtInfoLeaderhead",
+  "size_vanilla": 460,
+  "size_mod": 460,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoLeaderhead::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtInfoTerrain",
+  "size_vanilla": 476,
+  "size_mod": 476,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoTerrain::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvArtInfoUnit",
+  "size_vanilla": 628,
+  "size_mod": 628,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvArtInfoUnit::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvAssetInfoBase",
+  "size_vanilla": 348,
+  "size_mod": 348,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvAssetInfoBase::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvAttachableInfo",
+  "size_vanilla": 360,
+  "size_mod": 360,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvAttachableInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvBattleDefinition",
+  "size_vanilla": 80,
+  "size_mod": 80,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvBattleRound",
+  "size_vanilla": 24,
+  "size_mod": 24,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvBonusInfo",
+  "size_vanilla": 472,
+  "size_mod": 544,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 6,
+   "offset": 340,
+   "vanilla": "int m_iAITradeModifier",
+   "mod": "int m_iTechDiscover"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvBonusInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvBuildInfo",
+  "size_vanilla": 512,
+  "size_mod": 520,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 9,
+   "offset": 493,
+   "vanilla": "int * m_paiFeatureTech",
+   "mod": "_Bool m_bApplyImprovementCost"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvBuildInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvCameraOverlayInfo",
+  "size_vanilla": 356,
+  "size_mod": 356,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvCameraOverlayInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvCity",
+  "size_vanilla": 796,
+  "size_mod": 964,
+  "vft_vanilla": 49,
+  "vft_mod": 64,
+  "layout_break": {
+   "index": 13,
+   "offset": 56,
+   "vanilla": "int m_iBaseGreatPeopleRate",
+   "mod": "int m_iGreatPeopleThreshold"
+  },
+  "vtable_break": {
+   "slot": 9,
+   "vanilla": "void CvCity::AI_chooseProduction()",
+   "mod": "int CvCity::AI_specialistValueNew(SpecialistTypes)"
+  }
+ },
+ {
+  "class": "CvCivilizationInfo",
+  "size_vanilla": 508,
+  "size_mod": 656,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 18,
+   "offset": 456,
+   "vanilla": "_Bool * m_pbLeaders",
+   "mod": "_Bool * m_pbCivilizationAllowedCivics"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvCivilizationInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvColorInfo",
+  "size_vanilla": 336,
+  "size_mod": 336,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvColorInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvCursorInfo",
+  "size_vanilla": 348,
+  "size_mod": 348,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvCursorInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvDLLButtonPopup",
+  "size_vanilla": 4,
+  "size_mod": 4,
+  "vft_vanilla": 4,
+  "vft_mod": 4,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvDLLEntity",
+  "size_vanilla": 8,
+  "size_mod": 8,
+  "vft_vanilla": 2,
+  "vft_mod": 2,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvDLLWidgetData",
+  "size_vanilla": 1,
+  "size_mod": 1,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvDeal",
+  "size_vanilla": 52,
+  "size_mod": 52,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvDiploParameters",
+  "size_vanilla": 100,
+  "size_mod": 100,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvDllTranslator",
+  "size_vanilla": 1,
+  "size_mod": 1,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvEffectInfo",
+  "size_vanilla": 372,
+  "size_mod": 372,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvEffectInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvEntityEventInfo",
+  "size_vanilla": 356,
+  "size_mod": 356,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvEntityEventInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvEventReporter",
+  "size_vanilla": 60,
+  "size_mod": 60,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvFeatureInfo",
+  "size_vanilla": 480,
+  "size_mod": 532,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 1,
+   "offset": 320,
+   "vanilla": "int m_iMovementCost",
+   "mod": "int m_iFeatureClass"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvFeatureInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvFlyoutMenuData",
+  "size_vanilla": 44,
+  "size_mod": 44,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvFractal",
+  "size_vanilla": 44,
+  "size_mod": 44,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvGame",
+  "size_vanilla": 520,
+  "size_mod": 672,
+  "vft_vanilla": 9,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 1,
+   "offset": 4,
+   "vanilla": "int m_iElapsedGameTurns",
+   "mod": "int m_iElapsedGameTurns"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvGameOptionInfo",
+  "size_vanilla": 324,
+  "size_mod": 324,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvGameOptionInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvGameText",
+  "size_vanilla": 404,
+  "size_mod": 404,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvGameText::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvGameTextMgr",
+  "size_vanilla": 20,
+  "size_mod": 20,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvGlobals",
+  "size_vanilla": 2508,
+  "size_mod": 3292,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": {
+   "index": 1,
+   "offset": 4,
+   "vanilla": "_Bool m_bGraphicsInitialized",
+   "mod": "class std::basic_string<char> m_cszModDir"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvGlobeLayerData",
+  "size_vanilla": 96,
+  "size_mod": 96,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvGraphicOptionInfo",
+  "size_vanilla": 324,
+  "size_mod": 324,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvGraphicOptionInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvImprovementInfo",
+  "size_vanilla": 456,
+  "size_mod": 684,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 1,
+   "offset": 320,
+   "vanilla": "int m_iAdvancedStartCost",
+   "mod": "class std::vector<class CvString> m_aszExtraXML3forPass3"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvImprovementInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvInfoBase",
+  "size_vanilla": 320,
+  "size_mod": 320,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 2,
+   "offset": 5,
+   "vanilla": "class CvString m_szType",
+   "mod": "_Bool m_bForceOverwrite"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvInfoBase::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvInitCore",
+  "size_vanilla": 404,
+  "size_mod": 420,
+  "vft_vanilla": 3,
+  "vft_mod": 3,
+  "layout_break": {
+   "index": 58,
+   "offset": 376,
+   "vanilla": "class CvString m_szTempCheck",
+   "mod": "class std::vector<class CvString> m_aszSaveGameVector"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvInterfaceModeInfo",
+  "size_vanilla": 480,
+  "size_mod": 480,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvInterfaceModeInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvLandscapeInfo",
+  "size_vanilla": 524,
+  "size_mod": 524,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvLandscapeInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvLeaderHeadInfo",
+  "size_vanilla": 692,
+  "size_mod": 816,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 75,
+   "offset": 640,
+   "vanilla": "_Bool * m_pbTraits",
+   "mod": "_Bool m_bFemale"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvLeaderHeadInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvMainMenuInfo",
+  "size_vanilla": 460,
+  "size_mod": 460,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvMainMenuInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvMap",
+  "size_vanilla": 76,
+  "size_mod": 108,
+  "vft_vanilla": 3,
+  "vft_mod": 3,
+  "layout_break": {
+   "index": 3,
+   "offset": 12,
+   "vanilla": "int m_iLandPlots",
+   "mod": "int m_iNumPlanes"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvMapGenerator",
+  "size_vanilla": 4,
+  "size_mod": 4,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvMessageControl",
+  "size_vanilla": 1,
+  "size_mod": 1,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvMessageData",
+  "size_vanilla": 8,
+  "size_mod": 8,
+  "vft_vanilla": 5,
+  "vft_mod": 5,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvMissionDefinition",
+  "size_vanilla": 20,
+  "size_mod": 20,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvMissionInfo",
+  "size_vanilla": 504,
+  "size_mod": 504,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvMissionInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvPlayer",
+  "size_vanilla": 1284,
+  "size_mod": 1796,
+  "vft_vanilla": 66,
+  "vft_mod": 66,
+  "layout_break": {
+   "index": 45,
+   "offset": 180,
+   "vanilla": "int m_iHappyPerMilitaryUnit",
+   "mod": "int m_iNumSummonUnits"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvPlayerAI",
+  "size_vanilla": 1440,
+  "size_mod": 1996,
+  "vft_vanilla": 66,
+  "vft_mod": 66,
+  "layout_break": {
+   "index": 1,
+   "offset": 1284,
+   "vanilla": "int m_iPeaceWeight",
+   "mod": "int m_iPeaceWeight"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvPlayerColorInfo",
+  "size_vanilla": 332,
+  "size_mod": 332,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvPlayerColorInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvPlayerOptionInfo",
+  "size_vanilla": 324,
+  "size_mod": 324,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvPlayerOptionInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvPlayerRecord",
+  "size_vanilla": 52,
+  "size_mod": 52,
+  "vft_vanilla": 2,
+  "vft_mod": 2,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvPlot",
+  "size_vanilla": 208,
+  "size_mod": 332,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": {
+   "index": 15,
+   "offset": 40,
+   "vanilla": "char m_eOwner",
+   "mod": "int m_iCanalValue"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvPlotIndicatorData",
+  "size_vanilla": 120,
+  "size_mod": 120,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvPopupInfo",
+  "size_vanilla": 160,
+  "size_mod": 160,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvRandom",
+  "size_vanilla": 8,
+  "size_mod": 8,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvReplayInfo",
+  "size_vanilla": 336,
+  "size_mod": 336,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvRiverModelInfo",
+  "size_vanilla": 476,
+  "size_mod": 476,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvRiverModelInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvRouteModelInfo",
+  "size_vanilla": 508,
+  "size_mod": 508,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvRouteModelInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvScalableInfo",
+  "size_vanilla": 8,
+  "size_mod": 8,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvSelectionGroup",
+  "size_vanilla": 80,
+  "size_mod": 84,
+  "vft_vanilla": 27,
+  "vft_mod": 32,
+  "layout_break": {
+   "index": 1,
+   "offset": 4,
+   "vanilla": "int m_iID",
+   "mod": "_Bool m_lastPlotVisible"
+  },
+  "vtable_break": {
+   "slot": 1,
+   "vanilla": "void CvSelectionGroup::read(FDataStreamBase *)",
+   "mod": "int CvSelectionGroup::AI_getGroupflag() const"
+  }
+ },
+ {
+  "class": "CvSelectionGroupAI",
+  "size_vanilla": 116,
+  "size_mod": 120,
+  "vft_vanilla": 27,
+  "vft_mod": 32,
+  "layout_break": {
+   "index": 1,
+   "offset": 80,
+   "vanilla": "int m_iMissionAIX",
+   "mod": "int m_iMissionAIX"
+  },
+  "vtable_break": {
+   "slot": 1,
+   "vanilla": "void CvSelectionGroupAI::read(FDataStreamBase *)",
+   "mod": "int CvSelectionGroupAI::AI_getGroupflag() const"
+  }
+ },
+ {
+  "class": "CvSlideShowInfo",
+  "size_vanilla": 380,
+  "size_mod": 380,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvSlideShowInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvSlideShowRandomInfo",
+  "size_vanilla": 348,
+  "size_mod": 348,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvSlideShowRandomInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvSpaceShipInfo",
+  "size_vanilla": 400,
+  "size_mod": 400,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvSpaceShipInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvStatistics",
+  "size_vanilla": 56,
+  "size_mod": 56,
+  "vft_vanilla": 2,
+  "vft_mod": 2,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvTalkingHeadMessage",
+  "size_vanilla": 128,
+  "size_mod": 128,
+  "vft_vanilla": 1,
+  "vft_mod": 1,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvTeam",
+  "size_vanilla": 252,
+  "size_mod": 280,
+  "vft_vanilla": 35,
+  "vft_mod": 35,
+  "layout_break": {
+   "index": 27,
+   "offset": 102,
+   "vanilla": "TeamTypes m_eID",
+   "mod": "_Bool m_bBarbarianAlly"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvTeamAI",
+  "size_vanilla": 300,
+  "size_mod": 348,
+  "vft_vanilla": 35,
+  "vft_mod": 35,
+  "layout_break": {
+   "index": 1,
+   "offset": 252,
+   "vanilla": "TeamTypes m_eWorstEnemy",
+   "mod": "TeamTypes m_eWorstEnemy"
+  },
+  "vtable_break": null
+ },
+ {
+  "class": "CvTerrainInfo",
+  "size_vanilla": 396,
+  "size_mod": 432,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 1,
+   "offset": 320,
+   "vanilla": "int m_iMovementCost",
+   "mod": "int m_iTerrainClassType"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvTerrainInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvTerrainPlaneInfo",
+  "size_vanilla": 384,
+  "size_mod": 384,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvTerrainPlaneInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvThroneRoomCamera",
+  "size_vanilla": 348,
+  "size_mod": 348,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvThroneRoomCamera::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvThroneRoomInfo",
+  "size_vanilla": 388,
+  "size_mod": 388,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvThroneRoomInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvThroneRoomStyleInfo",
+  "size_vanilla": 436,
+  "size_mod": 436,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvThroneRoomStyleInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvUnit",
+  "size_vanilla": 376,
+  "size_mod": 760,
+  "vft_vanilla": 17,
+  "vft_mod": 47,
+  "layout_break": {
+   "index": 57,
+   "offset": 232,
+   "vanilla": "DirectionTypes m_eFacingDirection",
+   "mod": "int m_iBaseCombatFromPromotion"
+  },
+  "vtable_break": {
+   "slot": 2,
+   "vanilla": "void CvUnit::AI_init(UnitAITypes)",
+   "mod": "int CvUnit::AI_getGroupflag() const"
+  }
+ },
+ {
+  "class": "CvUnitFormationInfo",
+  "size_vanilla": 412,
+  "size_mod": 412,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvUnitFormationInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvVictoryInfo",
+  "size_vanilla": 388,
+  "size_mod": 388,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvVictoryInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvWBData",
+  "size_vanilla": 60,
+  "size_mod": 60,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CvWaterPlaneInfo",
+  "size_vanilla": 428,
+  "size_mod": 428,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvWaterPlaneInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvWorldInfo",
+  "size_vanilla": 396,
+  "size_mod": 408,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": {
+   "index": 20,
+   "offset": 396,
+   "vanilla": null,
+   "mod": "int m_iMaxCitiesMod"
+  },
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvWorldInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvWorldPickerInfo",
+  "size_vanilla": 440,
+  "size_mod": 440,
+  "vft_vanilla": 8,
+  "vft_mod": 9,
+  "layout_break": null,
+  "vtable_break": {
+   "slot": 3,
+   "vanilla": "bool CvWorldPickerInfo::read(CvXMLLoadUtility *)",
+   "mod": "void CvInfoBase::copyNonDefaultsReadPass2(CvInfoBase *, CvXMLLoadUtility *)"
+  }
+ },
+ {
+  "class": "CvXMLLoadUtility",
+  "size_vanilla": 16,
+  "size_mod": 16,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CyArgsList",
+  "size_vanilla": 84,
+  "size_mod": 84,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CyCity",
+  "size_vanilla": 4,
+  "size_mod": 4,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CyPlot",
+  "size_vanilla": 4,
+  "size_mod": 4,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "CyUnit",
+  "size_vanilla": 4,
+  "size_mod": 4,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ },
+ {
+  "class": "PopupReturn",
+  "size_vanilla": 128,
+  "size_mod": 128,
+  "vft_vanilla": 0,
+  "vft_mod": 0,
+  "layout_break": null,
+  "vtable_break": null
+ }
+]

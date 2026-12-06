@@ -49,5 +49,14 @@ because the shipped DLL can't log. The unchanged-source rebuild plus the smoke t
 
 ## Next steps
 
-1. Phase 3: the generator and the shim/core split, both still on VC7.1 (DESIGN §4, §9). Start by
-   resolving the open questions in DESIGN §10 that decide §4.4 (object identity).
+Phase 3 recon is done (2026-12-06). The exe's `.text` is SteamStub-encrypted and was not decrypted.
+How the exe touches DLL objects was worked out from the vanilla SDK headers with
+`tools/dump_layouts.py`, `tools/compare_layouts.py` and `tools/inline_access.py` (clang-cl/libclang;
+the layouts match real VC7.1 sizes 18/18). Results are in `docs/FINDINGS.md`. §4.4 is decided:
+**header proxies**. A latent bug was found: MoM's `CvSelectionGroupAI` is 120 bytes, but the exe
+allocates 116 (DESIGN §11).
+
+1. Optional quick fix: restore `CvSelectionGroupAI` to 116 bytes (DESIGN §11), then check it with the oracle.
+2. Phase 3 proper: the generator. Start from the libclang setup in `tools/inline_access.py`
+   (`dump_layouts.prepare()` gives a working parse of either header set). Generate the shim's export
+   trampolines and the header proxies from §4.4, still building both sides with VC7.1.
