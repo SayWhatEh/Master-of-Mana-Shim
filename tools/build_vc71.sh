@@ -86,7 +86,7 @@ done
 
 echo "== [$CONFIG] linking"
 "$WINE" "$VC71/bin/link.exe" /out:"$(w "$OUT/$DLLNAME")" /DLL /NOLOGO /SUBSYSTEM:WINDOWS \
-   /LARGEADDRESSAWARE /TLBID:1 "${LDFLAGS[@]}" /PDB:"$(w "$OUT/${DLLNAME%.dll}.pdb")" \
+   /LARGEADDRESSAWARE /TLBID:1 "${LDFLAGS[@]}" /PDB:"$(w "$OUT/${DLLNAME%.dll}.pdb")" /MAP:"$(w "$OUT/${DLLNAME%.dll}.map")" \
    /LIBPATH:"$(w "$SDK/Python24/libs")" /LIBPATH:"$(w "$SDK/Boost-1.32.0/libs")" \
    /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" \
    boost_python-vc71-mt-1_32.lib winmm.lib user32.lib ${EXTRA_LINK:-} "${OBJS[@]}" > "$OUT/link.log" 2>&1 \

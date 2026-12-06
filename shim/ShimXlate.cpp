@@ -51,6 +51,25 @@ static int s_entOff[SHIMFAM_COUNT];               // offset of m_pEntity in the 
 static int s_entBase[SHIMFAM_COUNT];              // offset of the CvDLLEntity base in the core object
 static void (__cdecl* s_pfnEntitySetup)(int, void*) = NULL;
 static unsigned long s_entityHeals[SHIMFAM_COUNT];
+
+// Last boundary events, dumped by the crash handler. Cheap enough for the hot path.
+struct ShimEvent
+{
+	int iSite;       // site id, or -1
+	char cKind;      // 'X' core->exe, 'C' exe->core, '+' stand-in created, '-' core object destroyed, 'V' vtable call
+	char cFamily;
+	void* p;         // pointer passed in
+	void* q;         // pointer handed out
+};
+#define SHIM_RING 64
+static ShimEvent s_ring[SHIM_RING];
+static unsigned s_ringPos = 0;
+static inline void ringAdd(int iSite, char cKind, int iFamily, void* p, void* q)
+{
+	ShimEvent& e = s_ring[s_ringPos++ & (SHIM_RING - 1)];
+	e.iSite = iSite; e.cKind = cKind; e.cFamily = (char)iFamily; e.p = p; e.q = q;
+}
+static volatile LONG s_inProbe = 0;   // guarded reads in progress: the crash handler ignores those faults
 static unsigned long s_coreBack[SHIMFAM_COUNT];   // genuine core objects coming back (CORE)
 static unsigned char* s_coreSeen[2] = { 0, 0 };     // per-site: CORE already logged
 static unsigned short* s_unknownPerSite[2] = { 0, 0 };   // per-site counters, to cap the log
@@ -112,6 +131,7 @@ static void healEntity(int family, void* pProxy, void* pCore, int site);
 static void __fastcall unitSlot1(void* self, int /*edx*/)
 {
 	ShimUnitProxy* px = (ShimUnitProxy*)self;
+	ringAdd(-1, 'V', SHIMFAM_Unit, self, px->pCore);
 	if (px->pCore == NULL)
 	{
 		if (s_vcalls++ < 20)
@@ -194,6 +214,7 @@ static void* __cdecl hookCreateProxy(int family, void* pCore)
 		*(const void* const**)px = s_kind[family].pVtbl;
 		*(void**)((char*)px + s_kind[family].iCoreOff) = pCore;
 		++s_proxyMade[family];
+		ringAdd(-1, '+', family, pCore, px);
 		return px;
 	}
 	char sz[128];
@@ -209,12 +230,162 @@ static void __cdecl hookDestroyProxy(int family, void* pProxy)
 	if (family >= 0 && family < SHIMFAM_COUNT && s_kind[family].pVtbl != NULL && pProxy != NULL)
 	{
 		// Kept, not freed: the exe may still hold it (see DEAD). The vtable stays; the core link goes.
+		ringAdd(-1, '-', family, *(void**)((char*)pProxy + s_kind[family].iCoreOff), pProxy);
 		*(void**)((char*)pProxy + s_kind[family].iCoreOff) = NULL;
 		++s_proxyFreed[family];
 	}
 }
 
 static const ShimHooks s_hooks = { SHIM_CORE_ABI_VERSION, &hookCreateProxy, &hookDestroyProxy };
+
+// ---- crash report ----
+// A vectored exception handler: sees faults first (before the exe's own handlers) and writes what it can
+// to shim_audit.log, then lets the fault continue as before. Plain C, guarded reads, no allocation.
+
+static bool safeRead(const void* a, void* out, int n)
+{
+	bool ok = false;
+	InterlockedIncrement(&s_inProbe);
+	__try
+	{
+		memcpy(out, a, n);
+		ok = true;
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+	}
+	InterlockedDecrement(&s_inProbe);
+	return ok;
+}
+
+// "Module+0xOFF", "Unit stand-in", "heap" or "unmapped" for an address.
+static void describeAddr(const void* a, char* out, int n)
+{
+	MEMORY_BASIC_INFORMATION mbi;
+	if (a == NULL)
+	{
+		_snprintf(out, n, "NULL");
+	}
+	else if (VirtualQuery(a, &mbi, sizeof(mbi)) == 0 || mbi.State != MEM_COMMIT)
+	{
+		_snprintf(out, n, "%p (unmapped)", a);
+	}
+	else
+	{
+		char szPath[MAX_PATH];
+		if (mbi.AllocationBase != NULL && GetModuleFileNameA((HMODULE)mbi.AllocationBase, szPath, MAX_PATH))
+		{
+			const char* szName = strrchr(szPath, '\\');
+			_snprintf(out, n, "%s+0x%X", szName ? szName + 1 : szPath, (unsigned)((const char*)a - (const char*)mbi.AllocationBase));
+		}
+		else
+		{
+			const void* vt = NULL;
+			const char* szWhat = "data";
+			if (safeRead(a, &vt, sizeof(vt)))
+			{
+				for (int f = 0; f < SHIMFAM_COUNT; ++f)
+				{
+					if (s_kind[f].pVtbl != NULL && vt == (const void*)s_kind[f].pVtbl)
+					{
+						szWhat = (f == SHIMFAM_Unit) ? "Unit stand-in" : "Plot stand-in";
+					}
+				}
+			}
+			_snprintf(out, n, "%p (%s)", a, szWhat);
+		}
+	}
+	out[n - 1] = 0;
+}
+
+static bool isCode(const void* a)
+{
+	MEMORY_BASIC_INFORMATION mbi;
+	if (VirtualQuery(a, &mbi, sizeof(mbi)) == 0 || mbi.State != MEM_COMMIT || mbi.Type != MEM_IMAGE)
+	{
+		return false;
+	}
+	return (mbi.Protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY)) != 0;
+}
+
+static LONG s_crashes = 0;
+
+static LONG CALLBACK shimCrashHandler(EXCEPTION_POINTERS* ep)
+{
+	DWORD code = ep->ExceptionRecord->ExceptionCode;
+	if (s_inProbe > 0)
+	{
+		return EXCEPTION_CONTINUE_SEARCH;
+	}
+	if (code != EXCEPTION_ACCESS_VIOLATION && code != EXCEPTION_ILLEGAL_INSTRUCTION && code != EXCEPTION_PRIV_INSTRUCTION
+		&& code != EXCEPTION_STACK_OVERFLOW && code != EXCEPTION_INT_DIVIDE_BY_ZERO && code != EXCEPTION_ARRAY_BOUNDS_EXCEEDED)
+	{
+		return EXCEPTION_CONTINUE_SEARCH;
+	}
+	if (InterlockedIncrement(&s_crashes) > 3)
+	{
+		return EXCEPTION_CONTINUE_SEARCH;
+	}
+	CONTEXT* c = ep->ContextRecord;
+	char sz[512], a1[160], a2[160];
+	logLine("# FAULT ---------------------------------------------------------------");
+	describeAddr(ep->ExceptionRecord->ExceptionAddress, a1, sizeof(a1));
+	_snprintf(sz, sizeof(sz), "FAULT code %08lX at %s (thread %lu)", code, a1, GetCurrentThreadId());
+	sz[sizeof(sz) - 1] = 0; logLine(sz);
+	if (code == EXCEPTION_ACCESS_VIOLATION && ep->ExceptionRecord->NumberParameters >= 2)
+	{
+		ULONG_PTR how = ep->ExceptionRecord->ExceptionInformation[0];
+		describeAddr((void*)ep->ExceptionRecord->ExceptionInformation[1], a2, sizeof(a2));
+		_snprintf(sz, sizeof(sz), "FAULT %s of %s", how == 0 ? "read" : (how == 1 ? "write" : "execute"), a2);
+		sz[sizeof(sz) - 1] = 0; logLine(sz);
+	}
+	unsigned char bytes[16];
+	if (safeRead(ep->ExceptionRecord->ExceptionAddress, bytes, sizeof(bytes)))
+	{
+		char* q = sz + _snprintf(sz, sizeof(sz), "FAULT bytes");
+		for (int i = 0; i < 16; ++i) q += _snprintf(q, 8, " %02X", bytes[i]);
+		logLine(sz);
+	}
+	const char* names[8] = { "eax", "ebx", "ecx", "edx", "esi", "edi", "ebp", "esp" };
+	DWORD regs[8] = { c->Eax, c->Ebx, c->Ecx, c->Edx, c->Esi, c->Edi, c->Ebp, c->Esp };
+	for (int r = 0; r < 8; ++r)
+	{
+		describeAddr((void*)regs[r], a1, sizeof(a1));
+		_snprintf(sz, sizeof(sz), "FAULT %s %08lX %s", names[r], regs[r], a1);
+		sz[sizeof(sz) - 1] = 0; logLine(sz);
+	}
+	// Return addresses on the stack (values pointing into code), innermost first.
+	int nFound = 0;
+	for (int i = 0; i < 2048 && nFound < 48; ++i)
+	{
+		DWORD v = 0;
+		if (!safeRead((const DWORD*)c->Esp + i, &v, sizeof(v)))
+		{
+			break;
+		}
+		if (v > 0x10000 && isCode((void*)v))
+		{
+			describeAddr((void*)v, a1, sizeof(a1));
+			_snprintf(sz, sizeof(sz), "FAULT stack[%d] %s", i, a1);
+			sz[sizeof(sz) - 1] = 0; logLine(sz);
+			++nFound;
+		}
+	}
+	// What crossed the boundary last, oldest first.
+	for (int k = 0; k < SHIM_RING; ++k)
+	{
+		const ShimEvent& e = s_ring[(s_ringPos + k) & (SHIM_RING - 1)];
+		if (e.cKind == 0) continue;
+		_snprintf(sz, sizeof(sz), "FAULT recent %c %-6s %p -> %p %s", e.cKind,
+			(e.cFamily >= 0 && e.cFamily < SHIMFAM_COUNT) ? s_famNames[(int)e.cFamily] : "?", e.p, e.q,
+			e.iSite >= 0 ? siteName(e.iSite) : "");
+		sz[sizeof(sz) - 1] = 0; logLine(sz);
+	}
+	logLine("# FAULT end (the fault continues to the game's own handling)");
+	return EXCEPTION_CONTINUE_SEARCH;
+}
+
+typedef PVOID (WINAPI* AddVehFn)(ULONG, PVECTORED_EXCEPTION_HANDLER);
 
 // ---- setup ----
 
@@ -238,6 +409,11 @@ extern "C" void shimXlateInit(const char* szDir)
 	s_coreSeen[1] = new unsigned char[g_xlateSitesIfaceCount + 1];
 	memset(s_coreSeen[0], 0, g_xlateSitesFwdCount + 1);
 	memset(s_coreSeen[1], 0, g_xlateSitesIfaceCount + 1);
+	AddVehFn pfnAdd = (AddVehFn)GetProcAddress(GetModuleHandleA("kernel32.dll"), "AddVectoredExceptionHandler");
+	if (pfnAdd != NULL)
+	{
+		pfnAdd(1, &shimCrashHandler);
+	}
 	logLine("# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)");
 }
 
@@ -289,19 +465,22 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 // only pointers that aren't stand-ins get here. No C++ objects in this function (SEH).
 static void* probeBackLink(int family, void* p, int off)
 {
+	void* pResult = NULL;
+	InterlockedIncrement(&s_inProbe);
 	__try
 	{
 		void* pBack = *(void**)((char*)p + off);
 		if (pBack != NULL && *(const void**)pBack == (const void*)s_kind[family].pVtbl
 			&& proxyCore(family, pBack) == p)
 		{
-			return pBack;
+			pResult = pBack;
 		}
 	}
 	__except (EXCEPTION_EXECUTE_HANDLER)
 	{
 	}
-	return NULL;
+	InterlockedDecrement(&s_inProbe);
+	return pResult;
 }
 
 extern "C" void* shimToExe(int family, void* p, int site)
@@ -317,6 +496,7 @@ extern "C" void* shimToExe(int family, void* p, int site)
 		void* px = *(void**)((char*)p + off);
 		if (px != NULL)
 		{
+			ringAdd(site, 'X', family, p, px);
 			return px;
 		}
 		report("NOPROXY", family, p, site);
@@ -341,6 +521,7 @@ extern "C" void* shimToCore(int family, void* p, int site)
 			void* pCore = proxyCore(family, p);
 			if (pCore != NULL && *(void**)((char*)pCore + off) == p)
 			{
+				ringAdd(site, 'C', family, p, pCore);
 				healEntity(family, p, pCore, site);
 				return pCore;
 			}
