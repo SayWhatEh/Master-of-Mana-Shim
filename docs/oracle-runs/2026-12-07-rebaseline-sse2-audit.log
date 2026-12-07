@@ -1,0 +1,116 @@
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 064090F0 constructed, core group 05F86928
+CORE Unit 79C0C8B8 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 79C0C8B8 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 79C0C8B8 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 606CCE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           812982    5490074        0        0  (stand-ins)
+Deal                0          0        0        0
+Game          1007123    1007112        0        1
+Globals      15838315   15838315        0        1
+Group            5064     465868        0        2
+Map           5465000    5464989        0        0  (stand-ins)
+Player        3768143    7384912        0       58
+Plot          6280853   14175591        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          3617961    9428435        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 06489280 constructed, core group 060560A8
+CORE Unit 779B65A8 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 779B65A8 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 779B65A8 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 600C2E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           401802    4834304        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           401259     401248        0        1
+Globals      12833371   12833371        0        1
+Group            4700     231880        0        2
+Map           5344414    5344403        0        0  (stand-ins)
+Player        3343418    4345332        0       58
+Plot          3431140    6071355        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1007167    3054108        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end

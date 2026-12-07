@@ -122,6 +122,7 @@ the Python stand-ins (about 10 extra minutes; `SKIP_PYBIND=1` reuses them, `PYGE
 Phase 4 recon is done (2026-12-07): FINDINGS "Phase 4 recon", docs/ABI_CROSSINGS.md (`tools/abi_crossings.py`).
 Both approved by the maintainer (2026-12-07). Phase 4.0: MSVC 2022 under wine (`docs/TOOLCHAIN.md`).
 Phase 4.1: re-baselining built (`/arch:SSE2`, `Dev Source/DetMath.cpp` from fdlibm, ordered event expiry;
-`tools/detmath_check.sh` shows identical math bits from both compilers). Waiting on the two oracle runs that
-set the new baseline.
+`tools/detmath_check.sh` shows identical math bits from both compilers). New baseline set (2026-12-07): runs 32–33 of
+`docs/oracle-runs/2026-12-07-rebaseline-sse2.log`, identical to each other and to the old x87 baseline.
+Next: Phase 4.2, the compiler-neutral boundary (docs/ABI_CROSSINGS.md).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

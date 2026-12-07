@@ -271,6 +271,9 @@ Consequences for the proxies:
     (value, team) pairs; `CvCity` sorts buildings to draw).
 - **Cross-compiler check** (`tools/detmath_check.sh`): DetMath compiled by VC7.1 and by MSVC 2022, both
   `/arch:SSE2`, gives bit-identical results over 200,000 inputs × 6 functions (same hash).
+- **Oracle result:** the re-baselined build matched itself and also the old x87 baseline over all ten
+  turns of `JN19 Shim`. The float differences exist but didn't change any logged game state in this
+  window. Runs 32–33 are the new baseline (`docs/oracle-runs/2026-12-07-rebaseline-sse2.log`).
 - Side note: under x87 the result of float math in this process also depends on the FPU precision mode,
   which Direct3D typically lowers to 24 bits. SSE2 isn't affected by it.
 
