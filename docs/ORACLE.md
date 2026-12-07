@@ -70,6 +70,7 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 | 2026-12-07 | **Phase 4.2 part 2, group 1** (`EXE_LAYOUT=1`, tag `exel`): popup/diplomacy/battle fields as VC7.1-layout replicas | 2 runs (43, 44) identical to each other and to the baseline (32↔43, 33↔44); audit clean; UI check fine. |
 | 2026-12-07 | **Phase 4.2 part 2, group 2** (`exel`): CvInfoBase, CvGameText, CvUnitFormationInfo, effect/attachable paths as replicas | 2 runs (47, 48) identical to each other and to the baseline (32↔47, 33↔48); audit clean; UI check fine (runs 45–46). |
 | 2026-12-07 | **Phase 4.2 part 2, group 3** (`exel`): CvInitCore, CvReplayInfo, CvArtFileMgr as replicas | 2 runs (49, 50) identical to each other and to the baseline (32↔49, 33↔50); audit clean; UI check fine (run 51 loaded another save). |
+| 2026-12-07 | **Phase 4.2 part 3** (`exel`): pre-gDLL allocations, `_strdup` and the replicas on the original allocators | 2 runs (52, 53) identical to each other and to the baseline (32↔52, 33↔53); audit clean. **Phase 4.2 complete.** |
 
 Note: the `build=` tag in the log names the **core's** commit. A shim-only change keeps the old tag.
 

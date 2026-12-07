@@ -17,7 +17,7 @@ void *__cdecl operator new(size_t size)
 	{
 		return gDLL->newMem(size, __FILE__, __LINE__);
 	}
-	return malloc(size);
+	return exeCrtMalloc(size);   // before gDLL: the exe's CRT, as the original /MD core did
 }
 
 void __cdecl operator delete (void *p)
@@ -28,7 +28,7 @@ void __cdecl operator delete (void *p)
 	}
 	else
 	{
-		free(p);
+		exeCrtFree(p);
 	}
 }
 
@@ -36,7 +36,7 @@ void* operator new[](size_t size)
 {
 	if (gDLL)
 		return gDLL->newMemArray(size, __FILE__, __LINE__);
-	return malloc(size);
+	return exeCrtMalloc(size);   // before gDLL: the exe's CRT, as the original /MD core did
 }
 
 void operator delete[](void* pvMem)
@@ -47,7 +47,7 @@ void operator delete[](void* pvMem)
 	}
 	else
 	{
-		free(pvMem);
+		exeCrtFree(pvMem);
 	}
 }
 

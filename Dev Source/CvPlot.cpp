@@ -10862,7 +10862,7 @@ CvString CvPlot::getScriptData() const
 void CvPlot::setScriptData(const char* szNewValue)
 {
 	SAFE_DELETE_ARRAY(m_szScriptData);
-	m_szScriptData = _strdup(szNewValue);
+	m_szScriptData = exeCrtStrdup(szNewValue);   // freed through the exe (SAFE_DELETE_ARRAY): its CRT
 }
 
 // Protected Functions...

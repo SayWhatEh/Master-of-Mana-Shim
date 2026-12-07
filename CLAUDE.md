@@ -136,6 +136,8 @@ Phase 4.2 part 2 (option A, approved): exe-visible fields use VC7.1-layout repli
 `tools/exelayout_check.sh`; build with `EXE_LAYOUT=1` to test them in the VC7.1 core). Group 1 (popups, diplomacy,
 battle rounds) passed (runs 43–44); group 2 (CvInfoBase, CvGameText, CvUnitFormationInfo, paths) passed (47–48).
 Group 3 (CvInitCore, CvReplayInfo, CvArtFileMgr) passed (49–50); replica builds use `/we4172`.
-Next: cross-heap frees (memory one side allocates and the other frees), then Phase 4.3.
+Phase 4.2 part 3 is done (2026-12-07): the core's CRT memory that can cross uses msvcr71 (`exeCrtMalloc/Free/Strdup`),
+replicas allocate through the core's operator new like the original (runs 52–53). **Phase 4.2 is complete.**
+Next: Phase 4.3, the core under MSVC 2022 (`/MT`, conformance fixes, no Boost; EXE_LAYOUT is forced to 1 there).
 Dev Source files are CRLF: edit them as bytes (Python text mode rewrites them as LF).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

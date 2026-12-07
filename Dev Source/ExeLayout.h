@@ -3,7 +3,7 @@
 // The exe allocates some core classes itself (CvPopupInfo, PopupReturn, CvGameText, ...) and reads fields of
 // others through inline header code (CvInitCore, CvArtFileMgr, ...). Their std::basic_string / std::vector
 // members must therefore look like VC7.1's: 28-byte strings, 16-byte vectors, and memory from the exe's heap
-// (msvcr71's operator new/delete), because the exe may free or reallocate what it finds there.
+// (the same allocator the original core's std::allocator used), because the exe may free or grow what it finds.
 //
 // Field types (docs/FINDINGS.md "Phase 4.2 part 2"):
 //   ExeString, ExeWString   instead of CvString, CvWString
@@ -22,6 +22,11 @@
 #define EXE_LAYOUT 0
 #endif
 #endif
+
+// The exe's C runtime (msvcr71) for memory that may cross: see ExeLayout.cpp. Used in every build.
+void* exeCrtMalloc(size_t n);
+void exeCrtFree(void* p);
+char* exeCrtStrdup(const char* s);
 
 #if !EXE_LAYOUT
 
@@ -53,10 +58,14 @@ inline void exeWriteString(FDataStreamBase& s, const ExeString& x) { s.WriteStri
 #include <string.h>
 #include <wchar.h>
 #include <new>
+#include <vector>
+#include <string>
 
-// The exe's heap: msvcr71's operator new/delete (what VC7.1's std::allocator calls).
+// Memory of the replicas: the core's operator new/delete, like VC7.1's std::allocator in the original core
+// (ExeLayout.cpp). exeHeapSetFns redirects it (tools/exelayout_check: VC7.1 code in another DLL frees it there).
 void* exeHeapAlloc(unsigned int nBytes);
 void exeHeapFree(void* p);
+void exeHeapSetFns(void* (__cdecl* pfnNew)(unsigned int), void (__cdecl* pfnDelete)(void*));
 
 // VC7.1 std::basic_string<E> (Dinkumware): { allocator (1 byte, padded to 4), union { E _Buf[16 / sizeof(E)]; E* _Ptr; },
 // size_t _Mysize, size_t _Myres }. The characters live in _Buf while _Myres < 16 / sizeof(E), else in _Ptr.
@@ -183,6 +192,7 @@ inline ExeOutTmp<ExeWString, CvWString> exeOut(ExeWString& x) { return ExeOutTmp
 template <class T> inline T& exeOut(T& x) { return x; }
 template <class T> inline const T& exeStr(const T& x) { return x; }
 
+#ifndef EXE_LAYOUT_NO_STREAMS   // (tools/exelayout_check has no FDataStreamBase)
 template <class X, class S> inline void exeReadStringsT(FDataStreamBase* s, int n, X* a)
 {
 	std::vector<S> t(n);
@@ -205,6 +215,7 @@ inline void exeReadString(FDataStreamBase& s, ExeWString& x) { CvWString t; s.Re
 inline void exeReadString(FDataStreamBase& s, ExeString& x) { CvString t; s.ReadString(t); x = t; }
 inline void exeWriteString(FDataStreamBase& s, const ExeWString& x) { CvWString t = x.str(); s.WriteString(t); }
 inline void exeWriteString(FDataStreamBase& s, const ExeString& x) { CvString t = x.str(); s.WriteString(t); }
+#endif
 
 // VC7.1 std::vector<T>: { allocator (padded to 4), T* _Myfirst, T* _Mylast, T* _Myend }. Elements are moved by
 // copying their bytes: true for every element type used here (scalars, pointers, ExeBasicString, records of those).

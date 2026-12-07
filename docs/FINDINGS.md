@@ -257,6 +257,29 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 4.2 part 3: memory that crosses between heaps (2026-12-07) — Phase 4.2 complete
+
+Survey (Dev Source, `grep` for CRT allocators, `delete` of exe results, gDLL create/destroy):
+- The core's global `operator new/delete` (`CvGameCoreDLL.cpp`) already hand every C++ allocation to the exe's
+  memory manager (`gDLL->newMem/delMem/...Array`), now through the 1c adapters. So objects the exe deletes
+  (through a core vtable), exe buffers the core deletes (`FDataStreamBase::ReadString()` in CvPlot), and all
+  core containers live on one allocator, whatever compiler builds the core. Nothing to do there.
+- Shim-side objects (ShimValues, CvStat copies, mirrors) use msvcr71 like the exe; the exe frees them through the
+  shim's own vtables. Nothing to do.
+- **At risk under a /MT core**, all about the core's own C runtime, which was msvcr71 in the original /MD build:
+  1. `operator new/delete` before gDLL is set fell back to `malloc/free`, now `exeCrtMalloc/exeCrtFree`
+     (msvcr71's, via GetModuleHandle; `Dev Source/ExeLayout.cpp`).
+  2. `CvPlot::setScriptData` used `_strdup`, freed later with `SAFE_DELETE_ARRAY` (through the exe). Now `exeCrtStrdup`.
+  3. The VC7.1-layout replicas allocated straight from msvcr71's `operator new`; the original core's std
+     containers used the core's `operator new` (the exe's memory manager). They now do the same
+     (`exeHeapAlloc` -> `::operator new`; `exeHeapSetFns` redirects it in the stand-alone check).
+  No other CRT-allocating calls (strdup/wcsdup/calloc/...) cross. The MSVC 2022 half of `tools/exelayout_check.sh`
+  caught a missing `#include <vector>` in ExeLayout.h (VC7.1 had it transitively).
+
+Result: EXE_LAYOUT=1 core, oracle runs 52–53 identical to each other and to the baseline (32↔52, 33↔53); audit
+clean. **Phase 4.2 (compiler-neutral boundary) is complete**: parts 1a–1c (exports, interfaces, streams), part 2
+(exe-visible layouts, groups 1–3), part 3 (heaps). Remaining RAW exports are the compiler-neutral ones (survey above).
+
 ## Phase 4.2 part 2: exe-visible fields keep the VC7.1 layout (option A, approved 2026-12-07)
 
 Decided with the maintainer: instead of mirroring classes in the shim, the fields the exe can allocate, read

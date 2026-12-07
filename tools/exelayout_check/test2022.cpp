@@ -6,6 +6,7 @@
 typedef unsigned short wchar;
 class CvWString : public std::basic_string<wchar> { public: CvWString() {} CvWString(const wchar* s) { if (s) assign(s); } };
 class CvString : public std::string { public: CvString() {} CvString(const char* s) { if (s) assign(s); } };
+#define EXE_LAYOUT_NO_STREAMS
 #include "ExeLayout.h"            // EXE_LAYOUT defaults to 1 for this compiler
 #include "ExeLayout.cpp.inc"
 #pragma comment(lib, "vc71ops.lib")
@@ -22,6 +23,12 @@ template <class E> static void fill(E* b, int n, int seed) { for (int i = 0; i <
 
 int main()
 {
+	// The replicas' memory must be what VC7.1's std::allocator in vc71ops.dll frees: msvcr71's operator new/delete.
+	// (In the game the core's operator new hands out the exe's memory manager, as in the original core.)
+	HMODULE hCrt = GetModuleHandleA("msvcr71.dll");
+	CHECK(hCrt != 0);
+	exeHeapSetFns((void* (__cdecl*)(unsigned int))GetProcAddress(hCrt, "??2@YAPAXI@Z"),
+		(void (__cdecl*)(void*))GetProcAddress(hCrt, "??3@YAXPAX@Z"));
 	CHECK(sizeof(ExeWString) == (size_t)sizes(0) && sizeof(ExeString) == (size_t)sizes(1));
 	CHECK(sizeof(ExeVector<int>) == (size_t)sizes(2) && sizeof(ExeVector<ExeWString>) == (size_t)sizes(3));
 	wchar b[64], c[64];

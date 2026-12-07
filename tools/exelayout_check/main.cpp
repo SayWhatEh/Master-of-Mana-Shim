@@ -6,6 +6,7 @@ typedef unsigned short wchar;
 class CvWString : public std::basic_string<wchar> { public: CvWString() {} CvWString(const wchar* s) { if (s) assign(s); } };
 class CvString : public std::string { public: CvString() {} CvString(const char* s) { if (s) assign(s); } };
 #define EXE_LAYOUT 1
+#define EXE_LAYOUT_NO_STREAMS
 #include "ExeLayout.h"
 #include "ExeLayout.cpp.inc"
 

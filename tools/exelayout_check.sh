@@ -9,7 +9,7 @@ export WINEPREFIX="$TC/wineprefix" WINEDEBUG=-all
 w() { winepath -w "$1" 2>/dev/null; }
 OUT="$(mktemp -d)"
 # ExeLayout.cpp without CvGameCoreDLL.h, for the test
-sed 's|#include "CvGameCoreDLL.h"|#include "ExeLayout.h"|' "$ROOT/Dev Source/ExeLayout.cpp" > "$OUT/ExeLayout.cpp.inc"
+sed -e 's|#include "CvGameCoreDLL.h"|#include "ExeLayout.h"|' -e '/CvGameCoreDLLUndefNew.h/d' "$ROOT/Dev Source/ExeLayout.cpp" > "$OUT/ExeLayout.cpp.inc"
 cp "$ROOT/Dev Source/ExeLayout.h" "$OUT/"
 "$WINE" "$TC/vc71/bin/cl.exe" /nologo /MD /O2 /EHsc /W3 /I"$(w "$OUT")" /I"$(w "$TC/vc71/include")" \
   /I"$(w "$TC/psdk/Include")" /Fe"$(w "$OUT/check.exe")" /Fo"$(w "$OUT/main.obj")" "$(w "$ROOT/tools/exelayout_check/main.cpp")" \
