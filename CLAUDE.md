@@ -124,5 +124,7 @@ Both approved by the maintainer (2026-12-07). Phase 4.0: MSVC 2022 under wine (`
 Phase 4.1: re-baselining built (`/arch:SSE2`, `Dev Source/DetMath.cpp` from fdlibm, ordered event expiry;
 `tools/detmath_check.sh` shows identical math bits from both compilers). New baseline set (2026-12-07): runs 32–33 of
 `docs/oracle-runs/2026-12-07-rebaseline-sse2.log`, identical to each other and to the old x87 baseline.
-Next: Phase 4.2, the compiler-neutral boundary (docs/ABI_CROSSINGS.md).
+Phase 4.2 part 1a is done (2026-12-07): strings cross the export boundary as (chars, length) plus `ShimStrSink`
+(`shim/ShimStr.cpp`); the shim checks `momcore_apiSig` at load. Oracle identical to the new baseline (runs 34–35).
+Next: part 1b (containers by serialization), then 1c (interfaces/streams), then the rest of 4.2 (docs/ABI_CROSSINGS.md).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

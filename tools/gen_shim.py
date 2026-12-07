@@ -30,7 +30,8 @@ Outputs (in --out):
   core_api.def     EXPORTS for the momcore_<i> entry points
   REPORT.md        counts, and the reason for every RAW export
 """
-import argparse, collections, json, os, sys, tempfile
+import argparse
+import hashlib, collections, json, os, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -119,10 +120,46 @@ MANUAL_DECL = {"shimPublishToPython": 'extern "C" void __cdecl shimPublishToPyth
 SHIM_CTYPE = {"i4": "int", "f4": "float", "f8": "double", "i8": "__int64", "void": "void"}
 
 
+# Phase 4.2 part 1a: strings cross as (characters, length) plus, for results, a sink the core writes into
+# (shim/ShimCoreAbi.h ShimStrSink). Kinds: W = CvWString/std::wstring, A = CvString/std::string,
+# B = CvWStringBuffer. The shim side uses VC7.1's own std::basic_string (CvWString/CvString add no fields).
+STR_CH = {"W": "unsigned short", "A": "char", "B": "unsigned short"}
+
+
+def string_kind(t):
+    """(kind, form, base spelling) for a string type: form 'val', 'cref', 'ref' or 'ptr'; None otherwise."""
+    ct = t.get_canonical()
+    form = "val"
+    if ct.kind.name == "LVALUEREFERENCE":
+        ct = ct.get_pointee().get_canonical()
+        form = "cref" if ct.is_const_qualified() else "ref"
+    elif ct.kind.name == "POINTER":
+        ct = ct.get_pointee().get_canonical()
+        form = "ptr"
+        if ct.kind.name != "RECORD":
+            return None
+    if ct.kind.name != "RECORD":
+        return None
+    n = ct.get_declaration().spelling
+    if n == "CvWStringBuffer":
+        return ("B", form, "CvWStringBuffer")
+    if n == "CvWString":
+        return ("W", form, "CvWString")
+    if n == "CvString":
+        return ("A", form, "CvString")
+    if n == "basic_string" and ct.get_num_template_arguments() >= 1:
+        a = ct.get_template_argument_type(0).get_canonical().kind.name
+        return ("A" if a in ("CHAR_S", "SCHAR") else "W", form, cxx03_spelling(ct).replace("const ", "").strip())
+    return None
+
+
 def parse_params(c):
     params = []
     for a in c.get_arguments():
         k = abi_class(a.type)
+        sk = string_kind(a.type)
+        if sk and sk[1] == "val":
+            k = "strval"   # a string object by value on the stack (CvEventReporter::chat)
         if k is None or k == "void":
             return params, f"takes {a.type.spelling} by value"
         ct = a.type.get_canonical()
@@ -137,7 +174,8 @@ def parse_params(c):
                 vec_family = shimtypes.family_ptr(r.get_template_argument_type(0))
                 vec_out = not r.is_const_qualified()
         params.append({"cls": k, "type": cxx03_spelling(a.type), "pointee": pointee,
-                       "family": shimtypes.family_ptr(a.type), "vec_family": vec_family, "vec_out": vec_out})
+                       "family": shimtypes.family_ptr(a.type), "vec_family": vec_family, "vec_out": vec_out,
+                       "str": sk})
     return params, None
 
 
@@ -199,6 +237,9 @@ def analyze(manifest, src):
             e["why"] = "operator"; continue
         ret = abi_class(c.result_type)
         form = "plain"
+        rsk = string_kind(c.result_type)
+        if rsk and rsk[1] == "val" and c.kind == K.CXX_METHOD and not c.is_static_method():
+            form, ret = "retstr", "i4"
         if ret is None:
             # Member functions return every record through a hidden pointer (VC7.1 __thiscall: first stack
             # argument, returned in eax). Forward the simple ones; strings and the like stay RAW.
@@ -224,6 +265,7 @@ def analyze(manifest, src):
             "name": c.spelling,
             "ret": ret, "ret_type": cxx03_spelling(c.result_type),
             "ret_family": shimtypes.family_ptr(c.result_type) if form == "plain" else None,
+            "ret_str": rsk,
             "this_family": shimtypes.family_of_decl(c.semantic_parent) if is_member else None,
             "entity_this": is_member and c.semantic_parent.spelling == "CvDLLEntity",
             "where": (c.semantic_parent.spelling + "::" if c.kind == K.CXX_METHOD else "") + c.spelling,
@@ -317,19 +359,58 @@ def emit(entries, outdir, manifest):
         f.write('#include "../ShimTable.h"\n#include "../ShimXlate.h"\n')
         if ifaces:
             f.write('#include "ifaces_wrap.h"\n')
+        f.write('#include <string>\n#include <new>\n#include "../ShimStr.h"\n')
         f.write('\n#pragma warning(disable: 4100)\n\n')
         sites = []
         def site(name):
             sites.append(name)
             return f"SHIM_SITE_FWD({len(sites) - 1})"
+        api_sig = []   # per forwarder: what crosses to the core (fingerprinted, checked at attach)
+        STRK = {"W": 0, "A": 1, "B": 2}
+        STRT = {"W": "std::basic_string<unsigned short>", "A": "std::string"}
         for e in FWD:
             i = e["index"]
             ret = SHIM_CTYPE[e["ret"]]
-            ps = [SHIM_CTYPE[p["cls"]] for p in e["params"]]
+            ps = [(STRT[p["str"][0]] if p["cls"] == "strval" else SHIM_CTYPE[p["cls"]]) for p in e["params"]]
             fargs = ", ".join(f"{t} a{j}" for j, t in enumerate(ps))
             cargs = ", ".join(f"a{j}" for j in range(len(ps)))
+            # Strings (part 1a): replace each string argument by (chars, length[, sink]) for the core.
+            spre, sargs, stypes = "", [], []
+            for j, p in enumerate(e["params"]):
+                sk = p.get("str")
+                if not sk:
+                    sargs.append(f"a{j}")
+                    stypes.append(ps[j])
+                    continue
+                k, fm = STRK[sk[0]], sk[1]
+                addr = f"(const void*)&a{j}" if fm == "val" else f"(const void*)a{j}"
+                spre += f"const void* p{j}; int n{j}; shimStrIn({k}, {addr}, &p{j}, &n{j}); "
+                sargs += [f"p{j}", f"n{j}"]
+                stypes += ["const void*", "int"]
+                if fm in ("ref", "ptr"):
+                    spre += f"ShimStrSink s{j} = {{ shimStrSinkFn({k}), (void*)a{j} }}; "
+                    sargs.append(f"s{j}")
+                    stypes.append("ShimStrSink")
+            rsk = e.get("ret_str")
+            if rsk and e.get("form", "plain") == "plain":
+                # a string returned by reference: a shim-owned copy from a per-site ring
+                site('export ' + e['where'] + ' return string')
+                spre += (f"void* rr = shimStrRing({STRK[rsk[0]]}, {len(sites) - 1}); "
+                         f"ShimStrSink rs = {{ shimStrSinkFn({STRK[rsk[0]]}), rr }}; ")
+                sargs.append("rs")
+                stypes.append("ShimStrSink")
             f.write(f"// {e['mangled']}\n")
             form = e.get("form", "plain")
+            if form == "retstr":
+                k = STRK[rsk[0]]
+                self_wrap = (f"self = shimToCore(SHIMFAM_{e['this_family']}, self, {site('export ' + e['where'] + ' this')}); "
+                             if e.get("this_family") else "")
+                ftype = "void (__cdecl*)(" + ", ".join(["void*"] + stypes + ["ShimStrSink"]) + ")"
+                f.write(f"static void* __fastcall shimfwd_{i}(void* self, int /*edx*/, void* r" + (", " + fargs if fargs else "") + ")\n")
+                f.write("{ " + self_wrap + spre + f"shimStrConstruct({k}, r); ShimStrSink rs = {{ shimStrSinkFn({k}), r }}; "
+                        f"(({ftype})g_coreFn[{i}])(" + ", ".join(["self"] + sargs + ["rs"]) + "); return r; }\n")
+                api_sig.append(f"{i}:retstr:{stypes}")
+                continue
             if form in ("ctor", "retptr"):
                 # ctor: construct in the exe's memory (self), return self.
                 # retptr: hidden return pointer r (first stack argument), returned in eax.
@@ -353,14 +434,15 @@ def emit(entries, outdir, manifest):
                 else:
                     f.write("{ " + wraps + call + "; return r; }\n")
                 continue
+            cret = "void" if (rsk and form == "plain") else ret
             if e["member"]:
-                ftype = f"{ret} (__cdecl*)(void*" + "".join(", " + t for t in ps) + ")"
-                call = f"(({ftype})g_coreFn[{i}])(self" + (", " + cargs if cargs else "") + ")"
+                ftype = f"{cret} (__cdecl*)(void*" + "".join(", " + t for t in stypes) + ")"
+                call = f"(({ftype})g_coreFn[{i}])(self" + "".join(", " + a for a in sargs) + ")"
                 f.write(f"static {ret} __fastcall shimfwd_{i}(void* self, int /*edx*/"
                         + (", " + fargs if fargs else "") + ")\n")
             else:
-                ftype = f"{ret} (__cdecl*)(" + (", ".join(ps) if ps else "void") + ")"
-                call = f"(({ftype})g_coreFn[{i}])({cargs})"
+                ftype = f"{cret} (__cdecl*)(" + (", ".join(stypes) if stypes else "void") + ")"
+                call = f"(({ftype})g_coreFn[{i}])(" + ", ".join(sargs) + ")"
                 f.write(f"static {ret} __cdecl shimfwd_{i}({fargs if fargs else 'void'})\n")
             wraps = "".join(f"a{j} = (int)shimWrapIFace_{p['pointee']}((void*)a{j}); "
                             for j, p in enumerate(e["params"]) if p.get("pointee") in ifaces)
@@ -386,11 +468,14 @@ def emit(entries, outdir, manifest):
             if e.get("ret_family"):
                 call = (f"(int)shimToExe(SHIMFAM_{e['ret_family']}, (void*){call}, "
                         f"{site('export ' + e['where'] + ' return')})")
-            if post:
+            api_sig.append(f"{i}:{form}:{cret}:{stypes}")
+            if rsk and form == "plain":
+                f.write("{ " + wraps + spre + call + "; " + post + "return (int)rr; }\n")
+            elif post:
                 body = (call + "; " + post) if ret == "void" else f"{ret} r_ = {call}; {post}return r_;"
-                f.write("{ " + wraps + body + " }\n")
+                f.write("{ " + wraps + spre + body + " }\n")
             else:
-                f.write("{ " + wraps + ("" if ret == "void" else "return ") + call + "; }\n")
+                f.write("{ " + wraps + spre + ("" if ret == "void" else "return ") + call + "; }\n")
         # RAW exports with translating thunks / return forwarders (see analyze)
         fam_index = {fam: k for k, fam in enumerate(shimtypes.FAMILIES)}
         blobs = sorted({p for e in entries if e.get("retfwd") for p in e["retfwd"]["params"] if p.startswith("ShimBlob")})
@@ -421,6 +506,10 @@ def emit(entries, outdir, manifest):
             if e.get("manual"):
                 decl = MANUAL_DECL.get(e["manual"], f"extern \"C\" void __fastcall {e['manual']}(void* self, int edx);")
                 f.write(f"{decl}   // {e['mangled']}\n")
+        sig_val = int(hashlib.sha1("\n".join(api_sig).encode()).hexdigest()[:8], 16) & 0x7fffffff
+        emit.api_sig = sig_val
+        f.write(f"\n// Fingerprint of every core entry signature above; MoMCore.dll must report the same (momcore_apiSig).\n"
+                f"extern \"C\" unsigned shimApiSig() {{ return 0x{sig_val:08X}u; }}\n")
         f.write(f"\nextern \"C\" void* const g_shimFwd[{N}] = {{\n")
         for e in entries:
             if e.get("manual"):
@@ -437,7 +526,7 @@ def emit(entries, outdir, manifest):
     # ---- core side ----
     with open(os.path.join(outdir, "core_api.cpp"), "w") as f:
         f.write(f"// {hdr}\n// C entry points the shim's forwarders call. Compiled into MoMCore.dll.\n")
-        f.write('#include "CvGameCoreDLL.h"\n#include <new>\n')
+        f.write('#include "CvGameCoreDLL.h"\n#include <new>\n#include "ShimHooks.h"   // ShimStrSink (strings cross as characters)\n')
         for h in CORE_HEADERS:
             f.write(f'#include "{h}"\n')
         f.write("\n#pragma warning(disable: 4100)\n\n")
@@ -459,6 +548,46 @@ def emit(entries, outdir, manifest):
                         + (", " + fargs if fargs else "") + ")\n")
                 f.write(f"{{ *r = self->{e['cls']}::{e['name']}({cargs}); }}\n")
                 continue
+            # Strings (part 1a): (chars, length[, sink]) in place of each string parameter.
+            cpar, cargl, cpre, cpost = [], [], "", ""
+            for j, p in enumerate(e["params"]):
+                sk = p.get("str")
+                if not sk:
+                    cpar.append(f"{ps[j]} a{j}")
+                    cargl.append(f"a{j}")
+                    continue
+                kind, fm, base = sk
+                ch = STR_CH[kind]
+                cpar += [f"const void* a{j}p", f"int a{j}n"]
+                if kind == "B":
+                    cpre += (f"CvWStringBuffer a{j}v; if (a{j}n > 0) {{ std::basic_string<{ch}> t{j}((const {ch}*)a{j}p, a{j}n); "
+                             f"a{j}v.assign(t{j}.c_str()); }} ")
+                else:
+                    cpre += f"{base} a{j}v; if (a{j}n > 0) a{j}v.assign((const {ch}*)a{j}p, a{j}n); "
+                cargl.append(f"(a{j}n < 0 ? NULL : &a{j}v)" if fm == "ptr" else f"a{j}v")
+                if fm in ("ref", "ptr"):
+                    cpar.append(f"ShimStrSink a{j}s")
+                    if kind == "B":
+                        cpost += (f"if (a{j}n >= 0) {{ const {ch}* q{j} = a{j}v.getCString(); "
+                                  f"a{j}s.fn(a{j}s.ctx, q{j}, q{j} ? (int)wcslen(q{j}) : 0); }} ")
+                    else:
+                        cpost += f"if (a{j}n >= 0) a{j}s.fn(a{j}s.ctx, a{j}v.c_str(), (int)a{j}v.size()); "
+            cargs = ", ".join(cargl)
+            fargs = ", ".join(cpar)
+            rsk = e.get("ret_str")
+            if form == "retstr" or (rsk and form == "plain"):
+                fargs = ", ".join(cpar + ["ShimStrSink rs"])
+            if form == "retstr" or (rsk and form == "plain"):
+                selft = ("const " if e["const"] else "") + e["cls"] + "*"
+                head = f"{selft} self" if e["member"] else ""
+                sig = ", ".join(x for x in [head, fargs] if x) or "void"
+                tgt = (f"self->{e['cls']}::{e['name']}" if e["member"] else
+                       (f"{e['cls']}::{e['name']}" if e["static"] else f"::{e['name']}"))
+                rtype = "const " + rsk[2] + "&" if form == "plain" else rsk[2]
+                f.write(f"// {e['mangled']}\nextern \"C\" void __cdecl momcore_{i}({sig})\n")
+                f.write("{ " + cpre + f"{rtype} r = {tgt}({cargs}); " + cpost
+                        + "rs.fn(rs.ctx, r.c_str(), (int)r.size()); }\n")
+                continue
             if e["member"]:
                 selft = ("const " if e["const"] else "") + e["cls"] + "*"
                 sig = f"{selft} self" + (", " + fargs if fargs else "")
@@ -470,10 +599,18 @@ def emit(entries, outdir, manifest):
                 sig = fargs if fargs else "void"
                 call = f"::{e['name']}({cargs})"
             f.write(f"// {e['mangled']}\nextern \"C\" {e['ret_type']} __cdecl momcore_{i}({sig})\n")
-            f.write("{ " + ("" if e["ret"] == "void" else "return ") + call + "; }\n")
+            if cpre or cpost:
+                if e["ret"] == "void":
+                    f.write("{ " + cpre + call + "; " + cpost + "}\n")
+                else:
+                    f.write("{ " + cpre + f"{e['ret_type']} r_ = {call}; " + cpost + "return r_; }\n")
+            else:
+                f.write("{ " + ("" if e["ret"] == "void" else "return ") + call + "; }\n")
+        f.write(f"\n// Fingerprint of the entry signatures (the shim checks it at attach).\n"
+                f"extern \"C\" unsigned __cdecl momcore_apiSig() {{ return 0x{emit.api_sig:08X}u; }}\n")
 
     with open(os.path.join(outdir, "core_api.def"), "w") as f:
-        f.write(f"; {hdr}\nEXPORTS\n\tmomcore_attachShim\n")
+        f.write(f"; {hdr}\nEXPORTS\n\tmomcore_attachShim\n\tmomcore_apiSig\n")
         for e in FWD:
             f.write(f"\tmomcore_{e['index']}\n")
 

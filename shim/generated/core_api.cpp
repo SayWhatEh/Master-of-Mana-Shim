@@ -2,6 +2,7 @@
 // C entry points the shim's forwarders call. Compiled into MoMCore.dll.
 #include "CvGameCoreDLL.h"
 #include <new>
+#include "ShimHooks.h"   // ShimStrSink (strings cross as characters)
 #include "CvInitCore.h"
 #include "CvXMLLoadUtility.h"
 #include "CvReplayInfo.h"
@@ -203,17 +204,17 @@ extern "C" bool __cdecl momcore_86(const CvUnit* self, const CvPlot * a0)
 extern "C" void __cdecl momcore_87(CvArtFileMgr* self)
 { self->CvArtFileMgr::buildArtFileInfoMaps(); }
 // ?buildCityBillboardCityNameString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@@Z
-extern "C" void __cdecl momcore_88(CvGameTextMgr* self, CvWStringBuffer & a0, CvCity * a1)
-{ self->CvGameTextMgr::buildCityBillboardCityNameString(a0, a1); }
+extern "C" void __cdecl momcore_88(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, CvCity * a1)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvGameTextMgr::buildCityBillboardCityNameString(a0v, a1); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?buildCityBillboardCitySizeString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@ABVNiColorA@@@Z
-extern "C" void __cdecl momcore_89(CvGameTextMgr* self, CvWStringBuffer & a0, CvCity * a1, const NiColorA & a2)
-{ self->CvGameTextMgr::buildCityBillboardCitySizeString(a0, a1, a2); }
+extern "C" void __cdecl momcore_89(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, CvCity * a1, const NiColorA & a2)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvGameTextMgr::buildCityBillboardCitySizeString(a0v, a1, a2); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?buildCityBillboardIconString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@@Z
-extern "C" void __cdecl momcore_90(CvGameTextMgr* self, CvWStringBuffer & a0, CvCity * a1)
-{ self->CvGameTextMgr::buildCityBillboardIconString(a0, a1); }
+extern "C" void __cdecl momcore_90(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, CvCity * a1)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvGameTextMgr::buildCityBillboardIconString(a0v, a1); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?buildCityBillboardProductionString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@@Z
-extern "C" void __cdecl momcore_91(CvGameTextMgr* self, CvWStringBuffer & a0, CvCity * a1)
-{ self->CvGameTextMgr::buildCityBillboardProductionString(a0, a1); }
+extern "C" void __cdecl momcore_91(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, CvCity * a1)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvGameTextMgr::buildCityBillboardProductionString(a0v, a1); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?buildTradeTable@CvPlayer@@QBEXW4PlayerTypes@@AAV?$CLinkList@UTradeData@@@@@Z
 extern "C" void __cdecl momcore_92(const CvPlayer* self, PlayerTypes a0, CLinkList<TradeData> & a1)
 { self->CvPlayer::buildTradeTable(a0, a1); }
@@ -268,6 +269,9 @@ extern "C" bool __cdecl momcore_108(CvSelectionGroup* self, CvPlot * a0, bool a1
 // ?changeGold@CvPlayer@@QAEXH@Z
 extern "C" void __cdecl momcore_110(CvPlayer* self, int a0)
 { self->CvPlayer::changeGold(a0); }
+// ?chat@CvEventReporter@@QAEXVCvWString@@@Z
+extern "C" void __cdecl momcore_111(CvEventReporter* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvEventReporter::chat(a0v); }
 // ?cheat@CvCity@@QAEX_N00@Z
 extern "C" void __cdecl momcore_112(CvCity* self, bool a0, bool a1, bool a2)
 { self->CvCity::cheat(a0, a1, a2); }
@@ -470,8 +474,8 @@ extern "C" ArtStyleTypes __cdecl momcore_177(const CvPlayer* self)
 extern "C" const char * __cdecl momcore_178(CvThroneRoomStyleInfo* self)
 { return self->CvThroneRoomStyleInfo::getArtStyleType(); }
 // ?getArtStyleTypes@CvGlobals@@QAEAAVCvString@@W4ArtStyleTypes@@@Z
-extern "C" CvString & __cdecl momcore_179(CvGlobals* self, ArtStyleTypes a0)
-{ return self->CvGlobals::getArtStyleTypes(a0); }
+extern "C" void __cdecl momcore_179(CvGlobals* self, ArtStyleTypes a0, ShimStrSink rs)
+{ const CvString& r = self->CvGlobals::getArtStyleTypes(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getArtType@CvSpaceShipInfo@@QAEHXZ
 extern "C" int __cdecl momcore_180(CvSpaceShipInfo* self)
 { return self->CvSpaceShipInfo::getArtType(); }
@@ -635,26 +639,26 @@ extern "C" void __cdecl momcore_233(CvGameTextMgr* self, std::vector<CvWBData> &
 extern "C" CivilizationTypes __cdecl momcore_234(const CvInitCore* self, PlayerTypes a0)
 { return self->CvInitCore::getCiv(a0); }
 // ?getCivAdjective@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z
-extern "C" const CvWString & __cdecl momcore_235(const CvInitCore* self, PlayerTypes a0, unsigned int a1)
-{ return self->CvInitCore::getCivAdjective(a0, a1); }
+extern "C" void __cdecl momcore_235(const CvInitCore* self, PlayerTypes a0, unsigned int a1, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getCivAdjective(a0, a1); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getCivAdjectiveKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z
-extern "C" const CvWString & __cdecl momcore_236(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getCivAdjectiveKey(a0); }
+extern "C" void __cdecl momcore_236(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getCivAdjectiveKey(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getCivDescription@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z
-extern "C" const CvWString & __cdecl momcore_237(const CvInitCore* self, PlayerTypes a0, unsigned int a1)
-{ return self->CvInitCore::getCivDescription(a0, a1); }
+extern "C" void __cdecl momcore_237(const CvInitCore* self, PlayerTypes a0, unsigned int a1, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getCivDescription(a0, a1); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getCivDescriptionKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z
-extern "C" const CvWString & __cdecl momcore_238(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getCivDescriptionKey(a0); }
+extern "C" void __cdecl momcore_238(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getCivDescriptionKey(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getCivPassword@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z
-extern "C" const CvWString & __cdecl momcore_239(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getCivPassword(a0); }
+extern "C" void __cdecl momcore_239(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getCivPassword(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getCivShortDesc@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z
-extern "C" const CvWString & __cdecl momcore_240(const CvInitCore* self, PlayerTypes a0, unsigned int a1)
-{ return self->CvInitCore::getCivShortDesc(a0, a1); }
+extern "C" void __cdecl momcore_240(const CvInitCore* self, PlayerTypes a0, unsigned int a1, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getCivShortDesc(a0, a1); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getCivShortDescKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z
-extern "C" const CvWString & __cdecl momcore_241(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getCivShortDescKey(a0); }
+extern "C" void __cdecl momcore_241(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getCivShortDescKey(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getCivilizationDescription@CvPlayer@@QBEPBGI@Z
 extern "C" const unsigned short * __cdecl momcore_242(const CvPlayer* self, unsigned int a0)
 { return self->CvPlayer::getCivilizationDescription(a0); }
@@ -668,8 +672,8 @@ extern "C" CivilizationTypes __cdecl momcore_244(const CvPlayer* self)
 extern "C" CvClimateInfo & __cdecl momcore_245(CvGlobals* self, ClimateTypes a0)
 { return self->CvGlobals::getClimateInfo(a0); }
 // ?getClimateKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z
-extern "C" const CvWString & __cdecl momcore_246(const CvInitCore* self, CvWString & a0)
-{ return self->CvInitCore::getClimateKey(a0); }
+extern "C" void __cdecl momcore_246(const CvInitCore* self, const void* a0p, int a0n, ShimStrSink a0s, ShimStrSink rs)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); const CvWString& r = self->CvInitCore::getClimateKey(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getClimatePath@CvWorldPickerInfo@@QAEPBDH@Z
 extern "C" const char * __cdecl momcore_247(CvWorldPickerInfo* self, int a0)
 { return self->CvWorldPickerInfo::getClimatePath(a0); }
@@ -821,8 +825,8 @@ extern "C" CvEffectInfo & __cdecl momcore_295(CvGlobals* self, int a0)
 extern "C" EffectTypes __cdecl momcore_296(const CvEntityEventInfo* self, int a0)
 { return self->CvEntityEventInfo::getEffectType(a0); }
 // ?getEmail@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z
-extern "C" const CvString & __cdecl momcore_297(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getEmail(a0); }
+extern "C" void __cdecl momcore_297(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvString& r = self->CvInitCore::getEmail(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getEndTurnState@CvGame@@QBE?AW4EndTurnButtonStates@@XZ
 extern "C" EndTurnButtonStates __cdecl momcore_298(const CvGame* self)
 { return self->CvGame::getEndTurnState(); }
@@ -839,8 +843,8 @@ extern "C" CvEntityEventInfo & __cdecl momcore_301(CvGlobals* self, EntityEventT
 extern "C" CvEraInfo & __cdecl momcore_302(CvGlobals* self, EraTypes a0)
 { return self->CvGlobals::getEraInfo(a0); }
 // ?getEraKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z
-extern "C" const CvWString & __cdecl momcore_303(const CvInitCore* self, CvWString & a0)
-{ return self->CvInitCore::getEraKey(a0); }
+extern "C" void __cdecl momcore_303(const CvInitCore* self, const void* a0p, int a0n, ShimStrSink a0s, ShimStrSink rs)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); const CvWString& r = self->CvInitCore::getEraKey(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getEraType@CvThroneRoomStyleInfo@@QAEPBDXZ
 extern "C" const char * __cdecl momcore_304(CvThroneRoomStyleInfo* self)
 { return self->CvThroneRoomStyleInfo::getEraType(); }
@@ -887,8 +891,11 @@ extern "C" PlayerTypes __cdecl momcore_317(const CvDeal* self)
 extern "C" int __cdecl momcore_318(const CvBattleDefinition* self, BattleUnitTypes a0)
 { return self->CvBattleDefinition::getFirstStrikes(a0); }
 // ?getFlagDecal@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z
-extern "C" const CvWString & __cdecl momcore_319(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getFlagDecal(a0); }
+extern "C" void __cdecl momcore_319(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getFlagDecal(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
+// ?getFlagDecal@CvPlayer@@QBE?AVCvWString@@XZ
+extern "C" void __cdecl momcore_320(const CvPlayer* self, ShimStrSink rs)
+{ CvWString r = self->CvPlayer::getFlagDecal(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getFlagSymbol@CvPlot@@QBEPAVCvFlagEntity@@XZ
 extern "C" CvFlagEntity * __cdecl momcore_321(const CvPlot* self)
 { return self->CvPlot::getFlagSymbol(); }
@@ -914,8 +921,8 @@ extern "C" void __cdecl momcore_327(CvGameTextMgr* self, std::vector<std::vector
 extern "C" bool __cdecl momcore_328(const CvCity* self, std::vector<float> & a0)
 { return self->CvCity::getFoodBarPercentages(a0); }
 // ?getFootstepAudioTags@CvGlobals@@QAEAAVCvString@@H@Z
-extern "C" CvString & __cdecl momcore_329(CvGlobals* self, int a0)
-{ return self->CvGlobals::getFootstepAudioTags(a0); }
+extern "C" void __cdecl momcore_329(CvGlobals* self, int a0, ShimStrSink rs)
+{ const CvString& r = self->CvGlobals::getFootstepAudioTags(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getForceControl@CvInitCore@@QBE_NW4ForceControlTypes@@@Z
 extern "C" bool __cdecl momcore_330(const CvInitCore* self, ForceControlTypes a0)
 { return self->CvInitCore::getForceControl(a0); }
@@ -950,8 +957,8 @@ extern "C" CvGameAI * __cdecl momcore_339(CvGlobals* self)
 extern "C" CvGameSpeedInfo & __cdecl momcore_340(CvGlobals* self, GameSpeedTypes a0)
 { return self->CvGlobals::getGameSpeedInfo(a0); }
 // ?getGameSpeedKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z
-extern "C" const CvWString & __cdecl momcore_341(const CvInitCore* self, CvWString & a0)
-{ return self->CvInitCore::getGameSpeedKey(a0); }
+extern "C" void __cdecl momcore_341(const CvInitCore* self, const void* a0p, int a0n, ShimStrSink a0s, ShimStrSink rs)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); const CvWString& r = self->CvInitCore::getGameSpeedKey(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getGameState@CvGame@@QBE?AW4GameStateTypes@@XZ
 extern "C" GameStateTypes __cdecl momcore_342(const CvGame* self)
 { return self->CvGame::getGameState(); }
@@ -965,8 +972,8 @@ extern "C" int __cdecl momcore_344(CvGame* self)
 extern "C" void __cdecl momcore_345(const CvPlayer* self, GlobeLayerTypes a0, int a1, std::vector<NiColorA> & a2, std::vector<CvPlotIndicatorData> & a3)
 { self->CvPlayer::getGlobeLayerColors(a0, a1, a2, a3); }
 // ?getGlobeLayerName@CvGameTextMgr@@QAEXW4GlobeLayerTypes@@HAAVCvWString@@@Z
-extern "C" void __cdecl momcore_346(CvGameTextMgr* self, GlobeLayerTypes a0, int a1, CvWString & a2)
-{ self->CvGameTextMgr::getGlobeLayerName(a0, a1, a2); }
+extern "C" void __cdecl momcore_346(CvGameTextMgr* self, GlobeLayerTypes a0, int a1, const void* a2p, int a2n, ShimStrSink a2s)
+{ CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); self->CvGameTextMgr::getGlobeLayerName(a0, a1, a2v); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); }
 // ?getGlobeLayers@CvGame@@QBEXAAV?$vector@UCvGlobeLayerData@@V?$allocator@UCvGlobeLayerData@@@std@@@std@@@Z
 extern "C" void __cdecl momcore_347(const CvGame* self, std::vector<CvGlobeLayerData> & a0)
 { self->CvGame::getGlobeLayers(a0); }
@@ -1019,8 +1026,8 @@ extern "C" HandicapTypes __cdecl momcore_362(const CvPlayer* self)
 extern "C" CvUnit * __cdecl momcore_363(const CvSelectionGroup* self)
 { return self->CvSelectionGroup::getHeadUnit(); }
 // ?getHeadingTradeString@CvPlayer@@QBE_NW4PlayerTypes@@W4TradeableItems@@AAVCvWString@@AAVCvString@@@Z
-extern "C" bool __cdecl momcore_364(const CvPlayer* self, PlayerTypes a0, TradeableItems a1, CvWString & a2, CvString & a3)
-{ return self->CvPlayer::getHeadingTradeString(a0, a1, a2, a3); }
+extern "C" bool __cdecl momcore_364(const CvPlayer* self, PlayerTypes a0, TradeableItems a1, const void* a2p, int a2n, ShimStrSink a2s, const void* a3p, int a3n, ShimStrSink a3s)
+{ CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); CvString a3v; if (a3n > 0) a3v.assign((const char*)a3p, a3n); bool r_ = self->CvPlayer::getHeadingTradeString(a0, a1, a2v, a3v); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); if (a3n >= 0) a3s.fn(a3s.ctx, a3v.c_str(), (int)a3v.size()); return r_; }
 // ?getHealthBarModifier@CvUnit@@QBEMXZ
 extern "C" float __cdecl momcore_365(const CvUnit* self)
 { return self->CvUnit::getHealthBarModifier(); }
@@ -1094,8 +1101,8 @@ extern "C" void __cdecl momcore_387(const CvCity* self, IDInfo* r)
 extern "C" void __cdecl momcore_388(const CvUnit* self, IDInfo* r)
 { *r = self->CvUnit::getIDInfo(); }
 // ?getIcon@CvTalkingHeadMessage@@QBEABVCvString@@XZ
-extern "C" const CvString & __cdecl momcore_389(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getIcon(); }
+extern "C" void __cdecl momcore_389(const CvTalkingHeadMessage* self, ShimStrSink rs)
+{ const CvString& r = self->CvTalkingHeadMessage::getIcon(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getImprovementDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@0@Z
 extern "C" void __cdecl momcore_390(CvGameTextMgr* self, std::vector<CvWBData> & a0, std::vector<CvWBData> & a1)
 { self->CvGameTextMgr::getImprovementDataForAS(a0, a1); }
@@ -1142,8 +1149,8 @@ extern "C" CvInterface & __cdecl momcore_403(CvGlobals* self)
 extern "C" CvArtInfoInterface * __cdecl momcore_404(const CvArtFileMgr* self, const char * a0)
 { return self->CvArtFileMgr::getInterfaceArtInfo(a0); }
 // ?getInterfaceCenterText@CvGameTextMgr@@QAEXAAVCvWString@@@Z
-extern "C" void __cdecl momcore_405(CvGameTextMgr* self, CvWString & a0)
-{ self->CvGameTextMgr::getInterfaceCenterText(a0); }
+extern "C" void __cdecl momcore_405(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::getInterfaceCenterText(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?getInterfaceModeInfo@CvGlobals@@QAEAAV?$vector@PAVCvInterfaceModeInfo@@V?$allocator@PAVCvInterfaceModeInfo@@@std@@@std@@XZ
 extern "C" std::vector<CvInterfaceModeInfo *> & __cdecl momcore_406(CvGlobals* self)
 { return self->CvGlobals::getInterfaceModeInfo(); }
@@ -1163,8 +1170,8 @@ extern "C" float __cdecl momcore_410(const CvScalableInfo* self)
 extern "C" int __cdecl momcore_411(const CvPlayer* self, PlayerTypes a0)
 { return self->CvPlayer::getIntroMusicScriptId(a0); }
 // ?getItemTradeString@CvPlayer@@QBE_NW4PlayerTypes@@_N1ABUTradeData@@AAVCvWString@@AAVCvString@@@Z
-extern "C" bool __cdecl momcore_412(const CvPlayer* self, PlayerTypes a0, bool a1, bool a2, const TradeData & a3, CvWString & a4, CvString & a5)
-{ return self->CvPlayer::getItemTradeString(a0, a1, a2, a3, a4, a5); }
+extern "C" bool __cdecl momcore_412(const CvPlayer* self, PlayerTypes a0, bool a1, bool a2, const TradeData & a3, const void* a4p, int a4n, ShimStrSink a4s, const void* a5p, int a5n, ShimStrSink a5s)
+{ CvWString a4v; if (a4n > 0) a4v.assign((const unsigned short*)a4p, a4n); CvString a5v; if (a5n > 0) a5v.assign((const char*)a5p, a5n); bool r_ = self->CvPlayer::getItemTradeString(a0, a1, a2, a3, a4v, a5v); if (a4n >= 0) a4s.fn(a4s.ctx, a4v.c_str(), (int)a4v.size()); if (a5n >= 0) a5s.fn(a5s.ctx, a5v.c_str(), (int)a5v.size()); return r_; }
 // ?getKFM@CvArtInfoAsset@@QBEPBDXZ
 extern "C" const char * __cdecl momcore_413(const CvArtInfoAsset* self)
 { return self->CvArtInfoAsset::getKFM(); }
@@ -1190,11 +1197,11 @@ extern "C" LeaderHeadTypes __cdecl momcore_419(const CvInitCore* self, PlayerTyp
 extern "C" CvLeaderHeadInfo & __cdecl momcore_420(CvGlobals* self, LeaderHeadTypes a0)
 { return self->CvGlobals::getLeaderHeadInfo(a0); }
 // ?getLeaderName@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z
-extern "C" const CvWString & __cdecl momcore_421(const CvInitCore* self, PlayerTypes a0, unsigned int a1)
-{ return self->CvInitCore::getLeaderName(a0, a1); }
+extern "C" void __cdecl momcore_421(const CvInitCore* self, PlayerTypes a0, unsigned int a1, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getLeaderName(a0, a1); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getLeaderNameKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z
-extern "C" const CvWString & __cdecl momcore_422(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getLeaderNameKey(a0); }
+extern "C" void __cdecl momcore_422(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvWString& r = self->CvInitCore::getLeaderNameKey(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getLeaderType@CvPlayer@@QBE?AW4LeaderHeadTypes@@XZ
 extern "C" LeaderHeadTypes __cdecl momcore_423(const CvPlayer* self)
 { return self->CvPlayer::getLeaderType(); }
@@ -1210,6 +1217,12 @@ extern "C" LightTypes __cdecl momcore_426(const CvArtInfoFeature* self)
 // ?getLoadedInitCore@CvGlobals@@QAEAAVCvInitCore@@XZ
 extern "C" CvInitCore & __cdecl momcore_427(CvGlobals* self)
 { return self->CvGlobals::getLoadedInitCore(); }
+// ?getLoading@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+extern "C" void __cdecl momcore_428(const CvMainMenuInfo* self, ShimStrSink rs)
+{ std::basic_string<char> r = self->CvMainMenuInfo::getLoading(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
+// ?getLoadingSlideshow@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+extern "C" void __cdecl momcore_429(const CvMainMenuInfo* self, ShimStrSink rs)
+{ std::basic_string<char> r = self->CvMainMenuInfo::getLoadingSlideshow(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getLogging@CvGlobals@@QAEAA_NXZ
 extern "C" bool & __cdecl momcore_430(CvGlobals* self)
 { return self->CvGlobals::getLogging(); }
@@ -1243,6 +1256,9 @@ extern "C" const char * __cdecl momcore_439(CvWorldPickerInfo* self)
 // ?getMapRandSeed@CvInitCore@@QBEIXZ
 extern "C" unsigned int __cdecl momcore_440(const CvInitCore* self)
 { return self->CvInitCore::getMapRandSeed(); }
+// ?getMapScriptName@CvInitCore@@QBE?AVCvWString@@XZ
+extern "C" void __cdecl momcore_441(const CvInitCore* self, ShimStrSink rs)
+{ CvWString r = self->CvInitCore::getMapScriptName(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getMapWidth@CvReplayInfo@@QBEHXZ
 extern "C" int __cdecl momcore_442(const CvReplayInfo* self)
 { return self->CvReplayInfo::getMapWidth(); }
@@ -1345,12 +1361,18 @@ extern "C" int __cdecl momcore_474(const CvGlobals* self)
 // ?getNUM_YIELD_TYPES@CvGlobals@@QBEHXZ
 extern "C" int __cdecl momcore_475(const CvGlobals* self)
 { return self->CvGlobals::getNUM_YIELD_TYPES(); }
+// ?getName@CvCity@@QBE?BVCvWString@@I@Z
+extern "C" void __cdecl momcore_476(const CvCity* self, unsigned int a0, ShimStrSink rs)
+{ CvWString r = self->CvCity::getName(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getName@CvGame@@QAEABVCvWString@@XZ
-extern "C" const CvWString & __cdecl momcore_477(CvGame* self)
-{ return self->CvGame::getName(); }
+extern "C" void __cdecl momcore_477(CvGame* self, ShimStrSink rs)
+{ const CvWString& r = self->CvGame::getName(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getName@CvPlayer@@QBEPBGI@Z
 extern "C" const unsigned short * __cdecl momcore_478(const CvPlayer* self, unsigned int a0)
 { return self->CvPlayer::getName(a0); }
+// ?getName@CvUnit@@QBE?BVCvWString@@I@Z
+extern "C" void __cdecl momcore_479(const CvUnit* self, unsigned int a0, ShimStrSink rs)
+{ CvWString r = self->CvUnit::getName(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getNameKey@CvCity@@QBEPBGXZ
 extern "C" const unsigned short * __cdecl momcore_480(const CvCity* self)
 { return self->CvCity::getNameKey(); }
@@ -1595,11 +1617,11 @@ extern "C" int __cdecl momcore_559(CvGlobals* self)
 extern "C" bool __cdecl momcore_560(const CvTalkingHeadMessage* self)
 { return self->CvTalkingHeadMessage::getOffScreenArrows(); }
 // ?getOnClickedPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ
-extern "C" const CvString & __cdecl momcore_561(const CvPopupInfo* self)
-{ return self->CvPopupInfo::getOnClickedPythonCallback(); }
+extern "C" void __cdecl momcore_561(const CvPopupInfo* self, ShimStrSink rs)
+{ const CvString& r = self->CvPopupInfo::getOnClickedPythonCallback(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getOnFocusPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ
-extern "C" const CvString & __cdecl momcore_562(const CvPopupInfo* self)
-{ return self->CvPopupInfo::getOnFocusPythonCallback(); }
+extern "C" void __cdecl momcore_562(const CvPopupInfo* self, ShimStrSink rs)
+{ const CvString& r = self->CvPopupInfo::getOnFocusPythonCallback(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getOnScreenArrows@CvTalkingHeadMessage@@QBE_NXZ
 extern "C" bool __cdecl momcore_563(const CvTalkingHeadMessage* self)
 { return self->CvTalkingHeadMessage::getOnScreenArrows(); }
@@ -1672,6 +1694,9 @@ extern "C" PlayerTypes __cdecl momcore_585(const CvGame* self)
 // ?getPbem@CvInitCore@@QBE_NXZ
 extern "C" bool __cdecl momcore_586(const CvInitCore* self)
 { return self->CvInitCore::getPbem(); }
+// ?getPbemEmailAddress@CvPlayer@@QBE?BVCvString@@XZ
+extern "C" void __cdecl momcore_587(const CvPlayer* self, ShimStrSink rs)
+{ CvString r = self->CvPlayer::getPbemEmailAddress(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getPeaceItem@CvDeal@@SA?AW4TradeableItems@@XZ
 extern "C" TradeableItems __cdecl momcore_588(void)
 { return CvDeal::getPeaceItem(); }
@@ -1742,8 +1767,8 @@ extern "C" int * __cdecl momcore_609(CvGlobals* self)
 extern "C" FAStar & __cdecl momcore_610(CvGlobals* self)
 { return self->CvGlobals::getPlotGroupFinder(); }
 // ?getPlotHelp@CvGameTextMgr@@QAEXPAVCvPlot@@PAVCvCity@@0_NAAVCvWStringBuffer@@@Z
-extern "C" void __cdecl momcore_611(CvGameTextMgr* self, CvPlot * a0, CvCity * a1, CvPlot * a2, bool a3, CvWStringBuffer & a4)
-{ self->CvGameTextMgr::getPlotHelp(a0, a1, a2, a3, a4); }
+extern "C" void __cdecl momcore_611(CvGameTextMgr* self, CvPlot * a0, CvCity * a1, CvPlot * a2, bool a3, const void* a4p, int a4n, ShimStrSink a4s)
+{ CvWStringBuffer a4v; if (a4n > 0) { std::basic_string<unsigned short> t4((const unsigned short*)a4p, a4n); a4v.assign(t4.c_str()); } self->CvGameTextMgr::getPlotHelp(a0, a1, a2, a3, a4v); if (a4n >= 0) { const unsigned short* q4 = a4v.getCString(); a4s.fn(a4s.ctx, q4, q4 ? (int)wcslen(q4) : 0); } }
 // ?getPlotHighlightColor@CvGame@@QBE?AW4ColorTypes@@PAVCvPlot@@@Z
 extern "C" ColorTypes __cdecl momcore_612(const CvGame* self, CvPlot * a0)
 { return self->CvGame::getPlotHighlightColor(a0); }
@@ -1799,17 +1824,17 @@ extern "C" ProjectTypes __cdecl momcore_628(CvSpaceShipInfo* self)
 extern "C" void __cdecl momcore_629(CvGameTextMgr* self, std::vector<CvWBData> & a0)
 { self->CvGameTextMgr::getPromotionDataForWB(a0); }
 // ?getPythonButtonArt@CvPopupInfo@@QBEABVCvString@@H@Z
-extern "C" const CvString & __cdecl momcore_630(const CvPopupInfo* self, int a0)
-{ return self->CvPopupInfo::getPythonButtonArt(a0); }
+extern "C" void __cdecl momcore_630(const CvPopupInfo* self, int a0, ShimStrSink rs)
+{ const CvString& r = self->CvPopupInfo::getPythonButtonArt(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getPythonButtonText@CvPopupInfo@@QBEABVCvWString@@H@Z
-extern "C" const CvWString & __cdecl momcore_631(const CvPopupInfo* self, int a0)
-{ return self->CvPopupInfo::getPythonButtonText(a0); }
+extern "C" void __cdecl momcore_631(const CvPopupInfo* self, int a0, ShimStrSink rs)
+{ const CvWString& r = self->CvPopupInfo::getPythonButtonText(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getPythonCheck@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z
-extern "C" const CvString & __cdecl momcore_632(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getPythonCheck(a0); }
+extern "C" void __cdecl momcore_632(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvString& r = self->CvInitCore::getPythonCheck(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getPythonModule@CvPopupInfo@@QBEABVCvString@@XZ
-extern "C" const CvString & __cdecl momcore_633(const CvPopupInfo* self)
-{ return self->CvPopupInfo::getPythonModule(); }
+extern "C" void __cdecl momcore_633(const CvPopupInfo* self, ShimStrSink rs)
+{ const CvString& r = self->CvPopupInfo::getPythonModule(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getRandLogging@CvGlobals@@QAEAA_NXZ
 extern "C" bool & __cdecl momcore_634(CvGlobals* self)
 { return self->CvGlobals::getRandLogging(); }
@@ -1879,12 +1904,18 @@ extern "C" bool __cdecl momcore_655(const CvInitCore* self)
 // ?getScale@CvScalableInfo@@QBEMXZ
 extern "C" float __cdecl momcore_656(const CvScalableInfo* self)
 { return self->CvScalableInfo::getScale(); }
+// ?getScene@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+extern "C" void __cdecl momcore_657(const CvMainMenuInfo* self, ShimStrSink rs)
+{ std::basic_string<char> r = self->CvMainMenuInfo::getScene(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
+// ?getSceneNoShader@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+extern "C" void __cdecl momcore_658(const CvMainMenuInfo* self, ShimStrSink rs)
+{ std::basic_string<char> r = self->CvMainMenuInfo::getSceneNoShader(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getSeaLevelInfo@CvGlobals@@QAEAAVCvSeaLevelInfo@@W4SeaLevelTypes@@@Z
 extern "C" CvSeaLevelInfo & __cdecl momcore_659(CvGlobals* self, SeaLevelTypes a0)
 { return self->CvGlobals::getSeaLevelInfo(a0); }
 // ?getSeaLevelKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z
-extern "C" const CvWString & __cdecl momcore_660(const CvInitCore* self, CvWString & a0)
-{ return self->CvInitCore::getSeaLevelKey(a0); }
+extern "C" void __cdecl momcore_660(const CvInitCore* self, const void* a0p, int a0n, ShimStrSink a0s, ShimStrSink rs)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); const CvWString& r = self->CvInitCore::getSeaLevelKey(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getSecondPlayer@CvDeal@@QBE?AW4PlayerTypes@@XZ
 extern "C" PlayerTypes __cdecl momcore_661(const CvDeal* self)
 { return self->CvDeal::getSecondPlayer(); }
@@ -1937,17 +1968,23 @@ extern "C" SlotStatus __cdecl momcore_676(const CvInitCore* self, PlayerTypes a0
 extern "C" bool __cdecl momcore_677(const CvInitCore* self, PlayerTypes a0)
 { return self->CvInitCore::getSlotVacant(a0); }
 // ?getSmtpHost@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z
-extern "C" const CvString & __cdecl momcore_678(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getSmtpHost(a0); }
+extern "C" void __cdecl momcore_678(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvString& r = self->CvInitCore::getSmtpHost(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
+// ?getSmtpHost@CvPlayer@@QBE?BVCvString@@XZ
+extern "C" void __cdecl momcore_679(const CvPlayer* self, ShimStrSink rs)
+{ CvString r = self->CvPlayer::getSmtpHost(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getSound@CvTalkingHeadMessage@@QBEABVCvString@@XZ
-extern "C" const CvString & __cdecl momcore_680(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getSound(); }
+extern "C" void __cdecl momcore_680(const CvTalkingHeadMessage* self, ShimStrSink rs)
+{ const CvString& r = self->CvTalkingHeadMessage::getSound(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getSoundScriptId@CvPlot@@QBEHXZ
 extern "C" int __cdecl momcore_681(const CvPlot* self)
 { return self->CvPlot::getSoundScriptId(); }
 // ?getSoundscapeScriptId@CvCity@@QBEHXZ
 extern "C" int __cdecl momcore_682(const CvCity* self)
 { return self->CvCity::getSoundscapeScriptId(); }
+// ?getSoundtrack@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+extern "C" void __cdecl momcore_683(const CvMainMenuInfo* self, ShimStrSink rs)
+{ std::basic_string<char> r = self->CvMainMenuInfo::getSoundtrack(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getSoundtrackSpace@CvGame@@QBEHXZ
 extern "C" int __cdecl momcore_684(const CvGame* self)
 { return self->CvGame::getSoundtrackSpace(); }
@@ -2036,8 +2073,8 @@ extern "C" void __cdecl momcore_711(CvGameTextMgr* self, std::vector<CvWBData> &
 extern "C" const unsigned short * __cdecl momcore_712(const CvInfoBase* self)
 { return self->CvInfoBase::getText(); }
 // ?getText@CvPopupInfo@@QBEABVCvWString@@XZ
-extern "C" const CvWString & __cdecl momcore_713(const CvPopupInfo* self)
-{ return self->CvPopupInfo::getText(); }
+extern "C" void __cdecl momcore_713(const CvPopupInfo* self, ShimStrSink rs)
+{ const CvWString& r = self->CvPopupInfo::getText(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getTextKeyWide@CvInfoBase@@QBEPBGXZ
 extern "C" const unsigned short * __cdecl momcore_714(const CvInfoBase* self)
 { return self->CvInfoBase::getTextKeyWide(); }
@@ -2090,14 +2127,14 @@ extern "C" int __cdecl momcore_729(const CvMissionInfo* self)
 extern "C" int __cdecl momcore_730(CvThroneRoomInfo* self)
 { return self->CvThroneRoomInfo::getToState(); }
 // ?getTradeScreenHeader@CvGameTextMgr@@QAEXAAVCvWString@@W4PlayerTypes@@1_N@Z
-extern "C" void __cdecl momcore_732(CvGameTextMgr* self, CvWString & a0, PlayerTypes a1, PlayerTypes a2, bool a3)
-{ self->CvGameTextMgr::getTradeScreenHeader(a0, a1, a2, a3); }
+extern "C" void __cdecl momcore_732(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, PlayerTypes a1, PlayerTypes a2, bool a3)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::getTradeScreenHeader(a0v, a1, a2, a3); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?getTradeScreenIcons@CvGameTextMgr@@QAEXAAV?$vector@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@V?$allocator@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@@2@@std@@W4PlayerTypes@@@Z
 extern "C" void __cdecl momcore_733(CvGameTextMgr* self, std::vector<std::pair<CvString, CvWidgetDataStruct> > & a0, PlayerTypes a1)
 { self->CvGameTextMgr::getTradeScreenIcons(a0, a1); }
 // ?getTradeScreenTitleIcon@CvGameTextMgr@@QAEXAAVCvString@@AAUCvWidgetDataStruct@@W4PlayerTypes@@@Z
-extern "C" void __cdecl momcore_734(CvGameTextMgr* self, CvString & a0, CvWidgetDataStruct & a1, PlayerTypes a2)
-{ self->CvGameTextMgr::getTradeScreenTitleIcon(a0, a1, a2); }
+extern "C" void __cdecl momcore_734(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, CvWidgetDataStruct & a1, PlayerTypes a2)
+{ CvString a0v; if (a0n > 0) a0v.assign((const char*)a0p, a0n); self->CvGameTextMgr::getTradeScreenTitleIcon(a0v, a1, a2); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?getTrailFadeFalloff@CvArtInfoUnit@@QBEMXZ
 extern "C" float __cdecl momcore_735(const CvArtInfoUnit* self)
 { return self->CvArtInfoUnit::getTrailFadeFalloff(); }
@@ -2132,8 +2169,8 @@ extern "C" int __cdecl momcore_744(const CvGame* self)
 extern "C" CvTurnTimerInfo & __cdecl momcore_745(CvGlobals* self, TurnTimerTypes a0)
 { return self->CvGlobals::getTurnTimerInfo(a0); }
 // ?getTurnTimerText@CvGameTextMgr@@QAEXAAVCvWString@@@Z
-extern "C" void __cdecl momcore_746(CvGameTextMgr* self, CvWString & a0)
-{ self->CvGameTextMgr::getTurnTimerText(a0); }
+extern "C" void __cdecl momcore_746(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::getTurnTimerText(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?getType@CvInfoBase@@QBEPBDXZ
 extern "C" const char * __cdecl momcore_747(const CvInfoBase* self)
 { return self->CvInfoBase::getType(); }
@@ -2267,8 +2304,8 @@ extern "C" CvWorldPickerInfo & __cdecl momcore_790(CvGlobals* self, int a0)
 extern "C" WorldSizeTypes __cdecl momcore_791(CvMap* self)
 { return self->CvMap::getWorldSize(); }
 // ?getWorldSizeKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z
-extern "C" const CvWString & __cdecl momcore_792(const CvInitCore* self, CvWString & a0)
-{ return self->CvInitCore::getWorldSizeKey(a0); }
+extern "C" void __cdecl momcore_792(const CvInitCore* self, const void* a0p, int a0n, ShimStrSink a0s, ShimStrSink rs)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); const CvWString& r = self->CvInitCore::getWorldSizeKey(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getX@CvCity@@QBEHXZ
 extern "C" int __cdecl momcore_793(const CvCity* self)
 { return self->CvCity::getX(); }
@@ -2282,8 +2319,8 @@ extern "C" int __cdecl momcore_795(const CvTalkingHeadMessage* self)
 extern "C" int __cdecl momcore_796(const CvUnit* self)
 { return self->CvUnit::getX(); }
 // ?getXMLCheck@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z
-extern "C" const CvString & __cdecl momcore_797(const CvInitCore* self, PlayerTypes a0)
-{ return self->CvInitCore::getXMLCheck(a0); }
+extern "C" void __cdecl momcore_797(const CvInitCore* self, PlayerTypes a0, ShimStrSink rs)
+{ const CvString& r = self->CvInitCore::getXMLCheck(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getXYDirection@CvGlobals@@QAE?AW4DirectionTypes@@HH@Z
 extern "C" DirectionTypes __cdecl momcore_798(CvGlobals* self, int a0, int a1)
 { return self->CvGlobals::getXYDirection(a0, a1); }
@@ -2417,8 +2454,8 @@ extern "C" void __cdecl momcore_840(CvGame* self)
 extern "C" void __cdecl momcore_841(const CvGame* self)
 { self->CvGame::initSelection(); }
 // ?initializeTags@CvDllTranslator@@SAXAAVCvWString@@000000AAV?$map@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@U?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@@std@@@2@@std@@1@Z
-extern "C" void __cdecl momcore_842(CvWString & a0, CvWString & a1, CvWString & a2, CvWString & a3, CvWString & a4, CvWString & a5, CvWString & a6, std::map<std::basic_string<unsigned short>, CvWString> & a7, std::map<std::basic_string<unsigned short>, CvWString> & a8)
-{ CvDllTranslator::initializeTags(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+extern "C" void __cdecl momcore_842(const void* a0p, int a0n, ShimStrSink a0s, const void* a1p, int a1n, ShimStrSink a1s, const void* a2p, int a2n, ShimStrSink a2s, const void* a3p, int a3n, ShimStrSink a3s, const void* a4p, int a4n, ShimStrSink a4s, const void* a5p, int a5n, ShimStrSink a5s, const void* a6p, int a6n, ShimStrSink a6s, std::map<std::basic_string<unsigned short>, CvWString> & a7, std::map<std::basic_string<unsigned short>, CvWString> & a8)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); CvWString a3v; if (a3n > 0) a3v.assign((const unsigned short*)a3p, a3n); CvWString a4v; if (a4n > 0) a4v.assign((const unsigned short*)a4p, a4n); CvWString a5v; if (a5n > 0) a5v.assign((const unsigned short*)a5p, a5n); CvWString a6v; if (a6n > 0) a6v.assign((const unsigned short*)a6p, a6n); CvDllTranslator::initializeTags(a0v, a1v, a2v, a3v, a4v, a5v, a6v, a7, a8); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); if (a1n >= 0) a1s.fn(a1s.ctx, a1v.c_str(), (int)a1v.size()); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); if (a3n >= 0) a3s.fn(a3s.ctx, a3v.c_str(), (int)a3v.size()); if (a4n >= 0) a4s.fn(a4s.ctx, a4v.c_str(), (int)a4v.size()); if (a5n >= 0) a5s.fn(a5s.ctx, a5v.c_str(), (int)a5v.size()); if (a6n >= 0) a6s.fn(a6s.ctx, a6v.c_str(), (int)a6v.size()); }
 // ?isAIPlayable@CvCivilizationInfo@@QBE_NXZ
 extern "C" bool __cdecl momcore_843(const CvCivilizationInfo* self)
 { return self->CvCivilizationInfo::isAIPlayable(); }
@@ -2456,8 +2493,8 @@ extern "C" bool __cdecl momcore_853(const CvPlayer* self)
 extern "C" bool __cdecl momcore_854(CvSelectionGroup* self)
 { return self->CvSelectionGroup::isBusy(); }
 // ?isCancelable@CvDeal@@QAE_NW4PlayerTypes@@PAVCvWString@@@Z
-extern "C" bool __cdecl momcore_855(CvDeal* self, PlayerTypes a0, CvWString * a1)
-{ return self->CvDeal::isCancelable(a0, a1); }
+extern "C" bool __cdecl momcore_855(CvDeal* self, PlayerTypes a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); bool r_ = self->CvDeal::isCancelable(a0, (a1n < 0 ? NULL : &a1v)); if (a1n >= 0) a1s.fn(a1s.ctx, a1v.c_str(), (int)a1v.size()); return r_; }
 // ?isCardinalDirection@@YA_NW4DirectionTypes@@@Z
 extern "C" bool __cdecl momcore_856(DirectionTypes a0)
 { return ::isCardinalDirection(a0); }
@@ -2639,8 +2676,8 @@ extern "C" bool __cdecl momcore_914(const CvActionInfo* self)
 extern "C" bool __cdecl momcore_915(const CvActionInfo* self)
 { return self->CvActionInfo::isShiftDownAlt(); }
 // ?isSoundtrackOverride@CvGame@@QBE_NAAVCvString@@@Z
-extern "C" bool __cdecl momcore_916(const CvGame* self, CvString & a0)
-{ return self->CvGame::isSoundtrackOverride(a0); }
+extern "C" bool __cdecl momcore_916(const CvGame* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ CvString a0v; if (a0n > 0) a0v.assign((const char*)a0p, a0n); bool r_ = self->CvGame::isSoundtrackOverride(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); return r_; }
 // ?isStarCity@CvCity@@QBE_NXZ
 extern "C" bool __cdecl momcore_917(const CvCity* self)
 { return self->CvCity::isStarCity(); }
@@ -2717,8 +2754,8 @@ extern "C" CvPlot * __cdecl momcore_940(CvSelectionGroup* self)
 extern "C" bool __cdecl momcore_941(CvDLLButtonPopup* self, CvPopup * a0, CvPopupInfo & a1)
 { return self->CvDLLButtonPopup::launchButtonPopup(a0, a1); }
 // ?loadBuildQueue@CvGame@@QBEXABVCvString@@@Z
-extern "C" void __cdecl momcore_942(const CvGame* self, const CvString & a0)
-{ self->CvGame::loadBuildQueue(a0); }
+extern "C" void __cdecl momcore_942(const CvGame* self, const void* a0p, int a0n)
+{ CvString a0v; if (a0n > 0) a0v.assign((const char*)a0p, a0n); self->CvGame::loadBuildQueue(a0v); }
 // ?makeFunctionArgs@CyArgsList@@QAEPAXXZ
 extern "C" void * __cdecl momcore_943(CyArgsList* self)
 { return self->CyArgsList::makeFunctionArgs(); }
@@ -2768,17 +2805,17 @@ extern "C" int __cdecl momcore_957(const CvMap* self)
 extern "C" bool & __cdecl momcore_958(CvGlobals* self)
 { return self->CvGlobals::overwriteLogs(); }
 // ?parseCivInfos@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@W4CivilizationTypes@@_N2@Z
-extern "C" void __cdecl momcore_959(CvGameTextMgr* self, CvWStringBuffer & a0, CivilizationTypes a1, bool a2, bool a3)
-{ self->CvGameTextMgr::parseCivInfos(a0, a1, a2, a3); }
+extern "C" void __cdecl momcore_959(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, CivilizationTypes a1, bool a2, bool a3)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvGameTextMgr::parseCivInfos(a0v, a1, a2, a3); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?parseHelp@CvDLLWidgetData@@QAEXAAVCvWStringBuffer@@AAUCvWidgetDataStruct@@@Z
-extern "C" void __cdecl momcore_960(CvDLLWidgetData* self, CvWStringBuffer & a0, CvWidgetDataStruct & a1)
-{ self->CvDLLWidgetData::parseHelp(a0, a1); }
+extern "C" void __cdecl momcore_960(CvDLLWidgetData* self, const void* a0p, int a0n, ShimStrSink a0s, CvWidgetDataStruct & a1)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvDLLWidgetData::parseHelp(a0v, a1); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?parseLeaderShortTraits@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@W4LeaderHeadTypes@@@Z
-extern "C" void __cdecl momcore_961(CvGameTextMgr* self, CvWStringBuffer & a0, LeaderHeadTypes a1)
-{ self->CvGameTextMgr::parseLeaderShortTraits(a0, a1); }
+extern "C" void __cdecl momcore_961(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, LeaderHeadTypes a1)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvGameTextMgr::parseLeaderShortTraits(a0v, a1); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?parseLeaderTraits@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@W4LeaderHeadTypes@@W4CivilizationTypes@@_N3@Z
-extern "C" void __cdecl momcore_962(CvGameTextMgr* self, CvWStringBuffer & a0, LeaderHeadTypes a1, CivilizationTypes a2, bool a3, bool a4)
-{ self->CvGameTextMgr::parseLeaderTraits(a0, a1, a2, a3, a4); }
+extern "C" void __cdecl momcore_962(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, LeaderHeadTypes a1, CivilizationTypes a2, bool a3, bool a4)
+{ CvWStringBuffer a0v; if (a0n > 0) { std::basic_string<unsigned short> t0((const unsigned short*)a0p, a0n); a0v.assign(t0.c_str()); } self->CvGameTextMgr::parseLeaderTraits(a0v, a1, a2, a3, a4); if (a0n >= 0) { const unsigned short* q0 = a0v.getCString(); a0s.fn(a0s.ctx, q0, q0 ? (int)wcslen(q0) : 0); } }
 // ?plot@CvCity@@QBEPAVCvPlot@@XZ
 extern "C" CvPlot * __cdecl momcore_963(const CvCity* self)
 { return self->CvCity::plot(); }
@@ -2882,11 +2919,11 @@ extern "C" void __cdecl momcore_995(CvGame* self)
 extern "C" void __cdecl momcore_996(CvInitCore* self)
 { self->CvInitCore::reopenInactiveSlots(); }
 // ?replaceCt@CvDllTranslator@@SA_NABVCvWString@@HAAV2@@Z
-extern "C" bool __cdecl momcore_997(const CvWString & a0, int a1, CvWString & a2)
-{ return CvDllTranslator::replaceCt(a0, a1, a2); }
+extern "C" bool __cdecl momcore_997(const void* a0p, int a0n, int a1, const void* a2p, int a2n, ShimStrSink a2s)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); bool r_ = CvDllTranslator::replaceCt(a0v, a1, a2v); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); return r_; }
 // ?replaceOur@CvDllTranslator@@SA_NABVCvWString@@HAAV2@@Z
-extern "C" bool __cdecl momcore_998(const CvWString & a0, int a1, CvWString & a2)
-{ return CvDllTranslator::replaceOur(a0, a1, a2); }
+extern "C" bool __cdecl momcore_998(const void* a0p, int a0n, int a1, const void* a2p, int a2n, ShimStrSink a2s)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); bool r_ = CvDllTranslator::replaceOur(a0v, a1, a2v); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); return r_; }
 // ?reset@CvGame@@QAEXW4HandicapTypes@@_N@Z
 extern "C" void __cdecl momcore_999(CvGame* self, HandicapTypes a0, bool a1)
 { self->CvGame::reset(a0, a1); }
@@ -2975,8 +3012,8 @@ extern "C" void __cdecl momcore_1026(CvGame* self, PlayerTypes a0, bool a1)
 extern "C" void __cdecl momcore_1027(CvInitCore* self, PlayerTypes a0)
 { self->CvInitCore::setActivePlayer(a0); }
 // ?setAdminPassword@CvInitCore@@QAEXABVCvWString@@_N@Z
-extern "C" void __cdecl momcore_1028(CvInitCore* self, const CvWString & a0, bool a1)
-{ self->CvInitCore::setAdminPassword(a0, a1); }
+extern "C" void __cdecl momcore_1028(CvInitCore* self, const void* a0p, int a0n, bool a1)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setAdminPassword(a0v, a1); }
 // ?setAreaFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 extern "C" void __cdecl momcore_1029(CvGlobals* self, FAStar * a0)
 { self->CvGlobals::setAreaFinder(a0); }
@@ -2996,20 +3033,20 @@ extern "C" void __cdecl momcore_1033(CvDiploParameters* self, const unsigned sho
 extern "C" void __cdecl momcore_1034(CvInitCore* self, PlayerTypes a0, CivilizationTypes a1)
 { self->CvInitCore::setCiv(a0, a1); }
 // ?setCivAdjective@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
-extern "C" void __cdecl momcore_1035(CvInitCore* self, PlayerTypes a0, const CvWString & a1)
-{ self->CvInitCore::setCivAdjective(a0, a1); }
+extern "C" void __cdecl momcore_1035(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); self->CvInitCore::setCivAdjective(a0, a1v); }
 // ?setCivDescription@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
-extern "C" void __cdecl momcore_1036(CvInitCore* self, PlayerTypes a0, const CvWString & a1)
-{ self->CvInitCore::setCivDescription(a0, a1); }
+extern "C" void __cdecl momcore_1036(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); self->CvInitCore::setCivDescription(a0, a1v); }
 // ?setCivPassword@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@_N@Z
-extern "C" void __cdecl momcore_1037(CvInitCore* self, PlayerTypes a0, const CvWString & a1, bool a2)
-{ self->CvInitCore::setCivPassword(a0, a1, a2); }
+extern "C" void __cdecl momcore_1037(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n, bool a2)
+{ CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); self->CvInitCore::setCivPassword(a0, a1v, a2); }
 // ?setCivShortDesc@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
-extern "C" void __cdecl momcore_1038(CvInitCore* self, PlayerTypes a0, const CvWString & a1)
-{ self->CvInitCore::setCivShortDesc(a0, a1); }
+extern "C" void __cdecl momcore_1038(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); self->CvInitCore::setCivShortDesc(a0, a1v); }
 // ?setClimate@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1039(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setClimate(a0); }
+extern "C" void __cdecl momcore_1039(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setClimate(a0v); }
 // ?setColor@CvInitCore@@QAEXW4PlayerTypes@@W4PlayerColorTypes@@@Z
 extern "C" void __cdecl momcore_1040(CvInitCore* self, PlayerTypes a0, PlayerColorTypes a1)
 { self->CvInitCore::setColor(a0, a1); }
@@ -3041,20 +3078,20 @@ extern "C" void __cdecl momcore_1048(CvGlobals* self, CvDiplomacyScreen * a0)
 extern "C" void __cdecl momcore_1049(CvGlobals* self, CvDropMgr * a0)
 { self->CvGlobals::setDropMgr(a0); }
 // ?setEmail@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z
-extern "C" void __cdecl momcore_1050(CvInitCore* self, PlayerTypes a0, const CvString & a1)
-{ self->CvInitCore::setEmail(a0, a1); }
+extern "C" void __cdecl momcore_1050(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvString a1v; if (a1n > 0) a1v.assign((const char*)a1p, a1n); self->CvInitCore::setEmail(a0, a1v); }
 // ?setEndTurn@CvPlayer@@QAEX_N@Z
 extern "C" void __cdecl momcore_1051(CvPlayer* self, bool a0)
 { self->CvPlayer::setEndTurn(a0); }
 // ?setEra@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1052(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setEra(a0); }
+extern "C" void __cdecl momcore_1052(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setEra(a0v); }
 // ?setFinalInitialized@CvGame@@QAEX_N@Z
 extern "C" void __cdecl momcore_1053(CvGame* self, bool a0)
 { self->CvGame::setFinalInitialized(a0); }
 // ?setFlagDecal@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
-extern "C" void __cdecl momcore_1054(CvInitCore* self, PlayerTypes a0, const CvWString & a1)
-{ self->CvInitCore::setFlagDecal(a0, a1); }
+extern "C" void __cdecl momcore_1054(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); self->CvInitCore::setFlagDecal(a0, a1v); }
 // ?setFlags@CvPopupInfo@@QAEXH@Z
 extern "C" void __cdecl momcore_1055(CvPopupInfo* self, int a0)
 { self->CvPopupInfo::setFlags(a0); }
@@ -3065,14 +3102,14 @@ extern "C" void __cdecl momcore_1056(CvInitCore* self, ForceControlTypes a0, boo
 extern "C" void __cdecl momcore_1057(CvTalkingHeadMessage* self, PlayerTypes a0)
 { self->CvTalkingHeadMessage::setFromPlayer(a0); }
 // ?setGameName@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1058(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setGameName(a0); }
+extern "C" void __cdecl momcore_1058(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setGameName(a0v); }
 // ?setGamePassword@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1059(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setGamePassword(a0); }
+extern "C" void __cdecl momcore_1059(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setGamePassword(a0v); }
 // ?setGameSpeed@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1060(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setGameSpeed(a0); }
+extern "C" void __cdecl momcore_1060(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setGameSpeed(a0v); }
 // ?setGameState@CvGame@@QAEXW4GameStateTypes@@@Z
 extern "C" void __cdecl momcore_1061(CvGame* self, GameStateTypes a0)
 { self->CvGame::setGameState(a0); }
@@ -3119,8 +3156,8 @@ extern "C" void __cdecl momcore_1074(CvPlot* self)
 extern "C" void __cdecl momcore_1075(CvInitCore* self, PlayerTypes a0, LeaderHeadTypes a1)
 { self->CvInitCore::setLeader(a0, a1); }
 // ?setLeaderName@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
-extern "C" void __cdecl momcore_1076(CvInitCore* self, PlayerTypes a0, const CvWString & a1)
-{ self->CvInitCore::setLeaderName(a0, a1); }
+extern "C" void __cdecl momcore_1076(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); self->CvInitCore::setLeaderName(a0, a1v); }
 // ?setLength@CvTalkingHeadMessage@@QAEXH@Z
 extern "C" void __cdecl momcore_1077(CvTalkingHeadMessage* self, int a0)
 { self->CvTalkingHeadMessage::setLength(a0); }
@@ -3134,8 +3171,8 @@ extern "C" void __cdecl momcore_1079(CvInitCore* self, MultiplayerOptionTypes a0
 extern "C" void __cdecl momcore_1080(CvInitCore* self, unsigned int a0)
 { self->CvInitCore::setMapRandSeed(a0); }
 // ?setMapScriptName@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1081(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setMapScriptName(a0); }
+extern "C" void __cdecl momcore_1081(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setMapScriptName(a0v); }
 // ?setMessageCodeTranslator@CvGlobals@@QAEXPAVCvMessageCodeTranslator@@@Z
 extern "C" void __cdecl momcore_1082(CvGlobals* self, CvMessageCodeTranslator * a0)
 { self->CvGlobals::setMessageCodeTranslator(a0); }
@@ -3146,8 +3183,8 @@ extern "C" void __cdecl momcore_1083(CvGlobals* self, CMessageControl * a0)
 extern "C" void __cdecl momcore_1084(CvGlobals* self, CMessageQueue * a0)
 { self->CvGlobals::setMessageQueue(a0); }
 // ?setMinimizePopupHelp@CvGameTextMgr@@QAEXAAVCvWString@@ABVCvPopupInfo@@@Z
-extern "C" void __cdecl momcore_1085(CvGameTextMgr* self, CvWString & a0, const CvPopupInfo & a1)
-{ self->CvGameTextMgr::setMinimizePopupHelp(a0, a1); }
+extern "C" void __cdecl momcore_1085(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, const CvPopupInfo & a1)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::setMinimizePopupHelp(a0v, a1); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?setMinorNationCiv@CvInitCore@@QAEXW4PlayerTypes@@_N@Z
 extern "C" void __cdecl momcore_1086(CvInitCore* self, PlayerTypes a0, bool a1)
 { self->CvInitCore::setMinorNationCiv(a0, a1); }
@@ -3233,8 +3270,8 @@ extern "C" void __cdecl momcore_1112(CvTeam* self, ProjectTypes a0, int a1, int 
 extern "C" void __cdecl momcore_1113(CvTeam* self, ProjectTypes a0, int a1)
 { self->CvTeam::setProjectDefaultArtType(a0, a1); }
 // ?setPythonCheck@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z
-extern "C" void __cdecl momcore_1114(CvInitCore* self, PlayerTypes a0, const CvString & a1)
-{ self->CvInitCore::setPythonCheck(a0, a1); }
+extern "C" void __cdecl momcore_1114(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvString a1v; if (a1n > 0) a1v.assign((const char*)a1p, a1n); self->CvInitCore::setPythonCheck(a0, a1v); }
 // ?setPythonModule@CvPopupInfo@@QAEXPBD@Z
 extern "C" void __cdecl momcore_1115(CvPopupInfo* self, const char * a0)
 { self->CvPopupInfo::setPythonModule(a0); }
@@ -3248,8 +3285,8 @@ extern "C" void __cdecl momcore_1117(CvGame* self, CvReplayInfo * a0)
 extern "C" void __cdecl momcore_1118(CvGlobals* self, FAStar * a0)
 { self->CvGlobals::setRouteFinder(a0); }
 // ?setSeaLevel@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1119(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setSeaLevel(a0); }
+extern "C" void __cdecl momcore_1119(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setSeaLevel(a0v); }
 // ?setSetupData@CvGlobals@@QAEXPAVCvSetupData@@@Z
 extern "C" void __cdecl momcore_1120(CvGlobals* self, CvSetupData * a0)
 { self->CvGlobals::setSetupData(a0); }
@@ -3263,8 +3300,8 @@ extern "C" void __cdecl momcore_1122(CvInitCore* self, PlayerTypes a0, SlotClaim
 extern "C" void __cdecl momcore_1123(CvInitCore* self, PlayerTypes a0, SlotStatus a1)
 { self->CvInitCore::setSlotStatus(a0, a1); }
 // ?setSmtpHost@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z
-extern "C" void __cdecl momcore_1124(CvInitCore* self, PlayerTypes a0, const CvString & a1)
-{ self->CvInitCore::setSmtpHost(a0, a1); }
+extern "C" void __cdecl momcore_1124(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvString a1v; if (a1n > 0) a1v.assign((const char*)a1p, a1n); self->CvInitCore::setSmtpHost(a0, a1v); }
 // ?setStartTime@CvPlayer@@QAEXI@Z
 extern "C" void __cdecl momcore_1125(CvPlayer* self, unsigned int a0)
 { self->CvPlayer::setStartTime(a0); }
@@ -3293,8 +3330,8 @@ extern "C" void __cdecl momcore_1132(CvDiploParameters* self, const CLinkList<Tr
 extern "C" void __cdecl momcore_1133(CvDiploParameters* self, bool a0)
 { self->CvDiploParameters::setTheirOffering(a0); }
 // ?setTimeStr@CvGameTextMgr@@QAEXAAVCvWString@@H_N@Z
-extern "C" void __cdecl momcore_1134(CvGameTextMgr* self, CvWString & a0, int a1, bool a2)
-{ self->CvGameTextMgr::setTimeStr(a0, a1, a2); }
+extern "C" void __cdecl momcore_1134(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, int a1, bool a2)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::setTimeStr(a0v, a1, a2); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?setTradeItem@@YAXPAUTradeData@@W4TradeableItems@@H@Z
 extern "C" void __cdecl momcore_1135(TradeData * a0, TradeableItems a1, int a2)
 { ::setTradeItem(a0, a1, a2); }
@@ -3305,8 +3342,8 @@ extern "C" void __cdecl momcore_1136(CvPlayer* self, bool a0, bool a1)
 extern "C" void __cdecl momcore_1137(CvPlayer* self, bool a0)
 { self->CvPlayer::setTurnActiveForPbem(a0); }
 // ?setType@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1138(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setType(a0); }
+extern "C" void __cdecl momcore_1138(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setType(a0v); }
 // ?setType@CvInitCore@@QAEXW4GameType@@@Z
 extern "C" void __cdecl momcore_1139(CvInitCore* self, GameType a0)
 { self->CvInitCore::setType(a0); }
@@ -3326,11 +3363,11 @@ extern "C" void __cdecl momcore_1143(CvInitCore* self, PlayerTypes a0, bool a1)
 extern "C" void __cdecl momcore_1144(CvDiploParameters* self, PlayerTypes a0)
 { self->CvDiploParameters::setWhoTalkingTo(a0); }
 // ?setWorldSize@CvInitCore@@QAEXABVCvWString@@@Z
-extern "C" void __cdecl momcore_1145(CvInitCore* self, const CvWString & a0)
-{ self->CvInitCore::setWorldSize(a0); }
+extern "C" void __cdecl momcore_1145(CvInitCore* self, const void* a0p, int a0n)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setWorldSize(a0v); }
 // ?setXMLCheck@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z
-extern "C" void __cdecl momcore_1146(CvInitCore* self, PlayerTypes a0, const CvString & a1)
-{ self->CvInitCore::setXMLCheck(a0, a1); }
+extern "C" void __cdecl momcore_1146(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
+{ CvString a1v; if (a1n > 0) a1v.assign((const char*)a1p, a1n); self->CvInitCore::setXMLCheck(a0, a1v); }
 // ?setupActionCache@CvGame@@QBEXXZ
 extern "C" void __cdecl momcore_1147(const CvGame* self)
 { self->CvGame::setupActionCache(); }
@@ -3511,3 +3548,6 @@ extern "C" void __cdecl momcore_1205(CvGlobals* self, FDataStreamBase * a0)
 // ?writeUnitInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1206(CvGlobals* self, FDataStreamBase * a0)
 { self->CvGlobals::writeUnitInfoArray(a0); }
+
+// Fingerprint of the entry signatures (the shim checks it at attach).
+extern "C" unsigned __cdecl momcore_apiSig() { return 0x4A8CFF48u; }

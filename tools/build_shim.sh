@@ -55,6 +55,11 @@ grep -q 'shim: not exported' "$HDR/CvGameCoreDLL.h" || { echo "failed to neutral
   /DNDEBUG /DFINAL_RELEASE /I"$(w "$ROOT/sdk/Boost-1.32.0/include")" /I"$(w "$ROOT/sdk/Python24/include")" \
   /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")" /I"$(w "$HDR")" \
   /c /Fo"$(w "$OUT/obj/ifaces.obj")" generated/ifaces.cpp > "$OUT/obj/ifaces.log" 2>&1 || { cat "$OUT/obj/ifaces.log"; exit 1; }
+# String marshalling helpers (Phase 4.2): need CvString.h, so compiled like the interface wrappers.
+"$WINE" "$VC71/bin/cl.exe" /nologo /MD /O2 /W3 /GR /Gy /EHsc /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS \
+  /DNDEBUG /DFINAL_RELEASE /I"$(w "$ROOT/sdk/Boost-1.32.0/include")" /I"$(w "$ROOT/sdk/Python24/include")" \
+  /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")" /I"$(w "$HDR")" /I. \
+  /c /Fo"$(w "$OUT/obj/ShimStr.obj")" ShimStr.cpp > "$OUT/obj/ShimStr.log" 2>&1 || { cat "$OUT/obj/ShimStr.log"; exit 1; }
 # Python stand-ins (Phase 3b.4): the core's original binding files compiled against generated stand-ins, by
 # tools/build_pybind.sh (from the committed shim/pybind/generated; PYGEN=1 regenerates first, which needs a
 # core rebuild too). SKIP_PYBIND=1 reuses its objects.
@@ -73,7 +78,7 @@ ${CLANG:-clang-18} --target=i686-pc-windows-msvc -c -o "$OUT/obj/stubs.obj" gene
   /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" /LIBPATH:"$(w "$ROOT/sdk/Python24/libs")" \
   /LIBPATH:"$(w "$ROOT/sdk/Boost-1.32.0/libs")" \
   "$(w "$OUT/obj/ShimMain.obj")" "$(w "$OUT/obj/ShimXlate.obj")" "$(w "$OUT/obj/forwarders.obj")" "$(w "$OUT/obj/ifaces.obj")" \
-  "$(w "$OUT/obj/stubs.obj")" "${PYOBJS[@]}" boost_python-vc71-mt-1_32.lib python24.lib kernel32.lib user32.lib \
+  "$(w "$OUT/obj/stubs.obj")" "$(w "$OUT/obj/ShimStr.obj")" "${PYOBJS[@]}" boost_python-vc71-mt-1_32.lib python24.lib kernel32.lib user32.lib \
   > "$OUT/shim_link.log" 2>&1 || { cat "$OUT/shim_link.log"; exit 1; }
 grep -iE 'warning|error' "$OUT/shim_link.log" | grep -v LNK4197 | head -20 || true
 ls -la "$OUT/CvGameCoreDLL.dll" "$OUT/MoMCore.dll"

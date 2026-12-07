@@ -27,6 +27,7 @@
 #include <set>
 #include <vector>
 #include "ShimXlate.h"
+extern "C" unsigned shimApiSig();   // generated/forwarders.cpp
 
 // Site names, generated alongside the code that uses them.
 extern "C" const char* const g_xlateSitesFwd[];
@@ -555,6 +556,17 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 	s_pfnNewSelectionGroup = info.pfnNewSelectionGroup;
 	s_pfnDeleteSelectionGroup = info.pfnDeleteSelectionGroup;
 	s_pfnMapSerialize = info.pfnMapSerialize;
+
+	// Export entry signatures (strings cross as characters since Phase 4.2): must match the generated shim.
+	typedef unsigned (__cdecl* ApiSigFn)();
+	ApiSigFn pfnApiSig = (ApiSigFn)GetProcAddress((HMODULE)hCore, "momcore_apiSig");
+	if (pfnApiSig == NULL || pfnApiSig() != shimApiSig())
+	{
+		_snprintf(szErr, cchErr, "Shim: export signature mismatch (core %08X, shim %08X). Rebuild core and shim together.",
+			pfnApiSig ? pfnApiSig() : 0, shimApiSig());
+		szErr[cchErr - 1] = 0;
+		return 0;
+	}
 
 	// Python stand-ins: both core tables must match what this shim was generated against.
 	PyTableFn pfnPy = (PyTableFn)GetProcAddress((HMODULE)hCore, "momcore_pyTable");

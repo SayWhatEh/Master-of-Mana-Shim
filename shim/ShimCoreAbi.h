@@ -72,6 +72,16 @@ struct ShimMapProxy
 	void* pCore;         // the core CvMap
 };
 
+// Phase 4.2 part 1a: strings cross the export boundary as (characters, length), never as C++ objects.
+// Results (and in/out parameters) come back through a sink: the core calls fn(ctx, chars, length) and the
+// shim assigns them into the exe's own string object. Characters are char (CvString) or 16-bit (CvWString).
+typedef void (__cdecl* ShimStrSinkFn)(void* ctx, const void* pChars, int nLength);
+struct ShimStrSink
+{
+	ShimStrSinkFn fn;
+	void* ctx;
+};
+
 // Shim -> core: services the core calls.
 struct ShimHooks
 {
