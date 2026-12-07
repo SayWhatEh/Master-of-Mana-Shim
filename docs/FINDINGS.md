@@ -288,6 +288,31 @@ kernel32: no C++ runtime DLL, nothing outside the mod folder.
   are checked from the mangled name (MSVC 2022's exception funclets confuse the first-`ret` scan). 1,111 checked,
   0 mismatches.
 
+**First runs in the game: four crashes, each a place where the exe or the shim's Python reaches core data
+without going through an export, interface or stream wrapper** (crash reports in `shim_audit.log`,
+symbolized with `MoMCore.map`):
+1. *Load, CvInitCore::read*: the exe calls `read`/`write` on core objects (and the network messages'
+   `PutInBuffer`/`SetFromBuffer`) directly through their vtables, with its own `FDataStreamBase`. The core then
+   handed it MSVC 2022 strings (`ReadString(std::string&)`). Fix: every core function with a stream parameter
+   wraps it on entry (`coreStream()`, idempotent; 249 functions in 35 files).
+2. *Load, building the view, `getWaterPlaneInfo`*: the exe copies an info's texture string by reference. The
+   released SDK header has no inline accessor for it, so **the exe was compiled with Firaxis' internal headers,
+   which inline more than the SDK shows**; `abi/inline_access.json` understates what the exe reads. Fix: every
+   string field of the info classes (139) uses ExeString/ExeWString.
+3. *Load, `RebuildTileArt`*: the exe walks `CvArtInfoFeature`'s nested varieties/pieces/models (vectors of
+   records holding vectors; nested classes the inline-access tool didn't see) at the VC7.1 stride. Fix: those
+   four vectors, the terrain blend-slot lists and the vectors of the engine-facing infos (throne room, world
+   picker, entity events, advisor) are replicas. Game-rule and XML-loading vectors stay std::vector (the exe
+   reaches game rules through exports).
+4. *First AI turn, `CvPlayer::doEvents`*: the Python table passes strings as `const char*`/`const wchar*`
+   (3b.4), but Boost.Python in the shim copies structs it is handed: `EventTriggeredData` (2 CvWStrings) and
+   `CombatDetails` (`sUnitName`, every combat). Fix: replicas; size checks 108 and 192 (measured with VC7.1).
+   Nothing else the core sends to Python carries library types.
+
+**Result: oracle runs 57–58 (`msvc2022`) identical to each other and to the baseline (32↔57/58, 33↔57/58) over
+all 11 turns, sync checksums included; audit clean; the maintainer's UI check (text, city screen, diplomacy,
+save/load) found nothing.** The core built by MSVC 2022 plays exactly like the original 2003 build.
+
 **Determinism review for a different standard library:** the sorts are stable (`std::list::sort`) or sort keys
 whose ties are indistinguishable (unique strings, plain enums); the hotkey sort only orders UI. Every `hash_map`
 iteration is order-independent: it writes save files (same content, possibly different order of entries), fixes up
