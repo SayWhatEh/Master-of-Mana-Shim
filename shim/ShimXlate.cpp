@@ -54,7 +54,9 @@ static void (__cdecl* s_pfnEntitySetup)(int, void*) = NULL;
 static void* (__cdecl* s_pfnNewSelectionGroup)() = NULL;
 static void (__cdecl* s_pfnDeleteSelectionGroup)(void*) = NULL;
 static void (__cdecl* s_pfnMapSerialize)(void*, void*, int) = NULL;
-extern "C" void* shimWrapIFace_FDataStreamBase(void* p);              // generated/ifaces.cpp
+extern "C" void* const g_shimIfFns[];                                    // generated/ifaces.cpp
+extern "C" const int g_shimIfCount;
+extern "C" const unsigned g_shimIfSig;
 extern "C" void shimStreamReport(void (*pfnLog)(const char*));        // generated/ifaces.cpp
 // Python stand-ins (Phase 3b.4): pybind/generated/pybind.cpp and pybind/manual.cpp
 #include "pybind/ShimPyManual.h"
@@ -229,7 +231,7 @@ static void mapSerialize(void* self, void* pStream, int bWrite)
 		proxyDeadVcall(bWrite ? 2 : 1, self);
 		return;
 	}
-	s_pfnMapSerialize(pCore, shimWrapIFace_FDataStreamBase(pStream), bWrite);
+	s_pfnMapSerialize(pCore, pStream, bWrite);   // the exe's stream; the core wraps it (core_ifaces.cpp)
 }
 static void __fastcall mapSlot1(void* self, int /*edx*/, void* pStream) { mapSerialize(self, pStream, 0); }
 static void __fastcall mapSlot2(void* self, int /*edx*/, void* pStream) { mapSerialize(self, pStream, 1); }
@@ -328,7 +330,8 @@ static void __cdecl hookDestroyProxy(int family, void* pProxy)
 	}
 }
 
-static const ShimHooks s_hooks = { SHIM_CORE_ABI_VERSION, &hookCreateProxy, &hookDestroyProxy, &shimMakePyObject };
+static const ShimHooks s_hooks = { SHIM_CORE_ABI_VERSION, &hookCreateProxy, &hookDestroyProxy, &shimMakePyObject,
+	g_shimIfFns, g_shimIfCount, g_shimIfSig };
 
 static bool isGroupVtbl(const void* vt);   // defined with the selection group code below
 

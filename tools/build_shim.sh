@@ -30,7 +30,7 @@ else
 echo "== core (MoMCore.dll)"
 # Python entry points for the shim's stand-ins (tools/gen_pybind.py; regenerate with tools/build_pybind.sh).
 PYCORE=""; [ -f "$ROOT/shim/pybind/generated/core_py.cpp" ] && PYCORE="$ROOT/shim/pybind/generated/core_py.cpp $ROOT/shim/pybind/core_manual.cpp"
-OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp $PYCORE" \
+OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp $ROOT/shim/generated/core_ifaces.cpp $PYCORE" \
   EXTRA_LINK="/DEF:$(w "$ROOT/shim/generated/core_api.def")" \
   "$ROOT/tools/build_vc71.sh" release "$@" | grep -v '^ok '
 cp "$OUT/core/MoMCore.dll" "$OUT/MoMCore.dll"
@@ -51,9 +51,12 @@ HDR="$OUT/hdr"; rm -rf "$HDR"; mkdir -p "$HDR"
 cp "$ROOT/Dev Source/"*.h "$ROOT/Dev Source/"*.inl "$HDR/" 2>/dev/null || true
 sed -i 's|^#define DllExport[[:space:]]*__declspec([[:space:]]*dllexport[[:space:]]*)|#define DllExport /* shim: not exported */|' "$HDR/CvGameCoreDLL.h"
 grep -q 'shim: not exported' "$HDR/CvGameCoreDLL.h" || { echo "failed to neutralize DllExport"; exit 1; }
+# The shim's own copies of the value classes (part 1b) are renamed so the export stubs keep their names.
+NATIVE_RENAMES=(); for c in CvTalkingHeadMessage CvWBData CvGlobeLayerData CvPlotIndicatorData CvFlyoutMenuData; do
+  NATIVE_RENAMES+=(/D$c=ShimN_$c); done
 "$WINE" "$VC71/bin/cl.exe" /nologo /MD /O2 /W3 /GR /Gy /EHsc /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS \
   /DNDEBUG /DFINAL_RELEASE /I"$(w "$ROOT/sdk/Boost-1.32.0/include")" /I"$(w "$ROOT/sdk/Python24/include")" \
-  /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")" /I"$(w "$HDR")" \
+  /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")" /I"$(w "$HDR")" "${NATIVE_RENAMES[@]}" \
   /c /Fo"$(w "$OUT/obj/ifaces.obj")" generated/ifaces.cpp > "$OUT/obj/ifaces.log" 2>&1 || { cat "$OUT/obj/ifaces.log"; exit 1; }
 # String marshalling helpers (Phase 4.2): need CvString.h, so compiled like the interface wrappers.
 "$WINE" "$VC71/bin/cl.exe" /nologo /MD /O2 /W3 /GR /Gy /EHsc /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS \
@@ -73,8 +76,6 @@ while depth:
 open(sys.argv[2], "w").write(s[:m.start()] + "\n// getExpireTurn: core only (tools/build_shim.sh)\n" + s[i:])
 PYEOF
 # Renamed in these files: the shim's copies must not take the exported names (the stubs own those).
-NATIVE_RENAMES=(); for c in CvTalkingHeadMessage CvWBData CvGlobeLayerData CvPlotIndicatorData CvFlyoutMenuData; do
-  NATIVE_RENAMES+=(/D$c=ShimN_$c); done
 for src in ShimValues.cpp generated/sercalls.cpp "$OUT/obj/ShimTHM.cpp"; do
   obj="$OUT/obj/$(basename "${src%.cpp}").obj"
   case "$src" in /*) src="$(w "$src")";; esac

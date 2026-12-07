@@ -6,6 +6,7 @@
 #include "CvMap.h"
 #include "CvSelectionGroupAI.h"
 #include "ShimHooks.h"
+#include "../shim/generated/core_ifaces.h"   // Phase 4.2 part 1c: interface adapters
 
 const ShimHooks* g_pShimHooks = NULL;
 
@@ -38,11 +39,11 @@ static void __cdecl shimMapSerialize(void* pCoreMap, void* pStream, int bWrite)
 {
 	if (bWrite)
 	{
-		((CvMap*)pCoreMap)->write((FDataStreamBase*)pStream);
+		((CvMap*)pCoreMap)->write((FDataStreamBase*)coreWrapIFace_FDataStreamBase(pStream));
 	}
 	else
 	{
-		((CvMap*)pCoreMap)->read((FDataStreamBase*)pStream);
+		((CvMap*)pCoreMap)->read((FDataStreamBase*)coreWrapIFace_FDataStreamBase(pStream));
 	}
 }
 
@@ -67,6 +68,10 @@ extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo*
 	if (pHooks == NULL || pHooks->iVersion != SHIM_CORE_ABI_VERSION)
 	{
 		return 0;
+	}
+	if (!coreIfaceAttach(pHooks->ppIfaceFns, pHooks->nIfaceFns, pHooks->uIfaceSig))
+	{
+		return 0;   // the shim's interface bridge was generated from other headers
 	}
 	g_pShimHooks = pHooks;
 	for (int i = 0; i < SHIMFAM_COUNT; ++i)

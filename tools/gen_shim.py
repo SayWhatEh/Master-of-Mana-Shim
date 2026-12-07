@@ -458,8 +458,6 @@ def emit(entries, outdir, manifest):
     with open(os.path.join(outdir, "forwarders.cpp"), "w") as f:
         f.write(f"// {hdr}\n// Typed forwarders: exe -> stub -> shimfwd_<i> -> momcore_<i> in MoMCore.dll.\n")
         f.write('#include "../ShimTable.h"\n#include "../ShimXlate.h"\n')
-        if ifaces:
-            f.write('#include "ifaces_wrap.h"\n')
         f.write('#include <string>\n#include <new>\n#include "../ShimStr.h"\n')
         f.write('extern "C" void shimSerFree(void*);   // generated/sercalls.cpp\n')
         f.write('\n#pragma warning(disable: 4100)\n\n')
@@ -585,8 +583,7 @@ def emit(entries, outdir, manifest):
                 ftype = f"{cret} (__cdecl*)(" + (", ".join(stypes) if stypes else "void") + ")"
                 call = f"(({ftype})g_coreFn[{i}])(" + ", ".join(sargs) + ")"
                 f.write(f"static {ret} __cdecl shimfwd_{i}({fargs if fargs else 'void'})\n")
-            wraps = "".join(f"a{j} = (int)shimWrapIFace_{p['pointee']}((void*)a{j}); "
-                            for j, p in enumerate(e["params"]) if p.get("pointee") in ifaces)
+            wraps = ""   # interface/stream pointers pass as the exe's; the core wraps them (core_ifaces.cpp)
             # game-object translation (DESIGN §4.4): exe -> core for `this` and params, core -> exe for returns
             if e.get("this_family"):
                 wraps += (f"self = shimToCore(SHIMFAM_{e['this_family']}, self, "
@@ -701,7 +698,7 @@ def emit(entries, outdir, manifest):
     # ---- core side ----
     with open(os.path.join(outdir, "core_api.cpp"), "w") as f:
         f.write(f"// {hdr}\n// C entry points the shim's forwarders call. Compiled into MoMCore.dll.\n")
-        f.write('#include "CvGameCoreDLL.h"\n#include <new>\n#include "ShimHooks.h"   // ShimStrSink (strings cross as characters)\n')
+        f.write('#include "CvGameCoreDLL.h"\n#include <new>\n#include "ShimHooks.h"   // ShimStrSink (strings cross as characters)\n#include "core_ifaces.h"   // interface adapters (part 1c)\n')
         for h in CORE_HEADERS:
             f.write(f'#include "{h}"\n')
         f.write('#include "CvTalkingHeadMessage.h"\n#include "CvInfos.h"\n#include "../ShimSer.h"   // part 1b: containers/records as images\n')
@@ -740,7 +737,12 @@ def emit(entries, outdir, manifest):
                 sk = p.get("str")
                 if not sk:
                     cpar.append(f"{ps[j]} a{j}")
-                    cargl.append(f"a{j}")
+                    if p.get("pointee") in ifaces and ps[j].rstrip().endswith("&"):
+                        cargl.append(f"*({p['pointee']}*)coreWrapIFace_{p['pointee']}((void*)&a{j})")
+                    elif p.get("pointee") in ifaces:
+                        cargl.append(f"({ps[j]})coreWrapIFace_{p['pointee']}((void*)a{j})")
+                    else:
+                        cargl.append(f"a{j}")
                     continue
                 kind, fm, base = sk
                 ch = STR_CH[kind]

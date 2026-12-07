@@ -3,6 +3,7 @@
 #include "CvGameCoreDLL.h"
 #include <new>
 #include "ShimHooks.h"   // ShimStrSink (strings cross as characters)
+#include "core_ifaces.h"   // interface adapters (part 1c)
 #include "CvInitCore.h"
 #include "CvXMLLoadUtility.h"
 #include "CvReplayInfo.h"
@@ -2818,58 +2819,58 @@ extern "C" void __cdecl momcore_974(CvEventReporter* self)
 { self->CvEventReporter::preSave(); }
 // ?read@CvDiploParameters@@QAEXAAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_975(CvDiploParameters* self, FDataStreamBase & a0)
-{ self->CvDiploParameters::read(a0); }
+{ self->CvDiploParameters::read(*(FDataStreamBase*)coreWrapIFace_FDataStreamBase((void*)&a0)); }
 // ?read@CvPopupInfo@@QAEXAAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_976(CvPopupInfo* self, FDataStreamBase & a0)
-{ self->CvPopupInfo::read(a0); }
+{ self->CvPopupInfo::read(*(FDataStreamBase*)coreWrapIFace_FDataStreamBase((void*)&a0)); }
 // ?read@CvReplayInfo@@QAE_NAAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_977(CvReplayInfo* self, FDataStreamBase & a0)
-{ return self->CvReplayInfo::read(a0); }
+{ return self->CvReplayInfo::read(*(FDataStreamBase*)coreWrapIFace_FDataStreamBase((void*)&a0)); }
 // ?read@PopupReturn@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_978(PopupReturn* self, FDataStreamBase * a0)
-{ self->PopupReturn::read(a0); }
+{ self->PopupReturn::read((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readBonusInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_979(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readBonusInfoArray(a0); }
+{ return self->CvGlobals::readBonusInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readBuildingInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_980(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readBuildingInfoArray(a0); }
+{ return self->CvGlobals::readBuildingInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readCivicInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_981(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readCivicInfoArray(a0); }
+{ return self->CvGlobals::readCivicInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readCivilizationInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_982(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readCivilizationInfoArray(a0); }
+{ return self->CvGlobals::readCivilizationInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readDiplomacyInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_983(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readDiplomacyInfoArray(a0); }
+{ return self->CvGlobals::readDiplomacyInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readEventInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_984(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readEventInfoArray(a0); }
+{ return self->CvGlobals::readEventInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readEventTriggerInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_985(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readEventTriggerInfoArray(a0); }
+{ return self->CvGlobals::readEventTriggerInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readHandicapInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_986(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readHandicapInfoArray(a0); }
+{ return self->CvGlobals::readHandicapInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readImprovementInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_987(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readImprovementInfoArray(a0); }
+{ return self->CvGlobals::readImprovementInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readLeaderHeadInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_988(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readLeaderHeadInfoArray(a0); }
+{ return self->CvGlobals::readLeaderHeadInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readPromotionInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_989(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readPromotionInfoArray(a0); }
+{ return self->CvGlobals::readPromotionInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readStatistics@CvEventReporter@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_990(CvEventReporter* self, FDataStreamBase * a0)
-{ self->CvEventReporter::readStatistics(a0); }
+{ self->CvEventReporter::readStatistics((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readTechInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_991(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readTechInfoArray(a0); }
+{ return self->CvGlobals::readTechInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readUnitInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 extern "C" bool __cdecl momcore_992(CvGlobals* self, FDataStreamBase * a0)
-{ return self->CvGlobals::readUnitInfoArray(a0); }
+{ return self->CvGlobals::readUnitInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?readyToSelect@CvSelectionGroup@@QAE_N_N@Z
 extern "C" bool __cdecl momcore_993(CvSelectionGroup* self, bool a0)
 { return self->CvSelectionGroup::readyToSelect(a0); }
@@ -3022,7 +3023,7 @@ extern "C" void __cdecl momcore_1042(CvInitCore* self, int a0, const CustomMapOp
 { self->CvInitCore::setCustomMapOptions(a0, a1); }
 // ?setDLLIFace@CvGlobals@@QAEXPAVCvDLLUtilityIFaceBase@@@Z
 extern "C" void __cdecl momcore_1043(CvGlobals* self, CvDLLUtilityIFaceBase * a0)
-{ self->CvGlobals::setDLLIFace(a0); }
+{ self->CvGlobals::setDLLIFace((CvDLLUtilityIFaceBase *)coreWrapIFace_CvDLLUtilityIFaceBase((void*)a0)); }
 // ?setDLLProfiler@CvGlobals@@QAEXPAVFProfiler@@@Z
 extern "C" void __cdecl momcore_1044(CvGlobals* self, FProfiler * a0)
 { self->CvGlobals::setDLLProfiler(a0); }
@@ -3451,55 +3452,55 @@ extern "C" void __cdecl momcore_1189(CvEventReporter* self, bool a0)
 { self->CvEventReporter::windowActivation(a0); }
 // ?write@CvDiploParameters@@QBEXAAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1190(const CvDiploParameters* self, FDataStreamBase & a0)
-{ self->CvDiploParameters::write(a0); }
+{ self->CvDiploParameters::write(*(FDataStreamBase*)coreWrapIFace_FDataStreamBase((void*)&a0)); }
 // ?write@CvPopupInfo@@QBEXAAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1191(const CvPopupInfo* self, FDataStreamBase & a0)
-{ self->CvPopupInfo::write(a0); }
+{ self->CvPopupInfo::write(*(FDataStreamBase*)coreWrapIFace_FDataStreamBase((void*)&a0)); }
 // ?write@PopupReturn@@QBEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1192(const PopupReturn* self, FDataStreamBase * a0)
-{ self->PopupReturn::write(a0); }
+{ self->PopupReturn::write((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeBonusInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1193(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeBonusInfoArray(a0); }
+{ self->CvGlobals::writeBonusInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeBuildingInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1194(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeBuildingInfoArray(a0); }
+{ self->CvGlobals::writeBuildingInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeCivicInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1195(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeCivicInfoArray(a0); }
+{ self->CvGlobals::writeCivicInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeCivilizationInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1196(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeCivilizationInfoArray(a0); }
+{ self->CvGlobals::writeCivilizationInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeDiplomacyInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1197(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeDiplomacyInfoArray(a0); }
+{ self->CvGlobals::writeDiplomacyInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeEventInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1198(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeEventInfoArray(a0); }
+{ self->CvGlobals::writeEventInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeEventTriggerInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1199(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeEventTriggerInfoArray(a0); }
+{ self->CvGlobals::writeEventTriggerInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeHandicapInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1200(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeHandicapInfoArray(a0); }
+{ self->CvGlobals::writeHandicapInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeImprovementInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1201(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeImprovementInfoArray(a0); }
+{ self->CvGlobals::writeImprovementInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeLeaderHeadInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1202(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeLeaderHeadInfoArray(a0); }
+{ self->CvGlobals::writeLeaderHeadInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writePromotionInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1203(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writePromotionInfoArray(a0); }
+{ self->CvGlobals::writePromotionInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeStatistics@CvEventReporter@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1204(CvEventReporter* self, FDataStreamBase * a0)
-{ self->CvEventReporter::writeStatistics(a0); }
+{ self->CvEventReporter::writeStatistics((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeTechInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1205(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeTechInfoArray(a0); }
+{ self->CvGlobals::writeTechInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 // ?writeUnitInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 extern "C" void __cdecl momcore_1206(CvGlobals* self, FDataStreamBase * a0)
-{ self->CvGlobals::writeUnitInfoArray(a0); }
+{ self->CvGlobals::writeUnitInfoArray((FDataStreamBase *)coreWrapIFace_FDataStreamBase((void*)a0)); }
 
 // Fingerprint of the entry signatures (the shim checks it at attach).
 extern "C" unsigned __cdecl momcore_apiSig() { return 0x7A5714FEu; }

@@ -66,6 +66,7 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 | 2026-12-07 | **Phase 4.1 re-baselined build** (`/arch:SSE2`, DetMath from fdlibm, ordered event expiry; shim + core `a82b908`, log tag `5685e02`) | **2 runs identical to each other** (32 vs 33) **and to the old baseline** (3 vs 32) over all 11 logged turns; audit clean. **New baseline: runs 32–33 of `docs/oracle-runs/2026-12-07-rebaseline-sse2.log`**; the MSVC 2022 core must match these. |
 | 2026-12-07 | **Phase 4.2 part 1a**: strings cross shim↔core as characters + length with sinks; entry-signature fingerprint checked at load | 2 runs (34, 35) identical to each other and to the baseline (32↔34, 33↔35) over all 11 turns; audit clean. Log tag still `2d26bc7` (built from an uncommitted tree). |
 | 2026-12-07 | **Phase 4.2 part 1b**: containers/records cross as images (ShimSer.h); value classes the exe owns are shim-native | 2 runs (37, 38) identical to each other and to the baseline (32↔37, 33↔38) over all 11 turns; audit clean. Run 36 was a UI check (tags/icons OK after the `initializeTags` fix). |
+| 2026-12-07 | **Phase 4.2 part 1c**: core-side interface adapters call 724 C entry points in the shim | 2 runs (41, 42) identical to each other and to the baseline (32↔41, 33↔42) over all 11 turns; audit clean. Runs 39–40 were UI checks (incl. save/load). |
 
 Note: the `build=` tag in the log names the **core's** commit. A shim-only change keeps the old tag.
 

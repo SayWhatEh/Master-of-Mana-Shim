@@ -13,7 +13,7 @@
 #ifndef SHIM_CORE_ABI_H
 #define SHIM_CORE_ABI_H
 
-#define SHIM_CORE_ABI_VERSION 7
+#define SHIM_CORE_ABI_VERSION 8
 
 // Game-object families. Must match FAMILIES in tools/shimtypes.py (sorted).
 enum ShimFamily
@@ -92,6 +92,11 @@ struct ShimHooks
 	// Returns a new reference (PyObject*), or NULL for a type the shim doesn't register (the core then does
 	// what it did before). NULL until the shim owns the Python bindings.
 	void* (__cdecl* pfnMakePyObject)(const char* szType, void* pObj);
+	// Phase 4.2 part 1c: the shim's C entry points for every exe interface virtual (generated/ifaces.cpp). The
+	// core's adapters (generated/core_ifaces.cpp) call through these; count and fingerprint must match.
+	void* const* ppIfaceFns;
+	int nIfaceFns;
+	unsigned uIfaceSig;
 };
 
 // Core -> shim: what the core tells the shim at attach time.

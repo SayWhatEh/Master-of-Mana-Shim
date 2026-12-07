@@ -257,6 +257,36 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 4.2 part 1c: the core calls the exe's interfaces through C entry points (2026-12-07)
+
+Before: the shim handed the core VC7.1 wrapper objects (`ShimW_*`), and the core called their virtuals
+directly, which passed strings, containers and records in the core compiler's layout. Now (`tools/gen_ifaces.py`):
+
+- **Core side** (`shim/generated/core_ifaces.cpp`, compiled into MoMCore.dll): `CoreW_<Iface>` adapters,
+  one per interface (re-pointed singletons; a pool of 8 for streams), which the core sees as gDLL & co.
+  Each virtual calls a C function of the shim, `shimif_<k>`, through the table in `ShimHooks::ppIfaceFns`.
+  `coreIfaceAttach` checks count (724) and fingerprint at attach (SHIM_CORE_ABI_VERSION 8).
+- **Shim side** (`shim/generated/ifaces.cpp`): `shimif_<k>(exeObject, ...)` calls the exe's virtual with VC7.1
+  types and translates game-object pointers (105 sites, as before). Stream call counting moved here.
+- **Interface pointers** are wrapped and unwrapped only on the core side: returned by getters, passed into
+  exports (`setDLLIFace`, `read`/`write(FDataStreamBase*/&)`, 36 sites in core_api.cpp), the map
+  stand-in's read/write (`shimMapSerialize`), and `Iface*&` out-parameters (`destroyDataStream`).
+- **Crossing rules**: the same as the exports. Strings go as (chars, length) plus sinks; containers and
+  `CvTalkingHeadMessage&` (`showMessage`) as images. `Read/WriteString(int, std::string[])` send an image of
+  the array. POD records (NiPoint3, NiColorA, POINT) go by pointer, references as pointers, and function
+  pointers (FAStar callbacks) unchanged. Any type without a rule stops the generator.
+- **Variadic `getText(CvWString, ...)`**: the adapter copies the first 24 argument dwords and the shim calls the
+  exe's `getText(tag, d0..d23)`. The exe reads only as many as the text's placeholders need, and the rest lies
+  in the caller's frame. **For 4.3:** a class object passed through `...` (MSVC 2022 C4840) would be copied
+  bitwise, so check that the core passes only scalars and `const wchar*` there.
+- **Left for the cross-heap step:** `FDataStreamBase::ReadString()` returns a buffer allocated by the exe,
+  which the core frees, plus similar `Iface*&` destroy calls.
+
+Result: the maintainer saw no UI problems (messages, popups, city screen, globe, save/load). Oracle runs
+41–42 identical to each other and to the baseline (32↔41, 33↔42) over all 11 turns; audit clean. Stream counts
+match per load/save; the first session differs only by the UI check's extra loads and save. Logs:
+`docs/oracle-runs/2026-12-07-shim-42-1c-ifaces*.log`.
+
 ## Phase 4.2 part 1b: containers and value records cross as images (2026-12-07)
 
 No export passes a `std::vector`/`std::list`/`std::map` or a value record between shim and core any more.

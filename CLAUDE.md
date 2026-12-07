@@ -130,5 +130,7 @@ Phase 4.2 part 1b is done (2026-12-07): containers/records cross as byte images 
 `generated/sercalls.cpp`); CvTalkingHeadMessage & the CvStructs value records are shim-native (`shim/ShimValues.cpp`).
 The generator stops on any container element type without a codec. Oracle identical (runs 37–38).
 After each boundary change, also have the maintainer glance at the UI: the oracle can't see UI-only paths.
-Next: part 1c (interfaces/streams), then the rest of 4.2 (docs/ABI_CROSSINGS.md).
+Phase 4.2 part 1c is done (2026-12-07): the core's gDLL & co. are core-side adapters (`generated/core_ifaces.cpp`)
+calling 724 C entry points in the shim (`generated/ifaces.cpp`, table in ShimHooks, ABI v8). Oracle identical (41–42).
+Next: the rest of 4.2: the 34 RAW exports, exe-readable fields of 7 classes, cross-heap frees (docs/ABI_CROSSINGS.md).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.
