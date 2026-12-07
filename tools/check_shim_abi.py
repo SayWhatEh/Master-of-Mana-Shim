@@ -126,6 +126,10 @@ def main(argv):
             unk.append((i, n, "thunk: tail-jumps to the core export, stack untouched")); continue
         if sret == "tail":
             sret = 0   # forwarder tail-jumps into the cdecl core entry: it pops nothing itself
+        if n not in cex:
+            # EXE_LAYOUT=1 cores: getters of exe-layout fields return copies, so their mangled name changed. The
+            # shim calls momcore_<i>, never this export, so there is nothing to compare against.
+            unk.append((i, n, "core export renamed (EXE_LAYOUT)")); continue
         cret, err = first_ret(cins, caddrs, cex[n])
         if cret is None or cret == "tail":
             unk.append((i, n, "core: " + (err or "tail jump"))); continue

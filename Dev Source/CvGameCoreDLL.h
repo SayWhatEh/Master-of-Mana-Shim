@@ -175,6 +175,7 @@ namespace python = boost::python;
 #include "FFreeListArray.h"
 //#include "FVariableSystem.h"
 #include "CvString.h"
+#include "ExeLayout.h"   // exe-visible fields keep the VC7.1 layout (Phase 4.2 part 2)
 #include "CvEnums.h"
 #include "CvStructs.h"
 #include "DetMath.h"   // deterministic pow/sqrt/atan2 for game rules (Phase 4.1)

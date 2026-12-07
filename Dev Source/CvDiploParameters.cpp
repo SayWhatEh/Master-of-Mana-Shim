@@ -235,7 +235,7 @@ void CvDiploParameters::read(FDataStreamBase& stream)
 	stream.Read(&m_bHumanDiplo);
 	stream.Read(&m_bOurOffering);
 	stream.Read(&m_bTheirOffering);
-	stream.ReadString(m_szChatText);
+	exeReadString(stream, m_szChatText);
 
 	// read diplo args vec
 	int i, iSize;
@@ -260,7 +260,7 @@ void CvDiploParameters::write(FDataStreamBase& stream) const
 	stream.Write(m_bHumanDiplo);
 	stream.Write(m_bOurOffering);
 	stream.Write(m_bTheirOffering);
-	stream.WriteString(m_szChatText);
+	exeWriteString(stream, m_szChatText);
 
 	// write diplo args vec
 	int i, iSize = m_diploCommentArgs.size();

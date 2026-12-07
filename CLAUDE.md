@@ -132,5 +132,8 @@ The generator stops on any container element type without a codec. Oracle identi
 After each boundary change, also have the maintainer glance at the UI: the oracle can't see UI-only paths.
 Phase 4.2 part 1c is done (2026-12-07): the core's gDLL & co. are core-side adapters (`generated/core_ifaces.cpp`)
 calling 724 C entry points in the shim (`generated/ifaces.cpp`, table in ShimHooks, ABI v8). Oracle identical (41–42).
-Next: the rest of 4.2: the 34 RAW exports, exe-readable fields of 7 classes, cross-heap frees (docs/ABI_CROSSINGS.md).
+Phase 4.2 part 2 (option A, approved): exe-visible fields use VC7.1-layout replicas (`Dev Source/ExeLayout.h`,
+`tools/exelayout_check.sh`; build with `EXE_LAYOUT=1` to test them in the VC7.1 core). Group 1 (popups, diplomacy,
+battle rounds) passed (runs 43–44). Next: group 2 (CvInfoBase & infos the exe allocates/reads), group 3
+(CvReplayInfo, CvInitCore, CvArtFileMgr), then cross-heap frees.
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

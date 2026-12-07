@@ -186,14 +186,14 @@ public:
 
 private:
 
-	std::vector<int> m_aiSelectedRadioButton;		//	Selected Radio Button
-	std::vector<int> m_aiBitField;					//	BitField
-	std::vector<CvWString> m_aszEditBoxString;			//	EditBox String
-	std::vector<int> m_aiSpinnerWidgetValues;		//	Spinner Widget Values
-	std::vector<int> m_aiPulldownID;					//	Pulldown ID
-	std::vector<int> m_aiListBoxID;					//	ListBox ID
-	std::vector<int> m_aiButtonID;					//	The button clicked on
-	std::vector<int> m_aiSpinBoxID;					//	SpinBox ID
+	EXE_VECTOR(int) m_aiSelectedRadioButton;		//	Selected Radio Button
+	EXE_VECTOR(int) m_aiBitField;					//	BitField
+	EXE_VECTOR(ExeWString) m_aszEditBoxString;			//	EditBox String
+	EXE_VECTOR(int) m_aiSpinnerWidgetValues;		//	Spinner Widget Values
+	EXE_VECTOR(int) m_aiPulldownID;					//	Pulldown ID
+	EXE_VECTOR(int) m_aiListBoxID;					//	ListBox ID
+	EXE_VECTOR(int) m_aiButtonID;					//	The button clicked on
+	EXE_VECTOR(int) m_aiSpinBoxID;					//	SpinBox ID
 };
 
 #undef CvPopup_SetAtGrow

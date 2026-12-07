@@ -6,8 +6,8 @@
 
 struct CvPopupButtonPython
 {
-	CvWString szText;
-	CvString szArt;
+	ExeWString szText;   // exe-visible layout (ExeLayout.h)
+	ExeString szArt;
 };
 
 
@@ -30,13 +30,13 @@ public:
 	DllExport bool getOption1() const;
 	DllExport bool getOption2() const;
 	DllExport ButtonPopupTypes getButtonPopupType() const;
-	DllExport const CvWString& getText() const;
+	DllExport EXE_STR_RET(CvWString) getText() const;
 	DllExport bool getPendingDelete() const;
-	DllExport const CvString& getOnFocusPythonCallback() const;
-	DllExport const CvString& getOnClickedPythonCallback() const;
-	DllExport const CvString& getPythonModule() const;
-	DllExport const CvWString& getPythonButtonText(int i) const;
-	DllExport const CvString& getPythonButtonArt(int i) const;
+	DllExport EXE_STR_RET(CvString) getOnFocusPythonCallback() const;
+	DllExport EXE_STR_RET(CvString) getOnClickedPythonCallback() const;
+	DllExport EXE_STR_RET(CvString) getPythonModule() const;
+	DllExport EXE_STR_RET(CvWString) getPythonButtonText(int i) const;
+	DllExport EXE_STR_RET(CvString) getPythonButtonArt(int i) const;
 	DllExport int getNumPythonButtons() const;
 
 	DllExport void setData1(int iValue);
@@ -61,12 +61,13 @@ protected:
 	bool m_bOption1;
 	bool m_bOption2;
 	ButtonPopupTypes m_eButtonPopupType;
-	CvWString m_szText;
+	// The exe allocates CvPopupInfo itself: these keep the VC7.1 layout (ExeLayout.h).
+	ExeWString m_szText;
 
-	std::vector<CvPopupButtonPython> m_aPythonButtons;
-	CvString m_szOnFocusPythonCallback;
-	CvString m_szOnClickedPythonCallback;
-	CvString m_szPythonModule;
+	EXE_VECTOR(CvPopupButtonPython) m_aPythonButtons;
+	ExeString m_szOnFocusPythonCallback;
+	ExeString m_szOnClickedPythonCallback;
+	ExeString m_szPythonModule;
 
 	bool m_bPendingDelete;
 };

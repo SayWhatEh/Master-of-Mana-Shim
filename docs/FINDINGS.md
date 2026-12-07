@@ -257,6 +257,57 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 4.2 part 2: exe-visible fields keep the VC7.1 layout (option A, approved 2026-12-07)
+
+Decided with the maintainer: instead of mirroring classes in the shim, the fields the exe can allocate, read
+or change use types with VC7.1's layout, whatever compiler builds the core (`Dev Source/ExeLayout.h`):
+`ExeString`/`ExeWString` (28 bytes: allocator+padding, 16-byte small buffer / pointer, size, capacity) and
+`EXE_VECTOR(T)` (16 bytes: allocator+padding, first, last, end). Their memory comes from msvcr71's
+`operator new/delete` (`ExeLayout.cpp`, found with GetModuleHandle: the exe has it loaded already), so the
+exe can free or grow what it finds there. With VC7.1 and `EXE_LAYOUT=0` they *are* CvString/CvWString/
+std::vector; `EXE_LAYOUT=1` (forced above VC7.1, selectable with `tools/build_vc71.sh`) uses the replicas.
+Getters of such fields return copies in replica mode (`EXE_STR_RET`); streams go through
+`exeReadString/exeWriteString`. Elements are moved bytewise (true for VC7.1 strings and the records used).
+
+`tools/exelayout_check.sh` checks the replicas both ways against real VC7.1 code, across the small-string
+boundaries: VC7.1-built replicas vs VC7.1 std, and **MSVC 2022 (/MT) replicas vs a VC7.1 /MD DLL** (strings,
+vector<int>, vector of strings; objects built, grown, assigned and destroyed by the other side). All pass.
+
+**Group 1** (PopupReturn, CvPopupInfo + CvPopupButtonPython, CvDiploParameters, CvBattleDefinition's
+rounds): a VC7.1 core with `EXE_LAYOUT=1` (tag `exel`) gave oracle runs 43–44 identical to each other and to
+the baseline (32↔43, 33↔44); audit clean; the maintainer's UI check (popups, diplomacy, combat, save/load)
+showed nothing wrong. `tools/build_vc71.sh` gained `KEEP_GOING=1` (all compile errors in one pass).
+
+## Phase 4.2 part 2 survey: core classes the exe allocates or reads inline (2026-12-07)
+
+Data: `abi/layouts_mod.json`, `abi/inline_access.json`, `shim/generated/REPORT.md`. Under MSVC 2022 (x86),
+`std::vector` is 12 bytes (VC7.1: 16) and `std::basic_string` 24 (VC7.1: 28), so any class with such a member
+changes size and offsets in a modern core.
+
+**Compiler-neutral, nothing to do** (no library members; vtable pointer at 0 either way): `CvRandom` (8 B),
+`CvFractal` (44), `CvXMLLoadUtility` (16, inline `GetXML`/`RegisterProgressCB` read plain fields),
+`CvMissionDefinition`/`CvAirMissionDefinition` (20/28). Their RAW ctors/dtors may stay RAW. The 4 RAW exports
+taking `TradeData`/`IDInfo` by value are plain structs passed the same way by both compilers.
+
+**The exe allocates them itself** (RAW ctor on an exe-sized block; vanilla size = mod size today):
+| Class | Size | Library members |
+|---|---|---|
+| CvPopupInfo | 160 | CvWString, 3 CvString, vector<CvPopupButtonPython{CvWString, CvString}> (+ copy assign) |
+| CvDiploParameters | 100 | CvWString, vector<FVariable> (FVariable owns char*/wchar* strings); CLinkList x2 |
+| CvBattleDefinition | 80 | vector<CvBattleRound> (copy ctor: the exe keeps copies) |
+| CvGameText | 404 | CvInfoBase + 3 CvWString (inline getGender/getPlural possible) |
+| CvUnitFormationInfo | 412 | CvInfoBase + CvString + 4 vectors |
+| CvReplayInfo | 336 | 6 CvWString, CvString, 4 vectors (incl. vector<PlayerInfo{vector}>) |
+| PopupReturn | 128 | 7 vector<int> + vector<CvWString>; the exe fills it with 24 inline setters (+ copy assign) |
+
+`CvInfoBase` (320 B: 2 CvString, 8 CvWString, 2 vectors) is the base of every info class, so all infos change size.
+
+**Core-owned, but the exe may read them inline** ("POSSIBLE": vanilla headers define the accessors inline):
+`CvInitCore` (50 inline accessors; game name/passwords/map script CvWStrings, CvString arrays, a vector;
+mod size 420 vs vanilla 404 already, but the exe never allocates it), `CvArtFileMgr` (13 vectors of art info
+pointers, 25 inline accessors), `CvEffectInfo`/`CvAttachableInfo` (inline `getPath()` -> CvString),
+`CvDiploParameters::getDiploCommentArgs()`.
+
 ## Phase 4.2 part 1c: the core calls the exe's interfaces through C entry points (2026-12-07)
 
 Before: the shim handed the core VC7.1 wrapper objects (`ShimW_*`), and the core called their virtuals

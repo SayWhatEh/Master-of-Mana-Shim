@@ -323,7 +323,7 @@ private:
 
 //------------------------------------------------------------------------------------------------
 
-typedef std::vector<CvBattleRound> CvBattleRoundVector;		//!< Type declaration for a collection of battle round definitions
+typedef EXE_VECTOR(CvBattleRound) CvBattleRoundVector;   // the exe copies CvBattleDefinition (ExeLayout.h)		//!< Type declaration for a collection of battle round definitions
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  CLASS:      CvMissionDefinition

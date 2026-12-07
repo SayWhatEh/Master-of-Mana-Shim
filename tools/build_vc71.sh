@@ -45,8 +45,12 @@ case "$CONFIG" in
            LDFLAGS=(/INCREMENTAL:NO /DEBUG);;
   *) echo "config must be release or debug" >&2; exit 2;;
 esac
+# Phase 4.2 part 2: EXE_LAYOUT=1 builds the core with the VC7.1-layout replicas for exe-visible fields
+# (Dev Source/ExeLayout.h), to test them against the exe before a modern compiler makes them mandatory.
+EXE_LAYOUT=${EXE_LAYOUT:-0}
+[ "$EXE_LAYOUT" = 1 ] && GLOBAL_CFLAGS+=(/DEXE_LAYOUT=1)
 if [ "$ORACLE" = 1 ]; then
-  TAG=${ORACLE_TAG:-vc71-$CONFIG-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)}
+  TAG=${ORACLE_TAG:-vc71-$CONFIG$([ "$EXE_LAYOUT" = 1 ] && echo -exel)-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)}
   CFLAGS+=(/DORACLE_LOG "/DORACLE_BUILD_TAG_RAW=${TAG//[^A-Za-z0-9_]/_}")
 fi
 INCS=(/I"$(w "$SDK/Boost-1.32.0/include")" /I"$(w "$SDK/Python24/include")"
@@ -68,12 +72,18 @@ cl "${GLOBAL_CFLAGS[@]}" "${CFLAGS[@]}" "${INCS[@]}" /Fp"$PCH" /YcCvGameCoreDLL.
 mapfile -t SOURCES < <(ls *.cpp | grep -v '^_precompile\.cpp$' | grep -v '^CvTextScreens\.cpp$' | sort)
 echo "== [$CONFIG] compiling ${#SOURCES[@]} files with $JOBS jobs"
 
-export -f cl w; export WINE VC71 OUT PCH
+# KEEP_GOING=1: compile every file even after a failure (to see all errors at once), then stop.
+KEEP_GOING=${KEEP_GOING:-0}
+export -f cl w; export WINE VC71 OUT PCH KEEP_GOING
 printf '%s\n' "${SOURCES[@]}" | xargs -P "$JOBS" -I{} bash -c '
   f="{}"; o="$OUT/${f%.cpp}.obj"
   if cl '"$(printf '%q ' "${GLOBAL_CFLAGS[@]}" "${CFLAGS[@]}" "${INCS[@]}")"' /Fp"$PCH" /YuCvGameCoreDLL.h \
-        /Fo"$(w "$o")" /c "$f" > "$o.log" 2>&1; then echo "ok   $f"; else echo "FAIL $f"; exit 255; fi'
+        /Fo"$(w "$o")" /c "$f" > "$o.log" 2>&1; then echo "ok   $f"; else echo "FAIL $f"; rm -f "$o"; [ "$KEEP_GOING" = 1 ] || exit 255; fi'
 
+if [ "$KEEP_GOING" = 1 ]; then
+  nfail=0; for f in "${SOURCES[@]}"; do [ -f "$OUT/${f%.cpp}.obj" ] || nfail=$((nfail + 1)); done
+  [ "$nfail" = 0 ] || { echo "$nfail files failed"; grep -h " error C" "$OUT"/*.obj.log | sort | uniq; exit 1; }
+fi
 OBJS=("$(w "$OUT/_precompile.obj")")
 for f in "${SOURCES[@]}"; do OBJS+=("$(w "$OUT/${f%.cpp}.obj")"); done
 

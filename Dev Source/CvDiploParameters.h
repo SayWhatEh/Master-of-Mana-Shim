@@ -47,7 +47,7 @@ public:
 	DllExport bool getTheirOffering() const;
 	DllExport void setChatText(const wchar* szText);
 	DllExport const wchar* getChatText() const;
-	DllExport const std::vector<FVariable>& getDiploCommentArgs() const { return m_diploCommentArgs; }
+	DllExport const EXE_VECTOR(FVariable)& getDiploCommentArgs() const { return m_diploCommentArgs; }
 
 	DllExport void read(FDataStreamBase& stream);
 	DllExport void write(FDataStreamBase& stream) const;
@@ -64,8 +64,9 @@ private:
 	bool m_bHumanDiplo;
 	bool m_bOurOffering;
 	bool m_bTheirOffering;
-	CvWString m_szChatText;
-	std::vector<FVariable> m_diploCommentArgs;
+	// The exe allocates CvDiploParameters and may read the comment args inline: VC7.1 layout (ExeLayout.h).
+	ExeWString m_szChatText;
+	EXE_VECTOR(FVariable) m_diploCommentArgs;
 };
 
 #endif

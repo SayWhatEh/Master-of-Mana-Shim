@@ -76,33 +76,33 @@ ButtonPopupTypes CvPopupInfo::getButtonPopupType() const
 	return m_eButtonPopupType;
 }
 
-const CvWString& CvPopupInfo::getText() const
+EXE_STR_RET(CvWString) CvPopupInfo::getText() const
 {
 	return m_szText;
 }
 
-const CvString& CvPopupInfo::getOnFocusPythonCallback() const
+EXE_STR_RET(CvString) CvPopupInfo::getOnFocusPythonCallback() const
 {
 	return m_szOnFocusPythonCallback;
 }
 
-const CvString& CvPopupInfo::getOnClickedPythonCallback() const
+EXE_STR_RET(CvString) CvPopupInfo::getOnClickedPythonCallback() const
 {
 	return m_szOnClickedPythonCallback;
 }
 
-const CvString& CvPopupInfo::getPythonModule() const
+EXE_STR_RET(CvString) CvPopupInfo::getPythonModule() const
 {
 	return m_szPythonModule;
 }
 
-const CvWString& CvPopupInfo::getPythonButtonText(int i) const
+EXE_STR_RET(CvWString) CvPopupInfo::getPythonButtonText(int i) const
 {
 	FAssertMsg(i < (int)m_aPythonButtons.size(), "index out of range");
 	return m_aPythonButtons[i].szText;
 }
 
-const CvString& CvPopupInfo::getPythonButtonArt(int i) const
+EXE_STR_RET(CvString) CvPopupInfo::getPythonButtonArt(int i) const
 {
 	FAssertMsg(i < (int)m_aPythonButtons.size(), "index out of range");
 	return m_aPythonButtons[i].szArt;
@@ -199,18 +199,18 @@ void CvPopupInfo::read(FDataStreamBase& stream)
 	int iType;
 	stream.Read(&iType);
 	m_eButtonPopupType = (ButtonPopupTypes)iType;
-	stream.ReadString(m_szText);
+	exeReadString(stream, m_szText);
 
-	stream.ReadString(m_szOnFocusPythonCallback);
-	stream.ReadString(m_szOnClickedPythonCallback);
-	stream.ReadString(m_szPythonModule);
+	exeReadString(stream, m_szOnFocusPythonCallback);
+	exeReadString(stream, m_szOnClickedPythonCallback);
+	exeReadString(stream, m_szPythonModule);
 	uint iSize;
 	stream.Read(&iSize);
 	for (uint i = 0; i < iSize; i++)
 	{
 		CvPopupButtonPython button;
-		stream.ReadString(button.szText);
-		stream.ReadString(button.szArt);
+		exeReadString(stream, button.szText);
+		exeReadString(stream, button.szArt);
 		m_aPythonButtons.push_back(button);
 	}
 }
@@ -225,16 +225,16 @@ void CvPopupInfo::write(FDataStreamBase& stream) const
 	stream.Write(m_bOption2);
 
 	stream.Write(m_eButtonPopupType);
-	stream.WriteString(m_szText);
+	exeWriteString(stream, m_szText);
 
-	stream.WriteString(m_szOnFocusPythonCallback);
-	stream.WriteString(m_szOnClickedPythonCallback);
-	stream.WriteString(m_szPythonModule);
+	exeWriteString(stream, m_szOnFocusPythonCallback);
+	exeWriteString(stream, m_szOnClickedPythonCallback);
+	exeWriteString(stream, m_szPythonModule);
 	uint iSize = m_aPythonButtons.size();
 	stream.Write(iSize);
 	for (uint i = 0; i < iSize; i++)
 	{
-		stream.WriteString(m_aPythonButtons[i].szText);
-		stream.WriteString(m_aPythonButtons[i].szArt);
+		exeWriteString(stream, m_aPythonButtons[i].szText);
+		exeWriteString(stream, m_aPythonButtons[i].szArt);
 	}
 }
