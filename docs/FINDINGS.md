@@ -287,6 +287,16 @@ generated core entries send returned containers by template (`shimSerSendPtr`). 
 temporary) in the replica build. Oracle runs 47–48 identical to each other and to the baseline (32↔47, 33↔48);
 audit clean; the maintainer's UI check (help text, Civilopedia, names, formations, save/load) fine.
 
+**Group 3** (CvInitCore: names/passwords/map script, temporaries, 10 per-player string arrays, save-game vector;
+CvReplayInfo: names, dates, options, messages, score histories (a vector of records holding vectors);
+CvArtFileMgr: the 13 art-info pointer vectors. Its maps are held by pointer, so their size doesn't matter):
+new adapters `exeReadStrings/exeWriteStrings` (string arrays in streams), `exeOutVec(v).ref()` (the XML
+loader's `LoadGlobalClassInfo` fills a std::vector), `exeStrVec` (an API taking `std::vector<CvString>`), and
+`ExeVector::erase(first, last)`. The replica build found one real bug: `CvGame::getName()` returned a reference
+to `getGameName()`'s now temporary result (C4172). Fixed, and replica builds now compile with `/we4172`.
+Oracle runs 49–50 identical to each other and to the baseline (32↔49, 33↔50); audit clean; UI check fine
+(run 51 is the check loading another save: different RNG state, as expected).
+
 **Line endings:** Dev Source files are CRLF. Python text-mode edits in group 1 had rewritten nine of them as LF
 (whole-file diffs). Restored against the root commit; Dev Source edits now keep CRLF (read/write bytes).
 

@@ -79,13 +79,13 @@ public:
 	// **************************
 	// Member access
 	// **************************
-	DllExport const CvWString & getGameName() const	{ return m_szGameName; }
+	DllExport EXE_STR_RET(CvWString) getGameName() const	{ return m_szGameName; }
 	DllExport void setGameName(const CvWString & szGameName)	{ m_szGameName = szGameName; }
 
-	DllExport const CvWString & getGamePassword() const	{ return m_szGamePassword; }
+	DllExport EXE_STR_RET(CvWString) getGamePassword() const	{ return m_szGamePassword; }
 	DllExport void setGamePassword(const CvWString & szGamePassword)	{ m_szGamePassword = szGamePassword; }
 
-	DllExport const CvWString & getAdminPassword() const	{ return m_szAdminPassword; }
+	DllExport EXE_STR_RET(CvWString) getAdminPassword() const	{ return m_szAdminPassword; }
 	DllExport void setAdminPassword(const CvWString & szAdminPassword, bool bEncrypt = true);
 
 	DllExport CvWString getMapScriptName() const;
@@ -202,35 +202,35 @@ public:
 	DllExport void setMode(GameMode eMode);
 
 
-	DllExport const CvWString & getLeaderName(PlayerTypes eID, uint uiForm = 0) const;
+	DllExport EXE_STR_RET(CvWString) getLeaderName(PlayerTypes eID, uint uiForm = 0) const;
 	DllExport void setLeaderName(PlayerTypes eID, const CvWString & szLeaderName);
-	DllExport const CvWString & getLeaderNameKey(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvWString) getLeaderNameKey(PlayerTypes eID) const;
 
-	DllExport const CvWString & getCivDescription(PlayerTypes eID, uint uiForm = 0) const;
+	DllExport EXE_STR_RET(CvWString) getCivDescription(PlayerTypes eID, uint uiForm = 0) const;
 	DllExport void setCivDescription(PlayerTypes eID, const CvWString & szCivDescription);
-	DllExport const CvWString & getCivDescriptionKey(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvWString) getCivDescriptionKey(PlayerTypes eID) const;
 
-	DllExport const CvWString & getCivShortDesc(PlayerTypes eID, uint uiForm = 0) const;
+	DllExport EXE_STR_RET(CvWString) getCivShortDesc(PlayerTypes eID, uint uiForm = 0) const;
 	DllExport void setCivShortDesc(PlayerTypes eID, const CvWString & szCivShortDesc);
-	DllExport const CvWString & getCivShortDescKey(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvWString) getCivShortDescKey(PlayerTypes eID) const;
 
-	DllExport const CvWString & getCivAdjective(PlayerTypes eID, uint uiForm = 0) const;
+	DllExport EXE_STR_RET(CvWString) getCivAdjective(PlayerTypes eID, uint uiForm = 0) const;
 	DllExport void setCivAdjective(PlayerTypes eID, const CvWString & szCivAdjective);
-	DllExport const CvWString & getCivAdjectiveKey(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvWString) getCivAdjectiveKey(PlayerTypes eID) const;
 
-	DllExport const CvWString & getCivPassword(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvWString) getCivPassword(PlayerTypes eID) const;
 	DllExport void setCivPassword(PlayerTypes eID, const CvWString & szCivPassword, bool bEncrypt = true);
 
-	DllExport const CvString & getEmail(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvString) getEmail(PlayerTypes eID) const;
 	DllExport void setEmail(PlayerTypes eID, const CvString & szEmail);
 
-	DllExport const CvString & getSmtpHost(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvString) getSmtpHost(PlayerTypes eID) const;
 	DllExport void setSmtpHost(PlayerTypes eID, const CvString & szHost);
 
 	DllExport bool getWhiteFlag(PlayerTypes eID) const;
 	DllExport void setWhiteFlag(PlayerTypes eID, bool bWhiteFlag);
 
-	DllExport const CvWString & getFlagDecal(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvWString) getFlagDecal(PlayerTypes eID) const;
 	DllExport void setFlagDecal(PlayerTypes eID, const CvWString & szFlagDecal);
 
 
@@ -273,10 +273,10 @@ public:
 	DllExport bool getReady(PlayerTypes eID) const;
 	DllExport void setReady(PlayerTypes eID, bool bReady);
 
-	DllExport const CvString & getPythonCheck(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvString) getPythonCheck(PlayerTypes eID) const;
 	DllExport void setPythonCheck(PlayerTypes eID, const CvString & iPythonCheck);
 
-	DllExport const CvString & getXMLCheck(PlayerTypes eID) const;
+	DllExport EXE_STR_RET(CvString) getXMLCheck(PlayerTypes eID) const;
 	DllExport void setXMLCheck(PlayerTypes eID, const CvString & iXMLCheck);
 
 	DllExport void resetAdvancedStartPoints();
@@ -311,10 +311,11 @@ protected:
 	GameType m_eType;
 
 	// Descriptive strings about game and map
-	CvWString m_szGameName;
-	CvWString m_szGamePassword;
-	CvWString m_szAdminPassword;
-	CvWString m_szMapScriptName;
+	// The exe may read these through the vanilla header's inline accessors: VC7.1 layout (ExeLayout.h).
+	ExeWString m_szGameName;
+	ExeWString m_szGamePassword;
+	ExeWString m_szAdminPassword;
+	ExeWString m_szMapScriptName;
 
 	bool m_bWBMapNoPlayers;
 
@@ -361,8 +362,8 @@ protected:
 	GameMode m_eMode;
 
 	// Temp var so we don't return locally scoped var
-	mutable CvWString m_szTemp;
-	mutable CvString m_szTempA;
+	mutable ExeWString m_szTemp;
+	mutable ExeString m_szTempA;
 
 
 	// ***
@@ -370,16 +371,16 @@ protected:
 	// ***
 
 	// Civ details
-	CvWString* m_aszLeaderName;
-	CvWString* m_aszCivDescription;
-	CvWString* m_aszCivShortDesc;
-	CvWString* m_aszCivAdjective;
-	CvWString* m_aszCivPassword;
-	CvString* m_aszEmail;
-	CvString* m_aszSmtpHost;
+	ExeWString* m_aszLeaderName;
+	ExeWString* m_aszCivDescription;
+	ExeWString* m_aszCivShortDesc;
+	ExeWString* m_aszCivAdjective;
+	ExeWString* m_aszCivPassword;
+	ExeString* m_aszEmail;
+	ExeString* m_aszSmtpHost;
 
 	bool* m_abWhiteFlag;
-	CvWString* m_aszFlagDecal;
+	ExeWString* m_aszFlagDecal;
 
 	CivilizationTypes* m_aeCiv;
 	LeaderHeadTypes* m_aeLeader;
@@ -400,18 +401,18 @@ protected:
 	int* m_aiNetID;
 	bool* m_abReady;
 
-	CvString* m_aszPythonCheck;
-	CvString* m_aszXMLCheck;
+	ExeString* m_aszPythonCheck;
+	ExeString* m_aszXMLCheck;
 /*************************************************************************************************/
 /**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
 /**																								**/
 /**	Properly links Modular modifications to previous elements, and allows partial overwriting	**/
 /*************************************************************************************************/
-	std::vector<CvString> m_aszSaveGameVector;
+	EXE_VECTOR(ExeString) m_aszSaveGameVector;
 /*************************************************************************************************/
 /**	TrueModular								END													**/
 /*************************************************************************************************/
-	mutable CvString m_szTempCheck;
+	mutable ExeString m_szTempCheck;
 };
 
 #endif

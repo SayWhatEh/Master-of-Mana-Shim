@@ -105,7 +105,7 @@ void CvReplayInfo::createInfo(PlayerTypes ePlayer)
 	m_iInitialTurn = GC.getGameINLINE().getStartTurn();
 	m_iStartYear = GC.getGameINLINE().getStartYear();
 	m_iFinalTurn = game.getGameTurn();
-	GAMETEXT.setYearStr(m_szFinalDate, m_iFinalTurn, false, GC.getGameINLINE().getCalendar(), GC.getGameINLINE().getStartYear(), GC.getGameINLINE().getGameSpeedType());
+	GAMETEXT.setYearStr(exeOut(m_szFinalDate), m_iFinalTurn, false, GC.getGameINLINE().getCalendar(), GC.getGameINLINE().getStartYear(), GC.getGameINLINE().getGameSpeedType());
 
 	m_eCalendar = GC.getGameINLINE().getCalendar();
 
@@ -235,27 +235,27 @@ HandicapTypes CvReplayInfo::getDifficulty() const
 	return m_eDifficulty;
 }
 
-const CvWString& CvReplayInfo::getLeaderName() const
+EXE_STR_RET(CvWString) CvReplayInfo::getLeaderName() const
 {
 	return m_szLeaderName;
 }
 
-const CvWString& CvReplayInfo::getCivDescription() const
+EXE_STR_RET(CvWString) CvReplayInfo::getCivDescription() const
 {
 	return m_szCivDescription;
 }
 
-const CvWString& CvReplayInfo::getShortCivDescription() const
+EXE_STR_RET(CvWString) CvReplayInfo::getShortCivDescription() const
 {
 	return m_szShortCivDescription;
 }
 
-const CvWString& CvReplayInfo::getCivAdjective() const
+EXE_STR_RET(CvWString) CvReplayInfo::getCivAdjective() const
 {
 	return m_szCivAdjective;
 }
 
-const CvWString& CvReplayInfo::getMapScriptName() const
+EXE_STR_RET(CvWString) CvReplayInfo::getMapScriptName() const
 {
 	return m_szMapScriptName;
 }
@@ -570,13 +570,13 @@ bool CvReplayInfo::read(FDataStreamBase& stream)
 
 		stream.Read(&iType);
 		m_eDifficulty = (HandicapTypes)iType;
-		stream.ReadString(m_szLeaderName);
-		stream.ReadString(m_szCivDescription);
-		stream.ReadString(m_szShortCivDescription);
-		stream.ReadString(m_szCivAdjective);
+		stream.ReadString(exeOut(m_szLeaderName));
+		stream.ReadString(exeOut(m_szCivDescription));
+		stream.ReadString(exeOut(m_szShortCivDescription));
+		stream.ReadString(exeOut(m_szCivAdjective));
 		if (iVersion > 3)
 		{
-			stream.ReadString(m_szMapScriptName);
+			stream.ReadString(exeOut(m_szMapScriptName));
 		}
 		else
 		{
@@ -619,7 +619,7 @@ bool CvReplayInfo::read(FDataStreamBase& stream)
 		stream.Read(&m_iInitialTurn);
 		stream.Read(&m_iStartYear);
 		stream.Read(&m_iFinalTurn);
-		stream.ReadString(m_szFinalDate);
+		stream.ReadString(exeOut(m_szFinalDate));
 		stream.Read(&iType);
 		m_eCalendar = (CalendarTypes)iType;
 		stream.Read(&m_iNormalizedScore);
@@ -652,7 +652,7 @@ bool CvReplayInfo::read(FDataStreamBase& stream)
 		stream.Read(&m_bMultiplayer);
 		if (iVersion > 2)
 		{
-			stream.ReadString(m_szModName);
+			stream.ReadString(exeOut(m_szModName));
 		}
 	}
 	catch (...)
@@ -667,11 +667,11 @@ void CvReplayInfo::write(FDataStreamBase& stream)
 	stream.Write(REPLAY_VERSION);
 	stream.Write(m_iActivePlayer);
 	stream.Write((int)m_eDifficulty);
-	stream.WriteString(m_szLeaderName);
-	stream.WriteString(m_szCivDescription);
-	stream.WriteString(m_szShortCivDescription);
-	stream.WriteString(m_szCivAdjective);
-	stream.WriteString(m_szMapScriptName);
+	stream.WriteString(exeStr(m_szLeaderName));
+	stream.WriteString(exeStr(m_szCivDescription));
+	stream.WriteString(exeStr(m_szShortCivDescription));
+	stream.WriteString(exeStr(m_szCivAdjective));
+	stream.WriteString(exeStr(m_szMapScriptName));
 	stream.Write((int)m_eWorldSize);
 	stream.Write((int)m_eClimate);
 	stream.Write((int)m_eSeaLevel);
@@ -700,7 +700,7 @@ void CvReplayInfo::write(FDataStreamBase& stream)
 	stream.Write(m_iInitialTurn);
 	stream.Write(m_iStartYear);
 	stream.Write(m_iFinalTurn);
-	stream.WriteString(m_szFinalDate);
+	stream.WriteString(exeStr(m_szFinalDate));
 	stream.Write((int)m_eCalendar);
 	stream.Write(m_iNormalizedScore);
 	stream.Write((int)m_listPlayerScoreHistory.size());
@@ -722,5 +722,5 @@ void CvReplayInfo::write(FDataStreamBase& stream)
 	stream.Write(m_iMapHeight);
 	stream.Write(m_nMinimapSize, m_pcMinimapPixels);
 	stream.Write(m_bMultiplayer);
-	stream.WriteString(m_szModName);
+	stream.WriteString(exeStr(m_szModName));
 }

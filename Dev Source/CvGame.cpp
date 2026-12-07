@@ -6377,7 +6377,7 @@ void CvGame::setScriptData(std::string szNewValue)
 	m_szScriptData = szNewValue;
 }
 
-const CvWString & CvGame::getName()
+EXE_STR_RET(CvWString) CvGame::getName()
 {
 	return GC.getInitCore().getGameName();
 }

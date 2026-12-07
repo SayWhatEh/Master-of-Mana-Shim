@@ -135,6 +135,7 @@ calling 724 C entry points in the shim (`generated/ifaces.cpp`, table in ShimHoo
 Phase 4.2 part 2 (option A, approved): exe-visible fields use VC7.1-layout replicas (`Dev Source/ExeLayout.h`,
 `tools/exelayout_check.sh`; build with `EXE_LAYOUT=1` to test them in the VC7.1 core). Group 1 (popups, diplomacy,
 battle rounds) passed (runs 43–44); group 2 (CvInfoBase, CvGameText, CvUnitFormationInfo, paths) passed (47–48).
-Next: group 3 (CvReplayInfo, CvInitCore, CvArtFileMgr), then cross-heap frees.
+Group 3 (CvInitCore, CvReplayInfo, CvArtFileMgr) passed (49–50); replica builds use `/we4172`.
+Next: cross-heap frees (memory one side allocates and the other frees), then Phase 4.3.
 Dev Source files are CRLF: edit them as bytes (Python text mode rewrites them as LF).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

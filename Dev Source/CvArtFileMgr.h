@@ -46,12 +46,12 @@ public: \
 	friend class Cv##name##ArtInfoItem; \
 	DllExport CvArtInfo##name##* get##name##ArtInfo(const char *szArtDefineTag) const; \
 	DllExport int getNum##name##ArtInfos() { return (int)m_pa##name##ArtInfo.size(); } \
-	DllExport std::vector<CvArtInfo##name##*>& get##name##ArtInfo() { return m_pa##name##ArtInfo; } \
+	DllExport EXE_VECTOR(CvArtInfo##name##*)& get##name##ArtInfo() { return m_pa##name##ArtInfo; } \
 	DllExport CvArtInfo##name##& get##name##ArtInfo(int i); \
 private: \
 	typedef std::map<const char* /* index */,CvArtInfo##name##* /*value */, ltstr> ArtInfo##name##MapType; \
 	ArtInfo##name##MapType* m_map##name##ArtInfos; \
-	std::vector<CvArtInfo##name##*> m_pa##name##ArtInfo; \
+	EXE_VECTOR(CvArtInfo##name##*) m_pa##name##ArtInfo;   /* the exe may read these inline (ExeLayout.h) */ \
 
 class CvArtFileMgr
 {
@@ -104,7 +104,7 @@ private:
 	ART_INFO_DECL(Movie);
 	ART_INFO_DECL(Interface);
 
-	std::vector<ArtInfoItem*> m_artInfoItems;
+	EXE_VECTOR(ArtInfoItem*) m_artInfoItems;
 };
 
 // Singleton Accessor

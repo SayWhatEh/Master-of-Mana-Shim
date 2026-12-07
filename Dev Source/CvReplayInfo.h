@@ -20,11 +20,11 @@ public:
 	DllExport LeaderHeadTypes getLeader(int iPlayer = -1) const;
 	DllExport ColorTypes getColor(int iPlayer = -1) const;
 	DllExport HandicapTypes getDifficulty() const;
-	DllExport const CvWString& getLeaderName() const;
-	DllExport const CvWString& getCivDescription() const;
-	DllExport const CvWString& getShortCivDescription() const;
-	DllExport const CvWString& getCivAdjective() const;
-	DllExport const CvWString& getMapScriptName() const;
+	DllExport EXE_STR_RET(CvWString) getLeaderName() const;
+	DllExport EXE_STR_RET(CvWString) getCivDescription() const;
+	DllExport EXE_STR_RET(CvWString) getShortCivDescription() const;
+	DllExport EXE_STR_RET(CvWString) getCivAdjective() const;
+	DllExport EXE_STR_RET(CvWString) getMapScriptName() const;
 	DllExport WorldSizeTypes getWorldSize() const;
 	DllExport ClimateTypes getClimate() const;
 	DllExport SeaLevelTypes getSeaLevel() const;
@@ -79,29 +79,29 @@ protected:
 
 	int m_iActivePlayer;
 	HandicapTypes m_eDifficulty;
-	CvWString m_szLeaderName;
-	CvWString m_szCivDescription;
-	CvWString m_szShortCivDescription;
-	CvWString m_szCivAdjective;
+	ExeWString m_szLeaderName;
+	ExeWString m_szCivDescription;
+	ExeWString m_szShortCivDescription;
+	ExeWString m_szCivAdjective;
 
-	CvWString m_szMapScriptName;
+	ExeWString m_szMapScriptName;
 	WorldSizeTypes m_eWorldSize;
 	ClimateTypes m_eClimate;
 	SeaLevelTypes m_eSeaLevel;
 	EraTypes m_eEra;
 	GameSpeedTypes m_eGameSpeed;
-	std::vector<GameOptionTypes> m_listGameOptions;
-	std::vector<VictoryTypes> m_listVictoryTypes;
+	EXE_VECTOR(GameOptionTypes) m_listGameOptions;   // the exe allocates CvReplayInfo (ExeLayout.h)
+	EXE_VECTOR(VictoryTypes) m_listVictoryTypes;
 	VictoryTypes m_eVictoryType;
 	bool m_bMultiplayer;
 
-	typedef std::vector<const CvReplayMessage*> ReplayMessageList;
+	typedef EXE_VECTOR(const CvReplayMessage*) ReplayMessageList;
 	ReplayMessageList m_listReplayMessages; 
 
 	int m_iInitialTurn;
 	int m_iFinalTurn;
 	int m_iStartYear;
-	CvWString m_szFinalDate;
+	ExeWString m_szFinalDate;
 	CalendarTypes m_eCalendar;
 	int m_iNormalizedScore;
 
@@ -112,7 +112,7 @@ protected:
 		int m_iIndustry;
 		int m_iAgriculture;
 	};
-	typedef std::vector<TurnData> ScoreHistory;
+	typedef EXE_VECTOR(TurnData) ScoreHistory;
 
 	struct PlayerInfo
 	{
@@ -120,7 +120,7 @@ protected:
 		ColorTypes m_eColor;
 		ScoreHistory m_listScore;
 	};
-	typedef std::vector<PlayerInfo> PlayerScoreHistory;
+	typedef EXE_VECTOR(PlayerInfo) PlayerScoreHistory;
 	PlayerScoreHistory m_listPlayerScoreHistory;
 
 	int m_iMapHeight;
@@ -129,7 +129,7 @@ protected:
 
 	int m_nMinimapSize;
 
-	CvString m_szModName;
+	ExeString m_szModName;
 };
 
 #endif

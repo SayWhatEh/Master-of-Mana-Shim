@@ -31,6 +31,16 @@ typedef CvWString ExeWString;
 #define EXE_STR_RET(T) const T&     // getters of such fields keep returning references
 // exeOut(x): x for an API that fills a std::string&/std::wstring& (XML loader, streams). Identity here.
 template <class T> inline T& exeOut(T& x) { return x; }
+// exeOutVec(v).ref(): v for an API that fills a std::vector<T>& (the XML loader's LoadGlobalClassInfo).
+template <class V> struct ExeVecRef { V& v; explicit ExeVecRef(V& x) : v(x) {} V& ref() { return v; } };
+template <class V> inline ExeVecRef<V> exeOutVec(V& v) { return ExeVecRef<V>(v); }
+// exeStrVec(v): a std::vector<CvString> for an API taking one. Identity here.
+inline const std::vector<CvString>& exeStrVec(const std::vector<CvString>& v) { return v; }
+// String arrays in save streams (CvInitCore's per-player names).
+inline void exeReadStrings(FDataStreamBase* s, int n, CvWString* a) { s->ReadString(n, a); }
+inline void exeReadStrings(FDataStreamBase* s, int n, CvString* a) { s->ReadString(n, a); }
+inline void exeWriteStrings(FDataStreamBase* s, int n, CvWString* a) { s->WriteString(n, a); }
+inline void exeWriteStrings(FDataStreamBase* s, int n, CvString* a) { s->WriteString(n, a); }
 inline const CvString& exeStr(const ExeString& s) { return s; }
 inline const CvWString& exeStr(const ExeWString& s) { return s; }
 inline void exeReadString(FDataStreamBase& s, ExeWString& x) { s.ReadString(x); }
@@ -173,6 +183,23 @@ inline ExeOutTmp<ExeWString, CvWString> exeOut(ExeWString& x) { return ExeOutTmp
 template <class T> inline T& exeOut(T& x) { return x; }
 template <class T> inline const T& exeStr(const T& x) { return x; }
 
+template <class X, class S> inline void exeReadStringsT(FDataStreamBase* s, int n, X* a)
+{
+	std::vector<S> t(n);
+	if (n > 0) s->ReadString(n, &t[0]);
+	for (int i = 0; i < n; ++i) a[i] = t[i];
+}
+template <class X, class S> inline void exeWriteStringsT(FDataStreamBase* s, int n, X* a)
+{
+	std::vector<S> t(n);
+	for (int i = 0; i < n; ++i) t[i] = a[i].str();
+	if (n > 0) s->WriteString(n, &t[0]);
+}
+inline void exeReadStrings(FDataStreamBase* s, int n, ExeWString* a) { exeReadStringsT<ExeWString, std::wstring>(s, n, a); }
+inline void exeReadStrings(FDataStreamBase* s, int n, ExeString* a) { exeReadStringsT<ExeString, std::string>(s, n, a); }
+inline void exeWriteStrings(FDataStreamBase* s, int n, ExeWString* a) { exeWriteStringsT<ExeWString, std::wstring>(s, n, a); }
+inline void exeWriteStrings(FDataStreamBase* s, int n, ExeString* a) { exeWriteStringsT<ExeString, std::string>(s, n, a); }
+
 // Save streams take std strings: go through a copy.
 inline void exeReadString(FDataStreamBase& s, ExeWString& x) { CvWString t; s.ReadString(t); x = t; }
 inline void exeReadString(FDataStreamBase& s, ExeString& x) { CvString t; s.ReadString(t); x = t; }
@@ -269,6 +296,13 @@ public:
 		--m_last;
 		return pos;
 	}
+	T* erase(T* b, T* e)
+	{
+		for (T* p = b; p != e; ++p) p->~T();
+		memmove((void*)b, (const void*)e, (m_last - e) * sizeof(T));
+		m_last -= (e - b);
+		return b;
+	}
 	void assign(size_type n, const T& v) { clear(); resize(n, v); }
 	void assign(const T* b, const T* e)
 	{
@@ -284,6 +318,23 @@ private:
 	T* m_last;
 	T* m_end;
 };
+template <class T> class ExeVecOutTmp
+{
+public:
+	explicit ExeVecOutTmp(ExeVector<T>& v) : m_v(v), m_t(v.vec()) {}
+	~ExeVecOutTmp() { m_v = m_t; }
+	std::vector<T>& ref() { return m_t; }
+private:
+	ExeVector<T>& m_v;
+	std::vector<T> m_t;
+};
+template <class T> inline ExeVecOutTmp<T> exeOutVec(ExeVector<T>& v) { return ExeVecOutTmp<T>(v); }
+inline std::vector<CvString> exeStrVec(const ExeVector<ExeString>& v)
+{
+	std::vector<CvString> t;
+	for (const ExeString* p = v.begin(); p != v.end(); ++p) t.push_back(p->str());
+	return t;
+}
 #define EXE_VECTOR(T) ExeVector< T >
 #define EXE_STR_RET(T) T            // getters of such fields return a copy
 #endif

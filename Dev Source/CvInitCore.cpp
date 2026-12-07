@@ -27,16 +27,16 @@ CvInitCore::CvInitCore()
 	m_abMPOptions = new bool[NUM_MPOPTION_TYPES];
 	m_abForceControls = new bool[NUM_FORCECONTROL_TYPES];
 
-	m_aszLeaderName = new CvWString[MAX_PLAYERS];
-	m_aszCivDescription = new CvWString[MAX_PLAYERS];
-	m_aszCivShortDesc = new CvWString[MAX_PLAYERS];
-	m_aszCivAdjective = new CvWString[MAX_PLAYERS];
-	m_aszCivPassword = new CvWString[MAX_PLAYERS];
-	m_aszEmail = new CvString[MAX_PLAYERS];
-	m_aszSmtpHost = new CvString[MAX_PLAYERS];
+	m_aszLeaderName = new ExeWString[MAX_PLAYERS];
+	m_aszCivDescription = new ExeWString[MAX_PLAYERS];
+	m_aszCivShortDesc = new ExeWString[MAX_PLAYERS];
+	m_aszCivAdjective = new ExeWString[MAX_PLAYERS];
+	m_aszCivPassword = new ExeWString[MAX_PLAYERS];
+	m_aszEmail = new ExeString[MAX_PLAYERS];
+	m_aszSmtpHost = new ExeString[MAX_PLAYERS];
 
 	m_abWhiteFlag = new bool[MAX_PLAYERS];
-	m_aszFlagDecal = new CvWString[MAX_PLAYERS];
+	m_aszFlagDecal = new ExeWString[MAX_PLAYERS];
 
 	m_aeCiv = new CivilizationTypes[MAX_PLAYERS];
 	m_aeLeader = new LeaderHeadTypes[MAX_PLAYERS];
@@ -57,8 +57,8 @@ CvInitCore::CvInitCore()
 	m_aiNetID = new int[MAX_PLAYERS];
 	m_abReady = new bool[MAX_PLAYERS];
 
-	m_aszPythonCheck = new CvString[MAX_PLAYERS];
-	m_aszXMLCheck = new CvString[MAX_PLAYERS];
+	m_aszPythonCheck = new ExeString[MAX_PLAYERS];
+	m_aszXMLCheck = new ExeString[MAX_PLAYERS];
 
 	m_aeCustomMapOptions = NULL;
 	m_abVictories = NULL;
@@ -876,7 +876,7 @@ CvWString CvInitCore::getMapScriptName() const
 		if (!getWBMapScript())
 		{
 			// If it's a transferred Python file, we have to hack in the transferred extension
-			return ( m_szMapScriptName + CvWString(MAP_TRANSFER_EXT) );
+			return ( exeStr(m_szMapScriptName) + CvWString(MAP_TRANSFER_EXT) );
 		}
 	}
 	return m_szMapScriptName;
@@ -1348,7 +1348,7 @@ void CvInitCore::setMode(GameMode eMode)
 }
 
 
-const CvWString & CvInitCore::getLeaderName(PlayerTypes eID, uint uiForm) const
+EXE_STR_RET(CvWString) CvInitCore::getLeaderName(PlayerTypes eID, uint uiForm) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getLeaderName");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -1375,7 +1375,7 @@ void CvInitCore::setLeaderName(PlayerTypes eID, const CvWString & szLeaderName)
 	}
 }
 
-const CvWString & CvInitCore::getLeaderNameKey(PlayerTypes eID) const
+EXE_STR_RET(CvWString) CvInitCore::getLeaderNameKey(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getLeaderNameKey");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -1389,7 +1389,7 @@ const CvWString & CvInitCore::getLeaderNameKey(PlayerTypes eID) const
 	}
 }
 
-const CvWString & CvInitCore::getCivDescription(PlayerTypes eID, uint uiForm) const
+EXE_STR_RET(CvWString) CvInitCore::getCivDescription(PlayerTypes eID, uint uiForm) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getCivDescription");
 
@@ -1416,7 +1416,7 @@ void CvInitCore::setCivDescription(PlayerTypes eID, const CvWString & szCivDescr
 	}
 }
 
-const CvWString & CvInitCore::getCivDescriptionKey(PlayerTypes eID) const
+EXE_STR_RET(CvWString) CvInitCore::getCivDescriptionKey(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getCivDescriptionKey");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -1430,7 +1430,7 @@ const CvWString & CvInitCore::getCivDescriptionKey(PlayerTypes eID) const
 	}
 }
 
-const CvWString & CvInitCore::getCivShortDesc(PlayerTypes eID, uint uiForm) const
+EXE_STR_RET(CvWString) CvInitCore::getCivShortDesc(PlayerTypes eID, uint uiForm) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getCivShortDesc");
 
@@ -1458,7 +1458,7 @@ void CvInitCore::setCivShortDesc(PlayerTypes eID, const CvWString & szCivShortDe
 	}
 }
 
-const CvWString & CvInitCore::getCivShortDescKey(PlayerTypes eID) const
+EXE_STR_RET(CvWString) CvInitCore::getCivShortDescKey(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getCivShortDescKey");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -1472,7 +1472,7 @@ const CvWString & CvInitCore::getCivShortDescKey(PlayerTypes eID) const
 	}
 }
 
-const CvWString & CvInitCore::getCivAdjective(PlayerTypes eID, uint uiForm) const
+EXE_STR_RET(CvWString) CvInitCore::getCivAdjective(PlayerTypes eID, uint uiForm) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getCivAdjective");
 
@@ -1500,7 +1500,7 @@ void CvInitCore::setCivAdjective(PlayerTypes eID, const CvWString & szCivAdjecti
 	}
 }
 
-const CvWString & CvInitCore::getCivAdjectiveKey(PlayerTypes eID) const
+EXE_STR_RET(CvWString) CvInitCore::getCivAdjectiveKey(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getCivAdjectiveKey");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -1514,7 +1514,7 @@ const CvWString & CvInitCore::getCivAdjectiveKey(PlayerTypes eID) const
 	}
 }
 
-const CvWString & CvInitCore::getCivPassword(PlayerTypes eID) const
+EXE_STR_RET(CvWString) CvInitCore::getCivPassword(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getCivPassword");
 
@@ -1546,7 +1546,7 @@ void CvInitCore::setCivPassword(PlayerTypes eID, const CvWString & szCivPassword
 }
 
 
-const CvString & CvInitCore::getEmail(PlayerTypes eID) const
+EXE_STR_RET(CvString) CvInitCore::getEmail(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getEmail");
 
@@ -1570,7 +1570,7 @@ void CvInitCore::setEmail(PlayerTypes eID, const CvString & szEmail)
 	}
 }
 
-const CvString & CvInitCore::getSmtpHost(PlayerTypes eID) const
+EXE_STR_RET(CvString) CvInitCore::getSmtpHost(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getSmtpHost");
 
@@ -1617,7 +1617,7 @@ void CvInitCore::setWhiteFlag(PlayerTypes eID, bool bWhiteFlag)
 	}
 }
 
-const CvWString & CvInitCore::getFlagDecal(PlayerTypes eID) const
+EXE_STR_RET(CvWString) CvInitCore::getFlagDecal(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getFlagDecal");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -2043,7 +2043,7 @@ void CvInitCore::setNetID(PlayerTypes eID, int iNetID)
 	}
 }
 
-const CvString & CvInitCore::getPythonCheck(PlayerTypes eID) const
+EXE_STR_RET(CvString) CvInitCore::getPythonCheck(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getPythonCheck");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -2066,7 +2066,7 @@ void CvInitCore::setPythonCheck(PlayerTypes eID, const CvString & szPythonCheck)
 	}
 }
 
-const CvString & CvInitCore::getXMLCheck(PlayerTypes eID) const
+EXE_STR_RET(CvString) CvInitCore::getXMLCheck(PlayerTypes eID) const
 {
 	FASSERT_BOUNDS(0, MAX_PLAYERS, eID, "CvInitCore::getXMLCheck");
 	if ( checkBounds(eID, 0, MAX_PLAYERS) )
@@ -2153,10 +2153,10 @@ void CvInitCore::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 	// GAME DATA
 	pStream->Read((int*)&m_eType);
-	pStream->ReadString(m_szGameName);
-	pStream->ReadString(m_szGamePassword);
-	pStream->ReadString(m_szAdminPassword);
-	pStream->ReadString(m_szMapScriptName);
+	pStream->ReadString(exeOut(m_szGameName));
+	pStream->ReadString(exeOut(m_szGamePassword));
+	pStream->ReadString(exeOut(m_szAdminPassword));
+	pStream->ReadString(exeOut(m_szMapScriptName));
 
 	pStream->Read(&m_bWBMapNoPlayers);
 
@@ -2208,16 +2208,16 @@ void CvInitCore::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iNumAdvancedStartPoints);
 
 	// PLAYER DATA
-	pStream->ReadString(MAX_PLAYERS, m_aszLeaderName);
-	pStream->ReadString(MAX_PLAYERS, m_aszCivDescription);
-	pStream->ReadString(MAX_PLAYERS, m_aszCivShortDesc);
-	pStream->ReadString(MAX_PLAYERS, m_aszCivAdjective);
-	pStream->ReadString(MAX_PLAYERS, m_aszCivPassword);
-	pStream->ReadString(MAX_PLAYERS, m_aszEmail);
-	pStream->ReadString(MAX_PLAYERS, m_aszSmtpHost);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszLeaderName);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszCivDescription);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszCivShortDesc);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszCivAdjective);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszCivPassword);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszEmail);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszSmtpHost);
 
 	pStream->Read(MAX_PLAYERS, m_abWhiteFlag);
-	pStream->ReadString(MAX_PLAYERS, m_aszFlagDecal);
+	exeReadStrings(pStream, MAX_PLAYERS, m_aszFlagDecal);
 
 	pStream->Read(MAX_PLAYERS, (int*)m_aeCiv);
 	pStream->Read(MAX_PLAYERS, (int*)m_aeLeader);
@@ -2275,10 +2275,10 @@ void CvInitCore::write(FDataStreamBase* pStream)
 
 	// GAME DATA
 	pStream->Write(m_eType);
-	pStream->WriteString(m_szGameName);
-	pStream->WriteString(m_szGamePassword);
-	pStream->WriteString(m_szAdminPassword);
-	pStream->WriteString(m_szMapScriptName);
+	pStream->WriteString(exeStr(m_szGameName));
+	pStream->WriteString(exeStr(m_szGamePassword));
+	pStream->WriteString(exeStr(m_szAdminPassword));
+	pStream->WriteString(exeStr(m_szMapScriptName));
 
 	pStream->Write(m_bWBMapNoPlayers);
 
@@ -2311,16 +2311,16 @@ void CvInitCore::write(FDataStreamBase* pStream)
 	pStream->Write(m_iNumAdvancedStartPoints);
 
 	// PLAYER DATA
-	pStream->WriteString(MAX_PLAYERS, m_aszLeaderName);
-	pStream->WriteString(MAX_PLAYERS, m_aszCivDescription);
-	pStream->WriteString(MAX_PLAYERS, m_aszCivShortDesc);
-	pStream->WriteString(MAX_PLAYERS, m_aszCivAdjective);
-	pStream->WriteString(MAX_PLAYERS, m_aszCivPassword);
-	pStream->WriteString(MAX_PLAYERS, m_aszEmail);
-	pStream->WriteString(MAX_PLAYERS, m_aszSmtpHost);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszLeaderName);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszCivDescription);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszCivShortDesc);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszCivAdjective);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszCivPassword);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszEmail);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszSmtpHost);
 
 	pStream->Write(MAX_PLAYERS, m_abWhiteFlag);
-	pStream->WriteString(MAX_PLAYERS, m_aszFlagDecal);
+	exeWriteStrings(pStream, MAX_PLAYERS, m_aszFlagDecal);
 
 	pStream->Write(MAX_PLAYERS, (int*)m_aeCiv);
 	pStream->Write(MAX_PLAYERS, (int*)m_aeLeader);
@@ -2355,7 +2355,7 @@ CvString CvInitCore::getSaveGameVector(int i)
 /**	LoadedTGA								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
 void CvInitCore::doReloadInfoClasses()
 {
-	GC.doResetInfoClasses((int)m_aszSaveGameVector.size(), m_aszSaveGameVector);
+	GC.doResetInfoClasses((int)m_aszSaveGameVector.size(), exeStrVec(m_aszSaveGameVector));
 }
 /*************************************************************************************************/
 /**	TrueModular								END													**/

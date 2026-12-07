@@ -48,7 +48,8 @@ esac
 # Phase 4.2 part 2: EXE_LAYOUT=1 builds the core with the VC7.1-layout replicas for exe-visible fields
 # (Dev Source/ExeLayout.h), to test them against the exe before a modern compiler makes them mandatory.
 EXE_LAYOUT=${EXE_LAYOUT:-0}
-[ "$EXE_LAYOUT" = 1 ] && GLOBAL_CFLAGS+=(/DEXE_LAYOUT=1)
+# /we4172: a getter returning a reference to a replica copy (a temporary) must not compile.
+[ "$EXE_LAYOUT" = 1 ] && GLOBAL_CFLAGS+=(/DEXE_LAYOUT=1 /we4172)
 if [ "$ORACLE" = 1 ]; then
   TAG=${ORACLE_TAG:-vc71-$CONFIG$([ "$EXE_LAYOUT" = 1 ] && echo -exel)-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)}
   CFLAGS+=(/DORACLE_LOG "/DORACLE_BUILD_TAG_RAW=${TAG//[^A-Za-z0-9_]/_}")

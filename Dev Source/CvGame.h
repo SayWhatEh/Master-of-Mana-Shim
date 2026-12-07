@@ -404,7 +404,7 @@ public:
 	void setPlayerVote(PlayerTypes eOwnerIndex, int iVoteId, PlayerVoteTypes eNewValue);
 	DllExport void castVote(PlayerTypes eOwnerIndex, int iVoteId, PlayerVoteTypes ePlayerVote);
 
-	DllExport const CvWString & getName();
+	DllExport EXE_STR_RET(CvWString) getName();   // CvInitCore::getGameName (ExeLayout.h)
 	DllExport void setName(const TCHAR* szName);
 
 	// Script data needs to be a narrow string for pickling in Python
