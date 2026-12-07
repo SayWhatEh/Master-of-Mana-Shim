@@ -257,6 +257,57 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 4 recon: what stands between the core and a modern compiler (2026-12-07)
+
+**1. C++ types still crossing the boundary** (`tools/abi_crossings.py`, `docs/ABI_CROSSINGS.md`):
+
+| Layer | Total | With C++ library types | wide strings | strings | vectors | other STL | CLinkList |
+|---|---|---|---|---|---|---|---|
+| Exports (core C entries) | 1,161 | 133 | 60 | 23 | 33 | 5 | 25 |
+| Exe service interfaces | 655 | 43 | 21 | 8 | 8 | 1 | 9 |
+| Save streams | 68 | 8 | 4 | 4 | 0 | 0 | 0 |
+
+Plus 34 RAW exports that still jump straight into the core: constructors, destructors and copies of
+plain types (`Cv*Definition`, `CvPlotIndicatorData`, `CvPopupInfo`, …) and `CvMainMenuInfo` strings.
+The Python tables (Phase 3b.4) are already C-level, apart from plain structs passed by layout
+(`EventTriggeredData` has `CvWString` members).
+
+**2. Core objects whose STL members the exe may read directly** (inline getters in the vanilla headers;
+"possible" because the exe's code is encrypted): `PopupReturn` (8 vectors; filled by the exe, read by the
+core), `CvArtFileMgr` (13 vectors of art info), `CvInitCore` (game name, passwords), `CvGameText`
+(gender, plural), `CvEffectInfo`/`CvAttachableInfo` (paths), `CvDiploParameters` (comment arguments).
+These members must keep the VC7.1 layout in a modern core (layout-compatible types for those fields), or
+the objects must be mirrored by the shim.
+
+**3. Memory that crosses:** strings the exe allocates and the core frees (`FDataStreamBase::ReadString`,
+`putSeqInArray` arrays, freed with `delete[]`), and the reverse. With its own C runtime the core must free
+exe memory through the exe's allocator (a shim service).
+
+**4. Core code tied to VC7.1:** little. Boost is used only for Python (drops out). `FAssert` uses
+`_asm int 3` (→ `__debugbreak()`). `stdext::hash_map` (6 types) still exists in MSVC 2022 but is
+deprecated. Non-conforming for-loop scope is common (1,844 loops), handled by `/Zc:forScope-`.
+
+**5. Determinism: a modern build will not match today's baseline bit for bit.**
+- Floats drive game state: combat odds (`getCombatOdds`: sums of `pow` terms, used by the AI to choose
+  attacks), city size modifiers (`pow(population, 2.8)`), plunder (`pow(x, 1.7)`), culture transfer
+  (`sqrt`), the AI's gold-trade rounding (`ceil`). VC7.1 computes with x87 (80-bit intermediates) and
+  msvcr71's `pow`/`exp`; MSVC 2022 uses SSE2 and the UCRT's math library. Results can differ in the last
+  bit, and a truncation to int or a comparison can flip.
+- Hash map iteration order differs between STL implementations. Order matters in
+  `CvPlayer`'s event expiry loop (line 23009: `expireEvent` has side effects); elsewhere it only affects
+  the order of entries written to saves and logs.
+- `std::sort` isn't stable: `AI_War.cpp:1347` and `CvCity.cpp:15086` need a tie check.
+- Proposed answer: **re-baseline**. Build the VC7.1 core with the same rules the modern core will use
+  (`/arch:SSE2`, which VC7.1 supports; one bundled math implementation for `pow`/`exp`/`log`/`atan2`
+  in both; a defined order where iteration order matters), take a new oracle baseline from that, and
+  require the modern build to match it exactly. Small behavior change against the shipped DLL (rounding
+  in a few formulas, the order events expire); old saves still load.
+
+**6. Toolchain:** from this workspace, Microsoft's Visual Studio channel and package payloads are
+reachable, and so is `msvc-wine` (runs the real MSVC 2022 compiler under wine, like VC7.1 now). Clang
+is installed, but clang-cl needs the same Microsoft headers and libraries. Either route means accepting
+Microsoft's license for the Build Tools: the maintainer's decision.
+
 ## Phase 3b.4 step C: the switch (2026-12-07)
 
 - The `DLLPublishToPython` export now runs the core's original `CvDLLPython.cpp` compiled in the shim, so

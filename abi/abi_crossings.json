@@ -1,0 +1,2533 @@
+{
+ "affected": [
+  {
+   "kind": "export",
+   "name": "?buildCityBillboardCityNameString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWStringBuffer &",
+    " CvCity *"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?buildCityBillboardCitySizeString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@ABVNiColorA@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWStringBuffer &",
+    " CvCity *",
+    " const NiColorA &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?buildCityBillboardIconString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWStringBuffer &",
+    " CvCity *"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?buildCityBillboardProductionString@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@PAVCvCity@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWStringBuffer &",
+    " CvCity *"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?buildTradeTable@CvPlayer@@QBEXW4PlayerTypes@@AAV?$CLinkList@UTradeData@@@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvPlayer*",
+    " PlayerTypes",
+    " CLinkList<TradeData> &"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?deleteUnitNode@CvSelectionGroup@@QAEPAV?$CLLNode@UIDInfo@@@@PAV2@@Z",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "CvSelectionGroup*",
+    " CLLNode<IDInfo> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getArtStyleTypes@CvGlobals@@QAEAAVCvString@@W4ArtStyleTypes@@@Z",
+   "ret": "CvString &",
+   "params": [
+    "CvGlobals*",
+    " ArtStyleTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getBlendList@CvArtInfoTerrain@@QAEAAV?$vector@U?$pair@HH@std@@V?$allocator@U?$pair@HH@std@@@2@@std@@H@Z",
+   "ret": "std::vector<std::pair<int, int> > &",
+   "params": [
+    "CvArtInfoTerrain*",
+    " int"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getBonusDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getBuildQueue@CvCity@@QBEXAAV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvCity*",
+    " std::vector<std::basic_string<char> > &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getBuildingDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " bool",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCityBillboardFoodbarColors@CvGameTextMgr@@QAEXPAVCvCity@@AAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvCity *",
+    " std::vector<NiColorA> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCityBillboardProductionbarColors@CvGameTextMgr@@QAEXPAVCvCity@@AAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvCity *",
+    " std::vector<NiColorA> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCityDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@00@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &",
+    " std::vector<CvWBData> &",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCivAdjective@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes",
+    " unsigned int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCivAdjectiveKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCivDescription@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes",
+    " unsigned int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCivDescriptionKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCivPassword@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCivShortDesc@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes",
+    " unsigned int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCivShortDescKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getClimateKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCompletedSpaceshipProjects@CvTeam@@QBEXAAV?$map@W4ProjectTypes@@HU?$less@W4ProjectTypes@@@std@@V?$allocator@U?$pair@$$CBW4ProjectTypes@@H@std@@@3@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvTeam*",
+    " std::map<ProjectTypes, int> &"
+   ],
+   "cats": [
+    "map/list/other STL"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getCorporationDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " bool",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getDiplomacy@CvPlayer@@QBEABV?$list@PAVCvDiploParameters@@V?$allocator@PAVCvDiploParameters@@@std@@@std@@XZ",
+   "ret": "const std::list<CvDiploParameters *> &",
+   "params": [
+    "const CvPlayer*"
+   ],
+   "cats": [
+    "map/list/other STL"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getEmail@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z",
+   "ret": "const CvString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getEraKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getEventTypes@CvUnitFormationInfo@@QBEABV?$vector@W4EntityEventTypes@@V?$allocator@W4EntityEventTypes@@@std@@@std@@XZ",
+   "ret": "const std::vector<EntityEventTypes> &",
+   "params": [
+    "const CvUnitFormationInfo*"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getFlagDecal@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getFontSymbols@CvGameTextMgr@@QAEXAAV?$vector@V?$vector@GV?$allocator@G@std@@@std@@V?$allocator@V?$vector@GV?$allocator@G@std@@@std@@@2@@std@@AAV?$vector@HV?$allocator@H@std@@@3@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<std::vector<unsigned short> > &",
+    " std::vector<int> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getFoodBarPercentages@CvCity@@QBE_NAAV?$vector@MV?$allocator@M@std@@@std@@@Z",
+   "ret": "bool",
+   "params": [
+    "const CvCity*",
+    " std::vector<float> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getFootstepAudioTags@CvGlobals@@QAEAAVCvString@@H@Z",
+   "ret": "CvString &",
+   "params": [
+    "CvGlobals*",
+    " int"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getGameMessages@CvPlayer@@QBEABV?$list@VCvTalkingHeadMessage@@V?$allocator@VCvTalkingHeadMessage@@@std@@@std@@XZ",
+   "ret": "const std::list<CvTalkingHeadMessage> &",
+   "params": [
+    "const CvPlayer*"
+   ],
+   "cats": [
+    "map/list/other STL"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getGameSpeedKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getGameStatistics@CvEventReporter@@QAEXAAV?$vector@PAUCvStatBase@@V?$allocator@PAUCvStatBase@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvEventReporter*",
+    " std::vector<CvStatBase *> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getGlobeLayerColors@CvPlayer@@QBEXW4GlobeLayerTypes@@HAAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@AAV?$vector@UCvPlotIndicatorData@@V?$allocator@UCvPlotIndicatorData@@@std@@@4@@Z",
+   "ret": "void",
+   "params": [
+    "const CvPlayer*",
+    " GlobeLayerTypes",
+    " int",
+    " std::vector<NiColorA> &",
+    " std::vector<CvPlotIndicatorData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getGlobeLayerName@CvGameTextMgr@@QAEXW4GlobeLayerTypes@@HAAVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " GlobeLayerTypes",
+    " int",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getGlobeLayers@CvGame@@QBEXAAV?$vector@UCvGlobeLayerData@@V?$allocator@UCvGlobeLayerData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvGame*",
+    " std::vector<CvGlobeLayerData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getHeadingTradeString@CvPlayer@@QBE_NW4PlayerTypes@@W4TradeableItems@@AAVCvWString@@AAVCvString@@@Z",
+   "ret": "bool",
+   "params": [
+    "const CvPlayer*",
+    " PlayerTypes",
+    " TradeableItems",
+    " CvWString &",
+    " CvString &"
+   ],
+   "cats": [
+    "string",
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getIcon@CvTalkingHeadMessage@@QBEABVCvString@@XZ",
+   "ret": "const CvString &",
+   "params": [
+    "const CvTalkingHeadMessage*"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getImprovementDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@0@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getImprovementDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getInterfaceCenterText@CvGameTextMgr@@QAEXAAVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getInterfaceModeInfo@CvGlobals@@QAEAAV?$vector@PAVCvInterfaceModeInfo@@V?$allocator@PAVCvInterfaceModeInfo@@@std@@@std@@XZ",
+   "ret": "std::vector<CvInterfaceModeInfo *> &",
+   "params": [
+    "CvGlobals*"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getItemTradeString@CvPlayer@@QBE_NW4PlayerTypes@@_N1ABUTradeData@@AAVCvWString@@AAVCvString@@@Z",
+   "ret": "bool",
+   "params": [
+    "const CvPlayer*",
+    " PlayerTypes",
+    " bool",
+    " bool",
+    " const TradeData &",
+    " CvWString &",
+    " CvString &"
+   ],
+   "cats": [
+    "string",
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getLayerAnimationPaths@CvUnit@@QBEXAAV?$vector@W4AnimationPathTypes@@V?$allocator@W4AnimationPathTypes@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvUnit*",
+    " std::vector<AnimationPathTypes> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getLeaderName@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes",
+    " unsigned int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getLeaderNameKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getName@CvGame@@QAEABVCvWString@@XZ",
+   "ret": "const CvWString &",
+   "params": [
+    "CvGame*"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getOnClickedPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ",
+   "ret": "const CvString &",
+   "params": [
+    "const CvPopupInfo*"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getOnFocusPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ",
+   "ret": "const CvString &",
+   "params": [
+    "const CvPopupInfo*"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getOurOfferList@CvDiploParameters@@QBEABV?$CLinkList@UTradeData@@@@XZ",
+   "ret": "const CLinkList<TradeData> &",
+   "params": [
+    "const CvDiploParameters*"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPath@CvAnimationPathInfo@@QAEPAV?$vector@U?$pair@HM@std@@V?$allocator@U?$pair@HM@std@@@2@@std@@XZ",
+   "ret": "std::vector<std::pair<int, float> > *",
+   "params": [
+    "CvAnimationPathInfo*"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPlayerStatistics@CvEventReporter@@QAEXW4PlayerTypes@@AAV?$vector@PAUCvStatBase@@V?$allocator@PAUCvStatBase@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvEventReporter*",
+    " PlayerTypes",
+    " std::vector<CvStatBase *> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPlotHelp@CvGameTextMgr@@QAEXPAVCvPlot@@PAVCvCity@@0_NAAVCvWStringBuffer@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvPlot *",
+    " CvCity *",
+    " CvPlot *",
+    " bool",
+    " CvWStringBuffer &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPlotUnits@CvGame@@QBEXPBVCvPlot@@AAV?$vector@PAVCvUnit@@V?$allocator@PAVCvUnit@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvGame*",
+    " const CvPlot *",
+    " std::vector<CvUnit *> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPopups@CvPlayer@@QBEABV?$list@PAVCvPopupInfo@@V?$allocator@PAVCvPopupInfo@@@std@@@std@@XZ",
+   "ret": "const std::list<CvPopupInfo *> &",
+   "params": [
+    "const CvPlayer*"
+   ],
+   "cats": [
+    "map/list/other STL"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getProductionBarPercentages@CvCity@@QBE_NAAV?$vector@MV?$allocator@M@std@@@std@@@Z",
+   "ret": "bool",
+   "params": [
+    "const CvCity*",
+    " std::vector<float> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPromotionDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPythonButtonArt@CvPopupInfo@@QBEABVCvString@@H@Z",
+   "ret": "const CvString &",
+   "params": [
+    "const CvPopupInfo*",
+    " int"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPythonButtonText@CvPopupInfo@@QBEABVCvWString@@H@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvPopupInfo*",
+    " int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPythonCheck@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z",
+   "ret": "const CvString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getPythonModule@CvPopupInfo@@QBEABVCvString@@XZ",
+   "ret": "const CvString &",
+   "params": [
+    "const CvPopupInfo*"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getReligionDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " bool",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getSeaLevelKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getSmtpHost@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z",
+   "ret": "const CvString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getSound@CvTalkingHeadMessage@@QBEABVCvString@@XZ",
+   "ret": "const CvString &",
+   "params": [
+    "const CvTalkingHeadMessage*"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTechDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTechDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTerrainDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@000@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &",
+    " std::vector<CvWBData> &",
+    " std::vector<CvWBData> &",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTerritoryDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getText@CvPopupInfo@@QBEABVCvWString@@XZ",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvPopupInfo*"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTheirOfferList@CvDiploParameters@@QBEABV?$CLinkList@UTradeData@@@@XZ",
+   "ret": "const CLinkList<TradeData> &",
+   "params": [
+    "const CvDiploParameters*"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTradeScreenHeader@CvGameTextMgr@@QAEXAAVCvWString@@W4PlayerTypes@@1_N@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWString &",
+    " PlayerTypes",
+    " PlayerTypes",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTradeScreenIcons@CvGameTextMgr@@QAEXAAV?$vector@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@V?$allocator@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@@2@@std@@W4PlayerTypes@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<std::pair<CvString, CvWidgetDataStruct> > &",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTradeScreenTitleIcon@CvGameTextMgr@@QAEXAAVCvString@@AAUCvWidgetDataStruct@@W4PlayerTypes@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvString &",
+    " CvWidgetDataStruct &",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getTurnTimerText@CvGameTextMgr@@QAEXAAVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getUnitDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getUnitDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getVisibilityDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " std::vector<CvWBData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getVisibleBuildings@CvCity@@QAEXAAV?$list@W4BuildingTypes@@V?$allocator@W4BuildingTypes@@@std@@@std@@AAH@Z",
+   "ret": "void",
+   "params": [
+    "CvCity*",
+    " std::list<BuildingTypes> &",
+    " int &"
+   ],
+   "cats": [
+    "map/list/other STL"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getVisibleEffects@CvCity@@QAEXW4ZoomLevelTypes@@AAV?$vector@PBDV?$allocator@PBD@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "CvCity*",
+    " ZoomLevelTypes",
+    " std::vector<const char *> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getWallOverridePoints@CvCity@@QBEABV?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@XZ",
+   "ret": "const std::vector<std::pair<float, float> > &",
+   "params": [
+    "const CvCity*"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getWorldSizeKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z",
+   "ret": "const CvWString &",
+   "params": [
+    "const CvInitCore*",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?getXMLCheck@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z",
+   "ret": "const CvString &",
+   "params": [
+    "const CvInitCore*",
+    " PlayerTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?headFirstTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@XZ",
+   "ret": "CLLNode<TradeData> *",
+   "params": [
+    "const CvDeal*"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?headMissionQueueNode@CvSelectionGroup@@QBEPAV?$CLLNode@UMissionData@@@@XZ",
+   "ret": "CLLNode<MissionData> *",
+   "params": [
+    "const CvSelectionGroup*"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?headSecondTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@XZ",
+   "ret": "CLLNode<TradeData> *",
+   "params": [
+    "const CvDeal*"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?headUnitNode@CvPlot@@QBEPAV?$CLLNode@UIDInfo@@@@XZ",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "const CvPlot*"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?headUnitNode@CvSelectionGroup@@QBEPAV?$CLLNode@UIDInfo@@@@XZ",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "const CvSelectionGroup*"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?implementDeal@CvGame@@QAEXW4PlayerTypes@@0PAV?$CLinkList@UTradeData@@@@1_N@Z",
+   "ret": "void",
+   "params": [
+    "CvGame*",
+    " PlayerTypes",
+    " PlayerTypes",
+    " CLinkList<TradeData> *",
+    " CLinkList<TradeData> *",
+    " bool"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?initializeTags@CvDllTranslator@@SAXAAVCvWString@@000000AAV?$map@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@U?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@@std@@@2@@std@@1@Z",
+   "ret": "void",
+   "params": [
+    "CvWString &",
+    " CvWString &",
+    " CvWString &",
+    " CvWString &",
+    " CvWString &",
+    " CvWString &",
+    " CvWString &",
+    " std::map<std::basic_string<unsigned short>, CvWString> &",
+    " std::map<std::basic_string<unsigned short>, CvWString> &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?isCancelable@CvDeal@@QAE_NW4PlayerTypes@@PAVCvWString@@@Z",
+   "ret": "bool",
+   "params": [
+    "CvDeal*",
+    " PlayerTypes",
+    " CvWString *"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?isSoundtrackOverride@CvGame@@QBE_NAAVCvString@@@Z",
+   "ret": "bool",
+   "params": [
+    "const CvGame*",
+    " CvString &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?isVassalTributeDeal@CvDeal@@SA_NPBV?$CLinkList@UTradeData@@@@@Z",
+   "ret": "bool",
+   "params": [
+    "const CLinkList<TradeData> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?loadBuildQueue@CvGame@@QBEXABVCvString@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvGame*",
+    " const CvString &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?nextFirstTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@PAV2@@Z",
+   "ret": "CLLNode<TradeData> *",
+   "params": [
+    "const CvDeal*",
+    " CLLNode<TradeData> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?nextMissionQueueNode@CvSelectionGroup@@QBEPAV?$CLLNode@UMissionData@@@@PAV2@@Z",
+   "ret": "CLLNode<MissionData> *",
+   "params": [
+    "const CvSelectionGroup*",
+    " CLLNode<MissionData> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?nextSecondTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@PAV2@@Z",
+   "ret": "CLLNode<TradeData> *",
+   "params": [
+    "const CvDeal*",
+    " CLLNode<TradeData> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?nextUnitNode@CvPlot@@QBEPAV?$CLLNode@UIDInfo@@@@PAV2@@Z",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "const CvPlot*",
+    " CLLNode<IDInfo> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?nextUnitNode@CvSelectionGroup@@QBEPAV?$CLLNode@UIDInfo@@@@PAV2@@Z",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "const CvSelectionGroup*",
+    " CLLNode<IDInfo> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?parseCivInfos@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@W4CivilizationTypes@@_N2@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWStringBuffer &",
+    " CivilizationTypes",
+    " bool",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?parseHelp@CvDLLWidgetData@@QAEXAAVCvWStringBuffer@@AAUCvWidgetDataStruct@@@Z",
+   "ret": "void",
+   "params": [
+    "CvDLLWidgetData*",
+    " CvWStringBuffer &",
+    " CvWidgetDataStruct &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?parseLeaderShortTraits@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@W4LeaderHeadTypes@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWStringBuffer &",
+    " LeaderHeadTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?parseLeaderTraits@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@W4LeaderHeadTypes@@W4CivilizationTypes@@_N3@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWStringBuffer &",
+    " LeaderHeadTypes",
+    " CivilizationTypes",
+    " bool",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?replaceCt@CvDllTranslator@@SA_NABVCvWString@@HAAV2@@Z",
+   "ret": "bool",
+   "params": [
+    "const CvWString &",
+    " int",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?replaceOur@CvDllTranslator@@SA_NABVCvWString@@HAAV2@@Z",
+   "ret": "bool",
+   "params": [
+    "const CvWString &",
+    " int",
+    " CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setAdminPassword@CvInitCore@@QAEXABVCvWString@@_N@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setCivAdjective@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setCivDescription@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setCivPassword@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@_N@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvWString &",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setCivShortDesc@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setClimate@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setEmail@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvString &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setEra@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setFlagDecal@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setGameName@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setGamePassword@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setGameSpeed@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setLeaderName@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setMapScriptName@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setMinimizePopupHelp@CvGameTextMgr@@QAEXAAVCvWString@@ABVCvPopupInfo@@@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWString &",
+    " const CvPopupInfo &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setOurOfferList@CvDiploParameters@@QAEXABV?$CLinkList@UTradeData@@@@@Z",
+   "ret": "void",
+   "params": [
+    "CvDiploParameters*",
+    " const CLinkList<TradeData> &"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setPythonCheck@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvString &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setSeaLevel@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setSmtpHost@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvString &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setTheirOfferList@CvDiploParameters@@QAEXABV?$CLinkList@UTradeData@@@@@Z",
+   "ret": "void",
+   "params": [
+    "CvDiploParameters*",
+    " const CLinkList<TradeData> &"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setTimeStr@CvGameTextMgr@@QAEXAAVCvWString@@H_N@Z",
+   "ret": "void",
+   "params": [
+    "CvGameTextMgr*",
+    " CvWString &",
+    " int",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setType@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setWorldSize@CvInitCore@@QAEXABVCvWString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?setXMLCheck@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z",
+   "ret": "void",
+   "params": [
+    "CvInitCore*",
+    " PlayerTypes",
+    " const CvString &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?startFlyoutMenu@CvGame@@QBEXPBVCvPlot@@AAV?$vector@UCvFlyoutMenuData@@V?$allocator@UCvFlyoutMenuData@@@std@@@std@@@Z",
+   "ret": "void",
+   "params": [
+    "const CvGame*",
+    " const CvPlot *",
+    " std::vector<CvFlyoutMenuData> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "export",
+   "name": "?updateTradeList@CvPlayer@@QBEXW4PlayerTypes@@AAV?$CLinkList@UTradeData@@@@ABV3@2@Z",
+   "ret": "void",
+   "params": [
+    "const CvPlayer*",
+    " PlayerTypes",
+    " CLinkList<TradeData> &",
+    " const CLinkList<TradeData> &",
+    " const CLinkList<TradeData> &"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::WriteString",
+   "ret": "unsigned int",
+   "params": [
+    "const std::basic_string<char> &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::WriteString",
+   "ret": "unsigned int",
+   "params": [
+    "const std::basic_string<unsigned short> &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::WriteString",
+   "ret": "unsigned int",
+   "params": [
+    "int",
+    " std::basic_string<char>"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::WriteString",
+   "ret": "unsigned int",
+   "params": [
+    "int",
+    " std::basic_string<unsigned short>"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::ReadString",
+   "ret": "unsigned int",
+   "params": [
+    "std::basic_string<char> &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::ReadString",
+   "ret": "unsigned int",
+   "params": [
+    "std::basic_string<unsigned short> &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::ReadString",
+   "ret": "unsigned int",
+   "params": [
+    "int",
+    " std::basic_string<char>"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "stream",
+   "name": "FDataStreamBase::ReadString",
+   "ret": "unsigned int",
+   "params": [
+    "int",
+    " std::basic_string<unsigned short>"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::clearVector",
+   "ret": "void",
+   "params": [
+    "std::vector<int> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::clearVector",
+   "ret": "void",
+   "params": [
+    "std::vector<unsigned char> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::clearVector",
+   "ret": "void",
+   "params": [
+    "std::vector<float> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::GetPitbossSmtpHost",
+   "ret": "CvString",
+   "params": [],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::GetPitbossSmtpLogin",
+   "ret": "CvWString",
+   "params": [],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::GetPitbossSmtpPassword",
+   "ret": "CvWString",
+   "params": [],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::GetPitbossEmail",
+   "ret": "CvString",
+   "params": [],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::sendGameInfo",
+   "ret": "void",
+   "params": [
+    "const CvWString &",
+    " const CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::sendChat",
+   "ret": "void",
+   "params": [
+    "const CvWString &",
+    " ChatTargetTypes"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::sendImplementDealMessage",
+   "ret": "void",
+   "params": [
+    "PlayerTypes",
+    " CLinkList<TradeData> *",
+    " CLinkList<TradeData> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::getMapScriptName",
+   "ret": "CvWString",
+   "params": [],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::stripSpecialCharacters",
+   "ret": "void",
+   "params": [
+    "CvWString &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::getObjectText",
+   "ret": "CvWString",
+   "params": [
+    "CvWString",
+    " unsigned int",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::getNumForms",
+   "ret": "unsigned int",
+   "params": [
+    "CvWString"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::enumerateFiles",
+   "ret": "void",
+   "params": [
+    "std::vector<CvString> &",
+    " const char *"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::enumerateModuleFiles",
+   "ret": "void",
+   "params": [
+    "std::vector<CvString> &",
+    " const CvString &",
+    " const CvString &",
+    " const CvString &",
+    " bool"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLUtilityIFaceBase::loadReplays",
+   "ret": "int",
+   "params": [
+    "std::vector<CvReplayInfo *> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLPythonIFaceBase::callFunction",
+   "ret": "bool",
+   "params": [
+    "const char *",
+    " const char *",
+    " void *",
+    " CvString *"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLPythonIFaceBase::callFunction",
+   "ret": "bool",
+   "params": [
+    "const char *",
+    " const char *",
+    " void *",
+    " CvWString *"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLPythonIFaceBase::callFunction",
+   "ret": "bool",
+   "params": [
+    "const char *",
+    " const char *",
+    " void *",
+    " std::vector<unsigned char> *"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLPythonIFaceBase::callFunction",
+   "ret": "bool",
+   "params": [
+    "const char *",
+    " const char *",
+    " void *",
+    " std::vector<int> *"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLPythonIFaceBase::callFunction",
+   "ret": "bool",
+   "params": [
+    "const char *",
+    " const char *",
+    " void *",
+    " std::vector<float> *"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLEngineIFaceBase::SaveGame",
+   "ret": "void",
+   "params": [
+    "CvString &",
+    " SaveGameTypes"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::deleteSelectionListNode",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "CLLNode<IDInfo> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::nextSelectionListNode",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "CLLNode<IDInfo> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::headSelectionListNode",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::nextSelectedCitiesNode",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [
+    "CLLNode<IDInfo> *"
+   ],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::headSelectedCitiesNode",
+   "ret": "CLLNode<IDInfo> *",
+   "params": [],
+   "cats": [
+    "CLinkList"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::addMessage",
+   "ret": "void",
+   "params": [
+    "PlayerTypes",
+    " bool",
+    " int",
+    " CvWString",
+    " const char *",
+    " InterfaceMessageTypes",
+    " const char *",
+    " ColorTypes",
+    " int",
+    " int",
+    " bool",
+    " bool"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::addCombatMessage",
+   "ret": "void",
+   "params": [
+    "PlayerTypes",
+    " CvWString"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::addQuestMessage",
+   "ret": "void",
+   "params": [
+    "PlayerTypes",
+    " CvWString",
+    " int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::getDisplayedButtonPopups",
+   "ret": "void",
+   "params": [
+    "std::list<CvPopupInfo *> &"
+   ],
+   "cats": [
+    "map/list/other STL"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::popupSetHeaderString",
+   "ret": "void",
+   "params": [
+    "CvPopup *",
+    " CvWString",
+    " unsigned int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::popupSetBodyString",
+   "ret": "void",
+   "params": [
+    "CvPopup *",
+    " CvWString",
+    " unsigned int",
+    " char *",
+    " CvWString"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::popupAddDDS",
+   "ret": "void",
+   "params": [
+    "CvPopup *",
+    " const char *",
+    " int",
+    " int",
+    " CvWString"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::popupAddGenericButton",
+   "ret": "void",
+   "params": [
+    "CvPopup *",
+    " CvWString",
+    " const char *",
+    " int",
+    " WidgetTypes",
+    " int",
+    " int",
+    " bool",
+    " PopupControlLayout",
+    " unsigned int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::popupCreateEditBox",
+   "ret": "void",
+   "params": [
+    "CvPopup *",
+    " CvWString",
+    " WidgetTypes",
+    " CvWString",
+    " int",
+    " PopupControlLayout",
+    " unsigned int",
+    " unsigned int"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::popupSetRadioButtonText",
+   "ret": "void",
+   "params": [
+    "CvPopup *",
+    " int",
+    " CvWString",
+    " int",
+    " CvWString"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::popupSetCheckBoxText",
+   "ret": "void",
+   "params": [
+    "CvPopup *",
+    " int",
+    " CvWString",
+    " int",
+    " CvWString"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLInterfaceIFaceBase::getInterfaceScreenIdsForInput",
+   "ret": "void",
+   "params": [
+    "std::vector<int> &"
+   ],
+   "cats": [
+    "vector"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLFeatureIFaceBase::pickDummyTag",
+   "ret": "CvString",
+   "params": [
+    "CvFeature *",
+    " int",
+    " int"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLXmlIFaceBase::GetLastNodeValue",
+   "ret": "bool",
+   "params": [
+    "FXml *",
+    " std::basic_string<char> &"
+   ],
+   "cats": [
+    "string"
+   ]
+  },
+  {
+   "kind": "iface",
+   "name": "CvDLLXmlIFaceBase::GetLastNodeValue",
+   "ret": "bool",
+   "params": [
+    "FXml *",
+    " std::basic_string<unsigned short> &"
+   ],
+   "cats": [
+    "wstring"
+   ]
+  }
+ ],
+ "raw": [
+  [
+   "0",
+   "ctor",
+   "??0CvAirMissionDefinition@@QAE@ABV0@@Z"
+  ],
+  [
+   "1",
+   "ctor",
+   "??0CvBattleDefinition@@QAE@ABV0@@Z"
+  ],
+  [
+   "2",
+   "ctor",
+   "??0CvDiploParameters@@QAE@W4PlayerTypes@@@Z"
+  ],
+  [
+   "3",
+   "ctor",
+   "??0CvFractal@@QAE@XZ"
+  ],
+  [
+   "4",
+   "ctor",
+   "??0CvGameText@@QAE@XZ"
+  ],
+  [
+   "5",
+   "ctor",
+   "??0CvGlobeLayerData@@QAE@ABU0@@Z"
+  ],
+  [
+   "6",
+   "ctor",
+   "??0CvGlobeLayerData@@QAE@W4GlobeLayerTypes@@@Z"
+  ],
+  [
+   "7",
+   "ctor",
+   "??0CvPlotIndicatorData@@QAE@ABU0@@Z"
+  ],
+  [
+   "8",
+   "ctor",
+   "??0CvPlotIndicatorData@@QAE@XZ"
+  ],
+  [
+   "9",
+   "ctor",
+   "??0CvPopupInfo@@QAE@W4ButtonPopupTypes@@HHHH_N1@Z"
+  ],
+  [
+   "10",
+   "ctor",
+   "??0CvRandom@@QAE@XZ"
+  ],
+  [
+   "11",
+   "ctor",
+   "??0CvReplayInfo@@QAE@XZ"
+  ],
+  [
+   "12",
+   "shim-owned (shimGroupCtor)",
+   "??0CvSelectionGroupAI@@QAE@XZ"
+  ],
+  [
+   "13",
+   "ctor",
+   "??0CvTalkingHeadMessage@@QAE@HHPBGPBDW4InterfaceMessageTypes@@1W4ColorTypes@@HH_N4@Z"
+  ],
+  [
+   "14",
+   "ctor",
+   "??0CvUnitFormationInfo@@QAE@XZ"
+  ],
+  [
+   "15",
+   "ctor",
+   "??0CvXMLLoadUtility@@QAE@XZ"
+  ],
+  [
+   "19",
+   "dtor",
+   "??1CvBattleDefinition@@QAE@XZ"
+  ],
+  [
+   "20",
+   "dtor",
+   "??1CvFlyoutMenuData@@QAE@XZ"
+  ],
+  [
+   "21",
+   "dtor",
+   "??1CvGlobeLayerData@@QAE@XZ"
+  ],
+  [
+   "22",
+   "dtor",
+   "??1CvInfoBase@@UAE@XZ"
+  ],
+  [
+   "23",
+   "dtor",
+   "??1CvPlotIndicatorData@@QAE@XZ"
+  ],
+  [
+   "24",
+   "dtor",
+   "??1CvPopupInfo@@UAE@XZ"
+  ],
+  [
+   "25",
+   "dtor",
+   "??1CvRandom@@UAE@XZ"
+  ],
+  [
+   "26",
+   "shim-owned (shimGroupDtor)",
+   "??1CvSelectionGroupAI@@UAE@XZ"
+  ],
+  [
+   "27",
+   "dtor",
+   "??1CvTalkingHeadMessage@@UAE@XZ"
+  ],
+  [
+   "28",
+   "dtor",
+   "??1CvWBData@@QAE@XZ"
+  ],
+  [
+   "29",
+   "dtor",
+   "??1CvXMLLoadUtility@@QAE@XZ"
+  ],
+  [
+   "30",
+   "assign",
+   "??4CvPopupInfo@@QAEABV0@ABV0@@Z"
+  ],
+  [
+   "31",
+   "assign",
+   "??4PopupReturn@@QAEAAV0@ABV0@@Z"
+  ],
+  [
+   "34",
+   "shim-owned (shimPublishToPython)",
+   "?DLLPublishToPython@@YAXXZ"
+  ],
+  [
+   "109",
+   "takes TradeData by value",
+   "?canTradeItem@CvPlayer@@QBE_NW4PlayerTypes@@UTradeData@@_N@Z"
+  ],
+  [
+   "111",
+   "takes CvWString by value",
+   "?chat@CvEventReporter@@QAEXVCvWString@@@Z"
+  ],
+  [
+   "227",
+   "takes IDInfo by value",
+   "?getCity@@YAPAVCvCity@@UIDInfo@@@Z"
+  ],
+  [
+   "320",
+   "returns CvWString by value",
+   "?getFlagDecal@CvPlayer@@QBE?AVCvWString@@XZ"
+  ],
+  [
+   "428",
+   "returns std::string by value",
+   "?getLoading@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+  ],
+  [
+   "429",
+   "returns std::string by value",
+   "?getLoadingSlideshow@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+  ],
+  [
+   "441",
+   "returns CvWString by value",
+   "?getMapScriptName@CvInitCore@@QBE?AVCvWString@@XZ"
+  ],
+  [
+   "476",
+   "returns const CvWString by value",
+   "?getName@CvCity@@QBE?BVCvWString@@I@Z"
+  ],
+  [
+   "479",
+   "returns const CvWString by value",
+   "?getName@CvUnit@@QBE?BVCvWString@@I@Z"
+  ],
+  [
+   "587",
+   "returns const CvString by value",
+   "?getPbemEmailAddress@CvPlayer@@QBE?BVCvString@@XZ"
+  ],
+  [
+   "657",
+   "returns std::string by value",
+   "?getScene@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+  ],
+  [
+   "658",
+   "returns std::string by value",
+   "?getSceneNoShader@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+  ],
+  [
+   "679",
+   "returns const CvString by value",
+   "?getSmtpHost@CvPlayer@@QBE?BVCvString@@XZ"
+  ],
+  [
+   "683",
+   "returns std::string by value",
+   "?getSoundtrack@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+  ],
+  [
+   "731",
+   "takes TradeData by value",
+   "?getTradeDenial@CvPlayer@@QBE?AW4DenialTypes@@W4PlayerTypes@@UTradeData@@@Z"
+  ],
+  [
+   "754",
+   "takes IDInfo by value",
+   "?getUnit@@YAPAVCvUnit@@UIDInfo@@@Z"
+  ]
+ ]
+}
