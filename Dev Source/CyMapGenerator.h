@@ -56,7 +56,9 @@ public:
 
 	void afterGeneration();
 
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	void setPlotTypes(boost::python::list& listPlotTypes);
+#endif
 
 protected:
 	CvMapGenerator* m_pMapGenerator;

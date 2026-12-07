@@ -10,8 +10,10 @@
 //
 
 //#include "CvEnums.h"
+#if CORE_BOOST
 # include <boost/python/object.hpp>
 namespace python = boost::python;
+#endif
 
 class CvUnit;
 class CvPlot;
@@ -59,11 +61,18 @@ PyObject* CvDLLPythonIFaceBase::makePythonObject(T* pObj)
 	if (pShimObj != NULL)
 		return pShimObj;
 
+#if CORE_BOOST
 	boost::python::object bpo(pObj);
 	PyObject* pyobj = bpo.ptr();
 	Py_INCREF(pyobj);
 	assert(pyobj->ob_refcnt==2);
 	return pyobj;	// decrefs pyobj when bpo goes out of scope
+#else
+	// Without Boost the shim must know every type passed here (it registers all of CvDLLPython.cpp's).
+	FAssertMsg(false, "makePythonObject: type not registered by the shim");
+	Py_INCREF(Py_None);
+	return Py_None;
+#endif
 }
 
 //

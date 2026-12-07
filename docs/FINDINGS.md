@@ -257,6 +257,44 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 4.3: the core builds with MSVC 2022 (2026-12-07)
+
+`tools/build_msvc2022.sh` (MSVC 14.44, /MT /O2 /arch:SSE2 /fp:precise /Zc:wchar_t- /Zc:forScope- /permissive
+/std:c++14, /we4172; `KEEP_GOING=1 CENSUS=1` for an error census). `CORE=msvc2022 tools/build_shim.sh` builds the
+shim with this core. The resulting MoMCore.dll (5.6 MB; VC7.1: 7.3 MB) imports only python24, winmm, user32 and
+kernel32: no C++ runtime DLL, nothing outside the mod folder.
+
+**Census, first compile (Boost still in, all 130 files):** 15 files failed. The changes needed:
+- `for`-loop scope (2003 rules; 135 errors in 10 files): `/Zc:forScope-` (deprecated in MSVC 2022, still works;
+  hoisting the loop variables is the later alternative).
+- `<hash_map>`: still there as `stdext::hash_map` with `_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS`.
+- STL internals: `X::_Alloc::size_type` -> `X::size_type` (12), `iterator._Inc()` -> `++iterator` (CvMap).
+- `CvBuildInfo::copyNonDefaults`: `if (isApplyImprovementCost == false)` compared the member function's address
+  (never null), so the copy never happened. Kept as it behaved (`if (false)`, commented): an original bug, not
+  ours to change silently.
+- `<algorithm>`/`<typeinfo>` were included through Boost; included directly when Boost is off.
+- **No Boost in the core** (`CORE_BOOST`, 1 with VC7.1, 0 above): the core no longer compiles the original
+  binding files (`Cy*Interface*.cpp`, `CvDLLPython.cpp`; the shim has compiled its own copies since 3b.4), the 12
+  tuple/list Cy functions (the shim's `manual.cpp` implements them), or `makePythonObject`'s Boost fallback (the
+  shim registers every type). `DLLPublishToPython` remains as an empty export: the shim checks every export exists.
+- After that, all files compiled and the core linked on the first try with every entry the shim needs.
+
+**Checks added:**
+- `ShimHooks.cpp`: compile-time size checks for every class the exe allocates or reads inline (CvPopupInfo 160,
+  PopupReturn 128, CvGameText 404, CvInfoBase 320, CvReplayInfo 336, CvInitCore 420, CvArtFileMgr 260, ...): equal
+  under VC7.1 and MSVC 2022.
+- `tools/check_shim_abi.py` for a modern core: by-value CvString/CvWString parameters are 4 bytes smaller in the
+  core's own export (24 vs 28; `CvEventReporter::chat`; the shim pops what the exe pushed), and `__cdecl` exports
+  are checked from the mangled name (MSVC 2022's exception funclets confuse the first-`ret` scan). 1,111 checked,
+  0 mismatches.
+
+**Determinism review for a different standard library:** the sorts are stable (`std::list::sort`) or sort keys
+whose ties are indistinguishable (unique strings, plain enums); the hotkey sort only orders UI. Every `hash_map`
+iteration is order-independent: it writes save files (same content, possibly different order of entries), fixes up
+each entry, or collects keys that are then sorted. Event expiry was ordered in 4.1. Map *generation* uses
+`std::set<CvPlot*>` (ordered by address): a new map from the same seed may differ between compilers (still the
+same for every player of one build). The math library was settled in 4.1 (DetMath).
+
 ## Phase 4.2 part 3: memory that crosses between heaps (2026-12-07) — Phase 4.2 complete
 
 Survey (Dev Source, `grep` for CRT allocators, `delete` of exe results, gDLL create/destroy):

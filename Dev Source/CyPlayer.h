@@ -164,7 +164,9 @@ public:
 	int countHolyCities();
 
 	void foundReligion(int /*ReligionTypes*/ eReligion, int /*ReligionTypes*/ iSlotReligion, bool bAward);
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	int getCivicAnarchyLength(boost::python::list& /*CivicTypes**/ paeNewCivics);
+#endif
 	int getReligionAnarchyLength();
 
 	bool hasHeadquarters(int /*CorporationTypes*/ eCorporation);
@@ -429,7 +431,9 @@ public:
 	bool isResearchingTech(int /*TechTypes*/ iIndex);
 	int /*CivicTypes*/ getCivics(int /*CivicOptionTypes*/ iIndex);
 	int getSingleCivicUpkeep(int /*CivicTypes*/ eCivic, bool bIgnoreAnarchy);
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	int getCivicUpkeep(boost::python::list&  /*CivicTypes*/ paiCivics, bool bIgnoreAnarchy);
+#endif
 	void setCivics(int /*CivicOptionTypes*/ eIndex, int /*CivicTypes*/ eNewValue);
 
 	int getCombatExperience() const;
@@ -448,16 +452,28 @@ public:
 	void addCityName(std::wstring szName);
 	int getNumCityNames();
 	std::wstring getCityName(int iIndex);
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	python::tuple firstCity(bool bRev);	// returns tuple of (CyCity, iterOut)
+#endif
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	python::tuple nextCity(int iterIn, bool bRev);		// returns tuple of (CyCity, iterOut)
+#endif
 	int getNumCities();
 	CyCity* getCity(int iID);
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	python::tuple firstUnit(bool bRev);	// returns tuple of (CyUnit, iterOut)
+#endif
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	python::tuple nextUnit(int iterIn, bool bRev);		// returns tuple of (CyUnit, iterOut)
+#endif
 	int getNumUnits();
 	CyUnit* getUnit(int iID);
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	python::tuple firstSelectionGroup(bool bRev);	// returns tuple of (CySelectionGroup, iterOut)
+#endif
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	python::tuple nextSelectionGroup(int iterIn, bool bRev);	// returns tuple of (CySelectionGroup, iterOut)
+#endif
 	int getNumSelectionGroups();
 	CySelectionGroup* getSelectionGroup(int iID);
 

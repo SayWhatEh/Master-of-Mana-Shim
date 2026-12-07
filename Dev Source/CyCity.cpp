@@ -2133,6 +2133,7 @@ OrderData* CyCity::getOrderFromQueue(int iIndex)
 	return m_pCity ? m_pCity->getOrderFromQueue(iIndex) : NULL;
 }
 
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 void CyCity::setWallOverridePoints(const python::tuple& kPoints)
 {
 	if (!m_pCity)
@@ -2156,7 +2157,9 @@ void CyCity::setWallOverridePoints(const python::tuple& kPoints)
 	delete [] pPointsData;
 
 }
+#endif
 
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 python::tuple CyCity::getWallOverridePoints() const
 {
 	python::tuple tup = python::make_tuple();
@@ -2170,6 +2173,7 @@ python::tuple CyCity::getWallOverridePoints() const
 
 	return tup;
 }
+#endif
 
 bool CyCity::AI_avoidGrowth()
 {

@@ -3,9 +3,15 @@
 #ifndef _CYMESSAGECONTROL_H
 #define _CYMESSAGECONTROL_H
 
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 #include <boost/python/list.hpp>
+#endif
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 #include <boost/python/tuple.hpp>
+#endif
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 namespace python = boost::python;
+#endif
 
 class CyMessageControl
 {
@@ -13,7 +19,9 @@ public:
 	void sendPushOrder(int iCityID, int eOrder, int iData, bool bAlt, bool bShift, bool bCtrl);
 	void sendDoTask(int iCity, int eTask, int iData1, int iData2, bool bOption, bool bAlt, bool bShift, bool bCtrl);
 	void sendTurnComplete();
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	void sendUpdateCivics(boost::python::list& iCivics);
+#endif
 	void sendResearch(int eTech, bool bShift);
 	void sendPlayerOption (int /*PlayerOptionTypes*/ eOption, bool bValue);
 	void sendEspionageSpendingWeightChange (int /*TeamTypes*/ eTargetTeam, int iChange);

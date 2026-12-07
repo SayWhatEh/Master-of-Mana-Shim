@@ -8,8 +8,12 @@
 
 //#include "CvEnums.h"
 #include <string>
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 # include <boost/python/tuple.hpp>
+#endif
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 namespace python = boost::python;
+#endif
 
 struct OrderData;
 class CvCity;
@@ -463,8 +467,12 @@ public:
 	int getOrderQueueLength();
 	OrderData* getOrderFromQueue(int iIndex);
 
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	void setWallOverridePoints(const python::tuple& kPoints); /* points are given in world space ... i.e. PlotXToPointX, etc */
+#endif
+#if CORE_BOOST   // the shim implements these (shim/pybind/manual.cpp)
 	python::tuple getWallOverridePoints() const;
+#endif
 
 	int getBuildingYieldChange(int /*BuildingClassTypes*/ eBuildingClass, int /*YieldTypes*/ eYield) const;
 	void setBuildingYieldChange(int /*BuildingClassTypes*/ eBuildingClass, int /*YieldTypes*/ eYield, int iChange);

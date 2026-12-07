@@ -660,6 +660,7 @@ void CyPlayer::foundCorporation(int /*CorporationTypes*/ iIndex)
 		m_pPlayer->foundCorporation((CorporationTypes)iIndex);
 }
 
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 int CyPlayer::getCivicAnarchyLength(boost::python::list& /*CivicTypes**/ paeNewCivics)
 {
 	int* pCivics = NULL;
@@ -669,6 +670,7 @@ int CyPlayer::getCivicAnarchyLength(boost::python::list& /*CivicTypes**/ paeNewC
 	delete [] pCivics;
 	return iRet;
 }
+#endif
 
 int CyPlayer::getReligionAnarchyLength()
 {
@@ -1811,6 +1813,7 @@ int CyPlayer::getSingleCivicUpkeep(int /*CivicTypes*/ eCivic, bool bIgnoreAnarch
 	return m_pPlayer ? m_pPlayer->getSingleCivicUpkeep((CivicTypes) eCivic, bIgnoreAnarchy) : -1;
 }
 
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 int CyPlayer::getCivicUpkeep(boost::python::list& /*CivicTypes*/ paiCivics, bool bIgnoreAnarchy)
 {
 	int* pCivics = NULL;
@@ -1819,6 +1822,7 @@ int CyPlayer::getCivicUpkeep(boost::python::list& /*CivicTypes*/ paiCivics, bool
 	delete [] pCivics;
 	return iRet;
 }
+#endif
 
 void CyPlayer::setCivics(int /*CivicOptionTypes*/ eIndex, int /*CivicTypes*/ eNewValue)
 {
@@ -1911,6 +1915,7 @@ std::wstring CyPlayer::getCityName(int iIndex)
 }
 
 // returns tuple of (CyCity, iterOut)
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 python::tuple CyPlayer::firstCity(bool bRev)
 {
 	int iterIn = 0;
@@ -1920,8 +1925,10 @@ python::tuple CyPlayer::firstCity(bool bRev)
 	delete pyObj;
 	return tup;
 }
+#endif
 
 // returns tuple of (CyCity, iterOut)
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 python::tuple CyPlayer::nextCity(int iterIn, bool bRev)
 {
 	CvCity* pvObj = m_pPlayer ? m_pPlayer->nextCity(&iterIn, bRev) : NULL;
@@ -1930,6 +1937,7 @@ python::tuple CyPlayer::nextCity(int iterIn, bool bRev)
 	delete pyObj;
 	return tup;
 }
+#endif
 
 int CyPlayer::getNumCities()
 {
@@ -1942,6 +1950,7 @@ CyCity* CyPlayer::getCity(int iID)
 }
 
 // returns tuple of (CyUnit, iterOut)
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 python::tuple CyPlayer::firstUnit(bool bRev)
 {
 	int iterIn = 0;
@@ -1951,8 +1960,10 @@ python::tuple CyPlayer::firstUnit(bool bRev)
 	delete pyUnit;
 	return tup;
 }
+#endif
 
 // returns tuple of (CyUnit, iterOut)
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 python::tuple CyPlayer::nextUnit(int iterIn, bool bRev)
 {
 	CvUnit* pvObj = m_pPlayer ? m_pPlayer->nextUnit(&iterIn, bRev) : NULL;
@@ -1962,6 +1973,7 @@ python::tuple CyPlayer::nextUnit(int iterIn, bool bRev)
 	return tup;
 
 }
+#endif
 
 int CyPlayer::getNumUnits()
 {
@@ -1974,6 +1986,7 @@ CyUnit* CyPlayer::getUnit(int iID)
 }
 
 // returns tuple of (CySelectionGroup, iterOut)
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 python::tuple CyPlayer::firstSelectionGroup(bool bRev)
 {
 	int iterIn = 0;
@@ -1983,8 +1996,10 @@ python::tuple CyPlayer::firstSelectionGroup(bool bRev)
 	delete pyObj;
 	return tup;
 }
+#endif
 
 // returns tuple of (CySelectionGroup, iterOut)
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 python::tuple CyPlayer::nextSelectionGroup(int iterIn, bool bRev)
 {
 	CvSelectionGroup* pvObj = m_pPlayer ? m_pPlayer->nextSelectionGroup(&iterIn, bRev) : NULL;
@@ -1993,6 +2008,7 @@ python::tuple CyPlayer::nextSelectionGroup(int iterIn, bool bRev)
 	delete pyObj;
 	return tup;
 }
+#endif
 
 int CyPlayer::getNumSelectionGroups()
 {

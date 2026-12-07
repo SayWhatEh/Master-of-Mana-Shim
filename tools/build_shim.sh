@@ -30,9 +30,18 @@ else
 echo "== core (MoMCore.dll)"
 # Python entry points for the shim's stand-ins (tools/gen_pybind.py; regenerate with tools/build_pybind.sh).
 PYCORE=""; [ -f "$ROOT/shim/pybind/generated/core_py.cpp" ] && PYCORE="$ROOT/shim/pybind/generated/core_py.cpp $ROOT/shim/pybind/core_manual.cpp"
+# CORE=msvc2022 (Phase 4.3): the core by MSVC 2022 (tools/build_msvc2022.sh), without the original Python
+# binding files (the shim compiles its own copies since 3b.4) and without Boost.
+if [ "${CORE:-vc71}" = msvc2022 ]; then
+  SKIP_SRCS="$(cd "$ROOT/Dev Source" && ls Cy*Interface*.cpp CvDLLPython.cpp | tr '\n' ' ')" \
+  OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp $ROOT/shim/generated/core_ifaces.cpp $PYCORE" \
+    EXTRA_LINK="/DEF:$(w "$ROOT/shim/generated/core_api.def")" \
+    "$ROOT/tools/build_msvc2022.sh" | grep -v '^ok '
+else
 OUT="$OUT/core" DLLNAME=MoMCore.dll ORACLE=$ORACLE EXTRA_SRCS="$ROOT/shim/generated/core_api.cpp $ROOT/shim/generated/core_ifaces.cpp $PYCORE" \
   EXTRA_LINK="/DEF:$(w "$ROOT/shim/generated/core_api.def")" \
   "$ROOT/tools/build_vc71.sh" release "$@" | grep -v '^ok '
+fi
 cp "$OUT/core/MoMCore.dll" "$OUT/MoMCore.dll"
 fi
 

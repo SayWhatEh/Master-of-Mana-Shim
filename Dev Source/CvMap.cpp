@@ -3080,7 +3080,7 @@ void CvMap::changeTerrainBasedOnPlayers()
 				std::set<CvPlot*>::iterator start = climateGroup.plots.begin();
 				for (size_t i = 0; (int)i < iC; i++)
 				{
-					start._Inc();
+					++start;   // was start._Inc() (a VC7.1 library internal)
 				}
 				growTries++;
 				currentPlot = *start;

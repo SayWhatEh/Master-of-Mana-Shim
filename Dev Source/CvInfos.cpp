@@ -23441,7 +23441,9 @@ void CvBuildInfo::copyNonDefaults(CvBuildInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (getTime()					== 0)					m_iTime						= pClassInfo->getTime();
 	if (getCost()					== 0)					m_iCost						= pClassInfo->getCost();
 	if (isKill()					== false)				m_bKill						= pClassInfo->isKill();
-	if (isApplyImprovementCost      == false)               m_bApplyImprovementCost		= pClassInfo->isApplyImprovementCost();
+	// Originally "isApplyImprovementCost == false": that compares the member function's address, which is never
+	// null, so the copy never happened. Kept as it behaved (newer compilers reject the original spelling).
+	if (false)                                              m_bApplyImprovementCost		= pClassInfo->isApplyImprovementCost();
 	if (getTerrainPre()				== NO_TERRAIN)			m_iTerrainPre				= pClassInfo->getTerrainPre();
 	if (getTerrainPost()			== NO_TERRAIN)			m_iTerrainPost				= pClassInfo->getTerrainPost();
 	if (getImprovement()			== NO_IMPROVEMENT)		m_iImprovement				= pClassInfo->getImprovement();

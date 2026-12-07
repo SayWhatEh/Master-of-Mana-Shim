@@ -157,6 +157,7 @@ void CyMapGenerator::afterGeneration()
 		m_pMapGenerator->afterGeneration();
 }
 
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 void CyMapGenerator::setPlotTypes(boost::python::list& listPlotTypes)
 {
 	if (!m_pMapGenerator)
@@ -169,3 +170,4 @@ void CyMapGenerator::setPlotTypes(boost::python::list& listPlotTypes)
 	m_pMapGenerator->setPlotTypes(paiPlotTypes);
 	delete [] paiPlotTypes;
 }
+#endif

@@ -157,6 +157,16 @@ void stopProfilingDLL();
 //
 // Boost Python
 //
+// Phase 4.3: Boost.Python lives in the shim since 3b.4. The core uses it only when built by VC7.1 (CORE_BOOST),
+// for its original binding files; a newer compiler builds the core without Boost.
+#ifndef CORE_BOOST
+#if defined(_MSC_VER) && _MSC_VER > 1310
+#define CORE_BOOST 0
+#else
+#define CORE_BOOST 1
+#endif
+#endif
+#if CORE_BOOST
 # include <boost/python/list.hpp>
 # include <boost/python/tuple.hpp>
 # include <boost/python/class.hpp>
@@ -166,6 +176,11 @@ void stopProfilingDLL();
 # include <boost/python/def.hpp>
 
 namespace python = boost::python;
+#else
+#include <Python.h>
+#include <algorithm>   // VC7.1 had these through the Boost headers
+#include <typeinfo>
+#endif
 
 #include "FAssert.h"
 #include "CvGameCoreDLLDefNew.h"

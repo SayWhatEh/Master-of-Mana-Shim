@@ -19,6 +19,7 @@ void CyMessageControl::sendTurnComplete()
 	CvMessageControl::getInstance().sendTurnComplete();
 }
 
+#if CORE_BOOST   // the shim implements this (shim/pybind/manual.cpp)
 void CyMessageControl::sendUpdateCivics(boost::python::list& iCivics)
 {
 	int *PYiCivics = NULL;		//	do not delete this memory
@@ -31,6 +32,7 @@ void CyMessageControl::sendUpdateCivics(boost::python::list& iCivics)
 	CvMessageControl::getInstance().sendUpdateCivics(aiCivics);
 	delete PYiCivics;
 }
+#endif
 
 void CyMessageControl::sendConvert(int  iReligion)
 {

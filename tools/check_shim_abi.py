@@ -81,6 +81,19 @@ def pe_reader(path, base):
     return read_u32s
 
 
+def undname(mangled):
+    return subprocess.run(["llvm-undname", mangled], capture_output=True, text=True).stdout
+
+
+def byval_strings(mangled):
+    """Number of CvString/CvWString parameters passed by value (from llvm-undname)."""
+    out = undname(mangled)
+    m = re.search(r"\((.*)\)", out)
+    if not m:
+        return 0
+    return sum(1 for p in m.group(1).split(",") if re.fullmatch(r"\s*class CvW?String\s*", p))
+
+
 def main(argv):
     if len(argv) < 5:
         print(__doc__); return 2
@@ -117,6 +130,9 @@ def main(argv):
 
     sins, saddrs = disasm(shim)
     cins, caddrs = disasm(core)
+    # A core from a newer compiler links its own CRT; the VC7.1 core imports msvcr71.dll.
+    imports = subprocess.run(["llvm-objdump", "-p", core], capture_output=True, text=True).stdout.lower()
+    modern = "msvcr71.dll" not in imports
     mism, checked, unk = [], 0, []
     for i, n, e in fwd:
         sret, err = first_ret(sins, saddrs, table[i])
@@ -130,10 +146,21 @@ def main(argv):
             # EXE_LAYOUT=1 cores: getters of exe-layout fields return copies, so their mangled name changed. The
             # shim calls momcore_<i>, never this export, so there is nothing to compare against.
             unk.append((i, n, "core export renamed (EXE_LAYOUT)")); continue
+        if "__cdecl" in undname(n):
+            # The mangled name says it: the caller cleans up, whatever the core's code looks like (a newer compiler's
+            # exception funclets can put another `ret N` first in a linear scan).
+            checked += 1
+            if sret != 0:
+                mism.append((i, n, sret, 0))
+            continue
         cret, err = first_ret(cins, caddrs, cex[n])
         if cret is None or cret == "tail":
             unk.append((i, n, "core: " + (err or "tail jump"))); continue
         checked += 1
+        if modern and isinstance(cret, int):
+            # The reference is the core's own export, which a newer compiler pops with its own string sizes
+            # (24 bytes, VC7.1: 28) for strings passed by value. The shim must pop what the exe pushed.
+            cret += 4 * byval_strings(n)
         if sret != cret:
             mism.append((i, n, sret, cret))
     status = "ok  " if not mism and not unk else ("FAIL" if mism else "warn")

@@ -138,6 +138,7 @@ battle rounds) passed (runs 43–44); group 2 (CvInfoBase, CvGameText, CvUnitFor
 Group 3 (CvInitCore, CvReplayInfo, CvArtFileMgr) passed (49–50); replica builds use `/we4172`.
 Phase 4.2 part 3 is done (2026-12-07): the core's CRT memory that can cross uses msvcr71 (`exeCrtMalloc/Free/Strdup`),
 replicas allocate through the core's operator new like the original (runs 52–53). **Phase 4.2 is complete.**
-Next: Phase 4.3, the core under MSVC 2022 (`/MT`, conformance fixes, no Boost; EXE_LAYOUT is forced to 1 there).
+Phase 4.3 (2026-12-07): the core builds and links with MSVC 2022 (`tools/build_msvc2022.sh`;
+`CORE=msvc2022 tools/build_shim.sh`): /MT, no Boost (`CORE_BOOST`), size checks in ShimHooks.cpp. Not yet run in the game.
 Dev Source files are CRLF: edit them as bytes (Python text mode rewrites them as LF).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

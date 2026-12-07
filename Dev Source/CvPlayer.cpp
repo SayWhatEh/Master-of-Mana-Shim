@@ -19956,9 +19956,9 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 
 	{
-		CvMessageQueue::_Alloc::size_type iSize;
+		CvMessageQueue::size_type iSize;
 		pStream->Read(&iSize);
-		for (CvMessageQueue::_Alloc::size_type i = 0; i < iSize; i++)
+		for (CvMessageQueue::size_type i = 0; i < iSize; i++)
 		{
 			CvTalkingHeadMessage message;
 			message.read(*pStream);
@@ -19968,9 +19968,9 @@ void CvPlayer::read(FDataStreamBase* pStream)
 
 	{
 		clearPopups();
-		CvPopupQueue::_Alloc::size_type iSize;
+		CvPopupQueue::size_type iSize;
 		pStream->Read(&iSize);
-		for (CvPopupQueue::_Alloc::size_type i = 0; i < iSize; i++)
+		for (CvPopupQueue::size_type i = 0; i < iSize; i++)
 		{
 			CvPopupInfo* pInfo = new CvPopupInfo();
 			if (NULL != pInfo)
@@ -19983,9 +19983,9 @@ void CvPlayer::read(FDataStreamBase* pStream)
 
 	{
 		clearDiplomacy();
-		CvDiploQueue::_Alloc::size_type iSize;
+		CvDiploQueue::size_type iSize;
 		pStream->Read(&iSize);
-		for (CvDiploQueue::_Alloc::size_type i = 0; i < iSize; i++)
+		for (CvDiploQueue::size_type i = 0; i < iSize; i++)
 		{
 			CvDiploParameters* pDiplo = new CvDiploParameters(NO_PLAYER);
 			if (NULL != pDiplo)
@@ -20581,7 +20581,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 /*************************************************************************************************/
 
 	{
-		CvMessageQueue::_Alloc::size_type iSize = m_listGameMessages.size();
+		CvMessageQueue::size_type iSize = m_listGameMessages.size();
 		pStream->Write(iSize);
 		CvMessageQueue::iterator it;
 		for (it = m_listGameMessages.begin(); it != m_listGameMessages.end(); ++it)
@@ -20602,7 +20602,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 		{
 			gDLL->getInterfaceIFace()->getDisplayedButtonPopups(currentPopups);
 		}
-		CvPopupQueue::_Alloc::size_type iSize = m_listPopups.size() + currentPopups.size();
+		CvPopupQueue::size_type iSize = m_listPopups.size() + currentPopups.size();
 		pStream->Write(iSize);
 		CvPopupQueue::iterator it;
 		for (it = currentPopups.begin(); it != currentPopups.end(); ++it)
@@ -20624,7 +20624,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	}
 
 	{
-		CvDiploQueue::_Alloc::size_type iSize = m_listDiplomacy.size();
+		CvDiploQueue::size_type iSize = m_listDiplomacy.size();
 		pStream->Write(iSize);
 		CvDiploQueue::iterator it;
 		for (it = m_listDiplomacy.begin(); it != m_listDiplomacy.end(); ++it)

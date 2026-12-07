@@ -94,3 +94,44 @@ extern "C" int __cdecl momcore_attachShim(const ShimHooks* pHooks, ShimCoreInfo*
 	pInfo->pfnMapSerialize = &shimMapSerialize;
 	return 1;
 }
+
+#if !CORE_BOOST
+// Without the original binding files (Phase 4.3) the core still exports DLLPublishToPython: the shim, which publishes
+// the Python classes itself since 3b.4, checks that every export it may jump to exists. Never called.
+DllExport void DLLPublishToPython()
+{
+}
+#endif
+
+// Phase 4.3: classes the exe allocates itself (it calls their exported constructors on blocks of the vanilla
+// size) or reads through inline header code must keep the VC7.1 sizes, whatever compiler builds the core
+// (ExeLayout.h, docs/FINDINGS.md "Phase 4.2 part 2"). Sizes from abi/layouts_vanilla.json (CvInitCore: the mod's,
+// the exe never allocates it). A mismatch fails the build: "array of negative size".
+#include "CvInfos.h"
+#include "CvPopupInfo.h"
+#include "CvPopupReturn.h"
+#include "CvDiploParameters.h"
+#include "CvReplayInfo.h"
+#include "CvInitCore.h"
+#include "CvArtFileMgr.h"
+#include "CvFractal.h"
+#include "CvRandom.h"
+#include "CvXMLLoadUtility.h"
+#define SHIM_EXE_SIZE(T, n) typedef char shimExeSize_##T[(sizeof(T) == (n)) ? 1 : -1]
+SHIM_EXE_SIZE(CvMissionDefinition, 20);
+SHIM_EXE_SIZE(CvAirMissionDefinition, 28);
+SHIM_EXE_SIZE(CvBattleDefinition, 80);
+SHIM_EXE_SIZE(CvDiploParameters, 100);
+SHIM_EXE_SIZE(CvFractal, 44);
+SHIM_EXE_SIZE(CvInfoBase, 320);
+SHIM_EXE_SIZE(CvGameText, 404);
+SHIM_EXE_SIZE(CvUnitFormationInfo, 412);
+SHIM_EXE_SIZE(CvEffectInfo, 372);
+SHIM_EXE_SIZE(CvAttachableInfo, 360);
+SHIM_EXE_SIZE(CvPopupInfo, 160);
+SHIM_EXE_SIZE(PopupReturn, 128);
+SHIM_EXE_SIZE(CvRandom, 8);
+SHIM_EXE_SIZE(CvReplayInfo, 336);
+SHIM_EXE_SIZE(CvXMLLoadUtility, 16);
+SHIM_EXE_SIZE(CvArtFileMgr, 260);
+SHIM_EXE_SIZE(CvInitCore, 420);
