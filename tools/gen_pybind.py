@@ -290,7 +290,7 @@ def main():
             "reference_existing_object" if "reference_existing_object" in pols else None
         params = [(a.spelling or f"a{j}", classify(a.type, m), cxx03(a.type)) for j, a in enumerate(c.get_arguments())]
         ret = classify(c.result_type, m)
-        info = {"usr": u, "name": c.spelling, "owner": owner, "member": is_method,
+        info = {"usr": u, "name": c.spelling, "owner": owner, "member": is_method, "mangled": c.mangled_name,
                 "static": c.kind == K.CXX_METHOD and c.is_static_method(),
                 "const": c.kind == K.CXX_METHOD and c.is_const_method(),
                 "ret": ret, "ret_sp": cxx03(c.result_type), "params": params, "policy": pol,
@@ -300,6 +300,16 @@ def main():
         funcs.append(info)
     funcs.sort(key=lambda x: ((x["owner"] or "~"), x["name"], x["usr"]))
 
+    # The exe imports some of the functions the bindings use (info getters, CvRandom::get, CyPlot::getPoint);
+    # the shim exports those names already (generated stubs). Two cases:
+    #  - wrappers (vanilla layout, a valid core object): the stand-in only declares the method and the export
+    #    provides it, so there is one definition and it already does the right thing on a stand-in;
+    #  - every other stand-in of a core class gets a different C++ name in the shim (#define in the shim's
+    #    CvGameCoreDLL.h), so its methods can't collide with the exports. Python names come from the strings
+    #    in the bindings and stay the same.
+    imports = {x["mangled"] for x in json.load(open(os.path.join(ROOT, "abi", "exe_imports.json")))["symbols"]}
+    for fn in funcs:
+        fn["via_export"] = fn["owner"] in WRAPPERS and fn["mangled"] in imports
     handles = sorted(m.handles)
     bases = {h: handle_bases(m, h) for h in handles}
     order, seen = [], set()
@@ -320,7 +330,7 @@ def main():
     # ---- table layout: one entry per function, plus Cy new/copy/delete and Cv up-casts ----
     table = []   # (kind, key)
     for fn in funcs:
-        if not fn["manual"]:
+        if not fn["manual"] and not fn["via_export"]:
             fn["slot"] = len(table)
             table.append(("fn", fn["usr"]))
     life = {}
@@ -424,9 +434,13 @@ def main():
     tail = next(i for i, l in enumerate(real) if l.startswith("#ifdef FINAL_RELEASE"))
     head = [re.sub(r"^#define DllExport\s.*", "#define DllExport   // shim: nothing exported from the bindings", l)
             for l in real[:cut]]
+    renames = [h for h in order if not h.startswith("Cy")]
     open(os.path.join(OUT, "hdr", "CvGameCoreDLL.h"), "w", encoding="latin-1").write(
         f"// {gen}\n// The shim's CvGameCoreDLL.h for the binding files: the basic part of the real header (system,\n"
         "// Boost.Python, enums, structs, strings), then the stand-ins instead of the game classes.\n"
+        "// Stand-ins of core classes get their own C++ names in the shim, so their methods can't collide with the\n"
+        "// shim's exports of the real ones (the exe imports some info getters). Python names are unchanged.\n"
+        + "".join(f"#define {h} ShimPy_{h}\n" for h in renames) + "\n"
         + "\n".join(head) + '\n#include "ShimPy.h"\n\n' + "\n".join(real[tail:]) + "\n")
 
     # ---- pybind.cpp (shim) ----
@@ -512,6 +526,9 @@ def main():
     manual_list = []
     for fn in funcs:
         qual = (fn["owner"] + "::") if fn["owner"] else ""
+        if fn["via_export"]:
+            P.append(f"// {qual}{fn['name']}: provided by the shim's export of the same name ({fn['mangled']})\n\n")
+            continue
         if f"{qual}{fn['name']}" in MANUAL_IMPL:
             manual_list.append(fn)
             P.append(f"// {qual}{fn['name']}: hand-written, shim/pybind/manual.cpp\n\n")
@@ -591,6 +608,8 @@ def main():
         P.append(f"\tif (strcmp(n, \"{pd}\") == 0) return shimPyNewRef(({pd}*)p);\n")
     P.append("\tif (strcmp(n, \"tagPOINT\") == 0) return shimPyNewRef((POINT*)p);\n\treturn 0;\n}\n")
     open(os.path.join(OUT, "pybind.cpp"), "w").write("".join(P))
+    # For tools/build_pybind.sh's link check: these resolve to the shim's exports, not to stand-in code.
+    open(os.path.join(OUT, "via_export.txt"), "w").write("".join(f"{fn['mangled']}\n" for fn in funcs if fn["via_export"]))
 
     # ---- core_py.cpp (core) ----
     C = [f"// {gen}\n// Core entry points for the shim's Python stand-ins (tools/gen_pybind.py). Compiled into MoMCore.dll.\n"
@@ -621,7 +640,7 @@ def main():
         raise ValueError(k)
 
     for fn in funcs:
-        if fn["manual"]:
+        if fn["manual"] or fn["via_export"]:
             continue
         ps, xs = [], []
         if fn["member"]:
@@ -692,6 +711,7 @@ def main():
          f"functions, bases {sorted(dyn)}\n"
          f"- `.def`s: {len(m.defs)}\n"
          f"- Stand-in classes: {len(order)} ({len(cy)} owning `Cy*`, {len(order) - len(cy)} non-owning core classes)\n"
+         f"- Methods provided by the shim's exports (wrappers): {sum(1 for f in funcs if f['via_export'])}\n"
          f"- Plain structs kept as is: {', '.join(sorted(m.pods))}\n"
          f"- Core table: {len(table)} entries, signature 0x{sig_int:08X}\n\n## Not generated (hand-written or stubbed)\n\n| Function | Return | Parameters |\n|---|---|---|\n"]
     for fn in manual_list:

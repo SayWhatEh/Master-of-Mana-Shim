@@ -3605,6 +3605,7 @@ static int __cdecl shimfwd_754(ShimBlob8 a0)
 { return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[754])(a0), SHIM_SITE_FWD(706)); }
 extern "C" void __fastcall shimGroupCtor(void* self, int edx);   // ??0CvSelectionGroupAI@@QAE@XZ
 extern "C" void __fastcall shimGroupDtor(void* self, int edx);   // ??1CvSelectionGroupAI@@UAE@XZ
+extern "C" void __cdecl shimPublishToPython();   // ?DLLPublishToPython@@YAXXZ
 
 extern "C" void* const g_shimFwd[1207] = {
 	0,
@@ -3641,7 +3642,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	0,
 	(void*)&shimfwd_32,
 	(void*)&shimfwd_33,
-	0,
+	(void*)&shimPublishToPython,
 	(void*)&shimfwd_35,
 	(void*)&shimfwd_36,
 	(void*)&shimfwd_37,

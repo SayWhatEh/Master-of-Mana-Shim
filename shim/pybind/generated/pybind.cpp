@@ -5,8 +5,8 @@
 
 #pragma warning(disable: 4100 4189 4702)
 
-#define SHIM_PY_COUNT 4397
-#define SHIM_PY_SIG 0x6E299C67
+#define SHIM_PY_COUNT 4396
+#define SHIM_PY_SIG 0x23CEC119
 void* g_shimPy[SHIM_PY_COUNT + 1];
 extern "C" int shimPyCount() { return SHIM_PY_COUNT; }
 extern "C" unsigned shimPySig() { return SHIM_PY_SIG; }
@@ -32,349 +32,349 @@ CvInfoBase::CvInfoBase() : m_shim_CvInfoBase(0) {}
 CvInfoBase::CvInfoBase(ShimRef, void* p) : m_shim_CvInfoBase(p) {}
 
 CvHotkeyInfo::CvHotkeyInfo() : CvInfoBase(), m_shim_CvHotkeyInfo(0) {}
-CvHotkeyInfo::CvHotkeyInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4294])(p) : 0), m_shim_CvHotkeyInfo(p) {}
+CvHotkeyInfo::CvHotkeyInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4293])(p) : 0), m_shim_CvHotkeyInfo(p) {}
 
 CvAIPromotionSpecializationInfo::CvAIPromotionSpecializationInfo() : CvHotkeyInfo(), m_shim_CvAIPromotionSpecializationInfo(0) {}
-CvAIPromotionSpecializationInfo::CvAIPromotionSpecializationInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4295])(p) : 0), m_shim_CvAIPromotionSpecializationInfo(p) {}
+CvAIPromotionSpecializationInfo::CvAIPromotionSpecializationInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4294])(p) : 0), m_shim_CvAIPromotionSpecializationInfo(p) {}
 
 CvActionInfo::CvActionInfo() : m_shim_CvActionInfo(0) {}
 CvActionInfo::CvActionInfo(ShimRef, void* p) : m_shim_CvActionInfo(p) {}
 
 CvAdventureInfo::CvAdventureInfo() : CvHotkeyInfo(), m_shim_CvAdventureInfo(0) {}
-CvAdventureInfo::CvAdventureInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4296])(p) : 0), m_shim_CvAdventureInfo(p) {}
+CvAdventureInfo::CvAdventureInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4295])(p) : 0), m_shim_CvAdventureInfo(p) {}
 
 CvAdventureStepInfo::CvAdventureStepInfo() : CvHotkeyInfo(), m_shim_CvAdventureStepInfo(0) {}
-CvAdventureStepInfo::CvAdventureStepInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4297])(p) : 0), m_shim_CvAdventureStepInfo(p) {}
+CvAdventureStepInfo::CvAdventureStepInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4296])(p) : 0), m_shim_CvAdventureStepInfo(p) {}
 
 CvAssetInfoBase::CvAssetInfoBase() : CvInfoBase(), m_shim_CvAssetInfoBase(0) {}
-CvAssetInfoBase::CvAssetInfoBase(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4298])(p) : 0), m_shim_CvAssetInfoBase(p) {}
+CvAssetInfoBase::CvAssetInfoBase(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4297])(p) : 0), m_shim_CvAssetInfoBase(p) {}
 
 CvArtInfoAsset::CvArtInfoAsset() : CvAssetInfoBase(), m_shim_CvArtInfoAsset(0) {}
-CvArtInfoAsset::CvArtInfoAsset(ShimRef, void* p) : CvAssetInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4299])(p) : 0), m_shim_CvArtInfoAsset(p) {}
+CvArtInfoAsset::CvArtInfoAsset(ShimRef, void* p) : CvAssetInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4298])(p) : 0), m_shim_CvArtInfoAsset(p) {}
 
 CvScalableInfo::CvScalableInfo() : m_shim_CvScalableInfo(0) {}
 CvScalableInfo::CvScalableInfo(ShimRef, void* p) : m_shim_CvScalableInfo(p) {}
 
 CvArtInfoScalableAsset::CvArtInfoScalableAsset() : CvArtInfoAsset(), CvScalableInfo(), m_shim_CvArtInfoScalableAsset(0) {}
-CvArtInfoScalableAsset::CvArtInfoScalableAsset(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4300])(p) : 0), CvScalableInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4301])(p) : 0), m_shim_CvArtInfoScalableAsset(p) {}
+CvArtInfoScalableAsset::CvArtInfoScalableAsset(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4299])(p) : 0), CvScalableInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4300])(p) : 0), m_shim_CvArtInfoScalableAsset(p) {}
 
 CvArtInfoBonus::CvArtInfoBonus() : CvArtInfoScalableAsset(), m_shim_CvArtInfoBonus(0) {}
-CvArtInfoBonus::CvArtInfoBonus(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4302])(p) : 0), m_shim_CvArtInfoBonus(p) {}
+CvArtInfoBonus::CvArtInfoBonus(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4301])(p) : 0), m_shim_CvArtInfoBonus(p) {}
 
 CvArtInfoBuilding::CvArtInfoBuilding() : CvArtInfoScalableAsset(), m_shim_CvArtInfoBuilding(0) {}
-CvArtInfoBuilding::CvArtInfoBuilding(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4303])(p) : 0), m_shim_CvArtInfoBuilding(p) {}
+CvArtInfoBuilding::CvArtInfoBuilding(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4302])(p) : 0), m_shim_CvArtInfoBuilding(p) {}
 
 CvArtInfoCivilization::CvArtInfoCivilization() : CvArtInfoAsset(), m_shim_CvArtInfoCivilization(0) {}
-CvArtInfoCivilization::CvArtInfoCivilization(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4304])(p) : 0), m_shim_CvArtInfoCivilization(p) {}
+CvArtInfoCivilization::CvArtInfoCivilization(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4303])(p) : 0), m_shim_CvArtInfoCivilization(p) {}
 
 CvArtInfoFeature::CvArtInfoFeature() : CvArtInfoScalableAsset(), m_shim_CvArtInfoFeature(0) {}
-CvArtInfoFeature::CvArtInfoFeature(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4305])(p) : 0), m_shim_CvArtInfoFeature(p) {}
+CvArtInfoFeature::CvArtInfoFeature(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4304])(p) : 0), m_shim_CvArtInfoFeature(p) {}
 
 CvArtInfoImprovement::CvArtInfoImprovement() : CvArtInfoScalableAsset(), m_shim_CvArtInfoImprovement(0) {}
-CvArtInfoImprovement::CvArtInfoImprovement(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4306])(p) : 0), m_shim_CvArtInfoImprovement(p) {}
+CvArtInfoImprovement::CvArtInfoImprovement(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4305])(p) : 0), m_shim_CvArtInfoImprovement(p) {}
 
 CvArtInfoInterface::CvArtInfoInterface() : CvArtInfoAsset(), m_shim_CvArtInfoInterface(0) {}
-CvArtInfoInterface::CvArtInfoInterface(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4307])(p) : 0), m_shim_CvArtInfoInterface(p) {}
+CvArtInfoInterface::CvArtInfoInterface(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4306])(p) : 0), m_shim_CvArtInfoInterface(p) {}
 
 CvArtInfoLeaderhead::CvArtInfoLeaderhead() : CvArtInfoAsset(), m_shim_CvArtInfoLeaderhead(0) {}
-CvArtInfoLeaderhead::CvArtInfoLeaderhead(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4308])(p) : 0), m_shim_CvArtInfoLeaderhead(p) {}
+CvArtInfoLeaderhead::CvArtInfoLeaderhead(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4307])(p) : 0), m_shim_CvArtInfoLeaderhead(p) {}
 
 CvArtInfoMisc::CvArtInfoMisc() : CvArtInfoScalableAsset(), m_shim_CvArtInfoMisc(0) {}
-CvArtInfoMisc::CvArtInfoMisc(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4309])(p) : 0), m_shim_CvArtInfoMisc(p) {}
+CvArtInfoMisc::CvArtInfoMisc(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4308])(p) : 0), m_shim_CvArtInfoMisc(p) {}
 
 CvArtInfoMovie::CvArtInfoMovie() : CvArtInfoAsset(), m_shim_CvArtInfoMovie(0) {}
-CvArtInfoMovie::CvArtInfoMovie(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4310])(p) : 0), m_shim_CvArtInfoMovie(p) {}
+CvArtInfoMovie::CvArtInfoMovie(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4309])(p) : 0), m_shim_CvArtInfoMovie(p) {}
 
 CvArtInfoTerrain::CvArtInfoTerrain() : CvArtInfoAsset(), m_shim_CvArtInfoTerrain(0) {}
-CvArtInfoTerrain::CvArtInfoTerrain(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4311])(p) : 0), m_shim_CvArtInfoTerrain(p) {}
+CvArtInfoTerrain::CvArtInfoTerrain(ShimRef, void* p) : CvArtInfoAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4310])(p) : 0), m_shim_CvArtInfoTerrain(p) {}
 
 CvArtInfoUnit::CvArtInfoUnit() : CvArtInfoScalableAsset(), m_shim_CvArtInfoUnit(0) {}
-CvArtInfoUnit::CvArtInfoUnit(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4312])(p) : 0), m_shim_CvArtInfoUnit(p) {}
+CvArtInfoUnit::CvArtInfoUnit(ShimRef, void* p) : CvArtInfoScalableAsset(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4311])(p) : 0), m_shim_CvArtInfoUnit(p) {}
 
 CvAutomateInfo::CvAutomateInfo() : CvHotkeyInfo(), m_shim_CvAutomateInfo(0) {}
-CvAutomateInfo::CvAutomateInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4313])(p) : 0), m_shim_CvAutomateInfo(p) {}
+CvAutomateInfo::CvAutomateInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4312])(p) : 0), m_shim_CvAutomateInfo(p) {}
 
 CvBonusClassInfo::CvBonusClassInfo() : CvInfoBase(), m_shim_CvBonusClassInfo(0) {}
-CvBonusClassInfo::CvBonusClassInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4314])(p) : 0), m_shim_CvBonusClassInfo(p) {}
+CvBonusClassInfo::CvBonusClassInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4313])(p) : 0), m_shim_CvBonusClassInfo(p) {}
 
 CvBonusInfo::CvBonusInfo() : CvInfoBase(), m_shim_CvBonusInfo(0) {}
-CvBonusInfo::CvBonusInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4315])(p) : 0), m_shim_CvBonusInfo(p) {}
+CvBonusInfo::CvBonusInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4314])(p) : 0), m_shim_CvBonusInfo(p) {}
 
 CvBuildInfo::CvBuildInfo() : CvHotkeyInfo(), m_shim_CvBuildInfo(0) {}
-CvBuildInfo::CvBuildInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4316])(p) : 0), m_shim_CvBuildInfo(p) {}
+CvBuildInfo::CvBuildInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4315])(p) : 0), m_shim_CvBuildInfo(p) {}
 
 CvBuildingClassInfo::CvBuildingClassInfo() : CvInfoBase(), m_shim_CvBuildingClassInfo(0) {}
-CvBuildingClassInfo::CvBuildingClassInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4317])(p) : 0), m_shim_CvBuildingClassInfo(p) {}
+CvBuildingClassInfo::CvBuildingClassInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4316])(p) : 0), m_shim_CvBuildingClassInfo(p) {}
 
 CvBuildingInfo::CvBuildingInfo() : CvHotkeyInfo(), m_shim_CvBuildingInfo(0) {}
-CvBuildingInfo::CvBuildingInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4318])(p) : 0), m_shim_CvBuildingInfo(p) {}
+CvBuildingInfo::CvBuildingInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4317])(p) : 0), m_shim_CvBuildingInfo(p) {}
 
 CvCitySpecializationInfo::CvCitySpecializationInfo() : CvHotkeyInfo(), m_shim_CvCitySpecializationInfo(0) {}
-CvCitySpecializationInfo::CvCitySpecializationInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4319])(p) : 0), m_shim_CvCitySpecializationInfo(p) {}
+CvCitySpecializationInfo::CvCitySpecializationInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4318])(p) : 0), m_shim_CvCitySpecializationInfo(p) {}
 
 CvCityStateInfo::CvCityStateInfo() : CvHotkeyInfo(), m_shim_CvCityStateInfo(0) {}
-CvCityStateInfo::CvCityStateInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4320])(p) : 0), m_shim_CvCityStateInfo(p) {}
+CvCityStateInfo::CvCityStateInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4319])(p) : 0), m_shim_CvCityStateInfo(p) {}
 
 CvCivicInfo::CvCivicInfo() : CvInfoBase(), m_shim_CvCivicInfo(0) {}
-CvCivicInfo::CvCivicInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4321])(p) : 0), m_shim_CvCivicInfo(p) {}
+CvCivicInfo::CvCivicInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4320])(p) : 0), m_shim_CvCivicInfo(p) {}
 
 CvCivicOptionInfo::CvCivicOptionInfo() : CvInfoBase(), m_shim_CvCivicOptionInfo(0) {}
-CvCivicOptionInfo::CvCivicOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4322])(p) : 0), m_shim_CvCivicOptionInfo(p) {}
+CvCivicOptionInfo::CvCivicOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4321])(p) : 0), m_shim_CvCivicOptionInfo(p) {}
 
 CvCivilizationInfo::CvCivilizationInfo() : CvInfoBase(), m_shim_CvCivilizationInfo(0) {}
-CvCivilizationInfo::CvCivilizationInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4323])(p) : 0), m_shim_CvCivilizationInfo(p) {}
+CvCivilizationInfo::CvCivilizationInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4322])(p) : 0), m_shim_CvCivilizationInfo(p) {}
 
 CvClimateInfo::CvClimateInfo() : CvInfoBase(), m_shim_CvClimateInfo(0) {}
-CvClimateInfo::CvClimateInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4324])(p) : 0), m_shim_CvClimateInfo(p) {}
+CvClimateInfo::CvClimateInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4323])(p) : 0), m_shim_CvClimateInfo(p) {}
 
 CvColorInfo::CvColorInfo() : CvInfoBase(), m_shim_CvColorInfo(0) {}
-CvColorInfo::CvColorInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4325])(p) : 0), m_shim_CvColorInfo(p) {}
+CvColorInfo::CvColorInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4324])(p) : 0), m_shim_CvColorInfo(p) {}
 
 CvCombatAuraClassInfo::CvCombatAuraClassInfo() : CvHotkeyInfo(), m_shim_CvCombatAuraClassInfo(0) {}
-CvCombatAuraClassInfo::CvCombatAuraClassInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4326])(p) : 0), m_shim_CvCombatAuraClassInfo(p) {}
+CvCombatAuraClassInfo::CvCombatAuraClassInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4325])(p) : 0), m_shim_CvCombatAuraClassInfo(p) {}
 
 CvCombatAuraInfo::CvCombatAuraInfo() : CvHotkeyInfo(), m_shim_CvCombatAuraInfo(0) {}
-CvCombatAuraInfo::CvCombatAuraInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4327])(p) : 0), m_shim_CvCombatAuraInfo(p) {}
+CvCombatAuraInfo::CvCombatAuraInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4326])(p) : 0), m_shim_CvCombatAuraInfo(p) {}
 
 CvCommandInfo::CvCommandInfo() : CvHotkeyInfo(), m_shim_CvCommandInfo(0) {}
-CvCommandInfo::CvCommandInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4328])(p) : 0), m_shim_CvCommandInfo(p) {}
+CvCommandInfo::CvCommandInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4327])(p) : 0), m_shim_CvCommandInfo(p) {}
 
 CvCommerceInfo::CvCommerceInfo() : CvInfoBase(), m_shim_CvCommerceInfo(0) {}
-CvCommerceInfo::CvCommerceInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4329])(p) : 0), m_shim_CvCommerceInfo(p) {}
+CvCommerceInfo::CvCommerceInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4328])(p) : 0), m_shim_CvCommerceInfo(p) {}
 
 CvControlInfo::CvControlInfo() : CvHotkeyInfo(), m_shim_CvControlInfo(0) {}
-CvControlInfo::CvControlInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4330])(p) : 0), m_shim_CvControlInfo(p) {}
+CvControlInfo::CvControlInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4329])(p) : 0), m_shim_CvControlInfo(p) {}
 
 CvCorporationInfo::CvCorporationInfo() : CvHotkeyInfo(), m_shim_CvCorporationInfo(0) {}
-CvCorporationInfo::CvCorporationInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4331])(p) : 0), m_shim_CvCorporationInfo(p) {}
+CvCorporationInfo::CvCorporationInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4330])(p) : 0), m_shim_CvCorporationInfo(p) {}
 
 CvCultureLevelInfo::CvCultureLevelInfo() : CvInfoBase(), m_shim_CvCultureLevelInfo(0) {}
-CvCultureLevelInfo::CvCultureLevelInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4332])(p) : 0), m_shim_CvCultureLevelInfo(p) {}
+CvCultureLevelInfo::CvCultureLevelInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4331])(p) : 0), m_shim_CvCultureLevelInfo(p) {}
 
 CvDiplomacyInfo::CvDiplomacyInfo() : CvInfoBase(), m_shim_CvDiplomacyInfo(0) {}
-CvDiplomacyInfo::CvDiplomacyInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4333])(p) : 0), m_shim_CvDiplomacyInfo(p) {}
+CvDiplomacyInfo::CvDiplomacyInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4332])(p) : 0), m_shim_CvDiplomacyInfo(p) {}
 
 CvDiplomacyResponse::CvDiplomacyResponse() : m_shim_CvDiplomacyResponse(0) {}
 CvDiplomacyResponse::CvDiplomacyResponse(ShimRef, void* p) : m_shim_CvDiplomacyResponse(p) {}
 
 CvDiplomacyTextInfo::CvDiplomacyTextInfo() : CvInfoBase(), m_shim_CvDiplomacyTextInfo(0) {}
-CvDiplomacyTextInfo::CvDiplomacyTextInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4334])(p) : 0), m_shim_CvDiplomacyTextInfo(p) {}
+CvDiplomacyTextInfo::CvDiplomacyTextInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4333])(p) : 0), m_shim_CvDiplomacyTextInfo(p) {}
 
 CvDungeonEventInfo::CvDungeonEventInfo() : CvHotkeyInfo(), m_shim_CvDungeonEventInfo(0) {}
-CvDungeonEventInfo::CvDungeonEventInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4335])(p) : 0), m_shim_CvDungeonEventInfo(p) {}
+CvDungeonEventInfo::CvDungeonEventInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4334])(p) : 0), m_shim_CvDungeonEventInfo(p) {}
 
 CvDungeonInfo::CvDungeonInfo() : CvHotkeyInfo(), m_shim_CvDungeonInfo(0) {}
-CvDungeonInfo::CvDungeonInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4336])(p) : 0), m_shim_CvDungeonInfo(p) {}
+CvDungeonInfo::CvDungeonInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4335])(p) : 0), m_shim_CvDungeonInfo(p) {}
 
 CvDurabilityInfo::CvDurabilityInfo() : CvHotkeyInfo(), m_shim_CvDurabilityInfo(0) {}
-CvDurabilityInfo::CvDurabilityInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4337])(p) : 0), m_shim_CvDurabilityInfo(p) {}
+CvDurabilityInfo::CvDurabilityInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4336])(p) : 0), m_shim_CvDurabilityInfo(p) {}
 
 CvEffectInfo::CvEffectInfo() : CvInfoBase(), CvScalableInfo(), m_shim_CvEffectInfo(0) {}
-CvEffectInfo::CvEffectInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4338])(p) : 0), CvScalableInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4339])(p) : 0), m_shim_CvEffectInfo(p) {}
+CvEffectInfo::CvEffectInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4337])(p) : 0), CvScalableInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4338])(p) : 0), m_shim_CvEffectInfo(p) {}
 
 CvEmphasizeInfo::CvEmphasizeInfo() : CvInfoBase(), m_shim_CvEmphasizeInfo(0) {}
-CvEmphasizeInfo::CvEmphasizeInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4340])(p) : 0), m_shim_CvEmphasizeInfo(p) {}
+CvEmphasizeInfo::CvEmphasizeInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4339])(p) : 0), m_shim_CvEmphasizeInfo(p) {}
 
 CvEquipmentCategoryInfo::CvEquipmentCategoryInfo() : CvHotkeyInfo(), m_shim_CvEquipmentCategoryInfo(0) {}
-CvEquipmentCategoryInfo::CvEquipmentCategoryInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4341])(p) : 0), m_shim_CvEquipmentCategoryInfo(p) {}
+CvEquipmentCategoryInfo::CvEquipmentCategoryInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4340])(p) : 0), m_shim_CvEquipmentCategoryInfo(p) {}
 
 CvEraInfo::CvEraInfo() : CvInfoBase(), m_shim_CvEraInfo(0) {}
-CvEraInfo::CvEraInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4342])(p) : 0), m_shim_CvEraInfo(p) {}
+CvEraInfo::CvEraInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4341])(p) : 0), m_shim_CvEraInfo(p) {}
 
 CvEspionageMissionInfo::CvEspionageMissionInfo() : CvInfoBase(), m_shim_CvEspionageMissionInfo(0) {}
-CvEspionageMissionInfo::CvEspionageMissionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4343])(p) : 0), m_shim_CvEspionageMissionInfo(p) {}
+CvEspionageMissionInfo::CvEspionageMissionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4342])(p) : 0), m_shim_CvEspionageMissionInfo(p) {}
 
 CvEventInfo::CvEventInfo() : CvInfoBase(), m_shim_CvEventInfo(0) {}
-CvEventInfo::CvEventInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4344])(p) : 0), m_shim_CvEventInfo(p) {}
+CvEventInfo::CvEventInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4343])(p) : 0), m_shim_CvEventInfo(p) {}
 
 CvEventTriggerInfo::CvEventTriggerInfo() : CvInfoBase(), m_shim_CvEventTriggerInfo(0) {}
-CvEventTriggerInfo::CvEventTriggerInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4345])(p) : 0), m_shim_CvEventTriggerInfo(p) {}
+CvEventTriggerInfo::CvEventTriggerInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4344])(p) : 0), m_shim_CvEventTriggerInfo(p) {}
 
 CvFeatureClassInfo::CvFeatureClassInfo() : CvHotkeyInfo(), m_shim_CvFeatureClassInfo(0) {}
-CvFeatureClassInfo::CvFeatureClassInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4346])(p) : 0), m_shim_CvFeatureClassInfo(p) {}
+CvFeatureClassInfo::CvFeatureClassInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4345])(p) : 0), m_shim_CvFeatureClassInfo(p) {}
 
 CvFeatureInfo::CvFeatureInfo() : CvInfoBase(), m_shim_CvFeatureInfo(0) {}
-CvFeatureInfo::CvFeatureInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4347])(p) : 0), m_shim_CvFeatureInfo(p) {}
+CvFeatureInfo::CvFeatureInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4346])(p) : 0), m_shim_CvFeatureInfo(p) {}
 
 CvForceControlInfo::CvForceControlInfo() : CvInfoBase(), m_shim_CvForceControlInfo(0) {}
-CvForceControlInfo::CvForceControlInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4348])(p) : 0), m_shim_CvForceControlInfo(p) {}
+CvForceControlInfo::CvForceControlInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4347])(p) : 0), m_shim_CvForceControlInfo(p) {}
 
 CvGameOptionInfo::CvGameOptionInfo() : CvInfoBase(), m_shim_CvGameOptionInfo(0) {}
-CvGameOptionInfo::CvGameOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4349])(p) : 0), m_shim_CvGameOptionInfo(p) {}
+CvGameOptionInfo::CvGameOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4348])(p) : 0), m_shim_CvGameOptionInfo(p) {}
 
 CvGameSpeedInfo::CvGameSpeedInfo() : CvInfoBase(), m_shim_CvGameSpeedInfo(0) {}
-CvGameSpeedInfo::CvGameSpeedInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4350])(p) : 0), m_shim_CvGameSpeedInfo(p) {}
+CvGameSpeedInfo::CvGameSpeedInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4349])(p) : 0), m_shim_CvGameSpeedInfo(p) {}
 
 CvGameText::CvGameText() : CvInfoBase(), m_shim_CvGameText(0) {}
-CvGameText::CvGameText(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4351])(p) : 0), m_shim_CvGameText(p) {}
+CvGameText::CvGameText(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4350])(p) : 0), m_shim_CvGameText(p) {}
 
 CvGoodyInfo::CvGoodyInfo() : CvInfoBase(), m_shim_CvGoodyInfo(0) {}
-CvGoodyInfo::CvGoodyInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4352])(p) : 0), m_shim_CvGoodyInfo(p) {}
+CvGoodyInfo::CvGoodyInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4351])(p) : 0), m_shim_CvGoodyInfo(p) {}
 
 CvGraphicOptionInfo::CvGraphicOptionInfo() : CvInfoBase(), m_shim_CvGraphicOptionInfo(0) {}
-CvGraphicOptionInfo::CvGraphicOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4353])(p) : 0), m_shim_CvGraphicOptionInfo(p) {}
+CvGraphicOptionInfo::CvGraphicOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4352])(p) : 0), m_shim_CvGraphicOptionInfo(p) {}
 
 CvHandicapInfo::CvHandicapInfo() : CvInfoBase(), m_shim_CvHandicapInfo(0) {}
-CvHandicapInfo::CvHandicapInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4354])(p) : 0), m_shim_CvHandicapInfo(p) {}
+CvHandicapInfo::CvHandicapInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4353])(p) : 0), m_shim_CvHandicapInfo(p) {}
 
 CvHurryInfo::CvHurryInfo() : CvInfoBase(), m_shim_CvHurryInfo(0) {}
-CvHurryInfo::CvHurryInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4355])(p) : 0), m_shim_CvHurryInfo(p) {}
+CvHurryInfo::CvHurryInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4354])(p) : 0), m_shim_CvHurryInfo(p) {}
 
 CvImprovementBonusInfo::CvImprovementBonusInfo() : CvInfoBase(), m_shim_CvImprovementBonusInfo(0) {}
-CvImprovementBonusInfo::CvImprovementBonusInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4356])(p) : 0), m_shim_CvImprovementBonusInfo(p) {}
+CvImprovementBonusInfo::CvImprovementBonusInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4355])(p) : 0), m_shim_CvImprovementBonusInfo(p) {}
 
 CvImprovementInfo::CvImprovementInfo() : CvInfoBase(), m_shim_CvImprovementInfo(0) {}
-CvImprovementInfo::CvImprovementInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4357])(p) : 0), m_shim_CvImprovementInfo(p) {}
+CvImprovementInfo::CvImprovementInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4356])(p) : 0), m_shim_CvImprovementInfo(p) {}
 
 CvInterfaceModeInfo::CvInterfaceModeInfo() : CvHotkeyInfo(), m_shim_CvInterfaceModeInfo(0) {}
-CvInterfaceModeInfo::CvInterfaceModeInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4358])(p) : 0), m_shim_CvInterfaceModeInfo(p) {}
+CvInterfaceModeInfo::CvInterfaceModeInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4357])(p) : 0), m_shim_CvInterfaceModeInfo(p) {}
 
 CvLairResultInfo::CvLairResultInfo() : CvHotkeyInfo(), m_shim_CvLairResultInfo(0) {}
-CvLairResultInfo::CvLairResultInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4359])(p) : 0), m_shim_CvLairResultInfo(p) {}
+CvLairResultInfo::CvLairResultInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4358])(p) : 0), m_shim_CvLairResultInfo(p) {}
 
 CvLeaderHeadInfo::CvLeaderHeadInfo() : CvInfoBase(), m_shim_CvLeaderHeadInfo(0) {}
-CvLeaderHeadInfo::CvLeaderHeadInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4360])(p) : 0), m_shim_CvLeaderHeadInfo(p) {}
+CvLeaderHeadInfo::CvLeaderHeadInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4359])(p) : 0), m_shim_CvLeaderHeadInfo(p) {}
 
 CvMPOptionInfo::CvMPOptionInfo() : CvInfoBase(), m_shim_CvMPOptionInfo(0) {}
-CvMPOptionInfo::CvMPOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4361])(p) : 0), m_shim_CvMPOptionInfo(p) {}
+CvMPOptionInfo::CvMPOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4360])(p) : 0), m_shim_CvMPOptionInfo(p) {}
 
 CvMainMenuInfo::CvMainMenuInfo() : CvInfoBase(), m_shim_CvMainMenuInfo(0) {}
-CvMainMenuInfo::CvMainMenuInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4362])(p) : 0), m_shim_CvMainMenuInfo(p) {}
+CvMainMenuInfo::CvMainMenuInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4361])(p) : 0), m_shim_CvMainMenuInfo(p) {}
 
 CvManaschoolInfo::CvManaschoolInfo() : CvHotkeyInfo(), m_shim_CvManaschoolInfo(0) {}
-CvManaschoolInfo::CvManaschoolInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4363])(p) : 0), m_shim_CvManaschoolInfo(p) {}
+CvManaschoolInfo::CvManaschoolInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4362])(p) : 0), m_shim_CvManaschoolInfo(p) {}
 
 CvMissionInfo::CvMissionInfo() : CvHotkeyInfo(), m_shim_CvMissionInfo(0) {}
-CvMissionInfo::CvMissionInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4364])(p) : 0), m_shim_CvMissionInfo(p) {}
+CvMissionInfo::CvMissionInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4363])(p) : 0), m_shim_CvMissionInfo(p) {}
 
 CvPlaneInfo::CvPlaneInfo() : CvHotkeyInfo(), m_shim_CvPlaneInfo(0) {}
-CvPlaneInfo::CvPlaneInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4365])(p) : 0), m_shim_CvPlaneInfo(p) {}
+CvPlaneInfo::CvPlaneInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4364])(p) : 0), m_shim_CvPlaneInfo(p) {}
 
 CvPlayerColorInfo::CvPlayerColorInfo() : CvInfoBase(), m_shim_CvPlayerColorInfo(0) {}
-CvPlayerColorInfo::CvPlayerColorInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4366])(p) : 0), m_shim_CvPlayerColorInfo(p) {}
+CvPlayerColorInfo::CvPlayerColorInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4365])(p) : 0), m_shim_CvPlayerColorInfo(p) {}
 
 CvPlayerOptionInfo::CvPlayerOptionInfo() : CvInfoBase(), m_shim_CvPlayerOptionInfo(0) {}
-CvPlayerOptionInfo::CvPlayerOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4367])(p) : 0), m_shim_CvPlayerOptionInfo(p) {}
+CvPlayerOptionInfo::CvPlayerOptionInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4366])(p) : 0), m_shim_CvPlayerOptionInfo(p) {}
 
 CvProcessInfo::CvProcessInfo() : CvInfoBase(), m_shim_CvProcessInfo(0) {}
-CvProcessInfo::CvProcessInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4368])(p) : 0), m_shim_CvProcessInfo(p) {}
+CvProcessInfo::CvProcessInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4367])(p) : 0), m_shim_CvProcessInfo(p) {}
 
 CvProjectInfo::CvProjectInfo() : CvInfoBase(), m_shim_CvProjectInfo(0) {}
-CvProjectInfo::CvProjectInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4369])(p) : 0), m_shim_CvProjectInfo(p) {}
+CvProjectInfo::CvProjectInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4368])(p) : 0), m_shim_CvProjectInfo(p) {}
 
 CvPromotionInfo::CvPromotionInfo() : CvHotkeyInfo(), m_shim_CvPromotionInfo(0) {}
-CvPromotionInfo::CvPromotionInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4370])(p) : 0), m_shim_CvPromotionInfo(p) {}
+CvPromotionInfo::CvPromotionInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4369])(p) : 0), m_shim_CvPromotionInfo(p) {}
 
 CvPythonModulesInfo::CvPythonModulesInfo() : CvInfoBase(), m_shim_CvPythonModulesInfo(0) {}
-CvPythonModulesInfo::CvPythonModulesInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4371])(p) : 0), m_shim_CvPythonModulesInfo(p) {}
+CvPythonModulesInfo::CvPythonModulesInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4370])(p) : 0), m_shim_CvPythonModulesInfo(p) {}
 
 CvQuestInfo::CvQuestInfo() : CvInfoBase(), m_shim_CvQuestInfo(0) {}
-CvQuestInfo::CvQuestInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4372])(p) : 0), m_shim_CvQuestInfo(p) {}
+CvQuestInfo::CvQuestInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4371])(p) : 0), m_shim_CvQuestInfo(p) {}
 
 CvRandom::CvRandom() : m_shim_CvRandom(0) {}
 CvRandom::CvRandom(ShimRef, void* p) : m_shim_CvRandom(p) {}
 
 CvReligionInfo::CvReligionInfo() : CvHotkeyInfo(), m_shim_CvReligionInfo(0) {}
-CvReligionInfo::CvReligionInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4373])(p) : 0), m_shim_CvReligionInfo(p) {}
+CvReligionInfo::CvReligionInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4372])(p) : 0), m_shim_CvReligionInfo(p) {}
 
 CvRouteInfo::CvRouteInfo() : CvInfoBase(), m_shim_CvRouteInfo(0) {}
-CvRouteInfo::CvRouteInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4374])(p) : 0), m_shim_CvRouteInfo(p) {}
+CvRouteInfo::CvRouteInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4373])(p) : 0), m_shim_CvRouteInfo(p) {}
 
 CvRouteModelInfo::CvRouteModelInfo() : CvInfoBase(), m_shim_CvRouteModelInfo(0) {}
-CvRouteModelInfo::CvRouteModelInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4375])(p) : 0), m_shim_CvRouteModelInfo(p) {}
+CvRouteModelInfo::CvRouteModelInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4374])(p) : 0), m_shim_CvRouteModelInfo(p) {}
 
 CvSeaLevelInfo::CvSeaLevelInfo() : CvInfoBase(), m_shim_CvSeaLevelInfo(0) {}
-CvSeaLevelInfo::CvSeaLevelInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4376])(p) : 0), m_shim_CvSeaLevelInfo(p) {}
+CvSeaLevelInfo::CvSeaLevelInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4375])(p) : 0), m_shim_CvSeaLevelInfo(p) {}
 
 CvSpecialBuildingInfo::CvSpecialBuildingInfo() : CvInfoBase(), m_shim_CvSpecialBuildingInfo(0) {}
-CvSpecialBuildingInfo::CvSpecialBuildingInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4377])(p) : 0), m_shim_CvSpecialBuildingInfo(p) {}
+CvSpecialBuildingInfo::CvSpecialBuildingInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4376])(p) : 0), m_shim_CvSpecialBuildingInfo(p) {}
 
 CvSpecialUnitInfo::CvSpecialUnitInfo() : CvInfoBase(), m_shim_CvSpecialUnitInfo(0) {}
-CvSpecialUnitInfo::CvSpecialUnitInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4378])(p) : 0), m_shim_CvSpecialUnitInfo(p) {}
+CvSpecialUnitInfo::CvSpecialUnitInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4377])(p) : 0), m_shim_CvSpecialUnitInfo(p) {}
 
 CvSpecialistInfo::CvSpecialistInfo() : CvHotkeyInfo(), m_shim_CvSpecialistInfo(0) {}
-CvSpecialistInfo::CvSpecialistInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4379])(p) : 0), m_shim_CvSpecialistInfo(p) {}
+CvSpecialistInfo::CvSpecialistInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4378])(p) : 0), m_shim_CvSpecialistInfo(p) {}
 
 CvSpellInfo::CvSpellInfo() : CvHotkeyInfo(), m_shim_CvSpellInfo(0) {}
-CvSpellInfo::CvSpellInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4380])(p) : 0), m_shim_CvSpellInfo(p) {}
+CvSpellInfo::CvSpellInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4379])(p) : 0), m_shim_CvSpellInfo(p) {}
 
 CvTechInfo::CvTechInfo() : CvInfoBase(), m_shim_CvTechInfo(0) {}
-CvTechInfo::CvTechInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4381])(p) : 0), m_shim_CvTechInfo(p) {}
+CvTechInfo::CvTechInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4380])(p) : 0), m_shim_CvTechInfo(p) {}
 
 CvTerrainClassInfo::CvTerrainClassInfo() : CvHotkeyInfo(), m_shim_CvTerrainClassInfo(0) {}
-CvTerrainClassInfo::CvTerrainClassInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4382])(p) : 0), m_shim_CvTerrainClassInfo(p) {}
+CvTerrainClassInfo::CvTerrainClassInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4381])(p) : 0), m_shim_CvTerrainClassInfo(p) {}
 
 CvTerrainInfo::CvTerrainInfo() : CvInfoBase(), m_shim_CvTerrainInfo(0) {}
-CvTerrainInfo::CvTerrainInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4383])(p) : 0), m_shim_CvTerrainInfo(p) {}
+CvTerrainInfo::CvTerrainInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4382])(p) : 0), m_shim_CvTerrainInfo(p) {}
 
 CvTraitInfo::CvTraitInfo() : CvInfoBase(), m_shim_CvTraitInfo(0) {}
-CvTraitInfo::CvTraitInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4384])(p) : 0), m_shim_CvTraitInfo(p) {}
+CvTraitInfo::CvTraitInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4383])(p) : 0), m_shim_CvTraitInfo(p) {}
 
 CvTurnTimerInfo::CvTurnTimerInfo() : CvInfoBase(), m_shim_CvTurnTimerInfo(0) {}
-CvTurnTimerInfo::CvTurnTimerInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4385])(p) : 0), m_shim_CvTurnTimerInfo(p) {}
+CvTurnTimerInfo::CvTurnTimerInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4384])(p) : 0), m_shim_CvTurnTimerInfo(p) {}
 
 CvTutorialInfo::CvTutorialInfo() : CvInfoBase(), m_shim_CvTutorialInfo(0) {}
-CvTutorialInfo::CvTutorialInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4386])(p) : 0), m_shim_CvTutorialInfo(p) {}
+CvTutorialInfo::CvTutorialInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4385])(p) : 0), m_shim_CvTutorialInfo(p) {}
 
 CvTutorialMessage::CvTutorialMessage() : m_shim_CvTutorialMessage(0) {}
 CvTutorialMessage::CvTutorialMessage(ShimRef, void* p) : m_shim_CvTutorialMessage(p) {}
 
 CvUnitArtStyleTypeInfo::CvUnitArtStyleTypeInfo() : CvInfoBase(), m_shim_CvUnitArtStyleTypeInfo(0) {}
-CvUnitArtStyleTypeInfo::CvUnitArtStyleTypeInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4387])(p) : 0), m_shim_CvUnitArtStyleTypeInfo(p) {}
+CvUnitArtStyleTypeInfo::CvUnitArtStyleTypeInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4386])(p) : 0), m_shim_CvUnitArtStyleTypeInfo(p) {}
 
 CvUnitClassInfo::CvUnitClassInfo() : CvInfoBase(), m_shim_CvUnitClassInfo(0) {}
-CvUnitClassInfo::CvUnitClassInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4388])(p) : 0), m_shim_CvUnitClassInfo(p) {}
+CvUnitClassInfo::CvUnitClassInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4387])(p) : 0), m_shim_CvUnitClassInfo(p) {}
 
 CvUnitInfo::CvUnitInfo() : CvHotkeyInfo(), m_shim_CvUnitInfo(0) {}
-CvUnitInfo::CvUnitInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4389])(p) : 0), m_shim_CvUnitInfo(p) {}
+CvUnitInfo::CvUnitInfo(ShimRef, void* p) : CvHotkeyInfo(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4388])(p) : 0), m_shim_CvUnitInfo(p) {}
 
 CvUpkeepInfo::CvUpkeepInfo() : CvInfoBase(), m_shim_CvUpkeepInfo(0) {}
-CvUpkeepInfo::CvUpkeepInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4390])(p) : 0), m_shim_CvUpkeepInfo(p) {}
+CvUpkeepInfo::CvUpkeepInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4389])(p) : 0), m_shim_CvUpkeepInfo(p) {}
 
 CvVictoryInfo::CvVictoryInfo() : CvInfoBase(), m_shim_CvVictoryInfo(0) {}
-CvVictoryInfo::CvVictoryInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4391])(p) : 0), m_shim_CvVictoryInfo(p) {}
+CvVictoryInfo::CvVictoryInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4390])(p) : 0), m_shim_CvVictoryInfo(p) {}
 
 CvVoteInfo::CvVoteInfo() : CvInfoBase(), m_shim_CvVoteInfo(0) {}
-CvVoteInfo::CvVoteInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4392])(p) : 0), m_shim_CvVoteInfo(p) {}
+CvVoteInfo::CvVoteInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4391])(p) : 0), m_shim_CvVoteInfo(p) {}
 
 CvVoteSourceInfo::CvVoteSourceInfo() : CvInfoBase(), m_shim_CvVoteSourceInfo(0) {}
-CvVoteSourceInfo::CvVoteSourceInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4393])(p) : 0), m_shim_CvVoteSourceInfo(p) {}
+CvVoteSourceInfo::CvVoteSourceInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4392])(p) : 0), m_shim_CvVoteSourceInfo(p) {}
 
 CvWorldInfo::CvWorldInfo() : CvInfoBase(), m_shim_CvWorldInfo(0) {}
-CvWorldInfo::CvWorldInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4394])(p) : 0), m_shim_CvWorldInfo(p) {}
+CvWorldInfo::CvWorldInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4393])(p) : 0), m_shim_CvWorldInfo(p) {}
 
 CvYieldInfo::CvYieldInfo() : CvInfoBase(), m_shim_CvYieldInfo(0) {}
-CvYieldInfo::CvYieldInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4395])(p) : 0), m_shim_CvYieldInfo(p) {}
+CvYieldInfo::CvYieldInfo(ShimRef, void* p) : CvInfoBase(ShimRef(), p ? ((void* (__cdecl*)(void*))g_shimPy[4394])(p) : 0), m_shim_CvYieldInfo(p) {}
 
-CyArea::CyArea() : m_shim_CyArea(((void* (__cdecl*)())g_shimPy[4246])()), m_shimOwn_CyArea(true) {}
-CyArea::CyArea(const CyArea& o) : m_shim_CyArea(o.m_shim_CyArea ? ((void* (__cdecl*)(void*))g_shimPy[4247])(o.m_shim_CyArea) : 0), m_shimOwn_CyArea(true) {}
+CyArea::CyArea() : m_shim_CyArea(((void* (__cdecl*)())g_shimPy[4245])()), m_shimOwn_CyArea(true) {}
+CyArea::CyArea(const CyArea& o) : m_shim_CyArea(o.m_shim_CyArea ? ((void* (__cdecl*)(void*))g_shimPy[4246])(o.m_shim_CyArea) : 0), m_shimOwn_CyArea(true) {}
 CyArea& CyArea::operator=(const CyArea& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyArea && m_shim_CyArea) ((void (__cdecl*)(void*))g_shimPy[4248])(m_shim_CyArea);
-		m_shim_CyArea = o.m_shim_CyArea ? ((void* (__cdecl*)(void*))g_shimPy[4247])(o.m_shim_CyArea) : 0;
+		if (m_shimOwn_CyArea && m_shim_CyArea) ((void (__cdecl*)(void*))g_shimPy[4247])(m_shim_CyArea);
+		m_shim_CyArea = o.m_shim_CyArea ? ((void* (__cdecl*)(void*))g_shimPy[4246])(o.m_shim_CyArea) : 0;
 		m_shimOwn_CyArea = true;
 	}
 	return *this;
 }
-CyArea::~CyArea() { if (m_shimOwn_CyArea && m_shim_CyArea) ((void (__cdecl*)(void*))g_shimPy[4248])(m_shim_CyArea); }
+CyArea::~CyArea() { if (m_shimOwn_CyArea && m_shim_CyArea) ((void (__cdecl*)(void*))g_shimPy[4247])(m_shim_CyArea); }
 CyArea::CyArea(ShimAdopt, void* p) : m_shim_CyArea(p), m_shimOwn_CyArea(true) {}
 CyArea::CyArea(ShimRef, void* p) : m_shim_CyArea(p), m_shimOwn_CyArea(false) {}
 
-CyArtFileMgr::CyArtFileMgr() : m_shim_CyArtFileMgr(((void* (__cdecl*)())g_shimPy[4249])()), m_shimOwn_CyArtFileMgr(true) {}
-CyArtFileMgr::CyArtFileMgr(const CyArtFileMgr& o) : m_shim_CyArtFileMgr(o.m_shim_CyArtFileMgr ? ((void* (__cdecl*)(void*))g_shimPy[4250])(o.m_shim_CyArtFileMgr) : 0), m_shimOwn_CyArtFileMgr(true) {}
+CyArtFileMgr::CyArtFileMgr() : m_shim_CyArtFileMgr(((void* (__cdecl*)())g_shimPy[4248])()), m_shimOwn_CyArtFileMgr(true) {}
+CyArtFileMgr::CyArtFileMgr(const CyArtFileMgr& o) : m_shim_CyArtFileMgr(o.m_shim_CyArtFileMgr ? ((void* (__cdecl*)(void*))g_shimPy[4249])(o.m_shim_CyArtFileMgr) : 0), m_shimOwn_CyArtFileMgr(true) {}
 CyArtFileMgr& CyArtFileMgr::operator=(const CyArtFileMgr& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyArtFileMgr && m_shim_CyArtFileMgr) ((void (__cdecl*)(void*))g_shimPy[4251])(m_shim_CyArtFileMgr);
-		m_shim_CyArtFileMgr = o.m_shim_CyArtFileMgr ? ((void* (__cdecl*)(void*))g_shimPy[4250])(o.m_shim_CyArtFileMgr) : 0;
+		if (m_shimOwn_CyArtFileMgr && m_shim_CyArtFileMgr) ((void (__cdecl*)(void*))g_shimPy[4250])(m_shim_CyArtFileMgr);
+		m_shim_CyArtFileMgr = o.m_shim_CyArtFileMgr ? ((void* (__cdecl*)(void*))g_shimPy[4249])(o.m_shim_CyArtFileMgr) : 0;
 		m_shimOwn_CyArtFileMgr = true;
 	}
 	return *this;
 }
-CyArtFileMgr::~CyArtFileMgr() { if (m_shimOwn_CyArtFileMgr && m_shim_CyArtFileMgr) ((void (__cdecl*)(void*))g_shimPy[4251])(m_shim_CyArtFileMgr); }
+CyArtFileMgr::~CyArtFileMgr() { if (m_shimOwn_CyArtFileMgr && m_shim_CyArtFileMgr) ((void (__cdecl*)(void*))g_shimPy[4250])(m_shim_CyArtFileMgr); }
 CyArtFileMgr::CyArtFileMgr(ShimAdopt, void* p) : m_shim_CyArtFileMgr(p), m_shimOwn_CyArtFileMgr(true) {}
 CyArtFileMgr::CyArtFileMgr(ShimRef, void* p) : m_shim_CyArtFileMgr(p), m_shimOwn_CyArtFileMgr(false) {}
 
@@ -382,163 +382,163 @@ CyCity::CyCity() : m_shim_CyCity(0) {}
 CyCity::CyCity(ShimAdopt, void* p) : m_shim_CyCity(p) {}
 CyCity::CyCity(ShimRef, void* p) : m_shim_CyCity(p) {}
 
-CyCombatAura::CyCombatAura() : m_shim_CyCombatAura(((void* (__cdecl*)())g_shimPy[4252])()), m_shimOwn_CyCombatAura(true) {}
-CyCombatAura::CyCombatAura(const CyCombatAura& o) : m_shim_CyCombatAura(o.m_shim_CyCombatAura ? ((void* (__cdecl*)(void*))g_shimPy[4253])(o.m_shim_CyCombatAura) : 0), m_shimOwn_CyCombatAura(true) {}
+CyCombatAura::CyCombatAura() : m_shim_CyCombatAura(((void* (__cdecl*)())g_shimPy[4251])()), m_shimOwn_CyCombatAura(true) {}
+CyCombatAura::CyCombatAura(const CyCombatAura& o) : m_shim_CyCombatAura(o.m_shim_CyCombatAura ? ((void* (__cdecl*)(void*))g_shimPy[4252])(o.m_shim_CyCombatAura) : 0), m_shimOwn_CyCombatAura(true) {}
 CyCombatAura& CyCombatAura::operator=(const CyCombatAura& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyCombatAura && m_shim_CyCombatAura) ((void (__cdecl*)(void*))g_shimPy[4254])(m_shim_CyCombatAura);
-		m_shim_CyCombatAura = o.m_shim_CyCombatAura ? ((void* (__cdecl*)(void*))g_shimPy[4253])(o.m_shim_CyCombatAura) : 0;
+		if (m_shimOwn_CyCombatAura && m_shim_CyCombatAura) ((void (__cdecl*)(void*))g_shimPy[4253])(m_shim_CyCombatAura);
+		m_shim_CyCombatAura = o.m_shim_CyCombatAura ? ((void* (__cdecl*)(void*))g_shimPy[4252])(o.m_shim_CyCombatAura) : 0;
 		m_shimOwn_CyCombatAura = true;
 	}
 	return *this;
 }
-CyCombatAura::~CyCombatAura() { if (m_shimOwn_CyCombatAura && m_shim_CyCombatAura) ((void (__cdecl*)(void*))g_shimPy[4254])(m_shim_CyCombatAura); }
+CyCombatAura::~CyCombatAura() { if (m_shimOwn_CyCombatAura && m_shim_CyCombatAura) ((void (__cdecl*)(void*))g_shimPy[4253])(m_shim_CyCombatAura); }
 CyCombatAura::CyCombatAura(ShimAdopt, void* p) : m_shim_CyCombatAura(p), m_shimOwn_CyCombatAura(true) {}
 CyCombatAura::CyCombatAura(ShimRef, void* p) : m_shim_CyCombatAura(p), m_shimOwn_CyCombatAura(false) {}
 
-CyDeal::CyDeal() : m_shim_CyDeal(((void* (__cdecl*)())g_shimPy[4255])()), m_shimOwn_CyDeal(true) {}
-CyDeal::CyDeal(const CyDeal& o) : m_shim_CyDeal(o.m_shim_CyDeal ? ((void* (__cdecl*)(void*))g_shimPy[4256])(o.m_shim_CyDeal) : 0), m_shimOwn_CyDeal(true) {}
+CyDeal::CyDeal() : m_shim_CyDeal(((void* (__cdecl*)())g_shimPy[4254])()), m_shimOwn_CyDeal(true) {}
+CyDeal::CyDeal(const CyDeal& o) : m_shim_CyDeal(o.m_shim_CyDeal ? ((void* (__cdecl*)(void*))g_shimPy[4255])(o.m_shim_CyDeal) : 0), m_shimOwn_CyDeal(true) {}
 CyDeal& CyDeal::operator=(const CyDeal& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyDeal && m_shim_CyDeal) ((void (__cdecl*)(void*))g_shimPy[4257])(m_shim_CyDeal);
-		m_shim_CyDeal = o.m_shim_CyDeal ? ((void* (__cdecl*)(void*))g_shimPy[4256])(o.m_shim_CyDeal) : 0;
+		if (m_shimOwn_CyDeal && m_shim_CyDeal) ((void (__cdecl*)(void*))g_shimPy[4256])(m_shim_CyDeal);
+		m_shim_CyDeal = o.m_shim_CyDeal ? ((void* (__cdecl*)(void*))g_shimPy[4255])(o.m_shim_CyDeal) : 0;
 		m_shimOwn_CyDeal = true;
 	}
 	return *this;
 }
-CyDeal::~CyDeal() { if (m_shimOwn_CyDeal && m_shim_CyDeal) ((void (__cdecl*)(void*))g_shimPy[4257])(m_shim_CyDeal); }
+CyDeal::~CyDeal() { if (m_shimOwn_CyDeal && m_shim_CyDeal) ((void (__cdecl*)(void*))g_shimPy[4256])(m_shim_CyDeal); }
 CyDeal::CyDeal(ShimAdopt, void* p) : m_shim_CyDeal(p), m_shimOwn_CyDeal(true) {}
 CyDeal::CyDeal(ShimRef, void* p) : m_shim_CyDeal(p), m_shimOwn_CyDeal(false) {}
 
-CyGame::CyGame() : m_shim_CyGame(((void* (__cdecl*)())g_shimPy[4258])()), m_shimOwn_CyGame(true) {}
-CyGame::CyGame(const CyGame& o) : m_shim_CyGame(o.m_shim_CyGame ? ((void* (__cdecl*)(void*))g_shimPy[4259])(o.m_shim_CyGame) : 0), m_shimOwn_CyGame(true) {}
+CyGame::CyGame() : m_shim_CyGame(((void* (__cdecl*)())g_shimPy[4257])()), m_shimOwn_CyGame(true) {}
+CyGame::CyGame(const CyGame& o) : m_shim_CyGame(o.m_shim_CyGame ? ((void* (__cdecl*)(void*))g_shimPy[4258])(o.m_shim_CyGame) : 0), m_shimOwn_CyGame(true) {}
 CyGame& CyGame::operator=(const CyGame& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyGame && m_shim_CyGame) ((void (__cdecl*)(void*))g_shimPy[4260])(m_shim_CyGame);
-		m_shim_CyGame = o.m_shim_CyGame ? ((void* (__cdecl*)(void*))g_shimPy[4259])(o.m_shim_CyGame) : 0;
+		if (m_shimOwn_CyGame && m_shim_CyGame) ((void (__cdecl*)(void*))g_shimPy[4259])(m_shim_CyGame);
+		m_shim_CyGame = o.m_shim_CyGame ? ((void* (__cdecl*)(void*))g_shimPy[4258])(o.m_shim_CyGame) : 0;
 		m_shimOwn_CyGame = true;
 	}
 	return *this;
 }
-CyGame::~CyGame() { if (m_shimOwn_CyGame && m_shim_CyGame) ((void (__cdecl*)(void*))g_shimPy[4260])(m_shim_CyGame); }
+CyGame::~CyGame() { if (m_shimOwn_CyGame && m_shim_CyGame) ((void (__cdecl*)(void*))g_shimPy[4259])(m_shim_CyGame); }
 CyGame::CyGame(ShimAdopt, void* p) : m_shim_CyGame(p), m_shimOwn_CyGame(true) {}
 CyGame::CyGame(ShimRef, void* p) : m_shim_CyGame(p), m_shimOwn_CyGame(false) {}
 
-CyGameTextMgr::CyGameTextMgr() : m_shim_CyGameTextMgr(((void* (__cdecl*)())g_shimPy[4261])()), m_shimOwn_CyGameTextMgr(true) {}
-CyGameTextMgr::CyGameTextMgr(const CyGameTextMgr& o) : m_shim_CyGameTextMgr(o.m_shim_CyGameTextMgr ? ((void* (__cdecl*)(void*))g_shimPy[4262])(o.m_shim_CyGameTextMgr) : 0), m_shimOwn_CyGameTextMgr(true) {}
+CyGameTextMgr::CyGameTextMgr() : m_shim_CyGameTextMgr(((void* (__cdecl*)())g_shimPy[4260])()), m_shimOwn_CyGameTextMgr(true) {}
+CyGameTextMgr::CyGameTextMgr(const CyGameTextMgr& o) : m_shim_CyGameTextMgr(o.m_shim_CyGameTextMgr ? ((void* (__cdecl*)(void*))g_shimPy[4261])(o.m_shim_CyGameTextMgr) : 0), m_shimOwn_CyGameTextMgr(true) {}
 CyGameTextMgr& CyGameTextMgr::operator=(const CyGameTextMgr& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyGameTextMgr && m_shim_CyGameTextMgr) ((void (__cdecl*)(void*))g_shimPy[4263])(m_shim_CyGameTextMgr);
-		m_shim_CyGameTextMgr = o.m_shim_CyGameTextMgr ? ((void* (__cdecl*)(void*))g_shimPy[4262])(o.m_shim_CyGameTextMgr) : 0;
+		if (m_shimOwn_CyGameTextMgr && m_shim_CyGameTextMgr) ((void (__cdecl*)(void*))g_shimPy[4262])(m_shim_CyGameTextMgr);
+		m_shim_CyGameTextMgr = o.m_shim_CyGameTextMgr ? ((void* (__cdecl*)(void*))g_shimPy[4261])(o.m_shim_CyGameTextMgr) : 0;
 		m_shimOwn_CyGameTextMgr = true;
 	}
 	return *this;
 }
-CyGameTextMgr::~CyGameTextMgr() { if (m_shimOwn_CyGameTextMgr && m_shim_CyGameTextMgr) ((void (__cdecl*)(void*))g_shimPy[4263])(m_shim_CyGameTextMgr); }
+CyGameTextMgr::~CyGameTextMgr() { if (m_shimOwn_CyGameTextMgr && m_shim_CyGameTextMgr) ((void (__cdecl*)(void*))g_shimPy[4262])(m_shim_CyGameTextMgr); }
 CyGameTextMgr::CyGameTextMgr(ShimAdopt, void* p) : m_shim_CyGameTextMgr(p), m_shimOwn_CyGameTextMgr(true) {}
 CyGameTextMgr::CyGameTextMgr(ShimRef, void* p) : m_shim_CyGameTextMgr(p), m_shimOwn_CyGameTextMgr(false) {}
 
-CyGlobalContext::CyGlobalContext() : m_shim_CyGlobalContext(((void* (__cdecl*)())g_shimPy[4264])()), m_shimOwn_CyGlobalContext(true) {}
-CyGlobalContext::CyGlobalContext(const CyGlobalContext& o) : m_shim_CyGlobalContext(o.m_shim_CyGlobalContext ? ((void* (__cdecl*)(void*))g_shimPy[4265])(o.m_shim_CyGlobalContext) : 0), m_shimOwn_CyGlobalContext(true) {}
+CyGlobalContext::CyGlobalContext() : m_shim_CyGlobalContext(((void* (__cdecl*)())g_shimPy[4263])()), m_shimOwn_CyGlobalContext(true) {}
+CyGlobalContext::CyGlobalContext(const CyGlobalContext& o) : m_shim_CyGlobalContext(o.m_shim_CyGlobalContext ? ((void* (__cdecl*)(void*))g_shimPy[4264])(o.m_shim_CyGlobalContext) : 0), m_shimOwn_CyGlobalContext(true) {}
 CyGlobalContext& CyGlobalContext::operator=(const CyGlobalContext& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyGlobalContext && m_shim_CyGlobalContext) ((void (__cdecl*)(void*))g_shimPy[4266])(m_shim_CyGlobalContext);
-		m_shim_CyGlobalContext = o.m_shim_CyGlobalContext ? ((void* (__cdecl*)(void*))g_shimPy[4265])(o.m_shim_CyGlobalContext) : 0;
+		if (m_shimOwn_CyGlobalContext && m_shim_CyGlobalContext) ((void (__cdecl*)(void*))g_shimPy[4265])(m_shim_CyGlobalContext);
+		m_shim_CyGlobalContext = o.m_shim_CyGlobalContext ? ((void* (__cdecl*)(void*))g_shimPy[4264])(o.m_shim_CyGlobalContext) : 0;
 		m_shimOwn_CyGlobalContext = true;
 	}
 	return *this;
 }
-CyGlobalContext::~CyGlobalContext() { if (m_shimOwn_CyGlobalContext && m_shim_CyGlobalContext) ((void (__cdecl*)(void*))g_shimPy[4266])(m_shim_CyGlobalContext); }
+CyGlobalContext::~CyGlobalContext() { if (m_shimOwn_CyGlobalContext && m_shim_CyGlobalContext) ((void (__cdecl*)(void*))g_shimPy[4265])(m_shim_CyGlobalContext); }
 CyGlobalContext::CyGlobalContext(ShimAdopt, void* p) : m_shim_CyGlobalContext(p), m_shimOwn_CyGlobalContext(true) {}
 CyGlobalContext::CyGlobalContext(ShimRef, void* p) : m_shim_CyGlobalContext(p), m_shimOwn_CyGlobalContext(false) {}
 
-CyHallOfFameInfo::CyHallOfFameInfo() : m_shim_CyHallOfFameInfo(((void* (__cdecl*)())g_shimPy[4267])()), m_shimOwn_CyHallOfFameInfo(true) {}
-CyHallOfFameInfo::CyHallOfFameInfo(const CyHallOfFameInfo& o) : m_shim_CyHallOfFameInfo(o.m_shim_CyHallOfFameInfo ? ((void* (__cdecl*)(void*))g_shimPy[4268])(o.m_shim_CyHallOfFameInfo) : 0), m_shimOwn_CyHallOfFameInfo(true) {}
+CyHallOfFameInfo::CyHallOfFameInfo() : m_shim_CyHallOfFameInfo(((void* (__cdecl*)())g_shimPy[4266])()), m_shimOwn_CyHallOfFameInfo(true) {}
+CyHallOfFameInfo::CyHallOfFameInfo(const CyHallOfFameInfo& o) : m_shim_CyHallOfFameInfo(o.m_shim_CyHallOfFameInfo ? ((void* (__cdecl*)(void*))g_shimPy[4267])(o.m_shim_CyHallOfFameInfo) : 0), m_shimOwn_CyHallOfFameInfo(true) {}
 CyHallOfFameInfo& CyHallOfFameInfo::operator=(const CyHallOfFameInfo& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyHallOfFameInfo && m_shim_CyHallOfFameInfo) ((void (__cdecl*)(void*))g_shimPy[4269])(m_shim_CyHallOfFameInfo);
-		m_shim_CyHallOfFameInfo = o.m_shim_CyHallOfFameInfo ? ((void* (__cdecl*)(void*))g_shimPy[4268])(o.m_shim_CyHallOfFameInfo) : 0;
+		if (m_shimOwn_CyHallOfFameInfo && m_shim_CyHallOfFameInfo) ((void (__cdecl*)(void*))g_shimPy[4268])(m_shim_CyHallOfFameInfo);
+		m_shim_CyHallOfFameInfo = o.m_shim_CyHallOfFameInfo ? ((void* (__cdecl*)(void*))g_shimPy[4267])(o.m_shim_CyHallOfFameInfo) : 0;
 		m_shimOwn_CyHallOfFameInfo = true;
 	}
 	return *this;
 }
-CyHallOfFameInfo::~CyHallOfFameInfo() { if (m_shimOwn_CyHallOfFameInfo && m_shim_CyHallOfFameInfo) ((void (__cdecl*)(void*))g_shimPy[4269])(m_shim_CyHallOfFameInfo); }
+CyHallOfFameInfo::~CyHallOfFameInfo() { if (m_shimOwn_CyHallOfFameInfo && m_shim_CyHallOfFameInfo) ((void (__cdecl*)(void*))g_shimPy[4268])(m_shim_CyHallOfFameInfo); }
 CyHallOfFameInfo::CyHallOfFameInfo(ShimAdopt, void* p) : m_shim_CyHallOfFameInfo(p), m_shimOwn_CyHallOfFameInfo(true) {}
 CyHallOfFameInfo::CyHallOfFameInfo(ShimRef, void* p) : m_shim_CyHallOfFameInfo(p), m_shimOwn_CyHallOfFameInfo(false) {}
 
-CyMap::CyMap() : m_shim_CyMap(((void* (__cdecl*)())g_shimPy[4270])()), m_shimOwn_CyMap(true) {}
-CyMap::CyMap(const CyMap& o) : m_shim_CyMap(o.m_shim_CyMap ? ((void* (__cdecl*)(void*))g_shimPy[4271])(o.m_shim_CyMap) : 0), m_shimOwn_CyMap(true) {}
+CyMap::CyMap() : m_shim_CyMap(((void* (__cdecl*)())g_shimPy[4269])()), m_shimOwn_CyMap(true) {}
+CyMap::CyMap(const CyMap& o) : m_shim_CyMap(o.m_shim_CyMap ? ((void* (__cdecl*)(void*))g_shimPy[4270])(o.m_shim_CyMap) : 0), m_shimOwn_CyMap(true) {}
 CyMap& CyMap::operator=(const CyMap& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyMap && m_shim_CyMap) ((void (__cdecl*)(void*))g_shimPy[4272])(m_shim_CyMap);
-		m_shim_CyMap = o.m_shim_CyMap ? ((void* (__cdecl*)(void*))g_shimPy[4271])(o.m_shim_CyMap) : 0;
+		if (m_shimOwn_CyMap && m_shim_CyMap) ((void (__cdecl*)(void*))g_shimPy[4271])(m_shim_CyMap);
+		m_shim_CyMap = o.m_shim_CyMap ? ((void* (__cdecl*)(void*))g_shimPy[4270])(o.m_shim_CyMap) : 0;
 		m_shimOwn_CyMap = true;
 	}
 	return *this;
 }
-CyMap::~CyMap() { if (m_shimOwn_CyMap && m_shim_CyMap) ((void (__cdecl*)(void*))g_shimPy[4272])(m_shim_CyMap); }
+CyMap::~CyMap() { if (m_shimOwn_CyMap && m_shim_CyMap) ((void (__cdecl*)(void*))g_shimPy[4271])(m_shim_CyMap); }
 CyMap::CyMap(ShimAdopt, void* p) : m_shim_CyMap(p), m_shimOwn_CyMap(true) {}
 CyMap::CyMap(ShimRef, void* p) : m_shim_CyMap(p), m_shimOwn_CyMap(false) {}
 
-CyMapGenerator::CyMapGenerator() : m_shim_CyMapGenerator(((void* (__cdecl*)())g_shimPy[4273])()), m_shimOwn_CyMapGenerator(true) {}
-CyMapGenerator::CyMapGenerator(const CyMapGenerator& o) : m_shim_CyMapGenerator(o.m_shim_CyMapGenerator ? ((void* (__cdecl*)(void*))g_shimPy[4274])(o.m_shim_CyMapGenerator) : 0), m_shimOwn_CyMapGenerator(true) {}
+CyMapGenerator::CyMapGenerator() : m_shim_CyMapGenerator(((void* (__cdecl*)())g_shimPy[4272])()), m_shimOwn_CyMapGenerator(true) {}
+CyMapGenerator::CyMapGenerator(const CyMapGenerator& o) : m_shim_CyMapGenerator(o.m_shim_CyMapGenerator ? ((void* (__cdecl*)(void*))g_shimPy[4273])(o.m_shim_CyMapGenerator) : 0), m_shimOwn_CyMapGenerator(true) {}
 CyMapGenerator& CyMapGenerator::operator=(const CyMapGenerator& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyMapGenerator && m_shim_CyMapGenerator) ((void (__cdecl*)(void*))g_shimPy[4275])(m_shim_CyMapGenerator);
-		m_shim_CyMapGenerator = o.m_shim_CyMapGenerator ? ((void* (__cdecl*)(void*))g_shimPy[4274])(o.m_shim_CyMapGenerator) : 0;
+		if (m_shimOwn_CyMapGenerator && m_shim_CyMapGenerator) ((void (__cdecl*)(void*))g_shimPy[4274])(m_shim_CyMapGenerator);
+		m_shim_CyMapGenerator = o.m_shim_CyMapGenerator ? ((void* (__cdecl*)(void*))g_shimPy[4273])(o.m_shim_CyMapGenerator) : 0;
 		m_shimOwn_CyMapGenerator = true;
 	}
 	return *this;
 }
-CyMapGenerator::~CyMapGenerator() { if (m_shimOwn_CyMapGenerator && m_shim_CyMapGenerator) ((void (__cdecl*)(void*))g_shimPy[4275])(m_shim_CyMapGenerator); }
+CyMapGenerator::~CyMapGenerator() { if (m_shimOwn_CyMapGenerator && m_shim_CyMapGenerator) ((void (__cdecl*)(void*))g_shimPy[4274])(m_shim_CyMapGenerator); }
 CyMapGenerator::CyMapGenerator(ShimAdopt, void* p) : m_shim_CyMapGenerator(p), m_shimOwn_CyMapGenerator(true) {}
 CyMapGenerator::CyMapGenerator(ShimRef, void* p) : m_shim_CyMapGenerator(p), m_shimOwn_CyMapGenerator(false) {}
 
-CyMessageControl::CyMessageControl() : m_shim_CyMessageControl(((void* (__cdecl*)())g_shimPy[4276])()), m_shimOwn_CyMessageControl(true) {}
-CyMessageControl::CyMessageControl(const CyMessageControl& o) : m_shim_CyMessageControl(o.m_shim_CyMessageControl ? ((void* (__cdecl*)(void*))g_shimPy[4277])(o.m_shim_CyMessageControl) : 0), m_shimOwn_CyMessageControl(true) {}
+CyMessageControl::CyMessageControl() : m_shim_CyMessageControl(((void* (__cdecl*)())g_shimPy[4275])()), m_shimOwn_CyMessageControl(true) {}
+CyMessageControl::CyMessageControl(const CyMessageControl& o) : m_shim_CyMessageControl(o.m_shim_CyMessageControl ? ((void* (__cdecl*)(void*))g_shimPy[4276])(o.m_shim_CyMessageControl) : 0), m_shimOwn_CyMessageControl(true) {}
 CyMessageControl& CyMessageControl::operator=(const CyMessageControl& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyMessageControl && m_shim_CyMessageControl) ((void (__cdecl*)(void*))g_shimPy[4278])(m_shim_CyMessageControl);
-		m_shim_CyMessageControl = o.m_shim_CyMessageControl ? ((void* (__cdecl*)(void*))g_shimPy[4277])(o.m_shim_CyMessageControl) : 0;
+		if (m_shimOwn_CyMessageControl && m_shim_CyMessageControl) ((void (__cdecl*)(void*))g_shimPy[4277])(m_shim_CyMessageControl);
+		m_shim_CyMessageControl = o.m_shim_CyMessageControl ? ((void* (__cdecl*)(void*))g_shimPy[4276])(o.m_shim_CyMessageControl) : 0;
 		m_shimOwn_CyMessageControl = true;
 	}
 	return *this;
 }
-CyMessageControl::~CyMessageControl() { if (m_shimOwn_CyMessageControl && m_shim_CyMessageControl) ((void (__cdecl*)(void*))g_shimPy[4278])(m_shim_CyMessageControl); }
+CyMessageControl::~CyMessageControl() { if (m_shimOwn_CyMessageControl && m_shim_CyMessageControl) ((void (__cdecl*)(void*))g_shimPy[4277])(m_shim_CyMessageControl); }
 CyMessageControl::CyMessageControl(ShimAdopt, void* p) : m_shim_CyMessageControl(p), m_shimOwn_CyMessageControl(true) {}
 CyMessageControl::CyMessageControl(ShimRef, void* p) : m_shim_CyMessageControl(p), m_shimOwn_CyMessageControl(false) {}
 
-CyPlayer::CyPlayer() : m_shim_CyPlayer(((void* (__cdecl*)())g_shimPy[4279])()), m_shimOwn_CyPlayer(true) {}
-CyPlayer::CyPlayer(const CyPlayer& o) : m_shim_CyPlayer(o.m_shim_CyPlayer ? ((void* (__cdecl*)(void*))g_shimPy[4280])(o.m_shim_CyPlayer) : 0), m_shimOwn_CyPlayer(true) {}
+CyPlayer::CyPlayer() : m_shim_CyPlayer(((void* (__cdecl*)())g_shimPy[4278])()), m_shimOwn_CyPlayer(true) {}
+CyPlayer::CyPlayer(const CyPlayer& o) : m_shim_CyPlayer(o.m_shim_CyPlayer ? ((void* (__cdecl*)(void*))g_shimPy[4279])(o.m_shim_CyPlayer) : 0), m_shimOwn_CyPlayer(true) {}
 CyPlayer& CyPlayer::operator=(const CyPlayer& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyPlayer && m_shim_CyPlayer) ((void (__cdecl*)(void*))g_shimPy[4281])(m_shim_CyPlayer);
-		m_shim_CyPlayer = o.m_shim_CyPlayer ? ((void* (__cdecl*)(void*))g_shimPy[4280])(o.m_shim_CyPlayer) : 0;
+		if (m_shimOwn_CyPlayer && m_shim_CyPlayer) ((void (__cdecl*)(void*))g_shimPy[4280])(m_shim_CyPlayer);
+		m_shim_CyPlayer = o.m_shim_CyPlayer ? ((void* (__cdecl*)(void*))g_shimPy[4279])(o.m_shim_CyPlayer) : 0;
 		m_shimOwn_CyPlayer = true;
 	}
 	return *this;
 }
-CyPlayer::~CyPlayer() { if (m_shimOwn_CyPlayer && m_shim_CyPlayer) ((void (__cdecl*)(void*))g_shimPy[4281])(m_shim_CyPlayer); }
+CyPlayer::~CyPlayer() { if (m_shimOwn_CyPlayer && m_shim_CyPlayer) ((void (__cdecl*)(void*))g_shimPy[4280])(m_shim_CyPlayer); }
 CyPlayer::CyPlayer(ShimAdopt, void* p) : m_shim_CyPlayer(p), m_shimOwn_CyPlayer(true) {}
 CyPlayer::CyPlayer(ShimRef, void* p) : m_shim_CyPlayer(p), m_shimOwn_CyPlayer(false) {}
 
@@ -546,51 +546,51 @@ CyPlot::CyPlot() : m_shim_CyPlot(0) {}
 CyPlot::CyPlot(ShimAdopt, void* p) : m_shim_CyPlot(p) {}
 CyPlot::CyPlot(ShimRef, void* p) : m_shim_CyPlot(p) {}
 
-CyReplayInfo::CyReplayInfo() : m_shim_CyReplayInfo(((void* (__cdecl*)())g_shimPy[4282])()), m_shimOwn_CyReplayInfo(true) {}
-CyReplayInfo::CyReplayInfo(const CyReplayInfo& o) : m_shim_CyReplayInfo(o.m_shim_CyReplayInfo ? ((void* (__cdecl*)(void*))g_shimPy[4283])(o.m_shim_CyReplayInfo) : 0), m_shimOwn_CyReplayInfo(true) {}
+CyReplayInfo::CyReplayInfo() : m_shim_CyReplayInfo(((void* (__cdecl*)())g_shimPy[4281])()), m_shimOwn_CyReplayInfo(true) {}
+CyReplayInfo::CyReplayInfo(const CyReplayInfo& o) : m_shim_CyReplayInfo(o.m_shim_CyReplayInfo ? ((void* (__cdecl*)(void*))g_shimPy[4282])(o.m_shim_CyReplayInfo) : 0), m_shimOwn_CyReplayInfo(true) {}
 CyReplayInfo& CyReplayInfo::operator=(const CyReplayInfo& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyReplayInfo && m_shim_CyReplayInfo) ((void (__cdecl*)(void*))g_shimPy[4284])(m_shim_CyReplayInfo);
-		m_shim_CyReplayInfo = o.m_shim_CyReplayInfo ? ((void* (__cdecl*)(void*))g_shimPy[4283])(o.m_shim_CyReplayInfo) : 0;
+		if (m_shimOwn_CyReplayInfo && m_shim_CyReplayInfo) ((void (__cdecl*)(void*))g_shimPy[4283])(m_shim_CyReplayInfo);
+		m_shim_CyReplayInfo = o.m_shim_CyReplayInfo ? ((void* (__cdecl*)(void*))g_shimPy[4282])(o.m_shim_CyReplayInfo) : 0;
 		m_shimOwn_CyReplayInfo = true;
 	}
 	return *this;
 }
-CyReplayInfo::~CyReplayInfo() { if (m_shimOwn_CyReplayInfo && m_shim_CyReplayInfo) ((void (__cdecl*)(void*))g_shimPy[4284])(m_shim_CyReplayInfo); }
+CyReplayInfo::~CyReplayInfo() { if (m_shimOwn_CyReplayInfo && m_shim_CyReplayInfo) ((void (__cdecl*)(void*))g_shimPy[4283])(m_shim_CyReplayInfo); }
 CyReplayInfo::CyReplayInfo(ShimAdopt, void* p) : m_shim_CyReplayInfo(p), m_shimOwn_CyReplayInfo(true) {}
 CyReplayInfo::CyReplayInfo(ShimRef, void* p) : m_shim_CyReplayInfo(p), m_shimOwn_CyReplayInfo(false) {}
 
-CySelectionGroup::CySelectionGroup() : m_shim_CySelectionGroup(((void* (__cdecl*)())g_shimPy[4285])()), m_shimOwn_CySelectionGroup(true) {}
-CySelectionGroup::CySelectionGroup(const CySelectionGroup& o) : m_shim_CySelectionGroup(o.m_shim_CySelectionGroup ? ((void* (__cdecl*)(void*))g_shimPy[4286])(o.m_shim_CySelectionGroup) : 0), m_shimOwn_CySelectionGroup(true) {}
+CySelectionGroup::CySelectionGroup() : m_shim_CySelectionGroup(((void* (__cdecl*)())g_shimPy[4284])()), m_shimOwn_CySelectionGroup(true) {}
+CySelectionGroup::CySelectionGroup(const CySelectionGroup& o) : m_shim_CySelectionGroup(o.m_shim_CySelectionGroup ? ((void* (__cdecl*)(void*))g_shimPy[4285])(o.m_shim_CySelectionGroup) : 0), m_shimOwn_CySelectionGroup(true) {}
 CySelectionGroup& CySelectionGroup::operator=(const CySelectionGroup& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CySelectionGroup && m_shim_CySelectionGroup) ((void (__cdecl*)(void*))g_shimPy[4287])(m_shim_CySelectionGroup);
-		m_shim_CySelectionGroup = o.m_shim_CySelectionGroup ? ((void* (__cdecl*)(void*))g_shimPy[4286])(o.m_shim_CySelectionGroup) : 0;
+		if (m_shimOwn_CySelectionGroup && m_shim_CySelectionGroup) ((void (__cdecl*)(void*))g_shimPy[4286])(m_shim_CySelectionGroup);
+		m_shim_CySelectionGroup = o.m_shim_CySelectionGroup ? ((void* (__cdecl*)(void*))g_shimPy[4285])(o.m_shim_CySelectionGroup) : 0;
 		m_shimOwn_CySelectionGroup = true;
 	}
 	return *this;
 }
-CySelectionGroup::~CySelectionGroup() { if (m_shimOwn_CySelectionGroup && m_shim_CySelectionGroup) ((void (__cdecl*)(void*))g_shimPy[4287])(m_shim_CySelectionGroup); }
+CySelectionGroup::~CySelectionGroup() { if (m_shimOwn_CySelectionGroup && m_shim_CySelectionGroup) ((void (__cdecl*)(void*))g_shimPy[4286])(m_shim_CySelectionGroup); }
 CySelectionGroup::CySelectionGroup(ShimAdopt, void* p) : m_shim_CySelectionGroup(p), m_shimOwn_CySelectionGroup(true) {}
 CySelectionGroup::CySelectionGroup(ShimRef, void* p) : m_shim_CySelectionGroup(p), m_shimOwn_CySelectionGroup(false) {}
 
-CyTeam::CyTeam() : m_shim_CyTeam(((void* (__cdecl*)())g_shimPy[4288])()), m_shimOwn_CyTeam(true) {}
-CyTeam::CyTeam(const CyTeam& o) : m_shim_CyTeam(o.m_shim_CyTeam ? ((void* (__cdecl*)(void*))g_shimPy[4289])(o.m_shim_CyTeam) : 0), m_shimOwn_CyTeam(true) {}
+CyTeam::CyTeam() : m_shim_CyTeam(((void* (__cdecl*)())g_shimPy[4287])()), m_shimOwn_CyTeam(true) {}
+CyTeam::CyTeam(const CyTeam& o) : m_shim_CyTeam(o.m_shim_CyTeam ? ((void* (__cdecl*)(void*))g_shimPy[4288])(o.m_shim_CyTeam) : 0), m_shimOwn_CyTeam(true) {}
 CyTeam& CyTeam::operator=(const CyTeam& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyTeam && m_shim_CyTeam) ((void (__cdecl*)(void*))g_shimPy[4290])(m_shim_CyTeam);
-		m_shim_CyTeam = o.m_shim_CyTeam ? ((void* (__cdecl*)(void*))g_shimPy[4289])(o.m_shim_CyTeam) : 0;
+		if (m_shimOwn_CyTeam && m_shim_CyTeam) ((void (__cdecl*)(void*))g_shimPy[4289])(m_shim_CyTeam);
+		m_shim_CyTeam = o.m_shim_CyTeam ? ((void* (__cdecl*)(void*))g_shimPy[4288])(o.m_shim_CyTeam) : 0;
 		m_shimOwn_CyTeam = true;
 	}
 	return *this;
 }
-CyTeam::~CyTeam() { if (m_shimOwn_CyTeam && m_shim_CyTeam) ((void (__cdecl*)(void*))g_shimPy[4290])(m_shim_CyTeam); }
+CyTeam::~CyTeam() { if (m_shimOwn_CyTeam && m_shim_CyTeam) ((void (__cdecl*)(void*))g_shimPy[4289])(m_shim_CyTeam); }
 CyTeam::CyTeam(ShimAdopt, void* p) : m_shim_CyTeam(p), m_shimOwn_CyTeam(true) {}
 CyTeam::CyTeam(ShimRef, void* p) : m_shim_CyTeam(p), m_shimOwn_CyTeam(false) {}
 
@@ -598,19 +598,19 @@ CyUnit::CyUnit() : m_shim_CyUnit(0) {}
 CyUnit::CyUnit(ShimAdopt, void* p) : m_shim_CyUnit(p) {}
 CyUnit::CyUnit(ShimRef, void* p) : m_shim_CyUnit(p) {}
 
-CyWinamp::CyWinamp() : m_shim_CyWinamp(((void* (__cdecl*)())g_shimPy[4291])()), m_shimOwn_CyWinamp(true) {}
-CyWinamp::CyWinamp(const CyWinamp& o) : m_shim_CyWinamp(o.m_shim_CyWinamp ? ((void* (__cdecl*)(void*))g_shimPy[4292])(o.m_shim_CyWinamp) : 0), m_shimOwn_CyWinamp(true) {}
+CyWinamp::CyWinamp() : m_shim_CyWinamp(((void* (__cdecl*)())g_shimPy[4290])()), m_shimOwn_CyWinamp(true) {}
+CyWinamp::CyWinamp(const CyWinamp& o) : m_shim_CyWinamp(o.m_shim_CyWinamp ? ((void* (__cdecl*)(void*))g_shimPy[4291])(o.m_shim_CyWinamp) : 0), m_shimOwn_CyWinamp(true) {}
 CyWinamp& CyWinamp::operator=(const CyWinamp& o)
 {
 	if (this != &o)
 	{
-		if (m_shimOwn_CyWinamp && m_shim_CyWinamp) ((void (__cdecl*)(void*))g_shimPy[4293])(m_shim_CyWinamp);
-		m_shim_CyWinamp = o.m_shim_CyWinamp ? ((void* (__cdecl*)(void*))g_shimPy[4292])(o.m_shim_CyWinamp) : 0;
+		if (m_shimOwn_CyWinamp && m_shim_CyWinamp) ((void (__cdecl*)(void*))g_shimPy[4292])(m_shim_CyWinamp);
+		m_shim_CyWinamp = o.m_shim_CyWinamp ? ((void* (__cdecl*)(void*))g_shimPy[4291])(o.m_shim_CyWinamp) : 0;
 		m_shimOwn_CyWinamp = true;
 	}
 	return *this;
 }
-CyWinamp::~CyWinamp() { if (m_shimOwn_CyWinamp && m_shim_CyWinamp) ((void (__cdecl*)(void*))g_shimPy[4293])(m_shim_CyWinamp); }
+CyWinamp::~CyWinamp() { if (m_shimOwn_CyWinamp && m_shim_CyWinamp) ((void (__cdecl*)(void*))g_shimPy[4292])(m_shim_CyWinamp); }
 CyWinamp::CyWinamp(ShimAdopt, void* p) : m_shim_CyWinamp(p), m_shimOwn_CyWinamp(true) {}
 CyWinamp::CyWinamp(ShimRef, void* p) : m_shim_CyWinamp(p), m_shimOwn_CyWinamp(false) {}
 
@@ -14867,7 +14867,7 @@ CvInfoBase * CyGlobalContext::getAIGroupInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2367])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -15044,7 +15044,7 @@ CvInfoBase * CyGlobalContext::getAttitudeInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2378])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -15297,7 +15297,7 @@ CvInfoBase * CyGlobalContext::getCalendarInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2401])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -15430,7 +15430,7 @@ CvInfoBase * CyGlobalContext::getCityTabInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2405])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -15613,7 +15613,7 @@ CvInfoBase * CyGlobalContext::getConceptInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2416])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -15837,7 +15837,7 @@ CvInfoBase * CyGlobalContext::getDenialInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2434])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -15963,7 +15963,7 @@ CvInfoBase * CyGlobalContext::getDomainInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2437])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -16209,7 +16209,7 @@ CvInfoBase * CyGlobalContext::getForceControlInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2458])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -16328,7 +16328,7 @@ CvInfoBase * CyGlobalContext::getGameOptionInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2460])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -16493,7 +16493,7 @@ CvInfoBase * CyGlobalContext::getHints(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2469])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -16751,7 +16751,7 @@ CvInfoBase * CyGlobalContext::getMPOptionInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2493])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -16878,7 +16878,7 @@ CvInfoBase * CyGlobalContext::getMemoryInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2496])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -17005,7 +17005,7 @@ CvInfoBase * CyGlobalContext::getMonthInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2499])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -17179,7 +17179,7 @@ CvInfoBase * CyGlobalContext::getNewConceptInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2510])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -18065,7 +18065,7 @@ CvInfoBase * CyGlobalContext::getSeasonInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2638])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -18279,7 +18279,7 @@ CvInfoBase * CyGlobalContext::getUnitAIInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2654])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -18413,7 +18413,7 @@ CvInfoBase * CyGlobalContext::getUnitCombatInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2658])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -18585,7 +18585,7 @@ CvInfoBase * CyGlobalContext::getWildmanaConceptInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2668])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -18698,7 +18698,7 @@ CvInfoBase * CyGlobalContext::getWildmanaGuideInfo(int p0) const
 	void* r = ((void* (__cdecl*)(void*, int))g_shimPy[2669])(m_shim_CyGlobalContext, p0);
 	if (!r) return 0;
 	void* adj = r;
-	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4396])(r, &adj);
+	int id = ((int (__cdecl*)(void*, void**))g_shimPy[4395])(r, &adj);
 	switch (id)
 	{
 	case 1: return &static_cast<CvInfoBase&>(shimPyRef<CvHotkeyInfo>(adj));
@@ -22947,159 +22947,155 @@ PlotTypes CyPlot::getPlotType()
 	return ((PlotTypes (__cdecl*)(void*))g_shimPy[3349])((void*)this);
 }
 
-// c:@S@CyPlot@F@getPoint#
-NiPoint3 CyPlot::getPoint()
-{
-	return ((NiPoint3 (__cdecl*)(void*))g_shimPy[3350])((void*)this);
-}
+// CyPlot::getPoint: provided by the shim's export of the same name (?getPoint@CyPlot@@QAE?AVNiPoint3@@XZ)
 
 // c:@S@CyPlot@F@getPortalExitX#1
 int CyPlot::getPortalExitX() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3351])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3350])((void*)this);
 }
 
 // c:@S@CyPlot@F@getPortalExitY#1
 int CyPlot::getPortalExitY() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3352])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3351])((void*)this);
 }
 
 // c:@S@CyPlot@F@getReconCount#
 int CyPlot::getReconCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3353])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3352])((void*)this);
 }
 
 // c:@S@CyPlot@F@getRevealedImprovementType#I#b#
 int CyPlot::getRevealedImprovementType(int p0, bool p1)
 {
-	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3354])((void*)this, p0, p1);
+	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3353])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@getRevealedOwner#I#b#
 int CyPlot::getRevealedOwner(int p0, bool p1)
 {
-	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3355])((void*)this, p0, p1);
+	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3354])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@getRevealedRouteType#I#b#
 int CyPlot::getRevealedRouteType(int p0, bool p1)
 {
-	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3356])((void*)this, p0, p1);
+	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3355])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@getRevealedTeam#I#b#
 int CyPlot::getRevealedTeam(int p0, bool p1)
 {
-	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3357])((void*)this, p0, p1);
+	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3356])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@getRiverCrossingCount#
 int CyPlot::getRiverCrossingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3358])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3357])((void*)this);
 }
 
 // c:@S@CyPlot@F@getRiverID#1
 int CyPlot::getRiverID() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3359])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3358])((void*)this);
 }
 
 // c:@S@CyPlot@F@getRiverNSDirection#
 CardinalDirectionTypes CyPlot::getRiverNSDirection()
 {
-	return ((CardinalDirectionTypes (__cdecl*)(void*))g_shimPy[3360])((void*)this);
+	return ((CardinalDirectionTypes (__cdecl*)(void*))g_shimPy[3359])((void*)this);
 }
 
 // c:@S@CyPlot@F@getRiverWEDirection#
 CardinalDirectionTypes CyPlot::getRiverWEDirection()
 {
-	return ((CardinalDirectionTypes (__cdecl*)(void*))g_shimPy[3361])((void*)this);
+	return ((CardinalDirectionTypes (__cdecl*)(void*))g_shimPy[3360])((void*)this);
 }
 
 // c:@S@CyPlot@F@getRouteType#
 int CyPlot::getRouteType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3362])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3361])((void*)this);
 }
 
 // c:@S@CyPlot@F@getScriptData#1
 std::basic_string<char> CyPlot::getScriptData() const
 {
-	return std::basic_string<char>(((const char* (__cdecl*)(void*))g_shimPy[3363])((void*)this));
+	return std::basic_string<char>(((const char* (__cdecl*)(void*))g_shimPy[3362])((void*)this));
 }
 
 // c:@S@CyPlot@F@getSelectedUnit#
 CyUnit * CyPlot::getSelectedUnit()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3364])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3363])((void*)this, &u)) return 0;
 	return new CyUnit(ShimAdopt(), u);
 }
 
 // c:@S@CyPlot@F@getStolenVisibilityCount#I#
 int CyPlot::getStolenVisibilityCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3365])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3364])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@getTeam#
 int CyPlot::getTeam()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3366])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3365])((void*)this);
 }
 
 // c:@S@CyPlot@F@getTerrainType#
 int CyPlot::getTerrainType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3367])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3366])((void*)this);
 }
 
 // c:@S@CyPlot@F@getUnit#I#
 CyUnit * CyPlot::getUnit(int p0)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, int, void**))g_shimPy[3368])((void*)this, p0, &u)) return 0;
+	if (!((int (__cdecl*)(void*, int, void**))g_shimPy[3367])((void*)this, p0, &u)) return 0;
 	return new CyUnit(ShimAdopt(), u);
 }
 
 // c:@S@CyPlot@F@getUnitPower#I#
 int CyPlot::getUnitPower(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3369])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3368])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@getUpgradeProgress#
 int CyPlot::getUpgradeProgress()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3370])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3369])((void*)this);
 }
 
 // c:@S@CyPlot@F@getUpgradeTimeLeft#I#I#
 int CyPlot::getUpgradeTimeLeft(int p0, int p1)
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3371])((void*)this, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3370])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@getVisibilityCount#I#
 int CyPlot::getVisibilityCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3372])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3371])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@getWilderness#1
 int CyPlot::getWilderness() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3373])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3372])((void*)this);
 }
 
 // c:@S@CyPlot@F@getWorkingCity#
 CyCity * CyPlot::getWorkingCity()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3374])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3373])((void*)this, &u)) return 0;
 	return new CyCity(ShimAdopt(), u);
 }
 
@@ -23107,1249 +23103,1249 @@ CyCity * CyPlot::getWorkingCity()
 CyCity * CyPlot::getWorkingCityOverride()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3375])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3374])((void*)this, &u)) return 0;
 	return new CyCity(ShimAdopt(), u);
 }
 
 // c:@S@CyPlot@F@getX#
 int CyPlot::getX()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3376])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3375])((void*)this);
 }
 
 // c:@S@CyPlot@F@getY#
 int CyPlot::getY()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3377])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3376])((void*)this);
 }
 
 // c:@S@CyPlot@F@getYield#$@E@YieldTypes#
 int CyPlot::getYield(YieldTypes p0)
 {
-	return ((int (__cdecl*)(void*, YieldTypes))g_shimPy[3378])((void*)this, p0);
+	return ((int (__cdecl*)(void*, YieldTypes))g_shimPy[3377])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@hasYield#
 bool CyPlot::hasYield()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3379])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3378])((void*)this);
 }
 
 // c:@S@CyPlot@F@isActiveVisible#b#
 bool CyPlot::isActiveVisible(bool p0)
 {
-	return ((bool (__cdecl*)(void*, bool))g_shimPy[3380])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, bool))g_shimPy[3379])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isAdjacentNonrevealed#I#
 bool CyPlot::isAdjacentNonrevealed(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3381])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3380])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isAdjacentNonvisible#I#
 bool CyPlot::isAdjacentNonvisible(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3382])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3381])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isAdjacentOwned#
 bool CyPlot::isAdjacentOwned()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3383])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3382])((void*)this);
 }
 
 // c:@S@CyPlot@F@isAdjacentPlayer#I#b#
 bool CyPlot::isAdjacentPlayer(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3384])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3383])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isAdjacentPlotGroupConnectedBonus#I#I#
 bool CyPlot::isAdjacentPlotGroupConnectedBonus(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3385])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3384])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isAdjacentRevealed#I#
 bool CyPlot::isAdjacentRevealed(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3386])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3385])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isAdjacentTeam#I#b#
 bool CyPlot::isAdjacentTeam(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3387])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3386])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isAdjacentToArea#*$@S@CyArea#
 bool CyPlot::isAdjacentToArea(CyArea * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3388])((void*)this, (p0 ? p0->m_shim_CyArea : 0));
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3387])((void*)this, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyPlot@F@isAdjacentToLand#
 bool CyPlot::isAdjacentToLand()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3389])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3388])((void*)this);
 }
 
 // c:@S@CyPlot@F@isAdjacentToWater#1
 bool CyPlot::isAdjacentToWater() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3390])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3389])((void*)this);
 }
 
 // c:@S@CyPlot@F@isAdjacentVisible#I#b#
 bool CyPlot::isAdjacentVisible(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3391])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3390])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isBarbarian#
 bool CyPlot::isBarbarian()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3392])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3391])((void*)this);
 }
 
 // c:@S@CyPlot@F@isBeingWorked#
 bool CyPlot::isBeingWorked()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3393])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3392])((void*)this);
 }
 
 // c:@S@CyPlot@F@isBestAdjacentFound#I#
 bool CyPlot::isBestAdjacentFound(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3394])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3393])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isBonusNetwork#I#
 bool CyPlot::isBonusNetwork(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3395])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3394])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isBuildDisabled#1
 bool CyPlot::isBuildDisabled() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3396])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3395])((void*)this);
 }
 
 // c:@S@CyPlot@F@isCity#
 bool CyPlot::isCity()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3397])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3396])((void*)this);
 }
 
 // c:@S@CyPlot@F@isCityRadius#
 int CyPlot::isCityRadius()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3398])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3397])((void*)this);
 }
 
 // c:@S@CyPlot@F@isCoastalLand#
 bool CyPlot::isCoastalLand()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3399])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3398])((void*)this);
 }
 
 // c:@S@CyPlot@F@isConnectedTo#*$@S@CyCity#
 bool CyPlot::isConnectedTo(CyCity * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3400])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3399])((void*)this, (void*)p0);
 }
 
 // c:@S@CyPlot@F@isConnectedToCapital#I#
 bool CyPlot::isConnectedToCapital(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3401])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3400])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isCultureRangeCity#I#I#
 bool CyPlot::isCultureRangeCity(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3402])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3401])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isEnemyCity#*$@S@CyUnit#
 bool CyPlot::isEnemyCity(CyUnit * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3403])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3402])((void*)this, (void*)p0);
 }
 
 // c:@S@CyPlot@F@isFighting#
 bool CyPlot::isFighting()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3404])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3403])((void*)this);
 }
 
 // c:@S@CyPlot@F@isFlagDirty#
 bool CyPlot::isFlagDirty()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3405])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3404])((void*)this);
 }
 
 // c:@S@CyPlot@F@isFlatlands#
 bool CyPlot::isFlatlands()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3406])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3405])((void*)this);
 }
 
 // c:@S@CyPlot@F@isForceUnowned#
 bool CyPlot::isForceUnowned()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3407])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3406])((void*)this);
 }
 
 // c:@S@CyPlot@F@isFoundDisabled#1
 bool CyPlot::isFoundDisabled() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3408])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3407])((void*)this);
 }
 
 // c:@S@CyPlot@F@isFreshWater#
 bool CyPlot::isFreshWater()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3409])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3408])((void*)this);
 }
 
 // c:@S@CyPlot@F@isFriendlyCity#*$@S@CyUnit#b#
 bool CyPlot::isFriendlyCity(CyUnit * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3410])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3409])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyPlot@F@isGoody#
 bool CyPlot::isGoody()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3411])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3410])((void*)this);
 }
 
 // c:@S@CyPlot@F@isHills#
 bool CyPlot::isHills()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3412])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3411])((void*)this);
 }
 
 // c:@S@CyPlot@F@isImpassable#
 bool CyPlot::isImpassable()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3413])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3412])((void*)this);
 }
 
 // c:@S@CyPlot@F@isInvestigate#I#
 bool CyPlot::isInvestigate(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3414])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3413])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isInvisibleVisible#I#I#
 bool CyPlot::isInvisibleVisible(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3415])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3414])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isIrrigated#
 bool CyPlot::isIrrigated()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3416])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3415])((void*)this);
 }
 
 // c:@S@CyPlot@F@isIrrigationAvailable#b#
 bool CyPlot::isIrrigationAvailable(bool p0)
 {
-	return ((bool (__cdecl*)(void*, bool))g_shimPy[3417])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, bool))g_shimPy[3416])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isLake#
 bool CyPlot::isLake()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3418])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3417])((void*)this);
 }
 
 // c:@S@CyPlot@F@isMoveDisabledAI#1
 bool CyPlot::isMoveDisabledAI() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3419])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3418])((void*)this);
 }
 
 // c:@S@CyPlot@F@isMoveDisabledHuman#1
 bool CyPlot::isMoveDisabledHuman() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3420])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3419])((void*)this);
 }
 
 // c:@S@CyPlot@F@isNOfRiver#
 bool CyPlot::isNOfRiver()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3421])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3420])((void*)this);
 }
 
 // c:@S@CyPlot@F@isNetworkTerrain#I#
 bool CyPlot::isNetworkTerrain(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3422])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3421])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isNone#
 bool CyPlot::isNone()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3423])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3422])((void*)this);
 }
 
 // c:@S@CyPlot@F@isOccupation#
 bool CyPlot::isOccupation()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3424])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3423])((void*)this);
 }
 
 // c:@S@CyPlot@F@isOwned#
 bool CyPlot::isOwned()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3425])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3424])((void*)this);
 }
 
 // c:@S@CyPlot@F@isOwnershipScore#
 bool CyPlot::isOwnershipScore()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3426])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3425])((void*)this);
 }
 
 // c:@S@CyPlot@F@isPeak#
 bool CyPlot::isPeak()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3427])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3426])((void*)this);
 }
 
 // c:@S@CyPlot@F@isPlayerCityRadius#I#
 bool CyPlot::isPlayerCityRadius(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3428])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3427])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isPlotGroupConnectedBonus#I#I#
 bool CyPlot::isPlotGroupConnectedBonus(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3429])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3428])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isPotentialCityWork#
 bool CyPlot::isPotentialCityWork()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3430])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3429])((void*)this);
 }
 
 // c:@S@CyPlot@F@isPotentialCityWorkForArea#*$@S@CyArea#
 bool CyPlot::isPotentialCityWorkForArea(CyArea * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3431])((void*)this, (p0 ? p0->m_shim_CyArea : 0));
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3430])((void*)this, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyPlot@F@isPotentialIrrigation#
 bool CyPlot::isPotentialIrrigation()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3432])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3431])((void*)this);
 }
 
 // c:@S@CyPlot@F@isPythonActive#1
 bool CyPlot::isPythonActive() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3433])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3432])((void*)this);
 }
 
 // c:@S@CyPlot@F@isRevealed#I#b#
 bool CyPlot::isRevealed(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3434])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3433])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isRevealedBarbarian#
 bool CyPlot::isRevealedBarbarian()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3435])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3434])((void*)this);
 }
 
 // c:@S@CyPlot@F@isRevealedGoody#I#
 bool CyPlot::isRevealedGoody(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3436])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3435])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isRiver#
 bool CyPlot::isRiver()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3437])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3436])((void*)this);
 }
 
 // c:@S@CyPlot@F@isRiverConnection#I#
 bool CyPlot::isRiverConnection(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3438])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3437])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isRiverCrossing#$@E@DirectionTypes#
 bool CyPlot::isRiverCrossing(DirectionTypes p0)
 {
-	return ((bool (__cdecl*)(void*, DirectionTypes))g_shimPy[3439])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, DirectionTypes))g_shimPy[3438])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isRiverSide#
 bool CyPlot::isRiverSide()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3440])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3439])((void*)this);
 }
 
 // c:@S@CyPlot@F@isRoute#
 bool CyPlot::isRoute()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3441])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3440])((void*)this);
 }
 
 // c:@S@CyPlot@F@isStartingPlot#
 bool CyPlot::isStartingPlot()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3442])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3441])((void*)this);
 }
 
 // c:@S@CyPlot@F@isTradeNetwork#I#
 bool CyPlot::isTradeNetwork(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3443])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3442])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isTradeNetworkConnected#*$@S@CyPlot#I#
 bool CyPlot::isTradeNetworkConnected(CyPlot * p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[3444])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[3443])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyPlot@F@isTradeNetworkImpassable#I#
 bool CyPlot::isTradeNetworkImpassable(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3445])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3444])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isUnit#
 bool CyPlot::isUnit()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3446])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3445])((void*)this);
 }
 
 // c:@S@CyPlot@F@isValidDomainForAction#*$@S@CyUnit#1
 bool CyPlot::isValidDomainForAction(CyUnit * p0) const
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3447])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3446])((void*)this, (void*)p0);
 }
 
 // c:@S@CyPlot@F@isValidDomainForLocation#*$@S@CyUnit#1
 bool CyPlot::isValidDomainForLocation(CyUnit * p0) const
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3448])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3447])((void*)this, (void*)p0);
 }
 
 // c:@S@CyPlot@F@isVisible#I#b#
 bool CyPlot::isVisible(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3449])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3448])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@isVisibleEnemyDefender#*$@S@CyUnit#
 bool CyPlot::isVisibleEnemyDefender(CyUnit * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3450])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3449])((void*)this, (void*)p0);
 }
 
 // c:@S@CyPlot@F@isVisibleEnemyUnit#I#
 bool CyPlot::isVisibleEnemyUnit(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3451])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3450])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isVisibleOtherUnit#I#
 bool CyPlot::isVisibleOtherUnit(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3452])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3451])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isVisibleToCivTeam#1
 bool CyPlot::isVisibleToCivTeam() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3453])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3452])((void*)this);
 }
 
 // c:@S@CyPlot@F@isVisibleToWatchingHuman#
 bool CyPlot::isVisibleToWatchingHuman()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3454])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3453])((void*)this);
 }
 
 // c:@S@CyPlot@F@isWOfRiver#
 bool CyPlot::isWOfRiver()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3455])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3454])((void*)this);
 }
 
 // c:@S@CyPlot@F@isWater#
 bool CyPlot::isWater()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3456])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3455])((void*)this);
 }
 
 // c:@S@CyPlot@F@isWithinCultureRange#I#
 bool CyPlot::isWithinCultureRange(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3457])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3456])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@isWithinTeamCityRadius#I#I#
 bool CyPlot::isWithinTeamCityRadius(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3458])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3457])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@movementCost#*$@S@CyUnit#*$@S@CyPlot#
 int CyPlot::movementCost(CyUnit * p0, CyPlot * p1)
 {
-	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[3459])((void*)this, (void*)p0, (void*)p1);
+	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[3458])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyPlot@F@nukeExplosion#I#*$@S@CyUnit#
 void CyPlot::nukeExplosion(int p0, CyUnit * p1)
 {
-	((void (__cdecl*)(void*, int, void*))g_shimPy[3460])((void*)this, p0, (void*)p1);
+	((void (__cdecl*)(void*, int, void*))g_shimPy[3459])((void*)this, p0, (void*)p1);
 }
 
 // c:@S@CyPlot@F@pickFeatureDummyTag#I#I#
 std::basic_string<char> CyPlot::pickFeatureDummyTag(int p0, int p1)
 {
-	return std::basic_string<char>(((const char* (__cdecl*)(void*, int, int))g_shimPy[3461])((void*)this, p0, p1));
+	return std::basic_string<char>(((const char* (__cdecl*)(void*, int, int))g_shimPy[3460])((void*)this, p0, p1));
 }
 
 // c:@S@CyPlot@F@removeGoody#
 void CyPlot::removeGoody()
 {
-	((void (__cdecl*)(void*))g_shimPy[3462])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[3461])((void*)this);
 }
 
 // c:@S@CyPlot@F@resetFeatureModel#
 void CyPlot::resetFeatureModel()
 {
-	((void (__cdecl*)(void*))g_shimPy[3463])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[3462])((void*)this);
 }
 
 // c:@S@CyPlot@F@seeFromLevel#I#
 int CyPlot::seeFromLevel(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3464])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3463])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@seeThroughLevel#
 int CyPlot::seeThroughLevel()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3465])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3464])((void*)this);
 }
 
 // c:@S@CyPlot@F@setBonusType#I#
 void CyPlot::setBonusType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3466])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3465])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setBuildDisabled#b#
 void CyPlot::setBuildDisabled(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3467])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3466])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setCulture#I#I#b#
 void CyPlot::setCulture(int p0, int p1, bool p2)
 {
-	((void (__cdecl*)(void*, int, int, bool))g_shimPy[3468])((void*)this, p0, p1, p2);
+	((void (__cdecl*)(void*, int, int, bool))g_shimPy[3467])((void*)this, p0, p1, p2);
 }
 
 // c:@S@CyPlot@F@setDungeonType#I#
 void CyPlot::setDungeonType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3469])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3468])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setFeatureDummyTexture#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#
 void CyPlot::setFeatureDummyTexture(std::basic_string<char> p0, std::basic_string<char> p1)
 {
-	((void (__cdecl*)(void*, const char*, const char*))g_shimPy[3470])((void*)this, p0.c_str(), p1.c_str());
+	((void (__cdecl*)(void*, const char*, const char*))g_shimPy[3469])((void*)this, p0.c_str(), p1.c_str());
 }
 
 // c:@S@CyPlot@F@setFeatureDummyVisibility#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#
 void CyPlot::setFeatureDummyVisibility(std::basic_string<char> p0, bool p1)
 {
-	((void (__cdecl*)(void*, const char*, bool))g_shimPy[3471])((void*)this, p0.c_str(), p1);
+	((void (__cdecl*)(void*, const char*, bool))g_shimPy[3470])((void*)this, p0.c_str(), p1);
 }
 
 // c:@S@CyPlot@F@setFeatureType#I#I#
 void CyPlot::setFeatureType(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3472])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3471])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@setFlagDirty#b#
 void CyPlot::setFlagDirty(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3473])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3472])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setForceUnownedTimer#I#
 void CyPlot::setForceUnownedTimer(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3474])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3473])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setFoundDisabled#b#
 void CyPlot::setFoundDisabled(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3475])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3474])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setImprovementDuration#I#
 void CyPlot::setImprovementDuration(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3476])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3475])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setImprovementType#I#
 void CyPlot::setImprovementType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3477])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3476])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setMinLevel#I#
 void CyPlot::setMinLevel(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3478])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3477])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setMoveDisabledAI#b#
 void CyPlot::setMoveDisabledAI(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3479])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3478])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setMoveDisabledHuman#b#
 void CyPlot::setMoveDisabledHuman(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3480])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3479])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setNOfRiver#b#$@E@CardinalDirectionTypes#
 void CyPlot::setNOfRiver(bool p0, CardinalDirectionTypes p1)
 {
-	((void (__cdecl*)(void*, bool, CardinalDirectionTypes))g_shimPy[3481])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, bool, CardinalDirectionTypes))g_shimPy[3480])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@setOwner#I#
 void CyPlot::setOwner(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3482])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3481])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setOwnerNoUnitCheck#I#
 void CyPlot::setOwnerNoUnitCheck(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3483])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3482])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setOwnershipDuration#I#
 void CyPlot::setOwnershipDuration(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3484])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3483])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setPlotType#$@E@PlotTypes#b#b#
 void CyPlot::setPlotType(PlotTypes p0, bool p1, bool p2)
 {
-	((void (__cdecl*)(void*, PlotTypes, bool, bool))g_shimPy[3485])((void*)this, p0, p1, p2);
+	((void (__cdecl*)(void*, PlotTypes, bool, bool))g_shimPy[3484])((void*)this, p0, p1, p2);
 }
 
 // c:@S@CyPlot@F@setPortalExit#I#
 void CyPlot::setPortalExit(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3486])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3485])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setPortalExitX#I#
 void CyPlot::setPortalExitX(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3487])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3486])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setPortalExitY#I#
 void CyPlot::setPortalExitY(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3488])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3487])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setPythonActive#b#
 void CyPlot::setPythonActive(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3489])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3488])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setRevealed#I#b#b#I#
 void CyPlot::setRevealed(int p0, bool p1, bool p2, int p3)
 {
-	((void (__cdecl*)(void*, int, bool, bool, int))g_shimPy[3490])((void*)this, p0, p1, p2, p3);
+	((void (__cdecl*)(void*, int, bool, bool, int))g_shimPy[3489])((void*)this, p0, p1, p2, p3);
 }
 
 // c:@S@CyPlot@F@setRiverID#I#
 void CyPlot::setRiverID(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3491])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3490])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setRouteType#I#
 void CyPlot::setRouteType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3492])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3491])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setScriptData#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#
 void CyPlot::setScriptData(std::basic_string<char> p0)
 {
-	((void (__cdecl*)(void*, const char*))g_shimPy[3493])((void*)this, p0.c_str());
+	((void (__cdecl*)(void*, const char*))g_shimPy[3492])((void*)this, p0.c_str());
 }
 
 // c:@S@CyPlot@F@setStartingPlot#b#
 void CyPlot::setStartingPlot(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3494])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3493])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setTempTerrainType#I#I#
 void CyPlot::setTempTerrainType(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3495])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3494])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@setTerrainType#I#b#b#
 void CyPlot::setTerrainType(int p0, bool p1, bool p2)
 {
-	((void (__cdecl*)(void*, int, bool, bool))g_shimPy[3496])((void*)this, p0, p1, p2);
+	((void (__cdecl*)(void*, int, bool, bool))g_shimPy[3495])((void*)this, p0, p1, p2);
 }
 
 // c:@S@CyPlot@F@setUpgradeProgress#I#
 void CyPlot::setUpgradeProgress(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3497])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3496])((void*)this, p0);
 }
 
 // c:@S@CyPlot@F@setWOfRiver#b#$@E@CardinalDirectionTypes#
 void CyPlot::setWOfRiver(bool p0, CardinalDirectionTypes p1)
 {
-	((void (__cdecl*)(void*, bool, CardinalDirectionTypes))g_shimPy[3498])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, bool, CardinalDirectionTypes))g_shimPy[3497])((void*)this, p0, p1);
 }
 
 // c:@S@CyPlot@F@shareAdjacentArea#*$@S@CyPlot#
 bool CyPlot::shareAdjacentArea(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3499])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3498])((void*)this, (void*)p0);
 }
 
 // c:@S@CyPlot@F@updateVisibility#
 void CyPlot::updateVisibility()
 {
-	((void (__cdecl*)(void*))g_shimPy[3500])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[3499])((void*)this);
 }
 
 // c:@S@CyPlot@F@waterArea#
 CyArea * CyPlot::waterArea()
 {
-	void* r = ((void* (__cdecl*)(void*))g_shimPy[3501])((void*)this);
+	void* r = ((void* (__cdecl*)(void*))g_shimPy[3500])((void*)this);
 	return r ? new CyArea(ShimAdopt(), r) : 0;
 }
 
 // c:@S@CyReplayInfo@F@createInfo#I#
 void CyReplayInfo::createInfo(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3502])(m_shim_CyReplayInfo, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3501])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getActivePlayer#1
 int CyReplayInfo::getActivePlayer() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3503])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3502])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getCalendar#1
 int CyReplayInfo::getCalendar() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3504])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3503])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getCivAdjective#1
 std::basic_string<unsigned short> CyReplayInfo::getCivAdjective() const
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3505])(m_shim_CyReplayInfo));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3504])(m_shim_CyReplayInfo));
 }
 
 // c:@S@CyReplayInfo@F@getCivDescription#1
 std::basic_string<unsigned short> CyReplayInfo::getCivDescription() const
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3506])(m_shim_CyReplayInfo));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3505])(m_shim_CyReplayInfo));
 }
 
 // c:@S@CyReplayInfo@F@getClimate#1
 int CyReplayInfo::getClimate() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3507])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3506])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getColor#I#1
 int CyReplayInfo::getColor(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3508])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3507])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getDifficulty#1
 int CyReplayInfo::getDifficulty() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3509])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3508])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getEra#1
 int CyReplayInfo::getEra() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3510])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3509])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getFinalAgriculture#1
 int CyReplayInfo::getFinalAgriculture() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3511])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3510])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getFinalDate#1
 const std::basic_string<unsigned short> CyReplayInfo::getFinalDate() const
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3512])(m_shim_CyReplayInfo));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3511])(m_shim_CyReplayInfo));
 }
 
 // c:@S@CyReplayInfo@F@getFinalEconomy#1
 int CyReplayInfo::getFinalEconomy() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3513])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3512])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getFinalIndustry#1
 int CyReplayInfo::getFinalIndustry() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3514])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3513])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getFinalScore#1
 int CyReplayInfo::getFinalScore() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3515])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3514])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getFinalTurn#1
 int CyReplayInfo::getFinalTurn() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3516])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3515])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getGameSpeed#1
 int CyReplayInfo::getGameSpeed() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3517])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3516])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getInitialTurn#1
 int CyReplayInfo::getInitialTurn() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3518])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3517])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getLeader#I#1
 int CyReplayInfo::getLeader(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3519])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3518])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getLeaderName#1
 std::basic_string<unsigned short> CyReplayInfo::getLeaderName() const
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3520])(m_shim_CyReplayInfo));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3519])(m_shim_CyReplayInfo));
 }
 
 // c:@S@CyReplayInfo@F@getMapHeight#1
 int CyReplayInfo::getMapHeight() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3521])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3520])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getMapScriptName#1
 std::basic_string<unsigned short> CyReplayInfo::getMapScriptName() const
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3522])(m_shim_CyReplayInfo));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3521])(m_shim_CyReplayInfo));
 }
 
 // c:@S@CyReplayInfo@F@getMapWidth#1
 int CyReplayInfo::getMapWidth() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3523])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3522])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getModName#1
 const char * CyReplayInfo::getModName() const
 {
-	return ((const char * (__cdecl*)(void*))g_shimPy[3524])(m_shim_CyReplayInfo);
+	return ((const char * (__cdecl*)(void*))g_shimPy[3523])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getNormalizedScore#1
 int CyReplayInfo::getNormalizedScore() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3525])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3524])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getNumPlayers#1
 int CyReplayInfo::getNumPlayers() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3526])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3525])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getNumReplayMessages#1
 int CyReplayInfo::getNumReplayMessages() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3527])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3526])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getPlayerAgriculture#I#I#1
 int CyReplayInfo::getPlayerAgriculture(int p0, int p1) const
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3528])(m_shim_CyReplayInfo, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3527])(m_shim_CyReplayInfo, p0, p1);
 }
 
 // c:@S@CyReplayInfo@F@getPlayerEconomy#I#I#1
 int CyReplayInfo::getPlayerEconomy(int p0, int p1) const
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3529])(m_shim_CyReplayInfo, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3528])(m_shim_CyReplayInfo, p0, p1);
 }
 
 // c:@S@CyReplayInfo@F@getPlayerIndustry#I#I#1
 int CyReplayInfo::getPlayerIndustry(int p0, int p1) const
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3530])(m_shim_CyReplayInfo, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3529])(m_shim_CyReplayInfo, p0, p1);
 }
 
 // c:@S@CyReplayInfo@F@getPlayerScore#I#I#1
 int CyReplayInfo::getPlayerScore(int p0, int p1) const
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3531])(m_shim_CyReplayInfo, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3530])(m_shim_CyReplayInfo, p0, p1);
 }
 
 // c:@S@CyReplayInfo@F@getReplayMessageColor#I#1
 int CyReplayInfo::getReplayMessageColor(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3532])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3531])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getReplayMessagePlayer#I#1
 int CyReplayInfo::getReplayMessagePlayer(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3533])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3532])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getReplayMessagePlotX#I#1
 int CyReplayInfo::getReplayMessagePlotX(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3534])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3533])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getReplayMessagePlotY#I#1
 int CyReplayInfo::getReplayMessagePlotY(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3535])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3534])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getReplayMessageText#I#1
 const std::basic_string<unsigned short> CyReplayInfo::getReplayMessageText(int p0) const
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*, int))g_shimPy[3536])(m_shim_CyReplayInfo, p0));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*, int))g_shimPy[3535])(m_shim_CyReplayInfo, p0));
 }
 
 // c:@S@CyReplayInfo@F@getReplayMessageTurn#I#1
 int CyReplayInfo::getReplayMessageTurn(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3537])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3536])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getReplayMessageType#I#1
 int CyReplayInfo::getReplayMessageType(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3538])(m_shim_CyReplayInfo, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3537])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@getSeaLevel#1
 int CyReplayInfo::getSeaLevel() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3539])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3538])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getShortCivDescription#1
 std::basic_string<unsigned short> CyReplayInfo::getShortCivDescription() const
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3540])(m_shim_CyReplayInfo));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3539])(m_shim_CyReplayInfo));
 }
 
 // c:@S@CyReplayInfo@F@getStartYear#1
 int CyReplayInfo::getStartYear() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3541])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3540])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getVictoryType#1
 int CyReplayInfo::getVictoryType() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3542])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3541])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@getWorldSize#1
 int CyReplayInfo::getWorldSize() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3543])(m_shim_CyReplayInfo);
+	return ((int (__cdecl*)(void*))g_shimPy[3542])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@isGameOption#I#1
 bool CyReplayInfo::isGameOption(int p0) const
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3544])(m_shim_CyReplayInfo, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3543])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CyReplayInfo@F@isMultiplayer#1
 bool CyReplayInfo::isMultiplayer() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3545])(m_shim_CyReplayInfo);
+	return ((bool (__cdecl*)(void*))g_shimPy[3544])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@isNone#
 bool CyReplayInfo::isNone()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3546])(m_shim_CyReplayInfo);
+	return ((bool (__cdecl*)(void*))g_shimPy[3545])(m_shim_CyReplayInfo);
 }
 
 // c:@S@CyReplayInfo@F@isVictoryCondition#I#1
 bool CyReplayInfo::isVictoryCondition(int p0) const
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3547])(m_shim_CyReplayInfo, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3546])(m_shim_CyReplayInfo, p0);
 }
 
 // c:@S@CySelectionGroup@F@alwaysInvisible#
 bool CySelectionGroup::alwaysInvisible()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3548])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3547])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@area#
 CyArea * CySelectionGroup::area()
 {
-	void* r = ((void* (__cdecl*)(void*))g_shimPy[3549])(m_shim_CySelectionGroup);
+	void* r = ((void* (__cdecl*)(void*))g_shimPy[3548])(m_shim_CySelectionGroup);
 	return r ? new CyArea(ShimAdopt(), r) : 0;
 }
 
 // c:@S@CySelectionGroup@F@at#I#I#
 bool CySelectionGroup::at(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3550])(m_shim_CySelectionGroup, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3549])(m_shim_CySelectionGroup, p0, p1);
 }
 
 // c:@S@CySelectionGroup@F@atPlot#*$@S@CyPlot#
 bool CySelectionGroup::atPlot(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3551])(m_shim_CySelectionGroup, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3550])(m_shim_CySelectionGroup, (void*)p0);
 }
 
 // c:@S@CySelectionGroup@F@baseMoves#
 int CySelectionGroup::baseMoves()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3552])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3551])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@canAllMove#
 bool CySelectionGroup::canAllMove()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3553])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3552])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@canAnyMove#
 bool CySelectionGroup::canAnyMove()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3554])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3553])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@canDefend#
 bool CySelectionGroup::canDefend()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3555])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3554])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@canDoCommand#$@E@CommandTypes#I#I#b#
 bool CySelectionGroup::canDoCommand(CommandTypes p0, int p1, int p2, bool p3)
 {
-	return ((bool (__cdecl*)(void*, CommandTypes, int, int, bool))g_shimPy[3556])(m_shim_CySelectionGroup, p0, p1, p2, p3);
+	return ((bool (__cdecl*)(void*, CommandTypes, int, int, bool))g_shimPy[3555])(m_shim_CySelectionGroup, p0, p1, p2, p3);
 }
 
 // c:@S@CySelectionGroup@F@canDoInterfaceMode#$@E@InterfaceModeTypes#
 bool CySelectionGroup::canDoInterfaceMode(InterfaceModeTypes p0)
 {
-	return ((bool (__cdecl*)(void*, InterfaceModeTypes))g_shimPy[3557])(m_shim_CySelectionGroup, p0);
+	return ((bool (__cdecl*)(void*, InterfaceModeTypes))g_shimPy[3556])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@canDoInterfaceModeAt#$@E@InterfaceModeTypes#*$@S@CyPlot#
 bool CySelectionGroup::canDoInterfaceModeAt(InterfaceModeTypes p0, CyPlot * p1)
 {
-	return ((bool (__cdecl*)(void*, InterfaceModeTypes, void*))g_shimPy[3558])(m_shim_CySelectionGroup, p0, (void*)p1);
+	return ((bool (__cdecl*)(void*, InterfaceModeTypes, void*))g_shimPy[3557])(m_shim_CySelectionGroup, p0, (void*)p1);
 }
 
 // c:@S@CySelectionGroup@F@canEnterArea#I#*$@S@CyArea#b#
 bool CySelectionGroup::canEnterArea(int p0, CyArea * p1, bool p2)
 {
-	return ((bool (__cdecl*)(void*, int, void*, bool))g_shimPy[3559])(m_shim_CySelectionGroup, p0, (p1 ? p1->m_shim_CyArea : 0), p2);
+	return ((bool (__cdecl*)(void*, int, void*, bool))g_shimPy[3558])(m_shim_CySelectionGroup, p0, (p1 ? p1->m_shim_CyArea : 0), p2);
 }
 
 // c:@S@CySelectionGroup@F@canEnterTerritory#I#b#
 bool CySelectionGroup::canEnterTerritory(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3560])(m_shim_CySelectionGroup, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3559])(m_shim_CySelectionGroup, p0, p1);
 }
 
 // c:@S@CySelectionGroup@F@canFight#
 bool CySelectionGroup::canFight()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3561])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3560])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@canMoveInto#*$@S@CyPlot#b#
 bool CySelectionGroup::canMoveInto(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3562])(m_shim_CySelectionGroup, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3561])(m_shim_CySelectionGroup, (void*)p0, p1);
 }
 
 // c:@S@CySelectionGroup@F@canMoveOrAttackInto#*$@S@CyPlot#b#
 bool CySelectionGroup::canMoveOrAttackInto(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3563])(m_shim_CySelectionGroup, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3562])(m_shim_CySelectionGroup, (void*)p0, p1);
 }
 
 // c:@S@CySelectionGroup@F@canMoveThrough#*$@S@CyPlot#
 bool CySelectionGroup::canMoveThrough(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3564])(m_shim_CySelectionGroup, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3563])(m_shim_CySelectionGroup, (void*)p0);
 }
 
 // c:@S@CySelectionGroup@F@canStartMission#I#I#I#*$@S@CyPlot#b#
 bool CySelectionGroup::canStartMission(int p0, int p1, int p2, CyPlot * p3, bool p4)
 {
-	return ((bool (__cdecl*)(void*, int, int, int, void*, bool))g_shimPy[3565])(m_shim_CySelectionGroup, p0, p1, p2, (void*)p3, p4);
+	return ((bool (__cdecl*)(void*, int, int, int, void*, bool))g_shimPy[3564])(m_shim_CySelectionGroup, p0, p1, p2, (void*)p3, p4);
 }
 
 // c:@S@CySelectionGroup@F@clearMissionQueue#
 void CySelectionGroup::clearMissionQueue()
 {
-	((void (__cdecl*)(void*))g_shimPy[3566])(m_shim_CySelectionGroup);
+	((void (__cdecl*)(void*))g_shimPy[3565])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@countNumUnitAIType#$@E@UnitAITypes#
 int CySelectionGroup::countNumUnitAIType(UnitAITypes p0)
 {
-	return ((int (__cdecl*)(void*, UnitAITypes))g_shimPy[3567])(m_shim_CySelectionGroup, p0);
+	return ((int (__cdecl*)(void*, UnitAITypes))g_shimPy[3566])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@generatePath#*$@S@CyPlot#S0_#I#b#*I#
 bool CySelectionGroup::generatePath(CyPlot * p0, CyPlot * p1, int p2, bool p3, int * p4)
 {
-	return ((bool (__cdecl*)(void*, void*, void*, int, bool, int *))g_shimPy[3568])(m_shim_CySelectionGroup, (void*)p0, (void*)p1, p2, p3, p4);
+	return ((bool (__cdecl*)(void*, void*, void*, int, bool, int *))g_shimPy[3567])(m_shim_CySelectionGroup, (void*)p0, (void*)p1, p2, p3, p4);
 }
 
 // c:@S@CySelectionGroup@F@getActivityType#
 int CySelectionGroup::getActivityType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3569])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3568])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@getAutomateType#
 int CySelectionGroup::getAutomateType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3570])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3569])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@getBestBuildRoute#*$@S@CyPlot#*$@E@BuildTypes#
 int CySelectionGroup::getBestBuildRoute(CyPlot * p0, BuildTypes * p1)
 {
-	return ((int (__cdecl*)(void*, void*, BuildTypes *))g_shimPy[3571])(m_shim_CySelectionGroup, (void*)p0, p1);
+	return ((int (__cdecl*)(void*, void*, BuildTypes *))g_shimPy[3570])(m_shim_CySelectionGroup, (void*)p0, p1);
 }
 
 // c:@S@CySelectionGroup@F@getHeadUnit#
 CyUnit * CySelectionGroup::getHeadUnit()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3572])(m_shim_CySelectionGroup, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3571])(m_shim_CySelectionGroup, &u)) return 0;
 	return new CyUnit(ShimAdopt(), u);
 }
 
 // c:@S@CySelectionGroup@F@getID#
 int CySelectionGroup::getID()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3573])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3572])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@getLengthMissionQueue#
 int CySelectionGroup::getLengthMissionQueue()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3574])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3573])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@getMissionData1#I#
 int CySelectionGroup::getMissionData1(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3575])(m_shim_CySelectionGroup, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3574])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@getMissionData2#I#
 int CySelectionGroup::getMissionData2(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3576])(m_shim_CySelectionGroup, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3575])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@getMissionFromQueue#I#
 MissionData * CySelectionGroup::getMissionFromQueue(int p0)
 {
-	return ((MissionData * (__cdecl*)(void*, int))g_shimPy[3577])(m_shim_CySelectionGroup, p0);
+	return ((MissionData * (__cdecl*)(void*, int))g_shimPy[3576])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@getMissionType#I#
 int CySelectionGroup::getMissionType(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3578])(m_shim_CySelectionGroup, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3577])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@getNumUnits#
 int CySelectionGroup::getNumUnits()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3579])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3578])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@getOwner#
 int CySelectionGroup::getOwner()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3580])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3579])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@getPathEndTurnPlot#
 CyPlot * CySelectionGroup::getPathEndTurnPlot()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3581])(m_shim_CySelectionGroup, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3580])(m_shim_CySelectionGroup, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
@@ -24357,89 +24353,89 @@ CyPlot * CySelectionGroup::getPathEndTurnPlot()
 CyPlot * CySelectionGroup::getPathFirstPlot()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3582])(m_shim_CySelectionGroup, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3581])(m_shim_CySelectionGroup, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@S@CySelectionGroup@F@getTeam#
 int CySelectionGroup::getTeam()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3583])(m_shim_CySelectionGroup);
+	return ((int (__cdecl*)(void*))g_shimPy[3582])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@getUnitAt#I#
 CyUnit * CySelectionGroup::getUnitAt(int p0)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, int, void**))g_shimPy[3584])(m_shim_CySelectionGroup, p0, &u)) return 0;
+	if (!((int (__cdecl*)(void*, int, void**))g_shimPy[3583])(m_shim_CySelectionGroup, p0, &u)) return 0;
 	return new CyUnit(ShimAdopt(), u);
 }
 
 // c:@S@CySelectionGroup@F@hasCargo#
 bool CySelectionGroup::hasCargo()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3585])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3584])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@hasMoved#
 bool CySelectionGroup::hasMoved()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3586])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3585])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@hasWorker#
 bool CySelectionGroup::hasWorker()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3587])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3586])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@isAmphibPlot#*$@S@CyPlot#
 bool CySelectionGroup::isAmphibPlot(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3588])(m_shim_CySelectionGroup, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3587])(m_shim_CySelectionGroup, (void*)p0);
 }
 
 // c:@S@CySelectionGroup@F@isAutomated#
 bool CySelectionGroup::isAutomated()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3589])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3588])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@isFull#
 bool CySelectionGroup::isFull()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3590])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3589])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@isHuman#
 bool CySelectionGroup::isHuman()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3591])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3590])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@isInvisible#I#
 bool CySelectionGroup::isInvisible(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3592])(m_shim_CySelectionGroup, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3591])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@isNone#
 bool CySelectionGroup::isNone()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3593])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3592])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@isWaiting#
 bool CySelectionGroup::isWaiting()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3594])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3593])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@lastMissionPlot#
 CyPlot * CySelectionGroup::lastMissionPlot()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3595])(m_shim_CySelectionGroup, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3594])(m_shim_CySelectionGroup, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
@@ -24447,3870 +24443,3870 @@ CyPlot * CySelectionGroup::lastMissionPlot()
 CyPlot * CySelectionGroup::plot()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[3596])(m_shim_CySelectionGroup, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[3595])(m_shim_CySelectionGroup, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@S@CySelectionGroup@F@popMission#
 void CySelectionGroup::popMission()
 {
-	((void (__cdecl*)(void*))g_shimPy[3597])(m_shim_CySelectionGroup);
+	((void (__cdecl*)(void*))g_shimPy[3596])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@pushMission#$@E@MissionTypes#I#I#I#b#b#$@E@MissionAITypes#*$@S@CyPlot#*$@S@CyUnit#
 void CySelectionGroup::pushMission(MissionTypes p0, int p1, int p2, int p3, bool p4, bool p5, MissionAITypes p6, CyPlot * p7, CyUnit * p8)
 {
-	((void (__cdecl*)(void*, MissionTypes, int, int, int, bool, bool, MissionAITypes, void*, void*))g_shimPy[3598])(m_shim_CySelectionGroup, p0, p1, p2, p3, p4, p5, p6, (void*)p7, (void*)p8);
+	((void (__cdecl*)(void*, MissionTypes, int, int, int, bool, bool, MissionAITypes, void*, void*))g_shimPy[3597])(m_shim_CySelectionGroup, p0, p1, p2, p3, p4, p5, p6, (void*)p7, (void*)p8);
 }
 
 // c:@S@CySelectionGroup@F@pushMoveToMission#I#I#
 void CySelectionGroup::pushMoveToMission(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3599])(m_shim_CySelectionGroup, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3598])(m_shim_CySelectionGroup, p0, p1);
 }
 
 // c:@S@CySelectionGroup@F@readyToAuto#
 bool CySelectionGroup::readyToAuto()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3600])(m_shim_CySelectionGroup);
+	return ((bool (__cdecl*)(void*))g_shimPy[3599])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@readyToMove#b#
 bool CySelectionGroup::readyToMove(bool p0)
 {
-	return ((bool (__cdecl*)(void*, bool))g_shimPy[3601])(m_shim_CySelectionGroup, p0);
+	return ((bool (__cdecl*)(void*, bool))g_shimPy[3600])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@readyToSelect#b#
 bool CySelectionGroup::readyToSelect(bool p0)
 {
-	return ((bool (__cdecl*)(void*, bool))g_shimPy[3602])(m_shim_CySelectionGroup, p0);
+	return ((bool (__cdecl*)(void*, bool))g_shimPy[3601])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@resetPath#
 void CySelectionGroup::resetPath()
 {
-	((void (__cdecl*)(void*))g_shimPy[3603])(m_shim_CySelectionGroup);
+	((void (__cdecl*)(void*))g_shimPy[3602])(m_shim_CySelectionGroup);
 }
 
 // c:@S@CySelectionGroup@F@setActivityType#I#
 void CySelectionGroup::setActivityType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3604])(m_shim_CySelectionGroup, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3603])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@setAutomateType#I#
 void CySelectionGroup::setAutomateType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3605])(m_shim_CySelectionGroup, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3604])(m_shim_CySelectionGroup, p0);
 }
 
 // c:@S@CySelectionGroup@F@setTransportUnit#*$@S@CyUnit#
 void CySelectionGroup::setTransportUnit(CyUnit * p0)
 {
-	((void (__cdecl*)(void*, void*))g_shimPy[3606])(m_shim_CySelectionGroup, (void*)p0);
+	((void (__cdecl*)(void*, void*))g_shimPy[3605])(m_shim_CySelectionGroup, (void*)p0);
 }
 
 // c:@S@CyTeam@F@AI_getAtPeaceCounter#I#1
 int CyTeam::AI_getAtPeaceCounter(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3607])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3606])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@AI_getAtWarCounter#I#1
 int CyTeam::AI_getAtWarCounter(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3608])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3607])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@AI_getWarSuccess#I#1
 int CyTeam::AI_getWarSuccess(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3609])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3608])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@AI_setWarPlan#I#I#
 void CyTeam::AI_setWarPlan(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3610])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3609])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@AI_shareWar#I#
 bool CyTeam::AI_shareWar(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3611])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3610])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@addTeam#I#
 void CyTeam::addTeam(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3612])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3611])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@assignVassal#I#b#
 void CyTeam::assignVassal(int p0, bool p1)
 {
-	((void (__cdecl*)(void*, int, bool))g_shimPy[3613])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, bool))g_shimPy[3612])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@canChangeWarPeace#I#
 bool CyTeam::canChangeWarPeace(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3614])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3613])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@canContact#I#
 bool CyTeam::canContact(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3615])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3614])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@canDeclareWar#I#
 bool CyTeam::canDeclareWar(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3616])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3615])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@canLaunch#I#
 bool CyTeam::canLaunch(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3617])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3616])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeBridgeBuildingCount#I#
 void CyTeam::changeBridgeBuildingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3618])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3617])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeCommerceFlexibleCount#I#I#
 void CyTeam::changeCommerceFlexibleCount(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3619])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3618])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeCounterespionageModAgainstTeam#I#I#
 void CyTeam::changeCounterespionageModAgainstTeam(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3620])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3619])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeCounterespionageTurnsLeftAgainstTeam#I#I#
 void CyTeam::changeCounterespionageTurnsLeftAgainstTeam(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3621])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3620])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeDefensivePactTradingCount#I#
 void CyTeam::changeDefensivePactTradingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3622])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3621])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeEnemyWarWearinessModifier#I#
 void CyTeam::changeEnemyWarWearinessModifier(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3623])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3622])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeEspionagePointsAgainstTeam#I#I#
 void CyTeam::changeEspionagePointsAgainstTeam(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3624])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3623])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeEspionagePointsEver#I#
 void CyTeam::changeEspionagePointsEver(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3625])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3624])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeExtraMoves#I#I#
 void CyTeam::changeExtraMoves(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3626])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3625])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeExtraWaterSeeFromCount#I#
 void CyTeam::changeExtraWaterSeeFromCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3627])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3626])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeForceTeamVoteEligibilityCount#I#I#
 void CyTeam::changeForceTeamVoteEligibilityCount(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3628])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3627])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeGoldTradingCount#I#
 void CyTeam::changeGoldTradingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3629])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3628])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeIgnoreIrrigationCount#I#
 void CyTeam::changeIgnoreIrrigationCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3630])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3629])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeImprovementYieldChange#I#I#I#
 void CyTeam::changeImprovementYieldChange(int p0, int p1, int p2)
 {
-	((void (__cdecl*)(void*, int, int, int))g_shimPy[3631])(m_shim_CyTeam, p0, p1, p2);
+	((void (__cdecl*)(void*, int, int, int))g_shimPy[3630])(m_shim_CyTeam, p0, p1, p2);
 }
 
 // c:@S@CyTeam@F@changeIrrigationCount#I#
 void CyTeam::changeIrrigationCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3632])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3631])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeMapTradingCount#I#
 void CyTeam::changeMapTradingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3633])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3632])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeNukeInterception#I#
 void CyTeam::changeNukeInterception(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3634])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3633])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeOpenBordersTradingCount#I#
 void CyTeam::changeOpenBordersTradingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3635])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3634])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changePermanentAllianceTradingCount#I#
 void CyTeam::changePermanentAllianceTradingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3636])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3635])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeProjectCount#I#I#
 void CyTeam::changeProjectCount(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3637])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3636])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeResearchProgress#I#I#I#
 void CyTeam::changeResearchProgress(int p0, int p1, int p2)
 {
-	((void (__cdecl*)(void*, int, int, int))g_shimPy[3638])(m_shim_CyTeam, p0, p1, p2);
+	((void (__cdecl*)(void*, int, int, int))g_shimPy[3637])(m_shim_CyTeam, p0, p1, p2);
 }
 
 // c:@S@CyTeam@F@changeRouteChange#I#I#
 void CyTeam::changeRouteChange(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3639])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3638])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeTechShareCount#I#I#
 void CyTeam::changeTechShareCount(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3640])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3639])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeTechTradingCount#I#
 void CyTeam::changeTechTradingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3641])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3640])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeVassalTradingCount#I#
 void CyTeam::changeVassalTradingCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3642])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3641])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@changeWarWeariness#I#I#
 void CyTeam::changeWarWeariness(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3643])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3642])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@changeWaterWorkCount#I#
 void CyTeam::changeWaterWorkCount(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3644])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3643])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@countEnemyDangerByArea#*$@S@CyArea#
 int CyTeam::countEnemyDangerByArea(CyArea * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3645])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3644])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyTeam@F@countEnemyPowerByArea#*$@S@CyArea#
 int CyTeam::countEnemyPowerByArea(CyArea * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3646])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3645])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyTeam@F@countNumAIUnitsByArea#*$@S@CyArea#I#
 int CyTeam::countNumAIUnitsByArea(CyArea * p0, int p1)
 {
-	return ((int (__cdecl*)(void*, void*, int))g_shimPy[3647])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0), p1);
+	return ((int (__cdecl*)(void*, void*, int))g_shimPy[3646])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0), p1);
 }
 
 // c:@S@CyTeam@F@countNumCitiesByArea#*$@S@CyArea#
 int CyTeam::countNumCitiesByArea(CyArea * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3648])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3647])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyTeam@F@countNumUnitsByArea#*$@S@CyArea#
 int CyTeam::countNumUnitsByArea(CyArea * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3649])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3648])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyTeam@F@countPowerByArea#*$@S@CyArea#
 int CyTeam::countPowerByArea(CyArea * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3650])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3649])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyTeam@F@countTotalCulture#
 int CyTeam::countTotalCulture()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3651])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3650])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@countTotalPopulationByArea#*$@S@CyArea#
 int CyTeam::countTotalPopulationByArea(CyArea * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3652])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3651])(m_shim_CyTeam, (p0 ? p0->m_shim_CyArea : 0));
 }
 
 // c:@S@CyTeam@F@declareWar#I#b#I#
 void CyTeam::declareWar(int p0, bool p1, int p2)
 {
-	((void (__cdecl*)(void*, int, bool, int))g_shimPy[3653])(m_shim_CyTeam, p0, p1, p2);
+	((void (__cdecl*)(void*, int, bool, int))g_shimPy[3652])(m_shim_CyTeam, p0, p1, p2);
 }
 
 // c:@S@CyTeam@F@declareWarLog#I#b#I#*C#
 void CyTeam::declareWarLog(int p0, bool p1, int p2, char * p3)
 {
-	((void (__cdecl*)(void*, int, bool, int, char *))g_shimPy[3654])(m_shim_CyTeam, p0, p1, p2, p3);
+	((void (__cdecl*)(void*, int, bool, int, char *))g_shimPy[3653])(m_shim_CyTeam, p0, p1, p2, p3);
 }
 
 // c:@S@CyTeam@F@freeVassal#I#
 void CyTeam::freeVassal(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3655])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3654])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getAnyWarPlanCount#b#I#
 int CyTeam::getAnyWarPlanCount(bool p0, int p1)
 {
-	return ((int (__cdecl*)(void*, bool, int))g_shimPy[3656])(m_shim_CyTeam, p0, p1);
+	return ((int (__cdecl*)(void*, bool, int))g_shimPy[3655])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@getAssets#
 int CyTeam::getAssets()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3657])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3656])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getAtWarCount#b#
 int CyTeam::getAtWarCount(bool p0)
 {
-	return ((int (__cdecl*)(void*, bool))g_shimPy[3658])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, bool))g_shimPy[3657])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getBridgeBuildingCount#
 int CyTeam::getBridgeBuildingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3659])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3658])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getBuildingClassCount#I#
 int CyTeam::getBuildingClassCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3660])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3659])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getBuildingClassCountPlusMaking#I#
 int CyTeam::getBuildingClassCountPlusMaking(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3661])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3660])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getBuildingClassMaking#I#
 int CyTeam::getBuildingClassMaking(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3662])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3661])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getChosenWarCount#b#
 int CyTeam::getChosenWarCount(bool p0)
 {
-	return ((int (__cdecl*)(void*, bool))g_shimPy[3663])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, bool))g_shimPy[3662])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getCommerceFlexibleCount#I#
 int CyTeam::getCommerceFlexibleCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3664])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3663])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getCounterespionageModAgainstTeam#I#
 int CyTeam::getCounterespionageModAgainstTeam(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3665])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3664])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getCounterespionageTurnsLeftAgainstTeam#I#
 int CyTeam::getCounterespionageTurnsLeftAgainstTeam(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3666])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3665])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getDefensivePactCount#
 int CyTeam::getDefensivePactCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3667])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3666])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getDefensivePactTradingCount#
 int CyTeam::getDefensivePactTradingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3668])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3667])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getDefensivePower#
 int CyTeam::getDefensivePower()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3669])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3668])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getEnemyWarWearinessModifier#1
 int CyTeam::getEnemyWarWearinessModifier() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3670])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3669])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getEspionagePointsAgainstTeam#I#
 int CyTeam::getEspionagePointsAgainstTeam(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3671])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3670])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getEspionagePointsEver#
 int CyTeam::getEspionagePointsEver()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3672])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3671])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getExtraMoves#I#
 int CyTeam::getExtraMoves(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3673])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3672])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getExtraWaterSeeFromCount#
 int CyTeam::getExtraWaterSeeFromCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3674])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3673])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getForceTeamVoteEligibilityCount#I#
 int CyTeam::getForceTeamVoteEligibilityCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3675])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3674])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getGoldTradingCount#
 int CyTeam::getGoldTradingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3676])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3675])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getHandicapType#
 int CyTeam::getHandicapType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3677])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3676])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getHasCorporationCount#I#
 int CyTeam::getHasCorporationCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3678])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3677])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getHasMetCivCount#b#
 int CyTeam::getHasMetCivCount(bool p0)
 {
-	return ((int (__cdecl*)(void*, bool))g_shimPy[3679])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, bool))g_shimPy[3678])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getHasReligionCount#I#
 int CyTeam::getHasReligionCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3680])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3679])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getID#
 int CyTeam::getID()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3681])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3680])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getIgnoreIrrigationCount#
 int CyTeam::getIgnoreIrrigationCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3682])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3681])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getImprovementYieldChange#I#I#
 int CyTeam::getImprovementYieldChange(int p0, int p1)
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3683])(m_shim_CyTeam, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3682])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@getIrrigationCount#
 int CyTeam::getIrrigationCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3684])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3683])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getLaunchSuccessRate#I#
 int CyTeam::getLaunchSuccessRate(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3685])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3684])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getLeaderID#
 int CyTeam::getLeaderID()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3686])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3685])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getMapTradingCount#
 int CyTeam::getMapTradingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3687])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3686])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getMasterPower#1
 int CyTeam::getMasterPower() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3688])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3687])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getName#
 std::basic_string<unsigned short> CyTeam::getName()
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3689])(m_shim_CyTeam));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[3688])(m_shim_CyTeam));
 }
 
 // c:@S@CyTeam@F@getNukeInterception#
 int CyTeam::getNukeInterception()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3690])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3689])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getNumCities#
 int CyTeam::getNumCities()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3691])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3690])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getNumMembers#
 int CyTeam::getNumMembers()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3692])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3691])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getNumNukeUnits#
 int CyTeam::getNumNukeUnits()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3693])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3692])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getObsoleteBuildingCount#I#
 int CyTeam::getObsoleteBuildingCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3694])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3693])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getOpenBordersTradingCount#
 int CyTeam::getOpenBordersTradingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3695])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3694])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getPermanentAllianceTradingCount#
 int CyTeam::getPermanentAllianceTradingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3696])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3695])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getPower#b#
 int CyTeam::getPower(bool p0)
 {
-	return ((int (__cdecl*)(void*, bool))g_shimPy[3697])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, bool))g_shimPy[3696])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getProjectArtType#I#I#
 int CyTeam::getProjectArtType(int p0, int p1)
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3698])(m_shim_CyTeam, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3697])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@getProjectCount#I#
 int CyTeam::getProjectCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3699])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3698])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getProjectDefaultArtType#I#
 int CyTeam::getProjectDefaultArtType(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3700])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3699])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getProjectMaking#I#
 int CyTeam::getProjectMaking(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3701])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3700])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getResearchCost#I#
 int CyTeam::getResearchCost(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3702])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3701])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getResearchLeft#I#
 int CyTeam::getResearchLeft(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3703])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3702])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getResearchProgress#I#
 int CyTeam::getResearchProgress(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3704])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3703])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getRouteChange#I#
 int CyTeam::getRouteChange(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3705])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3704])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getSecretaryID#
 int CyTeam::getSecretaryID()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3706])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3705])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getTechCount#I#
 int CyTeam::getTechCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3707])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3706])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getTechShareCount#I#
 int CyTeam::getTechShareCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3708])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3707])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getTechTradingCount#
 int CyTeam::getTechTradingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3709])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3708])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getTotalLand#
 int CyTeam::getTotalLand()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3710])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3709])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getTotalPopulation#
 int CyTeam::getTotalPopulation()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3711])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3710])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getUnitClassCount#I#
 int CyTeam::getUnitClassCount(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3712])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3711])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getUnitClassCountPlusMaking#I#
 int CyTeam::getUnitClassCountPlusMaking(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3713])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3712])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getUnitClassMaking#I#
 int CyTeam::getUnitClassMaking(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3714])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3713])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getVassalPower#1
 int CyTeam::getVassalPower() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3715])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3714])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getVassalTradingCount#
 int CyTeam::getVassalTradingCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3716])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3715])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@getVictoryCountdown#I#
 int CyTeam::getVictoryCountdown(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3717])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3716])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getVictoryDelay#I#
 int CyTeam::getVictoryDelay(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3718])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3717])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getWarPlanCount#I#b#
 int CyTeam::getWarPlanCount(int p0, bool p1)
 {
-	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3719])(m_shim_CyTeam, p0, p1);
+	return ((int (__cdecl*)(void*, int, bool))g_shimPy[3718])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@getWarWeariness#I#
 int CyTeam::getWarWeariness(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3720])(m_shim_CyTeam, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3719])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@getWaterWorkCount#
 int CyTeam::getWaterWorkCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3721])(m_shim_CyTeam);
+	return ((int (__cdecl*)(void*))g_shimPy[3720])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@hasHeadquarters#I#
 bool CyTeam::hasHeadquarters(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3722])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3721])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@hasHolyCity#I#
 bool CyTeam::hasHolyCity(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3723])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3722])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@hasMasteredTech#I#1
 bool CyTeam::hasMasteredTech(int p0) const
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3724])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3723])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@hasMetHuman#
 bool CyTeam::hasMetHuman()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3725])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3724])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isAVassal#1
 bool CyTeam::isAVassal() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3726])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3725])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isAlive#
 bool CyTeam::isAlive()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3727])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3726])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isAtWar#I#
 bool CyTeam::isAtWar(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3728])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3727])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isBarbarian#
 bool CyTeam::isBarbarian()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3729])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3728])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isBridgeBuilding#
 bool CyTeam::isBridgeBuilding()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3730])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3729])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isBuildingClassMaxedOut#I#I#
 bool CyTeam::isBuildingClassMaxedOut(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3731])(m_shim_CyTeam, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3730])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@isCommerceFlexible#I#
 bool CyTeam::isCommerceFlexible(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3732])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3731])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isDefensivePact#I#
 bool CyTeam::isDefensivePact(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3733])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3732])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isDefensivePactTrading#
 bool CyTeam::isDefensivePactTrading()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3734])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3733])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isEverAlive#
 bool CyTeam::isEverAlive()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3735])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3734])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isExtraWaterSeeFrom#
 bool CyTeam::isExtraWaterSeeFrom()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3736])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3735])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isForcePeace#I#
 bool CyTeam::isForcePeace(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3737])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3736])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isForceTeamVoteEligible#I#
 bool CyTeam::isForceTeamVoteEligible(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3738])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3737])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isFreeTrade#I#
 bool CyTeam::isFreeTrade(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3739])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3738])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isGoldTrading#
 bool CyTeam::isGoldTrading()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3740])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3739])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isHasCorporationSupport#I#1
 bool CyTeam::isHasCorporationSupport(int p0) const
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3741])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3740])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isHasMet#I#
 bool CyTeam::isHasMet(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3742])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3741])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isHasTech#I#
 bool CyTeam::isHasTech(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3743])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3742])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isHouseErebus#1
 bool CyTeam::isHouseErebus() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3744])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3743])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isHuman#
 bool CyTeam::isHuman()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3745])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3744])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isIgnoreIrrigation#
 bool CyTeam::isIgnoreIrrigation()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3746])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3745])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isIrrigation#
 bool CyTeam::isIrrigation()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3747])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3746])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isMapCentering#
 bool CyTeam::isMapCentering()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3748])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3747])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isMapTrading#
 bool CyTeam::isMapTrading()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3749])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3748])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isMinorCiv#
 bool CyTeam::isMinorCiv()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3750])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3749])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isNoTradeTech#I#
 bool CyTeam::isNoTradeTech(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3751])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3750])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isNone#
 bool CyTeam::isNone()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3752])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3751])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isObsoleteBuilding#I#
 bool CyTeam::isObsoleteBuilding(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3753])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3752])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isOpenBorders#I#
 bool CyTeam::isOpenBorders(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3754])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3753])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isOpenBordersTrading#
 bool CyTeam::isOpenBordersTrading()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3755])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3754])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isPermanentAllianceTrading#
 bool CyTeam::isPermanentAllianceTrading()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3756])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3755])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isPermanentWarPeace#I#
 bool CyTeam::isPermanentWarPeace(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3757])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3756])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isProjectAndArtMaxedOut#I#
 bool CyTeam::isProjectAndArtMaxedOut(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3758])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3757])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isProjectMaxedOut#I#I#
 bool CyTeam::isProjectMaxedOut(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3759])(m_shim_CyTeam, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3758])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@isRiverTrade#
 bool CyTeam::isRiverTrade()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3760])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3759])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isStolenVisibility#I#
 bool CyTeam::isStolenVisibility(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3761])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3760])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isTechShare#I#
 bool CyTeam::isTechShare(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3762])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3761])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isTechTrading#
 bool CyTeam::isTechTrading()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3763])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3762])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isTerrainTrade#I#
 bool CyTeam::isTerrainTrade(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3764])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3763])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isUnitClassMaxedOut#I#I#
 bool CyTeam::isUnitClassMaxedOut(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3765])(m_shim_CyTeam, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3764])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@isVassal#I#
 bool CyTeam::isVassal(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3766])(m_shim_CyTeam, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3765])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@isVassalStateTrading#
 bool CyTeam::isVassalStateTrading()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3767])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3766])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@isWaterWork#
 bool CyTeam::isWaterWork()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3768])(m_shim_CyTeam);
+	return ((bool (__cdecl*)(void*))g_shimPy[3767])(m_shim_CyTeam);
 }
 
 // c:@S@CyTeam@F@makePeace#I#
 void CyTeam::makePeace(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3769])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3768])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@meet#I#b#
 void CyTeam::meet(int p0, bool p1)
 {
-	((void (__cdecl*)(void*, int, bool))g_shimPy[3770])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, bool))g_shimPy[3769])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@setCounterespionageModAgainstTeam#I#I#
 void CyTeam::setCounterespionageModAgainstTeam(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3771])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3770])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@setCounterespionageTurnsLeftAgainstTeam#I#I#
 void CyTeam::setCounterespionageTurnsLeftAgainstTeam(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3772])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3771])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@setEspionagePointsAgainstTeam#I#I#
 void CyTeam::setEspionagePointsAgainstTeam(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3773])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3772])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@setEspionagePointsEver#I#
 void CyTeam::setEspionagePointsEver(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3774])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3773])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@setHasTech#I#b#I#b#b#
 void CyTeam::setHasTech(int p0, bool p1, int p2, bool p3, bool p4)
 {
-	((void (__cdecl*)(void*, int, bool, int, bool, bool))g_shimPy[3775])(m_shim_CyTeam, p0, p1, p2, p3, p4);
+	((void (__cdecl*)(void*, int, bool, int, bool, bool))g_shimPy[3774])(m_shim_CyTeam, p0, p1, p2, p3, p4);
 }
 
 // c:@S@CyTeam@F@setHouseErebus#b#
 void CyTeam::setHouseErebus(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3776])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3775])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@setMapCentering#b#
 void CyTeam::setMapCentering(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3777])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3776])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@setMasterPower#I#
 void CyTeam::setMasterPower(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3778])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3777])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@setNoTradeTech#I#b#
 void CyTeam::setNoTradeTech(int p0, bool p1)
 {
-	((void (__cdecl*)(void*, int, bool))g_shimPy[3779])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, bool))g_shimPy[3778])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@setPermanentWarPeace#I#b#
 void CyTeam::setPermanentWarPeace(int p0, bool p1)
 {
-	((void (__cdecl*)(void*, int, bool))g_shimPy[3780])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, bool))g_shimPy[3779])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@setProjectArtType#I#I#I#
 void CyTeam::setProjectArtType(int p0, int p1, int p2)
 {
-	((void (__cdecl*)(void*, int, int, int))g_shimPy[3781])(m_shim_CyTeam, p0, p1, p2);
+	((void (__cdecl*)(void*, int, int, int))g_shimPy[3780])(m_shim_CyTeam, p0, p1, p2);
 }
 
 // c:@S@CyTeam@F@setProjectDefaultArtType#I#I#
 void CyTeam::setProjectDefaultArtType(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3782])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3781])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@setResearchProgress#I#I#I#
 void CyTeam::setResearchProgress(int p0, int p1, int p2)
 {
-	((void (__cdecl*)(void*, int, int, int))g_shimPy[3783])(m_shim_CyTeam, p0, p1, p2);
+	((void (__cdecl*)(void*, int, int, int))g_shimPy[3782])(m_shim_CyTeam, p0, p1, p2);
 }
 
 // c:@S@CyTeam@F@setVassal#I#b#b#
 void CyTeam::setVassal(int p0, bool p1, bool p2)
 {
-	((void (__cdecl*)(void*, int, bool, bool))g_shimPy[3784])(m_shim_CyTeam, p0, p1, p2);
+	((void (__cdecl*)(void*, int, bool, bool))g_shimPy[3783])(m_shim_CyTeam, p0, p1, p2);
 }
 
 // c:@S@CyTeam@F@setVassalPower#I#
 void CyTeam::setVassalPower(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3785])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3784])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@setWarWeariness#I#I#
 void CyTeam::setWarWeariness(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3786])(m_shim_CyTeam, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3785])(m_shim_CyTeam, p0, p1);
 }
 
 // c:@S@CyTeam@F@signDefensivePact#I#
 void CyTeam::signDefensivePact(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3787])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3786])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyTeam@F@signOpenBorders#I#
 void CyTeam::signOpenBorders(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3788])(m_shim_CyTeam, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3787])(m_shim_CyTeam, p0);
 }
 
 // c:@S@CyUnit@F@AI_getGroupflag#
 int CyUnit::AI_getGroupflag()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3789])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3788])((void*)this);
 }
 
 // c:@S@CyUnit@F@AI_getPromotionSpecialization#
 int CyUnit::AI_getPromotionSpecialization()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3790])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3789])((void*)this);
 }
 
 // c:@S@CyUnit@F@AI_setGroupflag#I#
 void CyUnit::AI_setGroupflag(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3791])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3790])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@AI_setPromotionSpecialization#I#
 void CyUnit::AI_setPromotionSpecialization(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3792])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3791])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@IsSelected#
 bool CyUnit::IsSelected()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3793])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3792])((void*)this);
 }
 
 // c:@S@CyUnit@F@NotifyEntity#I#
 void CyUnit::NotifyEntity(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3794])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3793])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@airBaseCombatStr#
 int CyUnit::airBaseCombatStr()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3795])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3794])((void*)this);
 }
 
 // c:@S@CyUnit@F@airBombBaseRate#
 int CyUnit::airBombBaseRate()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3796])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3795])((void*)this);
 }
 
 // c:@S@CyUnit@F@airBombCurrRate#
 int CyUnit::airBombCurrRate()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3797])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3796])((void*)this);
 }
 
 // c:@S@CyUnit@F@airCombatDamage#*$@S@CyUnit#
 int CyUnit::airCombatDamage(CyUnit * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3798])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3797])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@airCombatLimit#
 int CyUnit::airCombatLimit()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3799])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3798])((void*)this);
 }
 
 // c:@S@CyUnit@F@airCurrCombatStr#*$@S@CyUnit#
 int CyUnit::airCurrCombatStr(CyUnit * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3800])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3799])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@airCurrCombatStrFloat#*$@S@CyUnit#
 float CyUnit::airCurrCombatStrFloat(CyUnit * p0)
 {
-	return ((float (__cdecl*)(void*, void*))g_shimPy[3801])((void*)this, (void*)p0);
+	return ((float (__cdecl*)(void*, void*))g_shimPy[3800])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@airMaxCombatStr#*$@S@CyUnit#
 int CyUnit::airMaxCombatStr(CyUnit * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3802])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3801])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@airMaxCombatStrFloat#*$@S@CyUnit#
 float CyUnit::airMaxCombatStrFloat(CyUnit * p0)
 {
-	return ((float (__cdecl*)(void*, void*))g_shimPy[3803])((void*)this, (void*)p0);
+	return ((float (__cdecl*)(void*, void*))g_shimPy[3802])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@airRange#
 int CyUnit::airRange()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3804])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3803])((void*)this);
 }
 
 // c:@S@CyUnit@F@alwaysInvisible#
 bool CyUnit::alwaysInvisible()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3805])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3804])((void*)this);
 }
 
 // c:@S@CyUnit@F@animalCombatModifier#
 int CyUnit::animalCombatModifier()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3806])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3805])((void*)this);
 }
 
 // c:@S@CyUnit@F@area#
 CyArea * CyUnit::area()
 {
-	void* r = ((void* (__cdecl*)(void*))g_shimPy[3807])((void*)this);
+	void* r = ((void* (__cdecl*)(void*))g_shimPy[3806])((void*)this);
 	return r ? new CyArea(ShimAdopt(), r) : 0;
 }
 
 // c:@S@CyUnit@F@at#I#I#
 bool CyUnit::at(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3808])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3807])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@atPlot#*$@S@CyPlot#
 bool CyUnit::atPlot(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3809])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3808])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@attack#*$@S@CyPlot#b#
 void CyUnit::attack(CyPlot * p0, bool p1)
 {
-	((void (__cdecl*)(void*, void*, bool))g_shimPy[3810])((void*)this, (void*)p0, p1);
+	((void (__cdecl*)(void*, void*, bool))g_shimPy[3809])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@attackForDamage#*$@S@CyUnit#I#I#
 void CyUnit::attackForDamage(CyUnit * p0, int p1, int p2)
 {
-	((void (__cdecl*)(void*, void*, int, int))g_shimPy[3811])((void*)this, (void*)p0, p1, p2);
+	((void (__cdecl*)(void*, void*, int, int))g_shimPy[3810])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@attackXPValue#
 int CyUnit::attackXPValue()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3812])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3811])((void*)this);
 }
 
 // c:@S@CyUnit@F@baseCombatStr#
 int CyUnit::baseCombatStr()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3813])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3812])((void*)this);
 }
 
 // c:@S@CyUnit@F@baseCombatStrDefense#1
 int CyUnit::baseCombatStrDefense() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3814])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3813])((void*)this);
 }
 
 // c:@S@CyUnit@F@baseMoves#
 int CyUnit::baseMoves()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3815])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3814])((void*)this);
 }
 
 // c:@S@CyUnit@F@bestInterceptor#*$@S@CyPlot#
 CyUnit * CyUnit::bestInterceptor(CyPlot * p0)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void*, void**))g_shimPy[3816])((void*)this, (void*)p0, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void*, void**))g_shimPy[3815])((void*)this, (void*)p0, &u)) return 0;
 	return new CyUnit(ShimAdopt(), u);
 }
 
 // c:@S@CyUnit@F@bombardRate#
 int CyUnit::bombardRate()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3817])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3816])((void*)this);
 }
 
 // c:@S@CyUnit@F@bombardTarget#*$@S@CyPlot#
 CyCity * CyUnit::bombardTarget(CyPlot * p0)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void*, void**))g_shimPy[3818])((void*)this, (void*)p0, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void*, void**))g_shimPy[3817])((void*)this, (void*)p0, &u)) return 0;
 	return new CyCity(ShimAdopt(), u);
 }
 
 // c:@S@CyUnit@F@canAcquirePromotion#I#
 bool CyUnit::canAcquirePromotion(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3819])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3818])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@canAcquirePromotionAny#
 bool CyUnit::canAcquirePromotionAny()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3820])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3819])((void*)this);
 }
 
 // c:@S@CyUnit@F@canAirAttack#
 bool CyUnit::canAirAttack()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3821])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3820])((void*)this);
 }
 
 // c:@S@CyUnit@F@canAirBomb#*$@S@CyPlot#
 bool CyUnit::canAirBomb(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3822])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3821])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canAirBombAt#*$@S@CyPlot#I#I#
 bool CyUnit::canAirBombAt(CyPlot * p0, int p1, int p2)
 {
-	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3823])((void*)this, (void*)p0, p1, p2);
+	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3822])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@canAirDefend#*$@S@CyPlot#
 bool CyUnit::canAirDefend(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3824])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3823])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canAirPatrol#*$@S@CyPlot#
 bool CyUnit::canAirPatrol(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3825])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3824])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canAirlift#*$@S@CyPlot#
 bool CyUnit::canAirlift(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3826])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3825])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canAirliftAt#*$@S@CyPlot#I#I#
 bool CyUnit::canAirliftAt(CyPlot * p0, int p1, int p2)
 {
-	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3827])((void*)this, (void*)p0, p1, p2);
+	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3826])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@canAttack#
 bool CyUnit::canAttack()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3828])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3827])((void*)this);
 }
 
 // c:@S@CyUnit@F@canAutomate#$@E@AutomateTypes#
 bool CyUnit::canAutomate(AutomateTypes p0)
 {
-	return ((bool (__cdecl*)(void*, AutomateTypes))g_shimPy[3829])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, AutomateTypes))g_shimPy[3828])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@canBombard#*$@S@CyPlot#
 bool CyUnit::canBombard(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3830])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3829])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canBuild#*$@S@CyPlot#I#b#
 bool CyUnit::canBuild(CyPlot * p0, int p1, bool p2)
 {
-	return ((bool (__cdecl*)(void*, void*, int, bool))g_shimPy[3831])((void*)this, (void*)p0, p1, p2);
+	return ((bool (__cdecl*)(void*, void*, int, bool))g_shimPy[3830])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@canBuildRoute#
 bool CyUnit::canBuildRoute()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3832])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3831])((void*)this);
 }
 
 // c:@S@CyUnit@F@canCargoAllMove#
 bool CyUnit::canCargoAllMove()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3833])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3832])((void*)this);
 }
 
 // c:@S@CyUnit@F@canCast#I#b#1
 bool CyUnit::canCast(int p0, bool p1) const
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3834])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3833])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@canCoexistWithEnemyUnit#I#
 bool CyUnit::canCoexistWithEnemyUnit(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3835])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3834])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@canConstruct#*$@S@CyPlot#I#
 bool CyUnit::canConstruct(CyPlot * p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[3836])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[3835])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canDefend#*$@S@CyPlot#
 bool CyUnit::canDefend(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3837])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3836])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canDestroy#*$@S@CyPlot#b#
 bool CyUnit::canDestroy(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3838])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3837])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canDiscover#*$@S@CyPlot#
 bool CyUnit::canDiscover(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3839])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3838])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canDispel#I#1
 bool CyUnit::canDispel(int p0) const
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3840])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3839])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@canDoCommand#$@E@CommandTypes#I#I#b#
 bool CyUnit::canDoCommand(CommandTypes p0, int p1, int p2, bool p3)
 {
-	return ((bool (__cdecl*)(void*, CommandTypes, int, int, bool))g_shimPy[3841])((void*)this, p0, p1, p2, p3);
+	return ((bool (__cdecl*)(void*, CommandTypes, int, int, bool))g_shimPy[3840])((void*)this, p0, p1, p2, p3);
 }
 
 // c:@S@CyUnit@F@canEnterArea#I#*$@S@CyArea#b#
 bool CyUnit::canEnterArea(int p0, CyArea * p1, bool p2)
 {
-	return ((bool (__cdecl*)(void*, int, void*, bool))g_shimPy[3842])((void*)this, p0, (p1 ? p1->m_shim_CyArea : 0), p2);
+	return ((bool (__cdecl*)(void*, int, void*, bool))g_shimPy[3841])((void*)this, p0, (p1 ? p1->m_shim_CyArea : 0), p2);
 }
 
 // c:@S@CyUnit@F@canEnterTerritory#I#b#
 bool CyUnit::canEnterTerritory(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3843])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3842])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@canEspionage#*$@S@CyPlot#
 bool CyUnit::canEspionage(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3844])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3843])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canFight#
 bool CyUnit::canFight()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3845])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3844])((void*)this);
 }
 
 // c:@S@CyUnit@F@canFortify#*$@S@CyPlot#
 bool CyUnit::canFortify(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3846])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3845])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canFound#*$@S@CyPlot#b#
 bool CyUnit::canFound(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3847])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3846])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canGarrision#1
 bool CyUnit::canGarrision() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3848])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3847])((void*)this);
 }
 
 // c:@S@CyUnit@F@canGift#b#
 bool CyUnit::canGift(bool p0)
 {
-	return ((bool (__cdecl*)(void*, bool))g_shimPy[3849])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, bool))g_shimPy[3848])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@canGiveExperience#*$@S@CyPlot#1
 int CyUnit::canGiveExperience(CyPlot * p0) const
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3850])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3849])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canGoldenAge#*$@S@CyPlot#b#
 bool CyUnit::canGoldenAge(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3851])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3850])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canGreatWork#*$@S@CyPlot#
 bool CyUnit::canGreatWork(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3852])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3851])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canHeal#*$@S@CyPlot#
 bool CyUnit::canHeal(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3853])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3852])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canHold#*$@S@CyPlot#
 bool CyUnit::canHold(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3854])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3853])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canHurry#*$@S@CyPlot#b#
 bool CyUnit::canHurry(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3855])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3854])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canInfiltrate#*$@S@CyPlot#b#
 bool CyUnit::canInfiltrate(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3856])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3855])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canJoin#*$@S@CyPlot#I#
 bool CyUnit::canJoin(CyPlot * p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[3857])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[3856])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canLead#*$@S@CyPlot#I#1
 int CyUnit::canLead(CyPlot * p0, int p1) const
 {
-	return ((int (__cdecl*)(void*, void*, int))g_shimPy[3858])((void*)this, (void*)p0, p1);
+	return ((int (__cdecl*)(void*, void*, int))g_shimPy[3857])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canLoad#*$@S@CyPlot#
 bool CyUnit::canLoad(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3859])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3858])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canLoadUnit#*$@S@CyUnit#*$@S@CyPlot#
 bool CyUnit::canLoadUnit(CyUnit * p0, CyPlot * p1)
 {
-	return ((bool (__cdecl*)(void*, void*, void*))g_shimPy[3860])((void*)this, (void*)p0, (void*)p1);
+	return ((bool (__cdecl*)(void*, void*, void*))g_shimPy[3859])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyUnit@F@canMove#
 bool CyUnit::canMove()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3861])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3860])((void*)this);
 }
 
 // c:@S@CyUnit@F@canMoveAllTerrain#
 bool CyUnit::canMoveAllTerrain()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3862])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3861])((void*)this);
 }
 
 // c:@S@CyUnit@F@canMoveImpassable#
 bool CyUnit::canMoveImpassable()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3863])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3862])((void*)this);
 }
 
 // c:@S@CyUnit@F@canMoveInto#*$@S@CyPlot#b#b#b#
 bool CyUnit::canMoveInto(CyPlot * p0, bool p1, bool p2, bool p3)
 {
-	return ((bool (__cdecl*)(void*, void*, bool, bool, bool))g_shimPy[3864])((void*)this, (void*)p0, p1, p2, p3);
+	return ((bool (__cdecl*)(void*, void*, bool, bool, bool))g_shimPy[3863])((void*)this, (void*)p0, p1, p2, p3);
 }
 
 // c:@S@CyUnit@F@canMoveOrAttackInto#*$@S@CyPlot#b#
 bool CyUnit::canMoveOrAttackInto(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3865])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3864])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canMoveThrough#*$@S@CyPlot#
 bool CyUnit::canMoveThrough(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3866])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3865])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canNuke#*$@S@CyPlot#
 bool CyUnit::canNuke(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3867])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3866])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canNukeAt#*$@S@CyPlot#I#I#
 bool CyUnit::canNukeAt(CyPlot * p0, int p1, int p2)
 {
-	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3868])((void*)this, (void*)p0, p1, p2);
+	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3867])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@canParadrop#*$@S@CyPlot#
 bool CyUnit::canParadrop(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3869])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3868])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canParadropAt#*$@S@CyPlot#I#I#
 bool CyUnit::canParadropAt(CyPlot * p0, int p1, int p2)
 {
-	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3870])((void*)this, (void*)p0, p1, p2);
+	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3869])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@canPillage#*$@S@CyPlot#
 bool CyUnit::canPillage(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3871])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3870])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canPlunder#*$@S@CyPlot#
 bool CyUnit::canPlunder(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3872])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3871])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canPromote#I#I#
 bool CyUnit::canPromote(int p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3873])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, int))g_shimPy[3872])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@canRecon#*$@S@CyPlot#
 bool CyUnit::canRecon(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3874])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3873])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canReconAt#*$@S@CyPlot#I#I#
 bool CyUnit::canReconAt(CyPlot * p0, int p1, int p2)
 {
-	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3875])((void*)this, (void*)p0, p1, p2);
+	return ((bool (__cdecl*)(void*, void*, int, int))g_shimPy[3874])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@canSabotage#*$@S@CyPlot#b#
 bool CyUnit::canSabotage(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3876])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3875])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canScrap#
 bool CyUnit::canScrap()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3877])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3876])((void*)this);
 }
 
 // c:@S@CyUnit@F@canSeaPatrol#*$@S@CyPlot#
 bool CyUnit::canSeaPatrol(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3878])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3877])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canSentry#*$@S@CyPlot#
 bool CyUnit::canSentry(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3879])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3878])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canSiege#I#
 bool CyUnit::canSiege(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[3880])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[3879])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@canSleep#*$@S@CyPlot#
 bool CyUnit::canSleep(CyPlot * p0)
 {
-	return ((bool (__cdecl*)(void*, void*))g_shimPy[3881])((void*)this, (void*)p0);
+	return ((bool (__cdecl*)(void*, void*))g_shimPy[3880])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@canSpread#*$@S@CyPlot#I#b#
 bool CyUnit::canSpread(CyPlot * p0, int p1, bool p2)
 {
-	return ((bool (__cdecl*)(void*, void*, int, bool))g_shimPy[3882])((void*)this, (void*)p0, p1, p2);
+	return ((bool (__cdecl*)(void*, void*, int, bool))g_shimPy[3881])((void*)this, (void*)p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@canStealPlans#*$@S@CyPlot#b#
 bool CyUnit::canStealPlans(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3883])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3882])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canTrade#*$@S@CyPlot#b#
 bool CyUnit::canTrade(CyPlot * p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3884])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, bool))g_shimPy[3883])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@canUnload#
 bool CyUnit::canUnload()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3885])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3884])((void*)this);
 }
 
 // c:@S@CyUnit@F@canUnloadAll#
 bool CyUnit::canUnloadAll()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3886])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3885])((void*)this);
 }
 
 // c:@S@CyUnit@F@canUpgrade#I#b#
 bool CyUnit::canUpgrade(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3887])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[3886])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@cargoSpace#
 int CyUnit::cargoSpace()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3888])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3887])((void*)this);
 }
 
 // c:@S@CyUnit@F@cargoSpaceAvailable#I#I#
 int CyUnit::cargoSpaceAvailable(int p0, int p1)
 {
-	return ((int (__cdecl*)(void*, int, int))g_shimPy[3889])((void*)this, p0, p1);
+	return ((int (__cdecl*)(void*, int, int))g_shimPy[3888])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@cast#I#
 void CyUnit::cast(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3890])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3889])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@centerCamera#
 void CyUnit::centerCamera()
 {
-	((void (__cdecl*)(void*))g_shimPy[3891])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[3890])((void*)this);
 }
 
 // c:@S@CyUnit@F@chanceFirstStrikes#
 int CyUnit::chanceFirstStrikes()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3892])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3891])((void*)this);
 }
 
 // c:@S@CyUnit@F@changeAIControl#I#
 void CyUnit::changeAIControl(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3893])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3892])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeAllowedExplore#b#
 void CyUnit::changeAllowedExplore(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3894])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3893])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeAllowedPatrol#b#
 void CyUnit::changeAllowedPatrol(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[3895])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[3894])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeBaseCombatDefenseFromPotion#I#
 void CyUnit::changeBaseCombatDefenseFromPotion(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3896])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3895])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeBaseCombatFromPotion#I#
 void CyUnit::changeBaseCombatFromPotion(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3897])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3896])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeBaseCombatStr#I#
 void CyUnit::changeBaseCombatStr(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3898])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3897])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeBaseCombatStrDefense#I#
 void CyUnit::changeBaseCombatStrDefense(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3899])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3898])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeCannotLeaveCulture#I#
 void CyUnit::changeCannotLeaveCulture(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3900])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3899])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeCargoSpace#I#
 void CyUnit::changeCargoSpace(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3901])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3900])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeDamage#I#I#
 void CyUnit::changeDamage(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3902])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3901])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@changeDurability#I#I#
 void CyUnit::changeDurability(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[3903])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[3902])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@changeExperience#I#I#b#b#b#
 void CyUnit::changeExperience(int p0, int p1, bool p2, bool p3, bool p4)
 {
-	((void (__cdecl*)(void*, int, int, bool, bool, bool))g_shimPy[3904])((void*)this, p0, p1, p2, p3, p4);
+	((void (__cdecl*)(void*, int, int, bool, bool, bool))g_shimPy[3903])((void*)this, p0, p1, p2, p3, p4);
 }
 
 // c:@S@CyUnit@F@changeFreePromotionPick#I#
 void CyUnit::changeFreePromotionPick(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3905])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3904])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeImmobileTimer#I#
 void CyUnit::changeImmobileTimer(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3906])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3905])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeImmortal#I#
 void CyUnit::changeImmortal(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3907])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3906])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeLevel#I#
 void CyUnit::changeLevel(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3908])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3907])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeMoves#I#
 void CyUnit::changeMoves(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3909])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3908])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@changeStrengthPotionsUsed#I#
 void CyUnit::changeStrengthPotionsUsed(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3910])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3909])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@cityAttackModifier#
 int CyUnit::cityAttackModifier()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3911])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3910])((void*)this);
 }
 
 // c:@S@CyUnit@F@cityDefenseModifier#
 int CyUnit::cityDefenseModifier()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3912])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3911])((void*)this);
 }
 
 // c:@S@CyUnit@F@collateralDamage#
 int CyUnit::collateralDamage()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3913])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3912])((void*)this);
 }
 
 // c:@S@CyUnit@F@collateralDamageLimit#
 int CyUnit::collateralDamageLimit()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3914])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3913])((void*)this);
 }
 
 // c:@S@CyUnit@F@collateralDamageMaxUnits#
 int CyUnit::collateralDamageMaxUnits()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3915])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3914])((void*)this);
 }
 
 // c:@S@CyUnit@F@combatLimit#
 int CyUnit::combatLimit()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3916])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3915])((void*)this);
 }
 
 // c:@S@CyUnit@F@convert#*$@S@CyUnit#
 void CyUnit::convert(CyUnit * p0)
 {
-	((void (__cdecl*)(void*, void*))g_shimPy[3917])((void*)this, (void*)p0);
+	((void (__cdecl*)(void*, void*))g_shimPy[3916])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@currCombatStr#*$@S@CyPlot#*$@S@CyUnit#
 int CyUnit::currCombatStr(CyPlot * p0, CyUnit * p1)
 {
-	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[3918])((void*)this, (void*)p0, (void*)p1);
+	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[3917])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyUnit@F@currCombatStrFloat#*$@S@CyPlot#*$@S@CyUnit#
 float CyUnit::currCombatStrFloat(CyPlot * p0, CyUnit * p1)
 {
-	return ((float (__cdecl*)(void*, void*, void*))g_shimPy[3919])((void*)this, (void*)p0, (void*)p1);
+	return ((float (__cdecl*)(void*, void*, void*))g_shimPy[3918])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyUnit@F@currFirepower#*$@S@CyPlot#*$@S@CyUnit#
 int CyUnit::currFirepower(CyPlot * p0, CyUnit * p1)
 {
-	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[3920])((void*)this, (void*)p0, (void*)p1);
+	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[3919])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyUnit@F@currHitPoints#
 int CyUnit::currHitPoints()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3921])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3920])((void*)this);
 }
 
 // c:@S@CyUnit@F@currInterceptionProbability#
 int CyUnit::currInterceptionProbability()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3922])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3921])((void*)this);
 }
 
 // c:@S@CyUnit@F@defenseXPValue#
 int CyUnit::defenseXPValue()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3923])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3922])((void*)this);
 }
 
 // c:@S@CyUnit@F@destroyCost#*$@S@CyPlot#
 int CyUnit::destroyCost(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3924])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3923])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@destroyProb#*$@S@CyPlot#I#
 int CyUnit::destroyProb(CyPlot * p0, int p1)
 {
-	return ((int (__cdecl*)(void*, void*, int))g_shimPy[3925])((void*)this, (void*)p0, p1);
+	return ((int (__cdecl*)(void*, void*, int))g_shimPy[3924])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@displayMessagePromotionGainedInBattle#I#1
 void CyUnit::displayMessagePromotionGainedInBattle(int p0) const
 {
-	((void (__cdecl*)(void*, int))g_shimPy[3926])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[3925])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@doCommand#$@E@CommandTypes#I#I#
 void CyUnit::doCommand(CommandTypes p0, int p1, int p2)
 {
-	((void (__cdecl*)(void*, CommandTypes, int, int))g_shimPy[3927])((void*)this, p0, p1, p2);
+	((void (__cdecl*)(void*, CommandTypes, int, int))g_shimPy[3926])((void*)this, p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@doDamage#I#I#*$@S@CyUnit#I#b#
 void CyUnit::doDamage(int p0, int p1, CyUnit * p2, int p3, bool p4)
 {
-	((void (__cdecl*)(void*, int, int, void*, int, bool))g_shimPy[3928])((void*)this, p0, p1, (void*)p2, p3, p4);
+	((void (__cdecl*)(void*, int, int, void*, int, bool))g_shimPy[3927])((void*)this, p0, p1, (void*)p2, p3, p4);
 }
 
 // c:@S@CyUnit@F@doDamageNoCaster#I#I#I#b#
 void CyUnit::doDamageNoCaster(int p0, int p1, int p2, bool p3)
 {
-	((void (__cdecl*)(void*, int, int, int, bool))g_shimPy[3929])((void*)this, p0, p1, p2, p3);
+	((void (__cdecl*)(void*, int, int, int, bool))g_shimPy[3928])((void*)this, p0, p1, p2, p3);
 }
 
 // c:@S@CyUnit@F@doEscape#
 void CyUnit::doEscape()
 {
-	((void (__cdecl*)(void*))g_shimPy[3930])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[3929])((void*)this);
 }
 
 // c:@S@CyUnit@F@domainCargo#
 int CyUnit::domainCargo()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3931])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3930])((void*)this);
 }
 
 // c:@S@CyUnit@F@domainModifier#I#
 int CyUnit::domainModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3932])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3931])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@equip#I#b#
 void CyUnit::equip(int p0, bool p1)
 {
-	((void (__cdecl*)(void*, int, bool))g_shimPy[3933])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, bool))g_shimPy[3932])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@evasionProbability#
 int CyUnit::evasionProbability()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3934])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3933])((void*)this);
 }
 
 // c:@S@CyUnit@F@experienceNeeded#
 int CyUnit::experienceNeeded()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3935])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3934])((void*)this);
 }
 
 // c:@S@CyUnit@F@exploreLair#
 void CyUnit::exploreLair()
 {
-	((void (__cdecl*)(void*))g_shimPy[3936])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[3935])((void*)this);
 }
 
 // c:@S@CyUnit@F@featureAttackModifier#I#
 int CyUnit::featureAttackModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3937])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3936])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@featureDefenseModifier#I#
 int CyUnit::featureDefenseModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3938])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3937])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@finishMoves#
 void CyUnit::finishMoves()
 {
-	((void (__cdecl*)(void*))g_shimPy[3939])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[3938])((void*)this);
 }
 
 // c:@S@CyUnit@F@firstStrikes#
 int CyUnit::firstStrikes()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3940])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3939])((void*)this);
 }
 
 // c:@S@CyUnit@F@flatMovementCost#
 bool CyUnit::flatMovementCost()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[3941])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[3940])((void*)this);
 }
 
 // c:@S@CyUnit@F@flavorValue#I#
 int CyUnit::flavorValue(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3942])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3941])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@fortifyModifier#
 int CyUnit::fortifyModifier()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3943])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3942])((void*)this);
 }
 
 // c:@S@CyUnit@F@generatePath#*$@S@CyPlot#I#b#*I#
 bool CyUnit::generatePath(CyPlot * p0, int p1, bool p2, int * p3)
 {
-	return ((bool (__cdecl*)(void*, void*, int, bool, int *))g_shimPy[3944])((void*)this, (void*)p0, p1, p2, p3);
+	return ((bool (__cdecl*)(void*, void*, int, bool, int *))g_shimPy[3943])((void*)this, (void*)p0, p1, p2, p3);
 }
 
 // c:@S@CyUnit@F@getAIGroupID#
 int CyUnit::getAIGroupID()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3945])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3944])((void*)this);
 }
 
 // c:@S@CyUnit@F@getAdjacentTileHeal#
 int CyUnit::getAdjacentTileHeal()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3946])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3945])((void*)this);
 }
 
 // c:@S@CyUnit@F@getAmphibCount#
 int CyUnit::getAmphibCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3947])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3946])((void*)this);
 }
 
 // c:@S@CyUnit@F@getArtInfo#I#$@E@EraTypes#1
 const CvArtInfoUnit * CyUnit::getArtInfo(int p0, EraTypes p1) const
 {
-	void* r = ((void* (__cdecl*)(void*, int, EraTypes))g_shimPy[3948])((void*)this, p0, p1);
+	void* r = ((void* (__cdecl*)(void*, int, EraTypes))g_shimPy[3947])((void*)this, p0, p1);
 	return r ? &shimPyRef<CvArtInfoUnit>(r) : 0;
 }
 
 // c:@S@CyUnit@F@getBlitzCount#
 int CyUnit::getBlitzCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3949])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3948])((void*)this);
 }
 
 // c:@S@CyUnit@F@getBuildType#
 int CyUnit::getBuildType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3950])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3949])((void*)this);
 }
 
 // c:@S@CyUnit@F@getButton#1
 std::basic_string<char> CyUnit::getButton() const
 {
-	return std::basic_string<char>(((const char* (__cdecl*)(void*))g_shimPy[3951])((void*)this));
+	return std::basic_string<char>(((const char* (__cdecl*)(void*))g_shimPy[3950])((void*)this));
 }
 
 // c:@S@CyUnit@F@getCaptureUnitType#I#
 int CyUnit::getCaptureUnitType(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3952])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3951])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getCargo#
 int CyUnit::getCargo()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3953])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3952])((void*)this);
 }
 
 // c:@S@CyUnit@F@getCivilizationType#
 int CyUnit::getCivilizationType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3954])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3953])((void*)this);
 }
 
 // c:@S@CyUnit@F@getCollateralDamageProtection#1
 int CyUnit::getCollateralDamageProtection() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3955])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3954])((void*)this);
 }
 
 // c:@S@CyUnit@F@getCombatOwner#I#
 int CyUnit::getCombatOwner(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3956])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3955])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getDamage#
 int CyUnit::getDamage()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3957])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3956])((void*)this);
 }
 
 // c:@S@CyUnit@F@getDeclareWarMove#*$@S@CyPlot#
 int CyUnit::getDeclareWarMove(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3958])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3957])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@getDelayedSpell#1
 int CyUnit::getDelayedSpell() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3959])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3958])((void*)this);
 }
 
 // c:@S@CyUnit@F@getDiscoverResearch#I#
 int CyUnit::getDiscoverResearch(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3960])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3959])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getDiscoveryTech#
 int CyUnit::getDiscoveryTech()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3961])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3960])((void*)this);
 }
 
 // c:@S@CyUnit@F@getDomainType#
 int CyUnit::getDomainType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3962])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3961])((void*)this);
 }
 
 // c:@S@CyUnit@F@getDuration#1
 int CyUnit::getDuration() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3963])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3962])((void*)this);
 }
 
 // c:@S@CyUnit@F@getEquipment#I#1
 int CyUnit::getEquipment(int p0) const
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3964])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3963])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getEspionagePoints#*$@S@CyPlot#
 int CyUnit::getEspionagePoints(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3965])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3964])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@getExperience#
 int CyUnit::getExperience()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3966])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3965])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExperiencePercent#1
 int CyUnit::getExperiencePercent() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3967])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3966])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraAirRange#
 int CyUnit::getExtraAirRange()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3968])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3967])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraChanceFirstStrikes#
 int CyUnit::getExtraChanceFirstStrikes()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3969])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3968])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraCityAttackPercent#
 int CyUnit::getExtraCityAttackPercent()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3970])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3969])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraCityDefensePercent#
 int CyUnit::getExtraCityDefensePercent()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3971])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3970])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraCollateralDamage#
 int CyUnit::getExtraCollateralDamage()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3972])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3971])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraCombatPercent#
 int CyUnit::getExtraCombatPercent()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3973])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3972])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraDomainModifier#I#
 int CyUnit::getExtraDomainModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3974])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3973])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getExtraEnemyHeal#
 int CyUnit::getExtraEnemyHeal()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3975])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3974])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraEvasion#
 int CyUnit::getExtraEvasion()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3976])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3975])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraFeatureAttackPercent#I#
 int CyUnit::getExtraFeatureAttackPercent(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3977])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3976])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getExtraFeatureDefensePercent#I#
 int CyUnit::getExtraFeatureDefensePercent(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3978])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3977])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getExtraFirstStrikes#
 int CyUnit::getExtraFirstStrikes()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3979])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3978])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraFriendlyHeal#
 int CyUnit::getExtraFriendlyHeal()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3980])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3979])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraHillsAttackPercent#
 int CyUnit::getExtraHillsAttackPercent()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3981])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3980])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraHillsDefensePercent#
 int CyUnit::getExtraHillsDefensePercent()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3982])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3981])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraIntercept#
 int CyUnit::getExtraIntercept()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3983])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3982])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraMoveDiscount#
 int CyUnit::getExtraMoveDiscount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3984])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3983])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraMoves#
 int CyUnit::getExtraMoves()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3985])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3984])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraNeutralHeal#
 int CyUnit::getExtraNeutralHeal()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3986])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3985])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraTerrainAttackPercent#I#
 int CyUnit::getExtraTerrainAttackPercent(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3987])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3986])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getExtraTerrainDefensePercent#I#
 int CyUnit::getExtraTerrainDefensePercent(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3988])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3987])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getExtraUnitCombatModifier#I#
 int CyUnit::getExtraUnitCombatModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[3989])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[3988])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getExtraVisibilityRange#
 int CyUnit::getExtraVisibilityRange()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3990])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3989])((void*)this);
 }
 
 // c:@S@CyUnit@F@getExtraWithdrawal#
 int CyUnit::getExtraWithdrawal()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3991])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3990])((void*)this);
 }
 
 // c:@S@CyUnit@F@getFacingDirection#
 int CyUnit::getFacingDirection()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3992])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3991])((void*)this);
 }
 
 // c:@S@CyUnit@F@getFortifyTurns#
 int CyUnit::getFortifyTurns()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3993])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3992])((void*)this);
 }
 
 // c:@S@CyUnit@F@getFreePromotionPick#1
 int CyUnit::getFreePromotionPick() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3994])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3993])((void*)this);
 }
 
 // c:@S@CyUnit@F@getGameTurnCreated#
 int CyUnit::getGameTurnCreated()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3995])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3994])((void*)this);
 }
 
 // c:@S@CyUnit@F@getGreatWorkCulture#*$@S@CyPlot#
 int CyUnit::getGreatWorkCulture(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[3996])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[3995])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@getGroup#
 CySelectionGroup * CyUnit::getGroup()
 {
-	void* r = ((void* (__cdecl*)(void*))g_shimPy[3997])((void*)this);
+	void* r = ((void* (__cdecl*)(void*))g_shimPy[3996])((void*)this);
 	return r ? new CySelectionGroup(ShimAdopt(), r) : 0;
 }
 
 // c:@S@CyUnit@F@getGroupID#
 int CyUnit::getGroupID()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3998])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3997])((void*)this);
 }
 
 // c:@S@CyUnit@F@getHandicapType#
 int CyUnit::getHandicapType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[3999])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3998])((void*)this);
 }
 
 // c:@S@CyUnit@F@getHotKeyNumber#
 int CyUnit::getHotKeyNumber()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4000])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[3999])((void*)this);
 }
 
 // c:@S@CyUnit@F@getHurryProduction#*$@S@CyPlot#
 int CyUnit::getHurryProduction(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[4001])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[4000])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@getID#
 int CyUnit::getID()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4002])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4001])((void*)this);
 }
 
 // c:@S@CyUnit@F@getImmobileTimer#1
 int CyUnit::getImmobileTimer() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4003])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4002])((void*)this);
 }
 
 // c:@S@CyUnit@F@getInvisibleType#
 int CyUnit::getInvisibleType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4004])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4003])((void*)this);
 }
 
 // c:@S@CyUnit@F@getKamikazePercent#1
 int CyUnit::getKamikazePercent() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4005])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4004])((void*)this);
 }
 
 // c:@S@CyUnit@F@getLeaderUnitType#
 int CyUnit::getLeaderUnitType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4006])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4005])((void*)this);
 }
 
 // c:@S@CyUnit@F@getLevel#
 int CyUnit::getLevel()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4007])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4006])((void*)this);
 }
 
 // c:@S@CyUnit@F@getMaxHurryProduction#*$@S@CyCity#
 int CyUnit::getMaxHurryProduction(CyCity * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[4008])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[4007])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@getMoves#
 int CyUnit::getMoves()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4009])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4008])((void*)this);
 }
 
 // c:@S@CyUnit@F@getName#
 std::basic_string<unsigned short> CyUnit::getName()
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4010])((void*)this));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4009])((void*)this));
 }
 
 // c:@S@CyUnit@F@getNameForm#I#
 std::basic_string<unsigned short> CyUnit::getNameForm(int p0)
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*, int))g_shimPy[4011])((void*)this, p0));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*, int))g_shimPy[4010])((void*)this, p0));
 }
 
 // c:@S@CyUnit@F@getNameKey#
 std::basic_string<unsigned short> CyUnit::getNameKey()
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4012])((void*)this));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4011])((void*)this));
 }
 
 // c:@S@CyUnit@F@getNameNoDesc#
 std::basic_string<unsigned short> CyUnit::getNameNoDesc()
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4013])((void*)this));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4012])((void*)this));
 }
 
 // c:@S@CyUnit@F@getNumSeeInvisibleTypes#
 int CyUnit::getNumSeeInvisibleTypes()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4014])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4013])((void*)this);
 }
 
 // c:@S@CyUnit@F@getOriginPlot#1
 CyPlot * CyUnit::getOriginPlot() const
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[4015])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[4014])((void*)this, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@S@CyUnit@F@getOwner#
 int CyUnit::getOwner()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4016])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4015])((void*)this);
 }
 
 // c:@S@CyUnit@F@getPathEndTurnPlot#
 CyPlot * CyUnit::getPathEndTurnPlot()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[4017])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[4016])((void*)this, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@S@CyUnit@F@getPillageChange#1
 int CyUnit::getPillageChange() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4018])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4017])((void*)this);
 }
 
 // c:@S@CyUnit@F@getPower#
 int CyUnit::getPower()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4019])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4018])((void*)this);
 }
 
 // c:@S@CyUnit@F@getRace#1
 int CyUnit::getRace() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4020])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4019])((void*)this);
 }
 
 // c:@S@CyUnit@F@getRawBaseCombatStr#
 int CyUnit::getRawBaseCombatStr()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4021])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4020])((void*)this);
 }
 
 // c:@S@CyUnit@F@getRawBaseCombatStrDefense#
 int CyUnit::getRawBaseCombatStrDefense()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4022])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4021])((void*)this);
 }
 
 // c:@S@CyUnit@F@getReconPlot#
 CyPlot * CyUnit::getReconPlot()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[4023])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[4022])((void*)this, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@S@CyUnit@F@getReligion#1
 int CyUnit::getReligion() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4024])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4023])((void*)this);
 }
 
 // c:@S@CyUnit@F@getResistChance#*$@S@CyUnit#I#1
 int CyUnit::getResistChance(CyUnit * p0, int p1) const
 {
-	return ((int (__cdecl*)(void*, void*, int))g_shimPy[4025])((void*)this, (void*)p0, p1);
+	return ((int (__cdecl*)(void*, void*, int))g_shimPy[4024])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@getRevoltProtection#1
 int CyUnit::getRevoltProtection() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4026])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4025])((void*)this);
 }
 
 // c:@S@CyUnit@F@getRiverCount#
 int CyUnit::getRiverCount()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4027])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4026])((void*)this);
 }
 
 // c:@S@CyUnit@F@getSameTileHeal#
 int CyUnit::getSameTileHeal()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4028])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4027])((void*)this);
 }
 
 // c:@S@CyUnit@F@getScenarioCounter#1
 int CyUnit::getScenarioCounter() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4029])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4028])((void*)this);
 }
 
 // c:@S@CyUnit@F@getScriptData#1
 std::basic_string<char> CyUnit::getScriptData() const
 {
-	return std::basic_string<char>(((const char* (__cdecl*)(void*))g_shimPy[4030])((void*)this));
+	return std::basic_string<char>(((const char* (__cdecl*)(void*))g_shimPy[4029])((void*)this));
 }
 
 // c:@S@CyUnit@F@getSeeInvisibleType#I#
 int CyUnit::getSeeInvisibleType(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[4031])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[4030])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getSpecialUnitType#
 int CyUnit::getSpecialUnitType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4032])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4031])((void*)this);
 }
 
 // c:@S@CyUnit@F@getSummoner#1
 int CyUnit::getSummoner() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4033])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4032])((void*)this);
 }
 
 // c:@S@CyUnit@F@getTeam#
 int CyUnit::getTeam()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4034])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4033])((void*)this);
 }
 
 // c:@S@CyUnit@F@getTotalDamageTypeCombat#1
 int CyUnit::getTotalDamageTypeCombat() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4035])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4034])((void*)this);
 }
 
 // c:@S@CyUnit@F@getTradeGold#*$@S@CyPlot#
 int CyUnit::getTradeGold(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[4036])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[4035])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@getTransportUnit#1
 CyUnit * CyUnit::getTransportUnit() const
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[4037])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[4036])((void*)this, &u)) return 0;
 	return new CyUnit(ShimAdopt(), u);
 }
 
 // c:@S@CyUnit@F@getUnitAICargo#$@E@UnitAITypes#
 int CyUnit::getUnitAICargo(UnitAITypes p0)
 {
-	return ((int (__cdecl*)(void*, UnitAITypes))g_shimPy[4038])((void*)this, p0);
+	return ((int (__cdecl*)(void*, UnitAITypes))g_shimPy[4037])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@getUnitAIType#
 int CyUnit::getUnitAIType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4039])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4038])((void*)this);
 }
 
 // c:@S@CyUnit@F@getUnitArtStyleType#1
 int CyUnit::getUnitArtStyleType() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4040])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4039])((void*)this);
 }
 
 // c:@S@CyUnit@F@getUnitClassType#
 int CyUnit::getUnitClassType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4041])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4040])((void*)this);
 }
 
 // c:@S@CyUnit@F@getUnitCombatType#
 int CyUnit::getUnitCombatType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4042])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4041])((void*)this);
 }
 
 // c:@S@CyUnit@F@getUnitType#
 int CyUnit::getUnitType()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4043])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4042])((void*)this);
 }
 
 // c:@S@CyUnit@F@getUpgradeDiscount#1
 int CyUnit::getUpgradeDiscount() const
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4044])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4043])((void*)this);
 }
 
 // c:@S@CyUnit@F@getVisualOwner#
 int CyUnit::getVisualOwner()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4045])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4044])((void*)this);
 }
 
 // c:@S@CyUnit@F@getX#
 int CyUnit::getX()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4046])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4045])((void*)this);
 }
 
 // c:@S@CyUnit@F@getY#
 int CyUnit::getY()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4047])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4046])((void*)this);
 }
 
 // c:@S@CyUnit@F@giveExperience#
 bool CyUnit::giveExperience()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4048])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4047])((void*)this);
 }
 
 // c:@S@CyUnit@F@hasCargo#
 bool CyUnit::hasCargo()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4049])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4048])((void*)this);
 }
 
 // c:@S@CyUnit@F@hasMoved#
 bool CyUnit::hasMoved()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4050])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4049])((void*)this);
 }
 
 // c:@S@CyUnit@F@hasUpgrade#b#
 bool CyUnit::hasUpgrade(bool p0)
 {
-	return ((bool (__cdecl*)(void*, bool))g_shimPy[4051])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, bool))g_shimPy[4050])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@hillsAttackModifier#
 int CyUnit::hillsAttackModifier()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4052])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4051])((void*)this);
 }
 
 // c:@S@CyUnit@F@hillsDefenseModifier#
 int CyUnit::hillsDefenseModifier()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4053])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4052])((void*)this);
 }
 
 // c:@S@CyUnit@F@ignoreBuildingDefense#
 bool CyUnit::ignoreBuildingDefense()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4054])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4053])((void*)this);
 }
 
 // c:@S@CyUnit@F@ignoreTerrainCost#
 bool CyUnit::ignoreTerrainCost()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4055])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4054])((void*)this);
 }
 
 // c:@S@CyUnit@F@immuneToFirstStrikes#
 bool CyUnit::immuneToFirstStrikes()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4056])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4055])((void*)this);
 }
 
 // c:@S@CyUnit@F@isActionRecommended#I#
 bool CyUnit::isActionRecommended(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[4057])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[4056])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@isAlive#1
 bool CyUnit::isAlive() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4058])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4057])((void*)this);
 }
 
 // c:@S@CyUnit@F@isAlwaysHeal#
 bool CyUnit::isAlwaysHeal()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4059])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4058])((void*)this);
 }
 
 // c:@S@CyUnit@F@isAmphib#
 bool CyUnit::isAmphib()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4060])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4059])((void*)this);
 }
 
 // c:@S@CyUnit@F@isAnimal#
 bool CyUnit::isAnimal()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4061])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4060])((void*)this);
 }
 
 // c:@S@CyUnit@F@isAttacking#
 bool CyUnit::isAttacking()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4062])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4061])((void*)this);
 }
 
 // c:@S@CyUnit@F@isAutomated#
 bool CyUnit::isAutomated()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4063])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4062])((void*)this);
 }
 
 // c:@S@CyUnit@F@isBarbarian#
 bool CyUnit::isBarbarian()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4064])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4063])((void*)this);
 }
 
 // c:@S@CyUnit@F@isBetterDefenderThan#*$@S@CyUnit#S0_#
 bool CyUnit::isBetterDefenderThan(CyUnit * p0, CyUnit * p1)
 {
-	return ((bool (__cdecl*)(void*, void*, void*))g_shimPy[4065])((void*)this, (void*)p0, (void*)p1);
+	return ((bool (__cdecl*)(void*, void*, void*))g_shimPy[4064])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyUnit@F@isBlitz#
 bool CyUnit::isBlitz()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4066])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4065])((void*)this);
 }
 
 // c:@S@CyUnit@F@isCargo#
 bool CyUnit::isCargo()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4067])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4066])((void*)this);
 }
 
 // c:@S@CyUnit@F@isCombat#
 bool CyUnit::isCombat()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4068])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4067])((void*)this);
 }
 
 // c:@S@CyUnit@F@isCounterSpy#
 bool CyUnit::isCounterSpy()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4069])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4068])((void*)this);
 }
 
 // c:@S@CyUnit@F@isDead#
 bool CyUnit::isDead()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4070])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4069])((void*)this);
 }
 
 // c:@S@CyUnit@F@isDefending#
 bool CyUnit::isDefending()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4071])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4070])((void*)this);
 }
 
 // c:@S@CyUnit@F@isDelayedDeath#1
 bool CyUnit::isDelayedDeath() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4072])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4071])((void*)this);
 }
 
 // c:@S@CyUnit@F@isEnemyRoute#
 bool CyUnit::isEnemyRoute()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4073])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4072])((void*)this);
 }
 
 // c:@S@CyUnit@F@isFeatureDoubleMove#I#
 bool CyUnit::isFeatureDoubleMove(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[4074])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[4073])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@isFighting#
 bool CyUnit::isFighting()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4075])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4074])((void*)this);
 }
 
 // c:@S@CyUnit@F@isFlying#1
 bool CyUnit::isFlying() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4076])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4075])((void*)this);
 }
 
 // c:@S@CyUnit@F@isFortifyable#
 bool CyUnit::isFortifyable()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4077])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4076])((void*)this);
 }
 
 // c:@S@CyUnit@F@isFound#
 bool CyUnit::isFound()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4078])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4077])((void*)this);
 }
 
 // c:@S@CyUnit@F@isFull#
 bool CyUnit::isFull()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4079])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4078])((void*)this);
 }
 
 // c:@S@CyUnit@F@isGarrision#1
 bool CyUnit::isGarrision() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4080])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4079])((void*)this);
 }
 
 // c:@S@CyUnit@F@isGoldenAge#
 bool CyUnit::isGoldenAge()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4081])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4080])((void*)this);
 }
 
 // c:@S@CyUnit@F@isGroupHead#
 bool CyUnit::isGroupHead()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4082])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4081])((void*)this);
 }
 
 // c:@S@CyUnit@F@isHasCasted#1
 bool CyUnit::isHasCasted() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4083])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4082])((void*)this);
 }
 
 // c:@S@CyUnit@F@isHasPromotion#I#
 bool CyUnit::isHasPromotion(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[4084])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[4083])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@isHeadSelectedUnit#
 bool CyUnit::isHeadSelectedUnit()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4085])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4084])((void*)this);
 }
 
 // c:@S@CyUnit@F@isHiddenNationality#1
 bool CyUnit::isHiddenNationality() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4086])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4085])((void*)this);
 }
 
 // c:@S@CyUnit@F@isHillsDoubleMove#
 bool CyUnit::isHillsDoubleMove()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4087])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4086])((void*)this);
 }
 
 // c:@S@CyUnit@F@isHuman#
 bool CyUnit::isHuman()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4088])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4087])((void*)this);
 }
 
 // c:@S@CyUnit@F@isHurt#
 bool CyUnit::isHurt()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4089])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4088])((void*)this);
 }
 
 // c:@S@CyUnit@F@isIgnoreHide#1
 bool CyUnit::isIgnoreHide() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4090])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4089])((void*)this);
 }
 
 // c:@S@CyUnit@F@isImmortal#1
 bool CyUnit::isImmortal() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4091])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4090])((void*)this);
 }
 
 // c:@S@CyUnit@F@isImmuneToCapture#1
 bool CyUnit::isImmuneToCapture() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4092])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4091])((void*)this);
 }
 
 // c:@S@CyUnit@F@isImmuneToFear#1
 bool CyUnit::isImmuneToFear() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4093])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4092])((void*)this);
 }
 
 // c:@S@CyUnit@F@isImmuneToMagic#1
 bool CyUnit::isImmuneToMagic() const
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4094])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4093])((void*)this);
 }
 
 // c:@S@CyUnit@F@isImmuneToSpell#*$@S@CyUnit#I#1
 bool CyUnit::isImmuneToSpell(CyUnit * p0, int p1) const
 {
-	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[4095])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[4094])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@isInGroup#
 bool CyUnit::isInGroup()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4096])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4095])((void*)this);
 }
 
 // c:@S@CyUnit@F@isInvestigate#
 bool CyUnit::isInvestigate()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4097])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4096])((void*)this);
 }
 
 // c:@S@CyUnit@F@isInvisible#I#b#
 bool CyUnit::isInvisible(int p0, bool p1)
 {
-	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[4098])((void*)this, p0, p1);
+	return ((bool (__cdecl*)(void*, int, bool))g_shimPy[4097])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@isMadeAttack#
 bool CyUnit::isMadeAttack()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4099])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4098])((void*)this);
 }
 
 // c:@S@CyUnit@F@isMadeInterception#
 bool CyUnit::isMadeInterception()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4100])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4099])((void*)this);
 }
 
 // c:@S@CyUnit@F@isMilitaryHappiness#
 bool CyUnit::isMilitaryHappiness()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4101])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4100])((void*)this);
 }
 
 // c:@S@CyUnit@F@isNeverInvisible#
 bool CyUnit::isNeverInvisible()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4102])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4101])((void*)this);
 }
 
 // c:@S@CyUnit@F@isNoBadGoodies#
 bool CyUnit::isNoBadGoodies()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4103])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4102])((void*)this);
 }
 
 // c:@S@CyUnit@F@isNoCapture#
 bool CyUnit::isNoCapture()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4104])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4103])((void*)this);
 }
 
 // c:@S@CyUnit@F@isNone#
 bool CyUnit::isNone()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4105])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4104])((void*)this);
 }
 
 // c:@S@CyUnit@F@isNukeImmune#
 bool CyUnit::isNukeImmune()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4106])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4105])((void*)this);
 }
 
 // c:@S@CyUnit@F@isNukeVictim#*$@S@CyPlot#I#
 bool CyUnit::isNukeVictim(CyPlot * p0, int p1)
 {
-	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[4107])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[4106])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@isOnlyDefensive#
 bool CyUnit::isOnlyDefensive()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4108])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4107])((void*)this);
 }
 
 // c:@S@CyUnit@F@isPromotionReady#
 bool CyUnit::isPromotionReady()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4109])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4108])((void*)this);
 }
 
 // c:@S@CyUnit@F@isPromotionValid#I#
 bool CyUnit::isPromotionValid(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[4110])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[4109])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@isRanged#
 bool CyUnit::isRanged()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4111])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4110])((void*)this);
 }
 
 // c:@S@CyUnit@F@isResisted#*$@S@CyUnit#I#1
 bool CyUnit::isResisted(CyUnit * p0, int p1) const
 {
-	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[4112])((void*)this, (void*)p0, p1);
+	return ((bool (__cdecl*)(void*, void*, int))g_shimPy[4111])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@isRivalTerritory#
 bool CyUnit::isRivalTerritory()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4113])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4112])((void*)this);
 }
 
 // c:@S@CyUnit@F@isRiver#
 bool CyUnit::isRiver()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4114])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4113])((void*)this);
 }
 
 // c:@S@CyUnit@F@isTerrainDoubleMove#I#
 bool CyUnit::isTerrainDoubleMove(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[4115])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[4114])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@isWaiting#
 bool CyUnit::isWaiting()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4116])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4115])((void*)this);
 }
 
 // c:@S@CyUnit@F@joinGroup#*$@S@CySelectionGroup#
 void CyUnit::joinGroup(CySelectionGroup * p0)
 {
-	((void (__cdecl*)(void*, void*))g_shimPy[4117])((void*)this, (p0 ? p0->m_shim_CySelectionGroup : 0));
+	((void (__cdecl*)(void*, void*))g_shimPy[4116])((void*)this, (p0 ? p0->m_shim_CySelectionGroup : 0));
 }
 
 // c:@S@CyUnit@F@jumpToNearestValidPlot#
 bool CyUnit::jumpToNearestValidPlot()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4118])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4117])((void*)this);
 }
 
 // c:@S@CyUnit@F@kill#b#I#
 void CyUnit::kill(bool p0, int p1)
 {
-	((void (__cdecl*)(void*, bool, int))g_shimPy[4119])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, bool, int))g_shimPy[4118])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@lead#I#
 bool CyUnit::lead(int p0)
 {
-	return ((bool (__cdecl*)(void*, int))g_shimPy[4120])((void*)this, p0);
+	return ((bool (__cdecl*)(void*, int))g_shimPy[4119])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@leaveAnyMode#
 void CyUnit::leaveAnyMode()
 {
-	((void (__cdecl*)(void*))g_shimPy[4121])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[4120])((void*)this);
 }
 
 // c:@S@CyUnit@F@maxCombatStr#*$@S@CyPlot#*$@S@CyUnit#
 int CyUnit::maxCombatStr(CyPlot * p0, CyUnit * p1)
 {
-	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[4122])((void*)this, (void*)p0, (void*)p1);
+	return ((int (__cdecl*)(void*, void*, void*))g_shimPy[4121])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyUnit@F@maxCombatStrFloat#*$@S@CyPlot#*$@S@CyUnit#
 float CyUnit::maxCombatStrFloat(CyPlot * p0, CyUnit * p1)
 {
-	return ((float (__cdecl*)(void*, void*, void*))g_shimPy[4123])((void*)this, (void*)p0, (void*)p1);
+	return ((float (__cdecl*)(void*, void*, void*))g_shimPy[4122])((void*)this, (void*)p0, (void*)p1);
 }
 
 // c:@S@CyUnit@F@maxFirstStrikes#
 int CyUnit::maxFirstStrikes()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4124])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4123])((void*)this);
 }
 
 // c:@S@CyUnit@F@maxHitPoints#
 int CyUnit::maxHitPoints()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4125])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4124])((void*)this);
 }
 
 // c:@S@CyUnit@F@maxInterceptionProbability#
 int CyUnit::maxInterceptionProbability()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4126])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4125])((void*)this);
 }
 
 // c:@S@CyUnit@F@maxMoves#
 int CyUnit::maxMoves()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4127])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4126])((void*)this);
 }
 
 // c:@S@CyUnit@F@maxXPValue#
 int CyUnit::maxXPValue()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4128])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4127])((void*)this);
 }
 
 // c:@S@CyUnit@F@movesLeft#
 int CyUnit::movesLeft()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4129])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4128])((void*)this);
 }
 
 // c:@S@CyUnit@F@noDefensiveBonus#
 bool CyUnit::noDefensiveBonus()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4130])((void*)this);
+	return ((bool (__cdecl*)(void*))g_shimPy[4129])((void*)this);
 }
 
 // c:@S@CyUnit@F@nukeRange#
 int CyUnit::nukeRange()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4131])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4130])((void*)this);
 }
 
 // c:@S@CyUnit@F@plot#
 CyPlot * CyUnit::plot()
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(void*, void**))g_shimPy[4132])((void*)this, &u)) return 0;
+	if (!((int (__cdecl*)(void*, void**))g_shimPy[4131])((void*)this, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@S@CyUnit@F@promote#I#I#
 void CyUnit::promote(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[4133])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[4132])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@rangeStrike#I#I#
 void CyUnit::rangeStrike(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[4134])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[4133])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@rotateFacingDirectionClockwise#
 void CyUnit::rotateFacingDirectionClockwise()
 {
-	((void (__cdecl*)(void*))g_shimPy[4135])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[4134])((void*)this);
 }
 
 // c:@S@CyUnit@F@rotateFacingDirectionCounterClockwise#
 void CyUnit::rotateFacingDirectionCounterClockwise()
 {
-	((void (__cdecl*)(void*))g_shimPy[4136])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[4135])((void*)this);
 }
 
 // c:@S@CyUnit@F@sabotageCost#*$@S@CyPlot#
 int CyUnit::sabotageCost(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[4137])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[4136])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@sabotageProb#*$@S@CyPlot#I#
 int CyUnit::sabotageProb(CyPlot * p0, int p1)
 {
-	return ((int (__cdecl*)(void*, void*, int))g_shimPy[4138])((void*)this, (void*)p0, p1);
+	return ((int (__cdecl*)(void*, void*, int))g_shimPy[4137])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@setBaseCombatStr#I#
 void CyUnit::setBaseCombatStr(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4139])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4138])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setBaseCombatStrDefense#I#
 void CyUnit::setBaseCombatStrDefense(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4140])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4139])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setDamage#I#I#
 void CyUnit::setDamage(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[4141])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[4140])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@setDuration#I#
 void CyUnit::setDuration(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4142])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4141])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setExperience#I#I#
 void CyUnit::setExperience(int p0, int p1)
 {
-	((void (__cdecl*)(void*, int, int))g_shimPy[4143])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, int))g_shimPy[4142])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@setFortifyTurns#I#
 void CyUnit::setFortifyTurns(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4144])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4143])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setGarrision#b#
 void CyUnit::setGarrision(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[4145])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[4144])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setHasCasted#b#
 void CyUnit::setHasCasted(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[4146])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[4145])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setHasPromotion#I#b#
 void CyUnit::setHasPromotion(int p0, bool p1)
 {
-	((void (__cdecl*)(void*, int, bool))g_shimPy[4147])((void*)this, p0, p1);
+	((void (__cdecl*)(void*, int, bool))g_shimPy[4146])((void*)this, p0, p1);
 }
 
 // c:@S@CyUnit@F@setHotKeyNumber#I#
 void CyUnit::setHotKeyNumber(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4148])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4147])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setIgnoreHide#b#
 void CyUnit::setIgnoreHide(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[4149])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[4148])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setImmobileTimer#I#
 void CyUnit::setImmobileTimer(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4150])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4149])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setLeaderUnitType#I#
 void CyUnit::setLeaderUnitType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4151])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4150])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setLevel#I#
 void CyUnit::setLevel(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4152])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4151])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setMadeAttack#b#
 void CyUnit::setMadeAttack(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[4153])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[4152])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setMadeInterception#b#
 void CyUnit::setMadeInterception(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[4154])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[4153])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setMoves#I#
 void CyUnit::setMoves(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4155])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4154])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setName#$@N@std@S@basic_string>#s#$@N@std@S@char_traits>#s#$@N@std@S@allocator>#s#
 void CyUnit::setName(std::basic_string<unsigned short> p0)
 {
-	((void (__cdecl*)(void*, const wchar_t*))g_shimPy[4156])((void*)this, p0.c_str());
+	((void (__cdecl*)(void*, const wchar_t*))g_shimPy[4155])((void*)this, p0.c_str());
 }
 
 // c:@S@CyUnit@F@setOriginPlot#*$@S@CyPlot#
 void CyUnit::setOriginPlot(CyPlot * p0)
 {
-	((void (__cdecl*)(void*, void*))g_shimPy[4157])((void*)this, (void*)p0);
+	((void (__cdecl*)(void*, void*))g_shimPy[4156])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@setPromotionReady#b#
 void CyUnit::setPromotionReady(bool p0)
 {
-	((void (__cdecl*)(void*, bool))g_shimPy[4158])((void*)this, p0);
+	((void (__cdecl*)(void*, bool))g_shimPy[4157])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setReconPlot#*$@S@CyPlot#
 void CyUnit::setReconPlot(CyPlot * p0)
 {
-	((void (__cdecl*)(void*, void*))g_shimPy[4159])((void*)this, (void*)p0);
+	((void (__cdecl*)(void*, void*))g_shimPy[4158])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@setReligion#I#
 void CyUnit::setReligion(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4160])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4159])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setScenarioCounter#I#
 void CyUnit::setScenarioCounter(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4161])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4160])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setScriptData#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#
 void CyUnit::setScriptData(std::basic_string<char> p0)
 {
-	((void (__cdecl*)(void*, const char*))g_shimPy[4162])((void*)this, p0.c_str());
+	((void (__cdecl*)(void*, const char*))g_shimPy[4161])((void*)this, p0.c_str());
 }
 
 // c:@S@CyUnit@F@setSummoner#I#
 void CyUnit::setSummoner(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4163])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4162])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setTransportUnit#*$@S@CyUnit#
 void CyUnit::setTransportUnit(CyUnit * p0)
 {
-	((void (__cdecl*)(void*, void*))g_shimPy[4164])((void*)this, (void*)p0);
+	((void (__cdecl*)(void*, void*))g_shimPy[4163])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@setUnitAIType#I#
 void CyUnit::setUnitAIType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4165])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4164])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setUnitArtStyleType#I#
 void CyUnit::setUnitArtStyleType(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4166])((void*)this, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4165])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@setXY#I#I#b#b#b#
 void CyUnit::setXY(int p0, int p1, bool p2, bool p3, bool p4)
 {
-	((void (__cdecl*)(void*, int, int, bool, bool, bool))g_shimPy[4167])((void*)this, p0, p1, p2, p3, p4);
+	((void (__cdecl*)(void*, int, int, bool, bool, bool))g_shimPy[4166])((void*)this, p0, p1, p2, p3, p4);
 }
 
 // c:@S@CyUnit@F@specialCargo#
 int CyUnit::specialCargo()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4168])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4167])((void*)this);
 }
 
 // c:@S@CyUnit@F@startConquestMode#
 void CyUnit::startConquestMode()
 {
-	((void (__cdecl*)(void*))g_shimPy[4169])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[4168])((void*)this);
 }
 
 // c:@S@CyUnit@F@startDefenseMode#
 void CyUnit::startDefenseMode()
 {
-	((void (__cdecl*)(void*))g_shimPy[4170])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[4169])((void*)this);
 }
 
 // c:@S@CyUnit@F@startDefenseNewMode#
 void CyUnit::startDefenseNewMode()
 {
-	((void (__cdecl*)(void*))g_shimPy[4171])((void*)this);
+	((void (__cdecl*)(void*))g_shimPy[4170])((void*)this);
 }
 
 // c:@S@CyUnit@F@stealPlansCost#*$@S@CyPlot#
 int CyUnit::stealPlansCost(CyPlot * p0)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[4172])((void*)this, (void*)p0);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[4171])((void*)this, (void*)p0);
 }
 
 // c:@S@CyUnit@F@stealPlansProb#*$@S@CyPlot#I#
 int CyUnit::stealPlansProb(CyPlot * p0, int p1)
 {
-	return ((int (__cdecl*)(void*, void*, int))g_shimPy[4173])((void*)this, (void*)p0, p1);
+	return ((int (__cdecl*)(void*, void*, int))g_shimPy[4172])((void*)this, (void*)p0, p1);
 }
 
 // c:@S@CyUnit@F@terrainAttackModifier#I#
 int CyUnit::terrainAttackModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[4174])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[4173])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@terrainDefenseModifier#I#
 int CyUnit::terrainDefenseModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[4175])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[4174])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@unitClassAttackModifier#I#
 int CyUnit::unitClassAttackModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[4176])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[4175])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@unitClassDefenseModifier#I#
 int CyUnit::unitClassDefenseModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[4177])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[4176])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@unitCombatModifier#I#
 int CyUnit::unitCombatModifier(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[4178])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[4177])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@upgradeAvailable#I#I#I#
 bool CyUnit::upgradeAvailable(int p0, int p1, int p2)
 {
-	return ((bool (__cdecl*)(void*, int, int, int))g_shimPy[4179])((void*)this, p0, p1, p2);
+	return ((bool (__cdecl*)(void*, int, int, int))g_shimPy[4178])((void*)this, p0, p1, p2);
 }
 
 // c:@S@CyUnit@F@upgradePrice#I#
 int CyUnit::upgradePrice(int p0)
 {
-	return ((int (__cdecl*)(void*, int))g_shimPy[4180])((void*)this, p0);
+	return ((int (__cdecl*)(void*, int))g_shimPy[4179])((void*)this, p0);
 }
 
 // c:@S@CyUnit@F@visibilityRange#
 int CyUnit::visibilityRange()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4181])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4180])((void*)this);
 }
 
 // c:@S@CyUnit@F@withdrawalProbability#
 int CyUnit::withdrawalProbability()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4182])((void*)this);
+	return ((int (__cdecl*)(void*))g_shimPy[4181])((void*)this);
 }
 
 // c:@S@CyUnit@F@workRate#b#
 int CyUnit::workRate(bool p0)
 {
-	return ((int (__cdecl*)(void*, bool))g_shimPy[4183])((void*)this, p0);
+	return ((int (__cdecl*)(void*, bool))g_shimPy[4182])((void*)this, p0);
 }
 
 // c:@S@CyWinamp@F@GetTitleLength#
 int CyWinamp::GetTitleLength()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4184])(m_shim_CyWinamp);
+	return ((int (__cdecl*)(void*))g_shimPy[4183])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@GetTitleName#
 std::basic_string<unsigned short> CyWinamp::GetTitleName()
 {
-	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4185])(m_shim_CyWinamp));
+	return std::basic_string<unsigned short>(((const wchar_t* (__cdecl*)(void*))g_shimPy[4184])(m_shim_CyWinamp));
 }
 
 // c:@S@CyWinamp@F@GetTitleProgress#
 int CyWinamp::GetTitleProgress()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4186])(m_shim_CyWinamp);
+	return ((int (__cdecl*)(void*))g_shimPy[4185])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@GetVolume#
 int CyWinamp::GetVolume()
 {
-	return ((int (__cdecl*)(void*))g_shimPy[4187])(m_shim_CyWinamp);
+	return ((int (__cdecl*)(void*))g_shimPy[4186])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@Next#
 void CyWinamp::Next()
 {
-	((void (__cdecl*)(void*))g_shimPy[4188])(m_shim_CyWinamp);
+	((void (__cdecl*)(void*))g_shimPy[4187])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@Pause#
 void CyWinamp::Pause()
 {
-	((void (__cdecl*)(void*))g_shimPy[4189])(m_shim_CyWinamp);
+	((void (__cdecl*)(void*))g_shimPy[4188])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@Play#
 void CyWinamp::Play()
 {
-	((void (__cdecl*)(void*))g_shimPy[4190])(m_shim_CyWinamp);
+	((void (__cdecl*)(void*))g_shimPy[4189])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@Prev#
 void CyWinamp::Prev()
 {
-	((void (__cdecl*)(void*))g_shimPy[4191])(m_shim_CyWinamp);
+	((void (__cdecl*)(void*))g_shimPy[4190])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@SetVolume#I#
 void CyWinamp::SetVolume(int p0)
 {
-	((void (__cdecl*)(void*, int))g_shimPy[4192])(m_shim_CyWinamp, p0);
+	((void (__cdecl*)(void*, int))g_shimPy[4191])(m_shim_CyWinamp, p0);
 }
 
 // c:@S@CyWinamp@F@Stop#
 void CyWinamp::Stop()
 {
-	((void (__cdecl*)(void*))g_shimPy[4193])(m_shim_CyWinamp);
+	((void (__cdecl*)(void*))g_shimPy[4192])(m_shim_CyWinamp);
 }
 
 // c:@S@CyWinamp@F@isNone#
 bool CyWinamp::isNone()
 {
-	return ((bool (__cdecl*)(void*))g_shimPy[4194])(m_shim_CyWinamp);
+	return ((bool (__cdecl*)(void*))g_shimPy[4193])(m_shim_CyWinamp);
 }
 
 // c:@F@cyAtWar#I#I#
 bool cyAtWar(int p0, int p1)
 {
-	return ((bool (__cdecl*)(int, int))g_shimPy[4195])(p0, p1);
+	return ((bool (__cdecl*)(int, int))g_shimPy[4194])(p0, p1);
 }
 
 // c:@F@cyCardinalDirectionToDirection#$@E@CardinalDirectionTypes#
 DirectionTypes cyCardinalDirectionToDirection(CardinalDirectionTypes p0)
 {
-	return ((DirectionTypes (__cdecl*)(CardinalDirectionTypes))g_shimPy[4196])(p0);
+	return ((DirectionTypes (__cdecl*)(CardinalDirectionTypes))g_shimPy[4195])(p0);
 }
 
 // c:@F@cyDirectionXYFromInt#I#I#
 DirectionTypes cyDirectionXYFromInt(int p0, int p1)
 {
-	return ((DirectionTypes (__cdecl*)(int, int))g_shimPy[4197])(p0, p1);
+	return ((DirectionTypes (__cdecl*)(int, int))g_shimPy[4196])(p0, p1);
 }
 
 // c:@F@cyDirectionXYFromPlot#*$@S@CyPlot#S0_#
 DirectionTypes cyDirectionXYFromPlot(CyPlot * p0, CyPlot * p1)
 {
-	return ((DirectionTypes (__cdecl*)(void*, void*))g_shimPy[4198])((void*)p0, (void*)p1);
+	return ((DirectionTypes (__cdecl*)(void*, void*))g_shimPy[4197])((void*)p0, (void*)p1);
 }
 
 // c:@F@cyDxWrap#I#
 int cyDxWrap(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4199])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4198])(p0);
 }
 
 // c:@F@cyDyWrap#I#
 int cyDyWrap(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4200])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4199])(p0);
 }
 
 // c:@F@cyEstimateDirection#I#I#
 DirectionTypes cyEstimateDirection(int p0, int p1)
 {
-	return ((DirectionTypes (__cdecl*)(int, int))g_shimPy[4201])(p0, p1);
+	return ((DirectionTypes (__cdecl*)(int, int))g_shimPy[4200])(p0, p1);
 }
 
 // c:@F@cyFinalImprovementUpgrade#I#I#
 int cyFinalImprovementUpgrade(int p0, int p1)
 {
-	return ((int (__cdecl*)(int, int))g_shimPy[4202])(p0, p1);
+	return ((int (__cdecl*)(int, int))g_shimPy[4201])(p0, p1);
 }
 
 // c:@F@cyFloatRange#f#f#f#
 float cyFloatRange(float p0, float p1, float p2)
 {
-	return ((float (__cdecl*)(float, float, float))g_shimPy[4203])(p0, p1, p2);
+	return ((float (__cdecl*)(float, float, float))g_shimPy[4202])(p0, p1, p2);
 }
 
 // c:@F@cyGetCity#$@S@IDInfo#
 CyCity * cyGetCity(IDInfo p0)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(IDInfo, void**))g_shimPy[4204])(p0, &u)) return 0;
+	if (!((int (__cdecl*)(IDInfo, void**))g_shimPy[4203])(p0, &u)) return 0;
 	return new CyCity(ShimAdopt(), u);
 }
 
 // c:@F@cyGetCombatOdds#*$@S@CyUnit#S0_#
 int cyGetCombatOdds(CyUnit * p0, CyUnit * p1)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[4205])((void*)p0, (void*)p1);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[4204])((void*)p0, (void*)p1);
 }
 
 // c:@F@cyGetEspionageModifier#I#I#
 int cyGetEspionageModifier(int p0, int p1)
 {
-	return ((int (__cdecl*)(int, int))g_shimPy[4206])(p0, p1);
+	return ((int (__cdecl*)(int, int))g_shimPy[4205])(p0, p1);
 }
 
 // c:@F@cyGetLandPlotsAsset#I#
 int cyGetLandPlotsAsset(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4207])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4206])(p0);
 }
 
 // c:@F@cyGetLandPlotsScore#I#
 int cyGetLandPlotsScore(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4208])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4207])(p0);
 }
 
 // c:@F@cyGetOppositeCardinalDirection#$@E@CardinalDirectionTypes#
 CardinalDirectionTypes cyGetOppositeCardinalDirection(CardinalDirectionTypes p0)
 {
-	return ((CardinalDirectionTypes (__cdecl*)(CardinalDirectionTypes))g_shimPy[4209])(p0);
+	return ((CardinalDirectionTypes (__cdecl*)(CardinalDirectionTypes))g_shimPy[4208])(p0);
 }
 
 // c:@F@cyGetPopulationAsset#I#
 int cyGetPopulationAsset(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4210])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4209])(p0);
 }
 
 // c:@F@cyGetPopulationPower#I#
 int cyGetPopulationPower(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4211])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4210])(p0);
 }
 
 // c:@F@cyGetPopulationScore#I#
 int cyGetPopulationScore(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4212])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4211])(p0);
 }
 
 // c:@F@cyGetTechScore#I#
 int cyGetTechScore(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4213])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4212])(p0);
 }
 
 // c:@F@cyGetUnit#$@S@IDInfo#
 CyUnit * cyGetUnit(IDInfo p0)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(IDInfo, void**))g_shimPy[4214])(p0, &u)) return 0;
+	if (!((int (__cdecl*)(IDInfo, void**))g_shimPy[4213])(p0, &u)) return 0;
 	return new CyUnit(ShimAdopt(), u);
 }
 
 // c:@F@cyGetWonderScore#I#
 int cyGetWonderScore(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4215])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4214])(p0);
 }
 
 // c:@F@cyGetWorldSizeMaxConscript#I#
 int cyGetWorldSizeMaxConscript(int p0)
 {
-	return ((int (__cdecl*)(int))g_shimPy[4216])(p0);
+	return ((int (__cdecl*)(int))g_shimPy[4215])(p0);
 }
 
 // c:@F@cyIntRange#I#I#I#
 int cyIntRange(int p0, int p1, int p2)
 {
-	return ((int (__cdecl*)(int, int, int))g_shimPy[4217])(p0, p1, p2);
+	return ((int (__cdecl*)(int, int, int))g_shimPy[4216])(p0, p1, p2);
 }
 
 // c:@F@cyIsCardinalDirection#$@E@DirectionTypes#
 bool cyIsCardinalDirection(DirectionTypes p0)
 {
-	return ((bool (__cdecl*)(DirectionTypes))g_shimPy[4218])(p0);
+	return ((bool (__cdecl*)(DirectionTypes))g_shimPy[4217])(p0);
 }
 
 // c:@F@cyIsLimitedProject#I#
 bool cyIsLimitedProject(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4219])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4218])(p0);
 }
 
 // c:@F@cyIsLimitedUnitClass#I#
 bool cyIsLimitedUnitClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4220])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4219])(p0);
 }
 
 // c:@F@cyIsLimitedWonderClass#I#
 bool cyIsLimitedWonderClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4221])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4220])(p0);
 }
 
 // c:@F@cyIsNationalUnitClass#I#
 bool cyIsNationalUnitClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4222])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4221])(p0);
 }
 
 // c:@F@cyIsNationalWonderClass#I#
 bool cyIsNationalWonderClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4223])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4222])(p0);
 }
 
 // c:@F@cyIsPotentialEnemy#I#I#
 bool cyIsPotentialEnemy(int p0, int p1)
 {
-	return ((bool (__cdecl*)(int, int))g_shimPy[4224])(p0, p1);
+	return ((bool (__cdecl*)(int, int))g_shimPy[4223])(p0, p1);
 }
 
 // c:@F@cyIsPromotionValid#I#I#b#
 bool cyIsPromotionValid(int p0, int p1, bool p2)
 {
-	return ((bool (__cdecl*)(int, int, bool))g_shimPy[4225])(p0, p1, p2);
+	return ((bool (__cdecl*)(int, int, bool))g_shimPy[4224])(p0, p1, p2);
 }
 
 // c:@F@cyIsReligionTech#I#
 bool cyIsReligionTech(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4226])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4225])(p0);
 }
 
 // c:@F@cyIsTeamProject#I#
 bool cyIsTeamProject(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4227])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4226])(p0);
 }
 
 // c:@F@cyIsTeamUnitClass#I#
 bool cyIsTeamUnitClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4228])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4227])(p0);
 }
 
 // c:@F@cyIsTeamWonderClass#I#
 bool cyIsTeamWonderClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4229])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4228])(p0);
 }
 
 // c:@F@cyIsTechRequiredForBuilding#I#I#
 bool cyIsTechRequiredForBuilding(int p0, int p1)
 {
-	return ((bool (__cdecl*)(int, int))g_shimPy[4230])(p0, p1);
+	return ((bool (__cdecl*)(int, int))g_shimPy[4229])(p0, p1);
 }
 
 // c:@F@cyIsTechRequiredForProject#I#I#
 bool cyIsTechRequiredForProject(int p0, int p1)
 {
-	return ((bool (__cdecl*)(int, int))g_shimPy[4231])(p0, p1);
+	return ((bool (__cdecl*)(int, int))g_shimPy[4230])(p0, p1);
 }
 
 // c:@F@cyIsTechRequiredForUnit#I#I#
 bool cyIsTechRequiredForUnit(int p0, int p1)
 {
-	return ((bool (__cdecl*)(int, int))g_shimPy[4232])(p0, p1);
+	return ((bool (__cdecl*)(int, int))g_shimPy[4231])(p0, p1);
 }
 
 // c:@F@cyIsWorldProject#I#
 bool cyIsWorldProject(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4233])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4232])(p0);
 }
 
 // c:@F@cyIsWorldUnitClass#I#
 bool cyIsWorldUnitClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4234])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4233])(p0);
 }
 
 // c:@F@cyIsWorldWonderClass#I#
 bool cyIsWorldWonderClass(int p0)
 {
-	return ((bool (__cdecl*)(int))g_shimPy[4235])(p0);
+	return ((bool (__cdecl*)(int))g_shimPy[4234])(p0);
 }
 
 // c:@F@cyPlotCardinalDirection#I#I#$@E@CardinalDirectionTypes#
 CyPlot * cyPlotCardinalDirection(int p0, int p1, CardinalDirectionTypes p2)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(int, int, CardinalDirectionTypes, void**))g_shimPy[4236])(p0, p1, p2, &u)) return 0;
+	if (!((int (__cdecl*)(int, int, CardinalDirectionTypes, void**))g_shimPy[4235])(p0, p1, p2, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
@@ -28318,55 +28314,55 @@ CyPlot * cyPlotCardinalDirection(int p0, int p1, CardinalDirectionTypes p2)
 CyPlot * cyPlotCity(int p0, int p1, int p2)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(int, int, int, void**))g_shimPy[4237])(p0, p1, p2, &u)) return 0;
+	if (!((int (__cdecl*)(int, int, int, void**))g_shimPy[4236])(p0, p1, p2, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@F@cyPlotCityXYFromCity#*$@S@CyCity#*$@S@CyPlot#
 int cyPlotCityXYFromCity(CyCity * p0, CyPlot * p1)
 {
-	return ((int (__cdecl*)(void*, void*))g_shimPy[4238])((void*)p0, (void*)p1);
+	return ((int (__cdecl*)(void*, void*))g_shimPy[4237])((void*)p0, (void*)p1);
 }
 
 // c:@F@cyPlotCityXYFromInt#I#I#
 int cyPlotCityXYFromInt(int p0, int p1)
 {
-	return ((int (__cdecl*)(int, int))g_shimPy[4239])(p0, p1);
+	return ((int (__cdecl*)(int, int))g_shimPy[4238])(p0, p1);
 }
 
 // c:@F@cyPlotDirection#I#I#$@E@DirectionTypes#
 CyPlot * cyPlotDirection(int p0, int p1, DirectionTypes p2)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(int, int, DirectionTypes, void**))g_shimPy[4240])(p0, p1, p2, &u)) return 0;
+	if (!((int (__cdecl*)(int, int, DirectionTypes, void**))g_shimPy[4239])(p0, p1, p2, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@F@cyPlotDistance#I#I#I#I#
 int cyPlotDistance(int p0, int p1, int p2, int p3)
 {
-	return ((int (__cdecl*)(int, int, int, int))g_shimPy[4241])(p0, p1, p2, p3);
+	return ((int (__cdecl*)(int, int, int, int))g_shimPy[4240])(p0, p1, p2, p3);
 }
 
 // c:@F@cyPlotXY#I#I#I#I#
 CyPlot * cyPlotXY(int p0, int p1, int p2, int p3)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(int, int, int, int, void**))g_shimPy[4242])(p0, p1, p2, p3, &u)) return 0;
+	if (!((int (__cdecl*)(int, int, int, int, void**))g_shimPy[4241])(p0, p1, p2, p3, &u)) return 0;
 	return new CyPlot(ShimAdopt(), u);
 }
 
 // c:@F@cyStepDistance#I#I#I#I#
 int cyStepDistance(int p0, int p1, int p2, int p3)
 {
-	return ((int (__cdecl*)(int, int, int, int))g_shimPy[4243])(p0, p1, p2, p3);
+	return ((int (__cdecl*)(int, int, int, int))g_shimPy[4242])(p0, p1, p2, p3);
 }
 
 // c:@F@cysPlotCardinalDirection#I#I#$@E@CardinalDirectionTypes#
 CyPlot * cysPlotCardinalDirection(int p0, int p1, CardinalDirectionTypes p2)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(int, int, CardinalDirectionTypes, void**))g_shimPy[4244])(p0, p1, p2, &u)) return 0;
+	if (!((int (__cdecl*)(int, int, CardinalDirectionTypes, void**))g_shimPy[4243])(p0, p1, p2, &u)) return 0;
 	return &shimPyRef<CyPlot>(u);
 }
 
@@ -28374,7 +28370,7 @@ CyPlot * cysPlotCardinalDirection(int p0, int p1, CardinalDirectionTypes p2)
 CyPlot * cysPlotXY(int p0, int p1, int p2, int p3)
 {
 	void* u = 0;
-	if (!((int (__cdecl*)(int, int, int, int, void**))g_shimPy[4245])(p0, p1, p2, p3, &u)) return 0;
+	if (!((int (__cdecl*)(int, int, int, int, void**))g_shimPy[4244])(p0, p1, p2, p3, &u)) return 0;
 	return &shimPyRef<CyPlot>(u);
 }
 

@@ -1245,7 +1245,7 @@ static const char* const g_coreEntries[SHIM_NUM_SYMBOLS] = {
 	NULL,
 	"momcore_32",
 	"momcore_33",
-	NULL,
+	"?DLLPublishToPython@@YAXXZ",
 	"momcore_35",
 	"momcore_36",
 	"momcore_37",

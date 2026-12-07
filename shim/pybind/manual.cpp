@@ -88,3 +88,13 @@ void CyMessageControl::sendUpdateCivics(boost::python::list& p0)
 {
 	((ShimPySeqFn)g_shimPyManual[SPM_SendUpdateCivics])(m_shim_CyMessageControl, p0.ptr());
 }
+
+// ---- Python publishing (Phase 3b.4 step C) ----
+// The exe calls the DLLPublishToPython export once at startup to register the Python module
+// CvPythonExtensions. It now runs the core's original CvDLLPython.cpp, compiled in the shim against the
+// stand-ins (renamed shimPyPublish by tools/build_pybind.sh), so the classes Python sees are the shim's.
+void shimPyPublish();
+extern "C" void __cdecl shimPublishToPython()
+{
+	shimPyPublish();
+}

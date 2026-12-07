@@ -50,10 +50,14 @@ if [ $fail = 0 ]; then
   if "$WINE" "$VC71/bin/link.exe" /nologo /DLL /NOENTRY /out:"$(w "$OUT/linkcheck.dll")" \
        /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" /LIBPATH:"$(w "$ROOT/sdk/Python24/libs")" \
        /LIBPATH:"$(w "$ROOT/sdk/Boost-1.32.0/libs")" boost_python-vc71-mt-1_32.lib user32.lib kernel32.lib \
-       "${objs[@]}" > "$OUT/linkcheck.log" 2>&1; then
-    echo "ok   shim side links (no unresolved stand-in methods)"
+       /FORCE:UNRESOLVED "${objs[@]}" > "$OUT/linkcheck.log" 2>&1 || true
+  # Unresolved is fine only for the methods the shim's exports provide (shim/pybind/generated/via_export.txt).
+  bad=$(grep -oE 'unresolved external symbol "[^"]*" \(([^)]*)\)' "$OUT/linkcheck.log" | sed -E 's/.*\((.*)\)/\1/' \
+        | sort -u | grep -vxF -f "$GEN/via_export.txt" || true)
+  if [ -z "$bad" ] && grep -q "linkcheck.dll" <(ls "$OUT"); then
+    echo "ok   shim side links (unresolved only: $(wc -l < "$GEN/via_export.txt") method(s) provided by the shim's exports)"
   else
-    echo "FAIL shim link check"; grep -E "error" "$OUT/linkcheck.log" | head -10; fail=1
+    echo "FAIL shim link check"; echo "$bad" | head -10; grep -E "error" "$OUT/linkcheck.log" | grep -v LNK2019 | head -5; fail=1
   fi
 fi
 

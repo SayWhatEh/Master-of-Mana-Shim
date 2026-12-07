@@ -110,7 +110,11 @@ def pod_like(t):
 CY_WRAPPERS = ("CyCity", "CyPlot", "CyUnit")
 
 # Hand-written forwarders in shim/ShimXlate.cpp: the exe's own selection group (DESIGN §11).
-MANUAL = {"??0CvSelectionGroupAI@@QAE@XZ": "shimGroupCtor", "??1CvSelectionGroupAI@@UAE@XZ": "shimGroupDtor"}
+# Hand-written forwarders: the exe's own selection group (shim/ShimXlate.cpp, DESIGN §11) and, since
+# Phase 3b.4, Python publishing (the shim registers the Python classes: shim/pybind/manual.cpp).
+MANUAL = {"??0CvSelectionGroupAI@@QAE@XZ": "shimGroupCtor", "??1CvSelectionGroupAI@@UAE@XZ": "shimGroupDtor",
+          "?DLLPublishToPython@@YAXXZ": "shimPublishToPython"}
+MANUAL_DECL = {"shimPublishToPython": 'extern "C" void __cdecl shimPublishToPython();'}
 
 SHIM_CTYPE = {"i4": "int", "f4": "float", "f8": "double", "i8": "__int64", "void": "void"}
 
@@ -415,7 +419,8 @@ def emit(entries, outdir, manifest):
                         f"{{ return (int)shimToExe(SHIMFAM_{r['family']}, (void*)(({ftype})g_coreFn[{i}])({cargs}), {sid}); }}\n")
         for e in entries:
             if e.get("manual"):
-                f.write(f"extern \"C\" void __fastcall {e['manual']}(void* self, int edx);   // {e['mangled']}\n")
+                decl = MANUAL_DECL.get(e["manual"], f"extern \"C\" void __fastcall {e['manual']}(void* self, int edx);")
+                f.write(f"{decl}   // {e['mangled']}\n")
         f.write(f"\nextern \"C\" void* const g_shimFwd[{N}] = {{\n")
         for e in entries:
             if e.get("manual"):

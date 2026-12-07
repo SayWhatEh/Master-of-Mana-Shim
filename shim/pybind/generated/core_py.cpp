@@ -10082,2744 +10082,2741 @@ static int __cdecl mompy_3348(CyPlot* self, int a0, int a1)
 // c:@S@CyPlot@F@getPlotType#
 static PlotTypes __cdecl mompy_3349(CyPlot* self)
 { return self->getPlotType(); }
-// c:@S@CyPlot@F@getPoint#
-static NiPoint3 __cdecl mompy_3350(CyPlot* self)
-{ return self->getPoint(); }
 // c:@S@CyPlot@F@getPortalExitX#1
-static int __cdecl mompy_3351(const CyPlot* self)
+static int __cdecl mompy_3350(const CyPlot* self)
 { return self->getPortalExitX(); }
 // c:@S@CyPlot@F@getPortalExitY#1
-static int __cdecl mompy_3352(const CyPlot* self)
+static int __cdecl mompy_3351(const CyPlot* self)
 { return self->getPortalExitY(); }
 // c:@S@CyPlot@F@getReconCount#
-static int __cdecl mompy_3353(CyPlot* self)
+static int __cdecl mompy_3352(CyPlot* self)
 { return self->getReconCount(); }
 // c:@S@CyPlot@F@getRevealedImprovementType#I#b#
-static int __cdecl mompy_3354(CyPlot* self, int a0, bool a1)
+static int __cdecl mompy_3353(CyPlot* self, int a0, bool a1)
 { return self->getRevealedImprovementType(a0, a1); }
 // c:@S@CyPlot@F@getRevealedOwner#I#b#
-static int __cdecl mompy_3355(CyPlot* self, int a0, bool a1)
+static int __cdecl mompy_3354(CyPlot* self, int a0, bool a1)
 { return self->getRevealedOwner(a0, a1); }
 // c:@S@CyPlot@F@getRevealedRouteType#I#b#
-static int __cdecl mompy_3356(CyPlot* self, int a0, bool a1)
+static int __cdecl mompy_3355(CyPlot* self, int a0, bool a1)
 { return self->getRevealedRouteType(a0, a1); }
 // c:@S@CyPlot@F@getRevealedTeam#I#b#
-static int __cdecl mompy_3357(CyPlot* self, int a0, bool a1)
+static int __cdecl mompy_3356(CyPlot* self, int a0, bool a1)
 { return self->getRevealedTeam(a0, a1); }
 // c:@S@CyPlot@F@getRiverCrossingCount#
-static int __cdecl mompy_3358(CyPlot* self)
+static int __cdecl mompy_3357(CyPlot* self)
 { return self->getRiverCrossingCount(); }
 // c:@S@CyPlot@F@getRiverID#1
-static int __cdecl mompy_3359(const CyPlot* self)
+static int __cdecl mompy_3358(const CyPlot* self)
 { return self->getRiverID(); }
 // c:@S@CyPlot@F@getRiverNSDirection#
-static CardinalDirectionTypes __cdecl mompy_3360(CyPlot* self)
+static CardinalDirectionTypes __cdecl mompy_3359(CyPlot* self)
 { return self->getRiverNSDirection(); }
 // c:@S@CyPlot@F@getRiverWEDirection#
-static CardinalDirectionTypes __cdecl mompy_3361(CyPlot* self)
+static CardinalDirectionTypes __cdecl mompy_3360(CyPlot* self)
 { return self->getRiverWEDirection(); }
 // c:@S@CyPlot@F@getRouteType#
-static int __cdecl mompy_3362(CyPlot* self)
+static int __cdecl mompy_3361(CyPlot* self)
 { return self->getRouteType(); }
 // c:@S@CyPlot@F@getScriptData#1
-static const char* __cdecl mompy_3363(const CyPlot* self)
+static const char* __cdecl mompy_3362(const CyPlot* self)
 { static std::basic_string<char> s; s = self->getScriptData(); return s.c_str(); }
 // c:@S@CyPlot@F@getSelectedUnit#
-static int __cdecl mompy_3364(CyPlot* self, void** ppOut)
+static int __cdecl mompy_3363(CyPlot* self, void** ppOut)
 { CyUnit* r = self->getSelectedUnit(); if (!r) return 0; *ppOut = (void*)r->getUnit(); delete r; return 1; }
 // c:@S@CyPlot@F@getStolenVisibilityCount#I#
-static int __cdecl mompy_3365(CyPlot* self, int a0)
+static int __cdecl mompy_3364(CyPlot* self, int a0)
 { return self->getStolenVisibilityCount(a0); }
 // c:@S@CyPlot@F@getTeam#
-static int __cdecl mompy_3366(CyPlot* self)
+static int __cdecl mompy_3365(CyPlot* self)
 { return self->getTeam(); }
 // c:@S@CyPlot@F@getTerrainType#
-static int __cdecl mompy_3367(CyPlot* self)
+static int __cdecl mompy_3366(CyPlot* self)
 { return self->getTerrainType(); }
 // c:@S@CyPlot@F@getUnit#I#
-static int __cdecl mompy_3368(CyPlot* self, int a0, void** ppOut)
+static int __cdecl mompy_3367(CyPlot* self, int a0, void** ppOut)
 { CyUnit* r = self->getUnit(a0); if (!r) return 0; *ppOut = (void*)r->getUnit(); delete r; return 1; }
 // c:@S@CyPlot@F@getUnitPower#I#
-static int __cdecl mompy_3369(CyPlot* self, int a0)
+static int __cdecl mompy_3368(CyPlot* self, int a0)
 { return self->getUnitPower(a0); }
 // c:@S@CyPlot@F@getUpgradeProgress#
-static int __cdecl mompy_3370(CyPlot* self)
+static int __cdecl mompy_3369(CyPlot* self)
 { return self->getUpgradeProgress(); }
 // c:@S@CyPlot@F@getUpgradeTimeLeft#I#I#
-static int __cdecl mompy_3371(CyPlot* self, int a0, int a1)
+static int __cdecl mompy_3370(CyPlot* self, int a0, int a1)
 { return self->getUpgradeTimeLeft(a0, a1); }
 // c:@S@CyPlot@F@getVisibilityCount#I#
-static int __cdecl mompy_3372(CyPlot* self, int a0)
+static int __cdecl mompy_3371(CyPlot* self, int a0)
 { return self->getVisibilityCount(a0); }
 // c:@S@CyPlot@F@getWilderness#1
-static int __cdecl mompy_3373(const CyPlot* self)
+static int __cdecl mompy_3372(const CyPlot* self)
 { return self->getWilderness(); }
 // c:@S@CyPlot@F@getWorkingCity#
-static int __cdecl mompy_3374(CyPlot* self, void** ppOut)
+static int __cdecl mompy_3373(CyPlot* self, void** ppOut)
 { CyCity* r = self->getWorkingCity(); if (!r) return 0; *ppOut = (void*)r->getCity(); delete r; return 1; }
 // c:@S@CyPlot@F@getWorkingCityOverride#
-static int __cdecl mompy_3375(CyPlot* self, void** ppOut)
+static int __cdecl mompy_3374(CyPlot* self, void** ppOut)
 { CyCity* r = self->getWorkingCityOverride(); if (!r) return 0; *ppOut = (void*)r->getCity(); delete r; return 1; }
 // c:@S@CyPlot@F@getX#
-static int __cdecl mompy_3376(CyPlot* self)
+static int __cdecl mompy_3375(CyPlot* self)
 { return self->getX(); }
 // c:@S@CyPlot@F@getY#
-static int __cdecl mompy_3377(CyPlot* self)
+static int __cdecl mompy_3376(CyPlot* self)
 { return self->getY(); }
 // c:@S@CyPlot@F@getYield#$@E@YieldTypes#
-static int __cdecl mompy_3378(CyPlot* self, YieldTypes a0)
+static int __cdecl mompy_3377(CyPlot* self, YieldTypes a0)
 { return self->getYield(a0); }
 // c:@S@CyPlot@F@hasYield#
-static bool __cdecl mompy_3379(CyPlot* self)
+static bool __cdecl mompy_3378(CyPlot* self)
 { return self->hasYield(); }
 // c:@S@CyPlot@F@isActiveVisible#b#
-static bool __cdecl mompy_3380(CyPlot* self, bool a0)
+static bool __cdecl mompy_3379(CyPlot* self, bool a0)
 { return self->isActiveVisible(a0); }
 // c:@S@CyPlot@F@isAdjacentNonrevealed#I#
-static bool __cdecl mompy_3381(CyPlot* self, int a0)
+static bool __cdecl mompy_3380(CyPlot* self, int a0)
 { return self->isAdjacentNonrevealed(a0); }
 // c:@S@CyPlot@F@isAdjacentNonvisible#I#
-static bool __cdecl mompy_3382(CyPlot* self, int a0)
+static bool __cdecl mompy_3381(CyPlot* self, int a0)
 { return self->isAdjacentNonvisible(a0); }
 // c:@S@CyPlot@F@isAdjacentOwned#
-static bool __cdecl mompy_3383(CyPlot* self)
+static bool __cdecl mompy_3382(CyPlot* self)
 { return self->isAdjacentOwned(); }
 // c:@S@CyPlot@F@isAdjacentPlayer#I#b#
-static bool __cdecl mompy_3384(CyPlot* self, int a0, bool a1)
+static bool __cdecl mompy_3383(CyPlot* self, int a0, bool a1)
 { return self->isAdjacentPlayer(a0, a1); }
 // c:@S@CyPlot@F@isAdjacentPlotGroupConnectedBonus#I#I#
-static bool __cdecl mompy_3385(CyPlot* self, int a0, int a1)
+static bool __cdecl mompy_3384(CyPlot* self, int a0, int a1)
 { return self->isAdjacentPlotGroupConnectedBonus(a0, a1); }
 // c:@S@CyPlot@F@isAdjacentRevealed#I#
-static bool __cdecl mompy_3386(CyPlot* self, int a0)
+static bool __cdecl mompy_3385(CyPlot* self, int a0)
 { return self->isAdjacentRevealed(a0); }
 // c:@S@CyPlot@F@isAdjacentTeam#I#b#
-static bool __cdecl mompy_3387(CyPlot* self, int a0, bool a1)
+static bool __cdecl mompy_3386(CyPlot* self, int a0, bool a1)
 { return self->isAdjacentTeam(a0, a1); }
 // c:@S@CyPlot@F@isAdjacentToArea#*$@S@CyArea#
-static bool __cdecl mompy_3388(CyPlot* self, void* a0)
+static bool __cdecl mompy_3387(CyPlot* self, void* a0)
 { return self->isAdjacentToArea((CyArea*)a0); }
 // c:@S@CyPlot@F@isAdjacentToLand#
-static bool __cdecl mompy_3389(CyPlot* self)
+static bool __cdecl mompy_3388(CyPlot* self)
 { return self->isAdjacentToLand(); }
 // c:@S@CyPlot@F@isAdjacentToWater#1
-static bool __cdecl mompy_3390(const CyPlot* self)
+static bool __cdecl mompy_3389(const CyPlot* self)
 { return self->isAdjacentToWater(); }
 // c:@S@CyPlot@F@isAdjacentVisible#I#b#
-static bool __cdecl mompy_3391(CyPlot* self, int a0, bool a1)
+static bool __cdecl mompy_3390(CyPlot* self, int a0, bool a1)
 { return self->isAdjacentVisible(a0, a1); }
 // c:@S@CyPlot@F@isBarbarian#
-static bool __cdecl mompy_3392(CyPlot* self)
+static bool __cdecl mompy_3391(CyPlot* self)
 { return self->isBarbarian(); }
 // c:@S@CyPlot@F@isBeingWorked#
-static bool __cdecl mompy_3393(CyPlot* self)
+static bool __cdecl mompy_3392(CyPlot* self)
 { return self->isBeingWorked(); }
 // c:@S@CyPlot@F@isBestAdjacentFound#I#
-static bool __cdecl mompy_3394(CyPlot* self, int a0)
+static bool __cdecl mompy_3393(CyPlot* self, int a0)
 { return self->isBestAdjacentFound(a0); }
 // c:@S@CyPlot@F@isBonusNetwork#I#
-static bool __cdecl mompy_3395(CyPlot* self, int a0)
+static bool __cdecl mompy_3394(CyPlot* self, int a0)
 { return self->isBonusNetwork(a0); }
 // c:@S@CyPlot@F@isBuildDisabled#1
-static bool __cdecl mompy_3396(const CyPlot* self)
+static bool __cdecl mompy_3395(const CyPlot* self)
 { return self->isBuildDisabled(); }
 // c:@S@CyPlot@F@isCity#
-static bool __cdecl mompy_3397(CyPlot* self)
+static bool __cdecl mompy_3396(CyPlot* self)
 { return self->isCity(); }
 // c:@S@CyPlot@F@isCityRadius#
-static int __cdecl mompy_3398(CyPlot* self)
+static int __cdecl mompy_3397(CyPlot* self)
 { return self->isCityRadius(); }
 // c:@S@CyPlot@F@isCoastalLand#
-static bool __cdecl mompy_3399(CyPlot* self)
+static bool __cdecl mompy_3398(CyPlot* self)
 { return self->isCoastalLand(); }
 // c:@S@CyPlot@F@isConnectedTo#*$@S@CyCity#
-static bool __cdecl mompy_3400(CyPlot* self, void* a0)
+static bool __cdecl mompy_3399(CyPlot* self, void* a0)
 { return self->isConnectedTo((CyCity*)a0); }
 // c:@S@CyPlot@F@isConnectedToCapital#I#
-static bool __cdecl mompy_3401(CyPlot* self, int a0)
+static bool __cdecl mompy_3400(CyPlot* self, int a0)
 { return self->isConnectedToCapital(a0); }
 // c:@S@CyPlot@F@isCultureRangeCity#I#I#
-static bool __cdecl mompy_3402(CyPlot* self, int a0, int a1)
+static bool __cdecl mompy_3401(CyPlot* self, int a0, int a1)
 { return self->isCultureRangeCity(a0, a1); }
 // c:@S@CyPlot@F@isEnemyCity#*$@S@CyUnit#
-static bool __cdecl mompy_3403(CyPlot* self, void* a0)
+static bool __cdecl mompy_3402(CyPlot* self, void* a0)
 { return self->isEnemyCity((CyUnit*)a0); }
 // c:@S@CyPlot@F@isFighting#
-static bool __cdecl mompy_3404(CyPlot* self)
+static bool __cdecl mompy_3403(CyPlot* self)
 { return self->isFighting(); }
 // c:@S@CyPlot@F@isFlagDirty#
-static bool __cdecl mompy_3405(CyPlot* self)
+static bool __cdecl mompy_3404(CyPlot* self)
 { return self->isFlagDirty(); }
 // c:@S@CyPlot@F@isFlatlands#
-static bool __cdecl mompy_3406(CyPlot* self)
+static bool __cdecl mompy_3405(CyPlot* self)
 { return self->isFlatlands(); }
 // c:@S@CyPlot@F@isForceUnowned#
-static bool __cdecl mompy_3407(CyPlot* self)
+static bool __cdecl mompy_3406(CyPlot* self)
 { return self->isForceUnowned(); }
 // c:@S@CyPlot@F@isFoundDisabled#1
-static bool __cdecl mompy_3408(const CyPlot* self)
+static bool __cdecl mompy_3407(const CyPlot* self)
 { return self->isFoundDisabled(); }
 // c:@S@CyPlot@F@isFreshWater#
-static bool __cdecl mompy_3409(CyPlot* self)
+static bool __cdecl mompy_3408(CyPlot* self)
 { return self->isFreshWater(); }
 // c:@S@CyPlot@F@isFriendlyCity#*$@S@CyUnit#b#
-static bool __cdecl mompy_3410(CyPlot* self, void* a0, bool a1)
+static bool __cdecl mompy_3409(CyPlot* self, void* a0, bool a1)
 { return self->isFriendlyCity((CyUnit*)a0, a1); }
 // c:@S@CyPlot@F@isGoody#
-static bool __cdecl mompy_3411(CyPlot* self)
+static bool __cdecl mompy_3410(CyPlot* self)
 { return self->isGoody(); }
 // c:@S@CyPlot@F@isHills#
-static bool __cdecl mompy_3412(CyPlot* self)
+static bool __cdecl mompy_3411(CyPlot* self)
 { return self->isHills(); }
 // c:@S@CyPlot@F@isImpassable#
-static bool __cdecl mompy_3413(CyPlot* self)
+static bool __cdecl mompy_3412(CyPlot* self)
 { return self->isImpassable(); }
 // c:@S@CyPlot@F@isInvestigate#I#
-static bool __cdecl mompy_3414(CyPlot* self, int a0)
+static bool __cdecl mompy_3413(CyPlot* self, int a0)
 { return self->isInvestigate(a0); }
 // c:@S@CyPlot@F@isInvisibleVisible#I#I#
-static bool __cdecl mompy_3415(CyPlot* self, int a0, int a1)
+static bool __cdecl mompy_3414(CyPlot* self, int a0, int a1)
 { return self->isInvisibleVisible(a0, a1); }
 // c:@S@CyPlot@F@isIrrigated#
-static bool __cdecl mompy_3416(CyPlot* self)
+static bool __cdecl mompy_3415(CyPlot* self)
 { return self->isIrrigated(); }
 // c:@S@CyPlot@F@isIrrigationAvailable#b#
-static bool __cdecl mompy_3417(CyPlot* self, bool a0)
+static bool __cdecl mompy_3416(CyPlot* self, bool a0)
 { return self->isIrrigationAvailable(a0); }
 // c:@S@CyPlot@F@isLake#
-static bool __cdecl mompy_3418(CyPlot* self)
+static bool __cdecl mompy_3417(CyPlot* self)
 { return self->isLake(); }
 // c:@S@CyPlot@F@isMoveDisabledAI#1
-static bool __cdecl mompy_3419(const CyPlot* self)
+static bool __cdecl mompy_3418(const CyPlot* self)
 { return self->isMoveDisabledAI(); }
 // c:@S@CyPlot@F@isMoveDisabledHuman#1
-static bool __cdecl mompy_3420(const CyPlot* self)
+static bool __cdecl mompy_3419(const CyPlot* self)
 { return self->isMoveDisabledHuman(); }
 // c:@S@CyPlot@F@isNOfRiver#
-static bool __cdecl mompy_3421(CyPlot* self)
+static bool __cdecl mompy_3420(CyPlot* self)
 { return self->isNOfRiver(); }
 // c:@S@CyPlot@F@isNetworkTerrain#I#
-static bool __cdecl mompy_3422(CyPlot* self, int a0)
+static bool __cdecl mompy_3421(CyPlot* self, int a0)
 { return self->isNetworkTerrain(a0); }
 // c:@S@CyPlot@F@isNone#
-static bool __cdecl mompy_3423(CyPlot* self)
+static bool __cdecl mompy_3422(CyPlot* self)
 { return self->isNone(); }
 // c:@S@CyPlot@F@isOccupation#
-static bool __cdecl mompy_3424(CyPlot* self)
+static bool __cdecl mompy_3423(CyPlot* self)
 { return self->isOccupation(); }
 // c:@S@CyPlot@F@isOwned#
-static bool __cdecl mompy_3425(CyPlot* self)
+static bool __cdecl mompy_3424(CyPlot* self)
 { return self->isOwned(); }
 // c:@S@CyPlot@F@isOwnershipScore#
-static bool __cdecl mompy_3426(CyPlot* self)
+static bool __cdecl mompy_3425(CyPlot* self)
 { return self->isOwnershipScore(); }
 // c:@S@CyPlot@F@isPeak#
-static bool __cdecl mompy_3427(CyPlot* self)
+static bool __cdecl mompy_3426(CyPlot* self)
 { return self->isPeak(); }
 // c:@S@CyPlot@F@isPlayerCityRadius#I#
-static bool __cdecl mompy_3428(CyPlot* self, int a0)
+static bool __cdecl mompy_3427(CyPlot* self, int a0)
 { return self->isPlayerCityRadius(a0); }
 // c:@S@CyPlot@F@isPlotGroupConnectedBonus#I#I#
-static bool __cdecl mompy_3429(CyPlot* self, int a0, int a1)
+static bool __cdecl mompy_3428(CyPlot* self, int a0, int a1)
 { return self->isPlotGroupConnectedBonus(a0, a1); }
 // c:@S@CyPlot@F@isPotentialCityWork#
-static bool __cdecl mompy_3430(CyPlot* self)
+static bool __cdecl mompy_3429(CyPlot* self)
 { return self->isPotentialCityWork(); }
 // c:@S@CyPlot@F@isPotentialCityWorkForArea#*$@S@CyArea#
-static bool __cdecl mompy_3431(CyPlot* self, void* a0)
+static bool __cdecl mompy_3430(CyPlot* self, void* a0)
 { return self->isPotentialCityWorkForArea((CyArea*)a0); }
 // c:@S@CyPlot@F@isPotentialIrrigation#
-static bool __cdecl mompy_3432(CyPlot* self)
+static bool __cdecl mompy_3431(CyPlot* self)
 { return self->isPotentialIrrigation(); }
 // c:@S@CyPlot@F@isPythonActive#1
-static bool __cdecl mompy_3433(const CyPlot* self)
+static bool __cdecl mompy_3432(const CyPlot* self)
 { return self->isPythonActive(); }
 // c:@S@CyPlot@F@isRevealed#I#b#
-static bool __cdecl mompy_3434(CyPlot* self, int a0, bool a1)
+static bool __cdecl mompy_3433(CyPlot* self, int a0, bool a1)
 { return self->isRevealed(a0, a1); }
 // c:@S@CyPlot@F@isRevealedBarbarian#
-static bool __cdecl mompy_3435(CyPlot* self)
+static bool __cdecl mompy_3434(CyPlot* self)
 { return self->isRevealedBarbarian(); }
 // c:@S@CyPlot@F@isRevealedGoody#I#
-static bool __cdecl mompy_3436(CyPlot* self, int a0)
+static bool __cdecl mompy_3435(CyPlot* self, int a0)
 { return self->isRevealedGoody(a0); }
 // c:@S@CyPlot@F@isRiver#
-static bool __cdecl mompy_3437(CyPlot* self)
+static bool __cdecl mompy_3436(CyPlot* self)
 { return self->isRiver(); }
 // c:@S@CyPlot@F@isRiverConnection#I#
-static bool __cdecl mompy_3438(CyPlot* self, int a0)
+static bool __cdecl mompy_3437(CyPlot* self, int a0)
 { return self->isRiverConnection(a0); }
 // c:@S@CyPlot@F@isRiverCrossing#$@E@DirectionTypes#
-static bool __cdecl mompy_3439(CyPlot* self, DirectionTypes a0)
+static bool __cdecl mompy_3438(CyPlot* self, DirectionTypes a0)
 { return self->isRiverCrossing(a0); }
 // c:@S@CyPlot@F@isRiverSide#
-static bool __cdecl mompy_3440(CyPlot* self)
+static bool __cdecl mompy_3439(CyPlot* self)
 { return self->isRiverSide(); }
 // c:@S@CyPlot@F@isRoute#
-static bool __cdecl mompy_3441(CyPlot* self)
+static bool __cdecl mompy_3440(CyPlot* self)
 { return self->isRoute(); }
 // c:@S@CyPlot@F@isStartingPlot#
-static bool __cdecl mompy_3442(CyPlot* self)
+static bool __cdecl mompy_3441(CyPlot* self)
 { return self->isStartingPlot(); }
 // c:@S@CyPlot@F@isTradeNetwork#I#
-static bool __cdecl mompy_3443(CyPlot* self, int a0)
+static bool __cdecl mompy_3442(CyPlot* self, int a0)
 { return self->isTradeNetwork(a0); }
 // c:@S@CyPlot@F@isTradeNetworkConnected#*$@S@CyPlot#I#
-static bool __cdecl mompy_3444(CyPlot* self, void* a0, int a1)
+static bool __cdecl mompy_3443(CyPlot* self, void* a0, int a1)
 { return self->isTradeNetworkConnected((CyPlot*)a0, a1); }
 // c:@S@CyPlot@F@isTradeNetworkImpassable#I#
-static bool __cdecl mompy_3445(CyPlot* self, int a0)
+static bool __cdecl mompy_3444(CyPlot* self, int a0)
 { return self->isTradeNetworkImpassable(a0); }
 // c:@S@CyPlot@F@isUnit#
-static bool __cdecl mompy_3446(CyPlot* self)
+static bool __cdecl mompy_3445(CyPlot* self)
 { return self->isUnit(); }
 // c:@S@CyPlot@F@isValidDomainForAction#*$@S@CyUnit#1
-static bool __cdecl mompy_3447(const CyPlot* self, void* a0)
+static bool __cdecl mompy_3446(const CyPlot* self, void* a0)
 { return self->isValidDomainForAction((CyUnit*)a0); }
 // c:@S@CyPlot@F@isValidDomainForLocation#*$@S@CyUnit#1
-static bool __cdecl mompy_3448(const CyPlot* self, void* a0)
+static bool __cdecl mompy_3447(const CyPlot* self, void* a0)
 { return self->isValidDomainForLocation((CyUnit*)a0); }
 // c:@S@CyPlot@F@isVisible#I#b#
-static bool __cdecl mompy_3449(CyPlot* self, int a0, bool a1)
+static bool __cdecl mompy_3448(CyPlot* self, int a0, bool a1)
 { return self->isVisible(a0, a1); }
 // c:@S@CyPlot@F@isVisibleEnemyDefender#*$@S@CyUnit#
-static bool __cdecl mompy_3450(CyPlot* self, void* a0)
+static bool __cdecl mompy_3449(CyPlot* self, void* a0)
 { return self->isVisibleEnemyDefender((CyUnit*)a0); }
 // c:@S@CyPlot@F@isVisibleEnemyUnit#I#
-static bool __cdecl mompy_3451(CyPlot* self, int a0)
+static bool __cdecl mompy_3450(CyPlot* self, int a0)
 { return self->isVisibleEnemyUnit(a0); }
 // c:@S@CyPlot@F@isVisibleOtherUnit#I#
-static bool __cdecl mompy_3452(CyPlot* self, int a0)
+static bool __cdecl mompy_3451(CyPlot* self, int a0)
 { return self->isVisibleOtherUnit(a0); }
 // c:@S@CyPlot@F@isVisibleToCivTeam#1
-static bool __cdecl mompy_3453(const CyPlot* self)
+static bool __cdecl mompy_3452(const CyPlot* self)
 { return self->isVisibleToCivTeam(); }
 // c:@S@CyPlot@F@isVisibleToWatchingHuman#
-static bool __cdecl mompy_3454(CyPlot* self)
+static bool __cdecl mompy_3453(CyPlot* self)
 { return self->isVisibleToWatchingHuman(); }
 // c:@S@CyPlot@F@isWOfRiver#
-static bool __cdecl mompy_3455(CyPlot* self)
+static bool __cdecl mompy_3454(CyPlot* self)
 { return self->isWOfRiver(); }
 // c:@S@CyPlot@F@isWater#
-static bool __cdecl mompy_3456(CyPlot* self)
+static bool __cdecl mompy_3455(CyPlot* self)
 { return self->isWater(); }
 // c:@S@CyPlot@F@isWithinCultureRange#I#
-static bool __cdecl mompy_3457(CyPlot* self, int a0)
+static bool __cdecl mompy_3456(CyPlot* self, int a0)
 { return self->isWithinCultureRange(a0); }
 // c:@S@CyPlot@F@isWithinTeamCityRadius#I#I#
-static bool __cdecl mompy_3458(CyPlot* self, int a0, int a1)
+static bool __cdecl mompy_3457(CyPlot* self, int a0, int a1)
 { return self->isWithinTeamCityRadius(a0, a1); }
 // c:@S@CyPlot@F@movementCost#*$@S@CyUnit#*$@S@CyPlot#
-static int __cdecl mompy_3459(CyPlot* self, void* a0, void* a1)
+static int __cdecl mompy_3458(CyPlot* self, void* a0, void* a1)
 { return self->movementCost((CyUnit*)a0, (CyPlot*)a1); }
 // c:@S@CyPlot@F@nukeExplosion#I#*$@S@CyUnit#
-static void __cdecl mompy_3460(CyPlot* self, int a0, void* a1)
+static void __cdecl mompy_3459(CyPlot* self, int a0, void* a1)
 { self->nukeExplosion(a0, (CyUnit*)a1); }
 // c:@S@CyPlot@F@pickFeatureDummyTag#I#I#
-static const char* __cdecl mompy_3461(CyPlot* self, int a0, int a1)
+static const char* __cdecl mompy_3460(CyPlot* self, int a0, int a1)
 { static std::basic_string<char> s; s = self->pickFeatureDummyTag(a0, a1); return s.c_str(); }
 // c:@S@CyPlot@F@removeGoody#
-static void __cdecl mompy_3462(CyPlot* self)
+static void __cdecl mompy_3461(CyPlot* self)
 { self->removeGoody(); }
 // c:@S@CyPlot@F@resetFeatureModel#
-static void __cdecl mompy_3463(CyPlot* self)
+static void __cdecl mompy_3462(CyPlot* self)
 { self->resetFeatureModel(); }
 // c:@S@CyPlot@F@seeFromLevel#I#
-static int __cdecl mompy_3464(CyPlot* self, int a0)
+static int __cdecl mompy_3463(CyPlot* self, int a0)
 { return self->seeFromLevel(a0); }
 // c:@S@CyPlot@F@seeThroughLevel#
-static int __cdecl mompy_3465(CyPlot* self)
+static int __cdecl mompy_3464(CyPlot* self)
 { return self->seeThroughLevel(); }
 // c:@S@CyPlot@F@setBonusType#I#
-static void __cdecl mompy_3466(CyPlot* self, int a0)
+static void __cdecl mompy_3465(CyPlot* self, int a0)
 { self->setBonusType(a0); }
 // c:@S@CyPlot@F@setBuildDisabled#b#
-static void __cdecl mompy_3467(CyPlot* self, bool a0)
+static void __cdecl mompy_3466(CyPlot* self, bool a0)
 { self->setBuildDisabled(a0); }
 // c:@S@CyPlot@F@setCulture#I#I#b#
-static void __cdecl mompy_3468(CyPlot* self, int a0, int a1, bool a2)
+static void __cdecl mompy_3467(CyPlot* self, int a0, int a1, bool a2)
 { self->setCulture(a0, a1, a2); }
 // c:@S@CyPlot@F@setDungeonType#I#
-static void __cdecl mompy_3469(CyPlot* self, int a0)
+static void __cdecl mompy_3468(CyPlot* self, int a0)
 { self->setDungeonType(a0); }
 // c:@S@CyPlot@F@setFeatureDummyTexture#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#S0_#
-static void __cdecl mompy_3470(CyPlot* self, const char* a0, const char* a1)
+static void __cdecl mompy_3469(CyPlot* self, const char* a0, const char* a1)
 { self->setFeatureDummyTexture(std::basic_string<char>(a0), std::basic_string<char>(a1)); }
 // c:@S@CyPlot@F@setFeatureDummyVisibility#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#
-static void __cdecl mompy_3471(CyPlot* self, const char* a0, bool a1)
+static void __cdecl mompy_3470(CyPlot* self, const char* a0, bool a1)
 { self->setFeatureDummyVisibility(std::basic_string<char>(a0), a1); }
 // c:@S@CyPlot@F@setFeatureType#I#I#
-static void __cdecl mompy_3472(CyPlot* self, int a0, int a1)
+static void __cdecl mompy_3471(CyPlot* self, int a0, int a1)
 { self->setFeatureType(a0, a1); }
 // c:@S@CyPlot@F@setFlagDirty#b#
-static void __cdecl mompy_3473(CyPlot* self, bool a0)
+static void __cdecl mompy_3472(CyPlot* self, bool a0)
 { self->setFlagDirty(a0); }
 // c:@S@CyPlot@F@setForceUnownedTimer#I#
-static void __cdecl mompy_3474(CyPlot* self, int a0)
+static void __cdecl mompy_3473(CyPlot* self, int a0)
 { self->setForceUnownedTimer(a0); }
 // c:@S@CyPlot@F@setFoundDisabled#b#
-static void __cdecl mompy_3475(CyPlot* self, bool a0)
+static void __cdecl mompy_3474(CyPlot* self, bool a0)
 { self->setFoundDisabled(a0); }
 // c:@S@CyPlot@F@setImprovementDuration#I#
-static void __cdecl mompy_3476(CyPlot* self, int a0)
+static void __cdecl mompy_3475(CyPlot* self, int a0)
 { self->setImprovementDuration(a0); }
 // c:@S@CyPlot@F@setImprovementType#I#
-static void __cdecl mompy_3477(CyPlot* self, int a0)
+static void __cdecl mompy_3476(CyPlot* self, int a0)
 { self->setImprovementType(a0); }
 // c:@S@CyPlot@F@setMinLevel#I#
-static void __cdecl mompy_3478(CyPlot* self, int a0)
+static void __cdecl mompy_3477(CyPlot* self, int a0)
 { self->setMinLevel(a0); }
 // c:@S@CyPlot@F@setMoveDisabledAI#b#
-static void __cdecl mompy_3479(CyPlot* self, bool a0)
+static void __cdecl mompy_3478(CyPlot* self, bool a0)
 { self->setMoveDisabledAI(a0); }
 // c:@S@CyPlot@F@setMoveDisabledHuman#b#
-static void __cdecl mompy_3480(CyPlot* self, bool a0)
+static void __cdecl mompy_3479(CyPlot* self, bool a0)
 { self->setMoveDisabledHuman(a0); }
 // c:@S@CyPlot@F@setNOfRiver#b#$@E@CardinalDirectionTypes#
-static void __cdecl mompy_3481(CyPlot* self, bool a0, CardinalDirectionTypes a1)
+static void __cdecl mompy_3480(CyPlot* self, bool a0, CardinalDirectionTypes a1)
 { self->setNOfRiver(a0, a1); }
 // c:@S@CyPlot@F@setOwner#I#
-static void __cdecl mompy_3482(CyPlot* self, int a0)
+static void __cdecl mompy_3481(CyPlot* self, int a0)
 { self->setOwner(a0); }
 // c:@S@CyPlot@F@setOwnerNoUnitCheck#I#
-static void __cdecl mompy_3483(CyPlot* self, int a0)
+static void __cdecl mompy_3482(CyPlot* self, int a0)
 { self->setOwnerNoUnitCheck(a0); }
 // c:@S@CyPlot@F@setOwnershipDuration#I#
-static void __cdecl mompy_3484(CyPlot* self, int a0)
+static void __cdecl mompy_3483(CyPlot* self, int a0)
 { self->setOwnershipDuration(a0); }
 // c:@S@CyPlot@F@setPlotType#$@E@PlotTypes#b#b#
-static void __cdecl mompy_3485(CyPlot* self, PlotTypes a0, bool a1, bool a2)
+static void __cdecl mompy_3484(CyPlot* self, PlotTypes a0, bool a1, bool a2)
 { self->setPlotType(a0, a1, a2); }
 // c:@S@CyPlot@F@setPortalExit#I#
-static void __cdecl mompy_3486(CyPlot* self, int a0)
+static void __cdecl mompy_3485(CyPlot* self, int a0)
 { self->setPortalExit(a0); }
 // c:@S@CyPlot@F@setPortalExitX#I#
-static void __cdecl mompy_3487(CyPlot* self, int a0)
+static void __cdecl mompy_3486(CyPlot* self, int a0)
 { self->setPortalExitX(a0); }
 // c:@S@CyPlot@F@setPortalExitY#I#
-static void __cdecl mompy_3488(CyPlot* self, int a0)
+static void __cdecl mompy_3487(CyPlot* self, int a0)
 { self->setPortalExitY(a0); }
 // c:@S@CyPlot@F@setPythonActive#b#
-static void __cdecl mompy_3489(CyPlot* self, bool a0)
+static void __cdecl mompy_3488(CyPlot* self, bool a0)
 { self->setPythonActive(a0); }
 // c:@S@CyPlot@F@setRevealed#I#b#b#I#
-static void __cdecl mompy_3490(CyPlot* self, int a0, bool a1, bool a2, int a3)
+static void __cdecl mompy_3489(CyPlot* self, int a0, bool a1, bool a2, int a3)
 { self->setRevealed(a0, a1, a2, a3); }
 // c:@S@CyPlot@F@setRiverID#I#
-static void __cdecl mompy_3491(CyPlot* self, int a0)
+static void __cdecl mompy_3490(CyPlot* self, int a0)
 { self->setRiverID(a0); }
 // c:@S@CyPlot@F@setRouteType#I#
-static void __cdecl mompy_3492(CyPlot* self, int a0)
+static void __cdecl mompy_3491(CyPlot* self, int a0)
 { self->setRouteType(a0); }
 // c:@S@CyPlot@F@setScriptData#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#
-static void __cdecl mompy_3493(CyPlot* self, const char* a0)
+static void __cdecl mompy_3492(CyPlot* self, const char* a0)
 { self->setScriptData(std::basic_string<char>(a0)); }
 // c:@S@CyPlot@F@setStartingPlot#b#
-static void __cdecl mompy_3494(CyPlot* self, bool a0)
+static void __cdecl mompy_3493(CyPlot* self, bool a0)
 { self->setStartingPlot(a0); }
 // c:@S@CyPlot@F@setTempTerrainType#I#I#
-static void __cdecl mompy_3495(CyPlot* self, int a0, int a1)
+static void __cdecl mompy_3494(CyPlot* self, int a0, int a1)
 { self->setTempTerrainType(a0, a1); }
 // c:@S@CyPlot@F@setTerrainType#I#b#b#
-static void __cdecl mompy_3496(CyPlot* self, int a0, bool a1, bool a2)
+static void __cdecl mompy_3495(CyPlot* self, int a0, bool a1, bool a2)
 { self->setTerrainType(a0, a1, a2); }
 // c:@S@CyPlot@F@setUpgradeProgress#I#
-static void __cdecl mompy_3497(CyPlot* self, int a0)
+static void __cdecl mompy_3496(CyPlot* self, int a0)
 { self->setUpgradeProgress(a0); }
 // c:@S@CyPlot@F@setWOfRiver#b#$@E@CardinalDirectionTypes#
-static void __cdecl mompy_3498(CyPlot* self, bool a0, CardinalDirectionTypes a1)
+static void __cdecl mompy_3497(CyPlot* self, bool a0, CardinalDirectionTypes a1)
 { self->setWOfRiver(a0, a1); }
 // c:@S@CyPlot@F@shareAdjacentArea#*$@S@CyPlot#
-static bool __cdecl mompy_3499(CyPlot* self, void* a0)
+static bool __cdecl mompy_3498(CyPlot* self, void* a0)
 { return self->shareAdjacentArea((CyPlot*)a0); }
 // c:@S@CyPlot@F@updateVisibility#
-static void __cdecl mompy_3500(CyPlot* self)
+static void __cdecl mompy_3499(CyPlot* self)
 { self->updateVisibility(); }
 // c:@S@CyPlot@F@waterArea#
-static void* __cdecl mompy_3501(CyPlot* self)
+static void* __cdecl mompy_3500(CyPlot* self)
 { return (void*)self->waterArea(); }
 // c:@S@CyReplayInfo@F@createInfo#I#
-static void __cdecl mompy_3502(CyReplayInfo* self, int a0)
+static void __cdecl mompy_3501(CyReplayInfo* self, int a0)
 { self->createInfo(a0); }
 // c:@S@CyReplayInfo@F@getActivePlayer#1
-static int __cdecl mompy_3503(const CyReplayInfo* self)
+static int __cdecl mompy_3502(const CyReplayInfo* self)
 { return self->getActivePlayer(); }
 // c:@S@CyReplayInfo@F@getCalendar#1
-static int __cdecl mompy_3504(const CyReplayInfo* self)
+static int __cdecl mompy_3503(const CyReplayInfo* self)
 { return self->getCalendar(); }
 // c:@S@CyReplayInfo@F@getCivAdjective#1
-static const wchar_t* __cdecl mompy_3505(const CyReplayInfo* self)
+static const wchar_t* __cdecl mompy_3504(const CyReplayInfo* self)
 { static std::basic_string<unsigned short> s; s = self->getCivAdjective(); return s.c_str(); }
 // c:@S@CyReplayInfo@F@getCivDescription#1
-static const wchar_t* __cdecl mompy_3506(const CyReplayInfo* self)
+static const wchar_t* __cdecl mompy_3505(const CyReplayInfo* self)
 { static std::basic_string<unsigned short> s; s = self->getCivDescription(); return s.c_str(); }
 // c:@S@CyReplayInfo@F@getClimate#1
-static int __cdecl mompy_3507(const CyReplayInfo* self)
+static int __cdecl mompy_3506(const CyReplayInfo* self)
 { return self->getClimate(); }
 // c:@S@CyReplayInfo@F@getColor#I#1
-static int __cdecl mompy_3508(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3507(const CyReplayInfo* self, int a0)
 { return self->getColor(a0); }
 // c:@S@CyReplayInfo@F@getDifficulty#1
-static int __cdecl mompy_3509(const CyReplayInfo* self)
+static int __cdecl mompy_3508(const CyReplayInfo* self)
 { return self->getDifficulty(); }
 // c:@S@CyReplayInfo@F@getEra#1
-static int __cdecl mompy_3510(const CyReplayInfo* self)
+static int __cdecl mompy_3509(const CyReplayInfo* self)
 { return self->getEra(); }
 // c:@S@CyReplayInfo@F@getFinalAgriculture#1
-static int __cdecl mompy_3511(const CyReplayInfo* self)
+static int __cdecl mompy_3510(const CyReplayInfo* self)
 { return self->getFinalAgriculture(); }
 // c:@S@CyReplayInfo@F@getFinalDate#1
-static const wchar_t* __cdecl mompy_3512(const CyReplayInfo* self)
+static const wchar_t* __cdecl mompy_3511(const CyReplayInfo* self)
 { static std::basic_string<unsigned short> s; s = self->getFinalDate(); return s.c_str(); }
 // c:@S@CyReplayInfo@F@getFinalEconomy#1
-static int __cdecl mompy_3513(const CyReplayInfo* self)
+static int __cdecl mompy_3512(const CyReplayInfo* self)
 { return self->getFinalEconomy(); }
 // c:@S@CyReplayInfo@F@getFinalIndustry#1
-static int __cdecl mompy_3514(const CyReplayInfo* self)
+static int __cdecl mompy_3513(const CyReplayInfo* self)
 { return self->getFinalIndustry(); }
 // c:@S@CyReplayInfo@F@getFinalScore#1
-static int __cdecl mompy_3515(const CyReplayInfo* self)
+static int __cdecl mompy_3514(const CyReplayInfo* self)
 { return self->getFinalScore(); }
 // c:@S@CyReplayInfo@F@getFinalTurn#1
-static int __cdecl mompy_3516(const CyReplayInfo* self)
+static int __cdecl mompy_3515(const CyReplayInfo* self)
 { return self->getFinalTurn(); }
 // c:@S@CyReplayInfo@F@getGameSpeed#1
-static int __cdecl mompy_3517(const CyReplayInfo* self)
+static int __cdecl mompy_3516(const CyReplayInfo* self)
 { return self->getGameSpeed(); }
 // c:@S@CyReplayInfo@F@getInitialTurn#1
-static int __cdecl mompy_3518(const CyReplayInfo* self)
+static int __cdecl mompy_3517(const CyReplayInfo* self)
 { return self->getInitialTurn(); }
 // c:@S@CyReplayInfo@F@getLeader#I#1
-static int __cdecl mompy_3519(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3518(const CyReplayInfo* self, int a0)
 { return self->getLeader(a0); }
 // c:@S@CyReplayInfo@F@getLeaderName#1
-static const wchar_t* __cdecl mompy_3520(const CyReplayInfo* self)
+static const wchar_t* __cdecl mompy_3519(const CyReplayInfo* self)
 { static std::basic_string<unsigned short> s; s = self->getLeaderName(); return s.c_str(); }
 // c:@S@CyReplayInfo@F@getMapHeight#1
-static int __cdecl mompy_3521(const CyReplayInfo* self)
+static int __cdecl mompy_3520(const CyReplayInfo* self)
 { return self->getMapHeight(); }
 // c:@S@CyReplayInfo@F@getMapScriptName#1
-static const wchar_t* __cdecl mompy_3522(const CyReplayInfo* self)
+static const wchar_t* __cdecl mompy_3521(const CyReplayInfo* self)
 { static std::basic_string<unsigned short> s; s = self->getMapScriptName(); return s.c_str(); }
 // c:@S@CyReplayInfo@F@getMapWidth#1
-static int __cdecl mompy_3523(const CyReplayInfo* self)
+static int __cdecl mompy_3522(const CyReplayInfo* self)
 { return self->getMapWidth(); }
 // c:@S@CyReplayInfo@F@getModName#1
-static const char * __cdecl mompy_3524(const CyReplayInfo* self)
+static const char * __cdecl mompy_3523(const CyReplayInfo* self)
 { return self->getModName(); }
 // c:@S@CyReplayInfo@F@getNormalizedScore#1
-static int __cdecl mompy_3525(const CyReplayInfo* self)
+static int __cdecl mompy_3524(const CyReplayInfo* self)
 { return self->getNormalizedScore(); }
 // c:@S@CyReplayInfo@F@getNumPlayers#1
-static int __cdecl mompy_3526(const CyReplayInfo* self)
+static int __cdecl mompy_3525(const CyReplayInfo* self)
 { return self->getNumPlayers(); }
 // c:@S@CyReplayInfo@F@getNumReplayMessages#1
-static int __cdecl mompy_3527(const CyReplayInfo* self)
+static int __cdecl mompy_3526(const CyReplayInfo* self)
 { return self->getNumReplayMessages(); }
 // c:@S@CyReplayInfo@F@getPlayerAgriculture#I#I#1
-static int __cdecl mompy_3528(const CyReplayInfo* self, int a0, int a1)
+static int __cdecl mompy_3527(const CyReplayInfo* self, int a0, int a1)
 { return self->getPlayerAgriculture(a0, a1); }
 // c:@S@CyReplayInfo@F@getPlayerEconomy#I#I#1
-static int __cdecl mompy_3529(const CyReplayInfo* self, int a0, int a1)
+static int __cdecl mompy_3528(const CyReplayInfo* self, int a0, int a1)
 { return self->getPlayerEconomy(a0, a1); }
 // c:@S@CyReplayInfo@F@getPlayerIndustry#I#I#1
-static int __cdecl mompy_3530(const CyReplayInfo* self, int a0, int a1)
+static int __cdecl mompy_3529(const CyReplayInfo* self, int a0, int a1)
 { return self->getPlayerIndustry(a0, a1); }
 // c:@S@CyReplayInfo@F@getPlayerScore#I#I#1
-static int __cdecl mompy_3531(const CyReplayInfo* self, int a0, int a1)
+static int __cdecl mompy_3530(const CyReplayInfo* self, int a0, int a1)
 { return self->getPlayerScore(a0, a1); }
 // c:@S@CyReplayInfo@F@getReplayMessageColor#I#1
-static int __cdecl mompy_3532(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3531(const CyReplayInfo* self, int a0)
 { return self->getReplayMessageColor(a0); }
 // c:@S@CyReplayInfo@F@getReplayMessagePlayer#I#1
-static int __cdecl mompy_3533(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3532(const CyReplayInfo* self, int a0)
 { return self->getReplayMessagePlayer(a0); }
 // c:@S@CyReplayInfo@F@getReplayMessagePlotX#I#1
-static int __cdecl mompy_3534(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3533(const CyReplayInfo* self, int a0)
 { return self->getReplayMessagePlotX(a0); }
 // c:@S@CyReplayInfo@F@getReplayMessagePlotY#I#1
-static int __cdecl mompy_3535(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3534(const CyReplayInfo* self, int a0)
 { return self->getReplayMessagePlotY(a0); }
 // c:@S@CyReplayInfo@F@getReplayMessageText#I#1
-static const wchar_t* __cdecl mompy_3536(const CyReplayInfo* self, int a0)
+static const wchar_t* __cdecl mompy_3535(const CyReplayInfo* self, int a0)
 { static std::basic_string<unsigned short> s; s = self->getReplayMessageText(a0); return s.c_str(); }
 // c:@S@CyReplayInfo@F@getReplayMessageTurn#I#1
-static int __cdecl mompy_3537(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3536(const CyReplayInfo* self, int a0)
 { return self->getReplayMessageTurn(a0); }
 // c:@S@CyReplayInfo@F@getReplayMessageType#I#1
-static int __cdecl mompy_3538(const CyReplayInfo* self, int a0)
+static int __cdecl mompy_3537(const CyReplayInfo* self, int a0)
 { return self->getReplayMessageType(a0); }
 // c:@S@CyReplayInfo@F@getSeaLevel#1
-static int __cdecl mompy_3539(const CyReplayInfo* self)
+static int __cdecl mompy_3538(const CyReplayInfo* self)
 { return self->getSeaLevel(); }
 // c:@S@CyReplayInfo@F@getShortCivDescription#1
-static const wchar_t* __cdecl mompy_3540(const CyReplayInfo* self)
+static const wchar_t* __cdecl mompy_3539(const CyReplayInfo* self)
 { static std::basic_string<unsigned short> s; s = self->getShortCivDescription(); return s.c_str(); }
 // c:@S@CyReplayInfo@F@getStartYear#1
-static int __cdecl mompy_3541(const CyReplayInfo* self)
+static int __cdecl mompy_3540(const CyReplayInfo* self)
 { return self->getStartYear(); }
 // c:@S@CyReplayInfo@F@getVictoryType#1
-static int __cdecl mompy_3542(const CyReplayInfo* self)
+static int __cdecl mompy_3541(const CyReplayInfo* self)
 { return self->getVictoryType(); }
 // c:@S@CyReplayInfo@F@getWorldSize#1
-static int __cdecl mompy_3543(const CyReplayInfo* self)
+static int __cdecl mompy_3542(const CyReplayInfo* self)
 { return self->getWorldSize(); }
 // c:@S@CyReplayInfo@F@isGameOption#I#1
-static bool __cdecl mompy_3544(const CyReplayInfo* self, int a0)
+static bool __cdecl mompy_3543(const CyReplayInfo* self, int a0)
 { return self->isGameOption(a0); }
 // c:@S@CyReplayInfo@F@isMultiplayer#1
-static bool __cdecl mompy_3545(const CyReplayInfo* self)
+static bool __cdecl mompy_3544(const CyReplayInfo* self)
 { return self->isMultiplayer(); }
 // c:@S@CyReplayInfo@F@isNone#
-static bool __cdecl mompy_3546(CyReplayInfo* self)
+static bool __cdecl mompy_3545(CyReplayInfo* self)
 { return self->isNone(); }
 // c:@S@CyReplayInfo@F@isVictoryCondition#I#1
-static bool __cdecl mompy_3547(const CyReplayInfo* self, int a0)
+static bool __cdecl mompy_3546(const CyReplayInfo* self, int a0)
 { return self->isVictoryCondition(a0); }
 // c:@S@CySelectionGroup@F@alwaysInvisible#
-static bool __cdecl mompy_3548(CySelectionGroup* self)
+static bool __cdecl mompy_3547(CySelectionGroup* self)
 { return self->alwaysInvisible(); }
 // c:@S@CySelectionGroup@F@area#
-static void* __cdecl mompy_3549(CySelectionGroup* self)
+static void* __cdecl mompy_3548(CySelectionGroup* self)
 { return (void*)self->area(); }
 // c:@S@CySelectionGroup@F@at#I#I#
-static bool __cdecl mompy_3550(CySelectionGroup* self, int a0, int a1)
+static bool __cdecl mompy_3549(CySelectionGroup* self, int a0, int a1)
 { return self->at(a0, a1); }
 // c:@S@CySelectionGroup@F@atPlot#*$@S@CyPlot#
-static bool __cdecl mompy_3551(CySelectionGroup* self, void* a0)
+static bool __cdecl mompy_3550(CySelectionGroup* self, void* a0)
 { return self->atPlot((CyPlot*)a0); }
 // c:@S@CySelectionGroup@F@baseMoves#
-static int __cdecl mompy_3552(CySelectionGroup* self)
+static int __cdecl mompy_3551(CySelectionGroup* self)
 { return self->baseMoves(); }
 // c:@S@CySelectionGroup@F@canAllMove#
-static bool __cdecl mompy_3553(CySelectionGroup* self)
+static bool __cdecl mompy_3552(CySelectionGroup* self)
 { return self->canAllMove(); }
 // c:@S@CySelectionGroup@F@canAnyMove#
-static bool __cdecl mompy_3554(CySelectionGroup* self)
+static bool __cdecl mompy_3553(CySelectionGroup* self)
 { return self->canAnyMove(); }
 // c:@S@CySelectionGroup@F@canDefend#
-static bool __cdecl mompy_3555(CySelectionGroup* self)
+static bool __cdecl mompy_3554(CySelectionGroup* self)
 { return self->canDefend(); }
 // c:@S@CySelectionGroup@F@canDoCommand#$@E@CommandTypes#I#I#b#
-static bool __cdecl mompy_3556(CySelectionGroup* self, CommandTypes a0, int a1, int a2, bool a3)
+static bool __cdecl mompy_3555(CySelectionGroup* self, CommandTypes a0, int a1, int a2, bool a3)
 { return self->canDoCommand(a0, a1, a2, a3); }
 // c:@S@CySelectionGroup@F@canDoInterfaceMode#$@E@InterfaceModeTypes#
-static bool __cdecl mompy_3557(CySelectionGroup* self, InterfaceModeTypes a0)
+static bool __cdecl mompy_3556(CySelectionGroup* self, InterfaceModeTypes a0)
 { return self->canDoInterfaceMode(a0); }
 // c:@S@CySelectionGroup@F@canDoInterfaceModeAt#$@E@InterfaceModeTypes#*$@S@CyPlot#
-static bool __cdecl mompy_3558(CySelectionGroup* self, InterfaceModeTypes a0, void* a1)
+static bool __cdecl mompy_3557(CySelectionGroup* self, InterfaceModeTypes a0, void* a1)
 { return self->canDoInterfaceModeAt(a0, (CyPlot*)a1); }
 // c:@S@CySelectionGroup@F@canEnterArea#I#*$@S@CyArea#b#
-static bool __cdecl mompy_3559(CySelectionGroup* self, int a0, void* a1, bool a2)
+static bool __cdecl mompy_3558(CySelectionGroup* self, int a0, void* a1, bool a2)
 { return self->canEnterArea(a0, (CyArea*)a1, a2); }
 // c:@S@CySelectionGroup@F@canEnterTerritory#I#b#
-static bool __cdecl mompy_3560(CySelectionGroup* self, int a0, bool a1)
+static bool __cdecl mompy_3559(CySelectionGroup* self, int a0, bool a1)
 { return self->canEnterTerritory(a0, a1); }
 // c:@S@CySelectionGroup@F@canFight#
-static bool __cdecl mompy_3561(CySelectionGroup* self)
+static bool __cdecl mompy_3560(CySelectionGroup* self)
 { return self->canFight(); }
 // c:@S@CySelectionGroup@F@canMoveInto#*$@S@CyPlot#b#
-static bool __cdecl mompy_3562(CySelectionGroup* self, void* a0, bool a1)
+static bool __cdecl mompy_3561(CySelectionGroup* self, void* a0, bool a1)
 { return self->canMoveInto((CyPlot*)a0, a1); }
 // c:@S@CySelectionGroup@F@canMoveOrAttackInto#*$@S@CyPlot#b#
-static bool __cdecl mompy_3563(CySelectionGroup* self, void* a0, bool a1)
+static bool __cdecl mompy_3562(CySelectionGroup* self, void* a0, bool a1)
 { return self->canMoveOrAttackInto((CyPlot*)a0, a1); }
 // c:@S@CySelectionGroup@F@canMoveThrough#*$@S@CyPlot#
-static bool __cdecl mompy_3564(CySelectionGroup* self, void* a0)
+static bool __cdecl mompy_3563(CySelectionGroup* self, void* a0)
 { return self->canMoveThrough((CyPlot*)a0); }
 // c:@S@CySelectionGroup@F@canStartMission#I#I#I#*$@S@CyPlot#b#
-static bool __cdecl mompy_3565(CySelectionGroup* self, int a0, int a1, int a2, void* a3, bool a4)
+static bool __cdecl mompy_3564(CySelectionGroup* self, int a0, int a1, int a2, void* a3, bool a4)
 { return self->canStartMission(a0, a1, a2, (CyPlot*)a3, a4); }
 // c:@S@CySelectionGroup@F@clearMissionQueue#
-static void __cdecl mompy_3566(CySelectionGroup* self)
+static void __cdecl mompy_3565(CySelectionGroup* self)
 { self->clearMissionQueue(); }
 // c:@S@CySelectionGroup@F@countNumUnitAIType#$@E@UnitAITypes#
-static int __cdecl mompy_3567(CySelectionGroup* self, UnitAITypes a0)
+static int __cdecl mompy_3566(CySelectionGroup* self, UnitAITypes a0)
 { return self->countNumUnitAIType(a0); }
 // c:@S@CySelectionGroup@F@generatePath#*$@S@CyPlot#S0_#I#b#*I#
-static bool __cdecl mompy_3568(CySelectionGroup* self, void* a0, void* a1, int a2, bool a3, int * a4)
+static bool __cdecl mompy_3567(CySelectionGroup* self, void* a0, void* a1, int a2, bool a3, int * a4)
 { return self->generatePath((CyPlot*)a0, (CyPlot*)a1, a2, a3, a4); }
 // c:@S@CySelectionGroup@F@getActivityType#
-static int __cdecl mompy_3569(CySelectionGroup* self)
+static int __cdecl mompy_3568(CySelectionGroup* self)
 { return self->getActivityType(); }
 // c:@S@CySelectionGroup@F@getAutomateType#
-static int __cdecl mompy_3570(CySelectionGroup* self)
+static int __cdecl mompy_3569(CySelectionGroup* self)
 { return self->getAutomateType(); }
 // c:@S@CySelectionGroup@F@getBestBuildRoute#*$@S@CyPlot#*$@E@BuildTypes#
-static int __cdecl mompy_3571(CySelectionGroup* self, void* a0, BuildTypes * a1)
+static int __cdecl mompy_3570(CySelectionGroup* self, void* a0, BuildTypes * a1)
 { return self->getBestBuildRoute((CyPlot*)a0, a1); }
 // c:@S@CySelectionGroup@F@getHeadUnit#
-static int __cdecl mompy_3572(CySelectionGroup* self, void** ppOut)
+static int __cdecl mompy_3571(CySelectionGroup* self, void** ppOut)
 { CyUnit* r = self->getHeadUnit(); if (!r) return 0; *ppOut = (void*)r->getUnit(); delete r; return 1; }
 // c:@S@CySelectionGroup@F@getID#
-static int __cdecl mompy_3573(CySelectionGroup* self)
+static int __cdecl mompy_3572(CySelectionGroup* self)
 { return self->getID(); }
 // c:@S@CySelectionGroup@F@getLengthMissionQueue#
-static int __cdecl mompy_3574(CySelectionGroup* self)
+static int __cdecl mompy_3573(CySelectionGroup* self)
 { return self->getLengthMissionQueue(); }
 // c:@S@CySelectionGroup@F@getMissionData1#I#
-static int __cdecl mompy_3575(CySelectionGroup* self, int a0)
+static int __cdecl mompy_3574(CySelectionGroup* self, int a0)
 { return self->getMissionData1(a0); }
 // c:@S@CySelectionGroup@F@getMissionData2#I#
-static int __cdecl mompy_3576(CySelectionGroup* self, int a0)
+static int __cdecl mompy_3575(CySelectionGroup* self, int a0)
 { return self->getMissionData2(a0); }
 // c:@S@CySelectionGroup@F@getMissionFromQueue#I#
-static MissionData * __cdecl mompy_3577(CySelectionGroup* self, int a0)
+static MissionData * __cdecl mompy_3576(CySelectionGroup* self, int a0)
 { return self->getMissionFromQueue(a0); }
 // c:@S@CySelectionGroup@F@getMissionType#I#
-static int __cdecl mompy_3578(CySelectionGroup* self, int a0)
+static int __cdecl mompy_3577(CySelectionGroup* self, int a0)
 { return self->getMissionType(a0); }
 // c:@S@CySelectionGroup@F@getNumUnits#
-static int __cdecl mompy_3579(CySelectionGroup* self)
+static int __cdecl mompy_3578(CySelectionGroup* self)
 { return self->getNumUnits(); }
 // c:@S@CySelectionGroup@F@getOwner#
-static int __cdecl mompy_3580(CySelectionGroup* self)
+static int __cdecl mompy_3579(CySelectionGroup* self)
 { return self->getOwner(); }
 // c:@S@CySelectionGroup@F@getPathEndTurnPlot#
-static int __cdecl mompy_3581(CySelectionGroup* self, void** ppOut)
+static int __cdecl mompy_3580(CySelectionGroup* self, void** ppOut)
 { CyPlot* r = self->getPathEndTurnPlot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CySelectionGroup@F@getPathFirstPlot#
-static int __cdecl mompy_3582(CySelectionGroup* self, void** ppOut)
+static int __cdecl mompy_3581(CySelectionGroup* self, void** ppOut)
 { CyPlot* r = self->getPathFirstPlot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CySelectionGroup@F@getTeam#
-static int __cdecl mompy_3583(CySelectionGroup* self)
+static int __cdecl mompy_3582(CySelectionGroup* self)
 { return self->getTeam(); }
 // c:@S@CySelectionGroup@F@getUnitAt#I#
-static int __cdecl mompy_3584(CySelectionGroup* self, int a0, void** ppOut)
+static int __cdecl mompy_3583(CySelectionGroup* self, int a0, void** ppOut)
 { CyUnit* r = self->getUnitAt(a0); if (!r) return 0; *ppOut = (void*)r->getUnit(); delete r; return 1; }
 // c:@S@CySelectionGroup@F@hasCargo#
-static bool __cdecl mompy_3585(CySelectionGroup* self)
+static bool __cdecl mompy_3584(CySelectionGroup* self)
 { return self->hasCargo(); }
 // c:@S@CySelectionGroup@F@hasMoved#
-static bool __cdecl mompy_3586(CySelectionGroup* self)
+static bool __cdecl mompy_3585(CySelectionGroup* self)
 { return self->hasMoved(); }
 // c:@S@CySelectionGroup@F@hasWorker#
-static bool __cdecl mompy_3587(CySelectionGroup* self)
+static bool __cdecl mompy_3586(CySelectionGroup* self)
 { return self->hasWorker(); }
 // c:@S@CySelectionGroup@F@isAmphibPlot#*$@S@CyPlot#
-static bool __cdecl mompy_3588(CySelectionGroup* self, void* a0)
+static bool __cdecl mompy_3587(CySelectionGroup* self, void* a0)
 { return self->isAmphibPlot((CyPlot*)a0); }
 // c:@S@CySelectionGroup@F@isAutomated#
-static bool __cdecl mompy_3589(CySelectionGroup* self)
+static bool __cdecl mompy_3588(CySelectionGroup* self)
 { return self->isAutomated(); }
 // c:@S@CySelectionGroup@F@isFull#
-static bool __cdecl mompy_3590(CySelectionGroup* self)
+static bool __cdecl mompy_3589(CySelectionGroup* self)
 { return self->isFull(); }
 // c:@S@CySelectionGroup@F@isHuman#
-static bool __cdecl mompy_3591(CySelectionGroup* self)
+static bool __cdecl mompy_3590(CySelectionGroup* self)
 { return self->isHuman(); }
 // c:@S@CySelectionGroup@F@isInvisible#I#
-static bool __cdecl mompy_3592(CySelectionGroup* self, int a0)
+static bool __cdecl mompy_3591(CySelectionGroup* self, int a0)
 { return self->isInvisible(a0); }
 // c:@S@CySelectionGroup@F@isNone#
-static bool __cdecl mompy_3593(CySelectionGroup* self)
+static bool __cdecl mompy_3592(CySelectionGroup* self)
 { return self->isNone(); }
 // c:@S@CySelectionGroup@F@isWaiting#
-static bool __cdecl mompy_3594(CySelectionGroup* self)
+static bool __cdecl mompy_3593(CySelectionGroup* self)
 { return self->isWaiting(); }
 // c:@S@CySelectionGroup@F@lastMissionPlot#
-static int __cdecl mompy_3595(CySelectionGroup* self, void** ppOut)
+static int __cdecl mompy_3594(CySelectionGroup* self, void** ppOut)
 { CyPlot* r = self->lastMissionPlot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CySelectionGroup@F@plot#
-static int __cdecl mompy_3596(CySelectionGroup* self, void** ppOut)
+static int __cdecl mompy_3595(CySelectionGroup* self, void** ppOut)
 { CyPlot* r = self->plot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CySelectionGroup@F@popMission#
-static void __cdecl mompy_3597(CySelectionGroup* self)
+static void __cdecl mompy_3596(CySelectionGroup* self)
 { self->popMission(); }
 // c:@S@CySelectionGroup@F@pushMission#$@E@MissionTypes#I#I#I#b#b#$@E@MissionAITypes#*$@S@CyPlot#*$@S@CyUnit#
-static void __cdecl mompy_3598(CySelectionGroup* self, MissionTypes a0, int a1, int a2, int a3, bool a4, bool a5, MissionAITypes a6, void* a7, void* a8)
+static void __cdecl mompy_3597(CySelectionGroup* self, MissionTypes a0, int a1, int a2, int a3, bool a4, bool a5, MissionAITypes a6, void* a7, void* a8)
 { self->pushMission(a0, a1, a2, a3, a4, a5, a6, (CyPlot*)a7, (CyUnit*)a8); }
 // c:@S@CySelectionGroup@F@pushMoveToMission#I#I#
-static void __cdecl mompy_3599(CySelectionGroup* self, int a0, int a1)
+static void __cdecl mompy_3598(CySelectionGroup* self, int a0, int a1)
 { self->pushMoveToMission(a0, a1); }
 // c:@S@CySelectionGroup@F@readyToAuto#
-static bool __cdecl mompy_3600(CySelectionGroup* self)
+static bool __cdecl mompy_3599(CySelectionGroup* self)
 { return self->readyToAuto(); }
 // c:@S@CySelectionGroup@F@readyToMove#b#
-static bool __cdecl mompy_3601(CySelectionGroup* self, bool a0)
+static bool __cdecl mompy_3600(CySelectionGroup* self, bool a0)
 { return self->readyToMove(a0); }
 // c:@S@CySelectionGroup@F@readyToSelect#b#
-static bool __cdecl mompy_3602(CySelectionGroup* self, bool a0)
+static bool __cdecl mompy_3601(CySelectionGroup* self, bool a0)
 { return self->readyToSelect(a0); }
 // c:@S@CySelectionGroup@F@resetPath#
-static void __cdecl mompy_3603(CySelectionGroup* self)
+static void __cdecl mompy_3602(CySelectionGroup* self)
 { self->resetPath(); }
 // c:@S@CySelectionGroup@F@setActivityType#I#
-static void __cdecl mompy_3604(CySelectionGroup* self, int a0)
+static void __cdecl mompy_3603(CySelectionGroup* self, int a0)
 { self->setActivityType(a0); }
 // c:@S@CySelectionGroup@F@setAutomateType#I#
-static void __cdecl mompy_3605(CySelectionGroup* self, int a0)
+static void __cdecl mompy_3604(CySelectionGroup* self, int a0)
 { self->setAutomateType(a0); }
 // c:@S@CySelectionGroup@F@setTransportUnit#*$@S@CyUnit#
-static void __cdecl mompy_3606(CySelectionGroup* self, void* a0)
+static void __cdecl mompy_3605(CySelectionGroup* self, void* a0)
 { self->setTransportUnit((CyUnit*)a0); }
 // c:@S@CyTeam@F@AI_getAtPeaceCounter#I#1
-static int __cdecl mompy_3607(const CyTeam* self, int a0)
+static int __cdecl mompy_3606(const CyTeam* self, int a0)
 { return self->AI_getAtPeaceCounter(a0); }
 // c:@S@CyTeam@F@AI_getAtWarCounter#I#1
-static int __cdecl mompy_3608(const CyTeam* self, int a0)
+static int __cdecl mompy_3607(const CyTeam* self, int a0)
 { return self->AI_getAtWarCounter(a0); }
 // c:@S@CyTeam@F@AI_getWarSuccess#I#1
-static int __cdecl mompy_3609(const CyTeam* self, int a0)
+static int __cdecl mompy_3608(const CyTeam* self, int a0)
 { return self->AI_getWarSuccess(a0); }
 // c:@S@CyTeam@F@AI_setWarPlan#I#I#
-static void __cdecl mompy_3610(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3609(CyTeam* self, int a0, int a1)
 { self->AI_setWarPlan(a0, a1); }
 // c:@S@CyTeam@F@AI_shareWar#I#
-static bool __cdecl mompy_3611(CyTeam* self, int a0)
+static bool __cdecl mompy_3610(CyTeam* self, int a0)
 { return self->AI_shareWar(a0); }
 // c:@S@CyTeam@F@addTeam#I#
-static void __cdecl mompy_3612(CyTeam* self, int a0)
+static void __cdecl mompy_3611(CyTeam* self, int a0)
 { self->addTeam(a0); }
 // c:@S@CyTeam@F@assignVassal#I#b#
-static void __cdecl mompy_3613(CyTeam* self, int a0, bool a1)
+static void __cdecl mompy_3612(CyTeam* self, int a0, bool a1)
 { self->assignVassal(a0, a1); }
 // c:@S@CyTeam@F@canChangeWarPeace#I#
-static bool __cdecl mompy_3614(CyTeam* self, int a0)
+static bool __cdecl mompy_3613(CyTeam* self, int a0)
 { return self->canChangeWarPeace(a0); }
 // c:@S@CyTeam@F@canContact#I#
-static bool __cdecl mompy_3615(CyTeam* self, int a0)
+static bool __cdecl mompy_3614(CyTeam* self, int a0)
 { return self->canContact(a0); }
 // c:@S@CyTeam@F@canDeclareWar#I#
-static bool __cdecl mompy_3616(CyTeam* self, int a0)
+static bool __cdecl mompy_3615(CyTeam* self, int a0)
 { return self->canDeclareWar(a0); }
 // c:@S@CyTeam@F@canLaunch#I#
-static bool __cdecl mompy_3617(CyTeam* self, int a0)
+static bool __cdecl mompy_3616(CyTeam* self, int a0)
 { return self->canLaunch(a0); }
 // c:@S@CyTeam@F@changeBridgeBuildingCount#I#
-static void __cdecl mompy_3618(CyTeam* self, int a0)
+static void __cdecl mompy_3617(CyTeam* self, int a0)
 { self->changeBridgeBuildingCount(a0); }
 // c:@S@CyTeam@F@changeCommerceFlexibleCount#I#I#
-static void __cdecl mompy_3619(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3618(CyTeam* self, int a0, int a1)
 { self->changeCommerceFlexibleCount(a0, a1); }
 // c:@S@CyTeam@F@changeCounterespionageModAgainstTeam#I#I#
-static void __cdecl mompy_3620(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3619(CyTeam* self, int a0, int a1)
 { self->changeCounterespionageModAgainstTeam(a0, a1); }
 // c:@S@CyTeam@F@changeCounterespionageTurnsLeftAgainstTeam#I#I#
-static void __cdecl mompy_3621(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3620(CyTeam* self, int a0, int a1)
 { self->changeCounterespionageTurnsLeftAgainstTeam(a0, a1); }
 // c:@S@CyTeam@F@changeDefensivePactTradingCount#I#
-static void __cdecl mompy_3622(CyTeam* self, int a0)
+static void __cdecl mompy_3621(CyTeam* self, int a0)
 { self->changeDefensivePactTradingCount(a0); }
 // c:@S@CyTeam@F@changeEnemyWarWearinessModifier#I#
-static void __cdecl mompy_3623(CyTeam* self, int a0)
+static void __cdecl mompy_3622(CyTeam* self, int a0)
 { self->changeEnemyWarWearinessModifier(a0); }
 // c:@S@CyTeam@F@changeEspionagePointsAgainstTeam#I#I#
-static void __cdecl mompy_3624(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3623(CyTeam* self, int a0, int a1)
 { self->changeEspionagePointsAgainstTeam(a0, a1); }
 // c:@S@CyTeam@F@changeEspionagePointsEver#I#
-static void __cdecl mompy_3625(CyTeam* self, int a0)
+static void __cdecl mompy_3624(CyTeam* self, int a0)
 { self->changeEspionagePointsEver(a0); }
 // c:@S@CyTeam@F@changeExtraMoves#I#I#
-static void __cdecl mompy_3626(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3625(CyTeam* self, int a0, int a1)
 { self->changeExtraMoves(a0, a1); }
 // c:@S@CyTeam@F@changeExtraWaterSeeFromCount#I#
-static void __cdecl mompy_3627(CyTeam* self, int a0)
+static void __cdecl mompy_3626(CyTeam* self, int a0)
 { self->changeExtraWaterSeeFromCount(a0); }
 // c:@S@CyTeam@F@changeForceTeamVoteEligibilityCount#I#I#
-static void __cdecl mompy_3628(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3627(CyTeam* self, int a0, int a1)
 { self->changeForceTeamVoteEligibilityCount(a0, a1); }
 // c:@S@CyTeam@F@changeGoldTradingCount#I#
-static void __cdecl mompy_3629(CyTeam* self, int a0)
+static void __cdecl mompy_3628(CyTeam* self, int a0)
 { self->changeGoldTradingCount(a0); }
 // c:@S@CyTeam@F@changeIgnoreIrrigationCount#I#
-static void __cdecl mompy_3630(CyTeam* self, int a0)
+static void __cdecl mompy_3629(CyTeam* self, int a0)
 { self->changeIgnoreIrrigationCount(a0); }
 // c:@S@CyTeam@F@changeImprovementYieldChange#I#I#I#
-static void __cdecl mompy_3631(CyTeam* self, int a0, int a1, int a2)
+static void __cdecl mompy_3630(CyTeam* self, int a0, int a1, int a2)
 { self->changeImprovementYieldChange(a0, a1, a2); }
 // c:@S@CyTeam@F@changeIrrigationCount#I#
-static void __cdecl mompy_3632(CyTeam* self, int a0)
+static void __cdecl mompy_3631(CyTeam* self, int a0)
 { self->changeIrrigationCount(a0); }
 // c:@S@CyTeam@F@changeMapTradingCount#I#
-static void __cdecl mompy_3633(CyTeam* self, int a0)
+static void __cdecl mompy_3632(CyTeam* self, int a0)
 { self->changeMapTradingCount(a0); }
 // c:@S@CyTeam@F@changeNukeInterception#I#
-static void __cdecl mompy_3634(CyTeam* self, int a0)
+static void __cdecl mompy_3633(CyTeam* self, int a0)
 { self->changeNukeInterception(a0); }
 // c:@S@CyTeam@F@changeOpenBordersTradingCount#I#
-static void __cdecl mompy_3635(CyTeam* self, int a0)
+static void __cdecl mompy_3634(CyTeam* self, int a0)
 { self->changeOpenBordersTradingCount(a0); }
 // c:@S@CyTeam@F@changePermanentAllianceTradingCount#I#
-static void __cdecl mompy_3636(CyTeam* self, int a0)
+static void __cdecl mompy_3635(CyTeam* self, int a0)
 { self->changePermanentAllianceTradingCount(a0); }
 // c:@S@CyTeam@F@changeProjectCount#I#I#
-static void __cdecl mompy_3637(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3636(CyTeam* self, int a0, int a1)
 { self->changeProjectCount(a0, a1); }
 // c:@S@CyTeam@F@changeResearchProgress#I#I#I#
-static void __cdecl mompy_3638(CyTeam* self, int a0, int a1, int a2)
+static void __cdecl mompy_3637(CyTeam* self, int a0, int a1, int a2)
 { self->changeResearchProgress(a0, a1, a2); }
 // c:@S@CyTeam@F@changeRouteChange#I#I#
-static void __cdecl mompy_3639(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3638(CyTeam* self, int a0, int a1)
 { self->changeRouteChange(a0, a1); }
 // c:@S@CyTeam@F@changeTechShareCount#I#I#
-static void __cdecl mompy_3640(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3639(CyTeam* self, int a0, int a1)
 { self->changeTechShareCount(a0, a1); }
 // c:@S@CyTeam@F@changeTechTradingCount#I#
-static void __cdecl mompy_3641(CyTeam* self, int a0)
+static void __cdecl mompy_3640(CyTeam* self, int a0)
 { self->changeTechTradingCount(a0); }
 // c:@S@CyTeam@F@changeVassalTradingCount#I#
-static void __cdecl mompy_3642(CyTeam* self, int a0)
+static void __cdecl mompy_3641(CyTeam* self, int a0)
 { self->changeVassalTradingCount(a0); }
 // c:@S@CyTeam@F@changeWarWeariness#I#I#
-static void __cdecl mompy_3643(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3642(CyTeam* self, int a0, int a1)
 { self->changeWarWeariness(a0, a1); }
 // c:@S@CyTeam@F@changeWaterWorkCount#I#
-static void __cdecl mompy_3644(CyTeam* self, int a0)
+static void __cdecl mompy_3643(CyTeam* self, int a0)
 { self->changeWaterWorkCount(a0); }
 // c:@S@CyTeam@F@countEnemyDangerByArea#*$@S@CyArea#
-static int __cdecl mompy_3645(CyTeam* self, void* a0)
+static int __cdecl mompy_3644(CyTeam* self, void* a0)
 { return self->countEnemyDangerByArea((CyArea*)a0); }
 // c:@S@CyTeam@F@countEnemyPowerByArea#*$@S@CyArea#
-static int __cdecl mompy_3646(CyTeam* self, void* a0)
+static int __cdecl mompy_3645(CyTeam* self, void* a0)
 { return self->countEnemyPowerByArea((CyArea*)a0); }
 // c:@S@CyTeam@F@countNumAIUnitsByArea#*$@S@CyArea#I#
-static int __cdecl mompy_3647(CyTeam* self, void* a0, int a1)
+static int __cdecl mompy_3646(CyTeam* self, void* a0, int a1)
 { return self->countNumAIUnitsByArea((CyArea*)a0, a1); }
 // c:@S@CyTeam@F@countNumCitiesByArea#*$@S@CyArea#
-static int __cdecl mompy_3648(CyTeam* self, void* a0)
+static int __cdecl mompy_3647(CyTeam* self, void* a0)
 { return self->countNumCitiesByArea((CyArea*)a0); }
 // c:@S@CyTeam@F@countNumUnitsByArea#*$@S@CyArea#
-static int __cdecl mompy_3649(CyTeam* self, void* a0)
+static int __cdecl mompy_3648(CyTeam* self, void* a0)
 { return self->countNumUnitsByArea((CyArea*)a0); }
 // c:@S@CyTeam@F@countPowerByArea#*$@S@CyArea#
-static int __cdecl mompy_3650(CyTeam* self, void* a0)
+static int __cdecl mompy_3649(CyTeam* self, void* a0)
 { return self->countPowerByArea((CyArea*)a0); }
 // c:@S@CyTeam@F@countTotalCulture#
-static int __cdecl mompy_3651(CyTeam* self)
+static int __cdecl mompy_3650(CyTeam* self)
 { return self->countTotalCulture(); }
 // c:@S@CyTeam@F@countTotalPopulationByArea#*$@S@CyArea#
-static int __cdecl mompy_3652(CyTeam* self, void* a0)
+static int __cdecl mompy_3651(CyTeam* self, void* a0)
 { return self->countTotalPopulationByArea((CyArea*)a0); }
 // c:@S@CyTeam@F@declareWar#I#b#I#
-static void __cdecl mompy_3653(CyTeam* self, int a0, bool a1, int a2)
+static void __cdecl mompy_3652(CyTeam* self, int a0, bool a1, int a2)
 { self->declareWar(a0, a1, a2); }
 // c:@S@CyTeam@F@declareWarLog#I#b#I#*C#
-static void __cdecl mompy_3654(CyTeam* self, int a0, bool a1, int a2, char * a3)
+static void __cdecl mompy_3653(CyTeam* self, int a0, bool a1, int a2, char * a3)
 { self->declareWarLog(a0, a1, a2, a3); }
 // c:@S@CyTeam@F@freeVassal#I#
-static void __cdecl mompy_3655(CyTeam* self, int a0)
+static void __cdecl mompy_3654(CyTeam* self, int a0)
 { self->freeVassal(a0); }
 // c:@S@CyTeam@F@getAnyWarPlanCount#b#I#
-static int __cdecl mompy_3656(CyTeam* self, bool a0, int a1)
+static int __cdecl mompy_3655(CyTeam* self, bool a0, int a1)
 { return self->getAnyWarPlanCount(a0, a1); }
 // c:@S@CyTeam@F@getAssets#
-static int __cdecl mompy_3657(CyTeam* self)
+static int __cdecl mompy_3656(CyTeam* self)
 { return self->getAssets(); }
 // c:@S@CyTeam@F@getAtWarCount#b#
-static int __cdecl mompy_3658(CyTeam* self, bool a0)
+static int __cdecl mompy_3657(CyTeam* self, bool a0)
 { return self->getAtWarCount(a0); }
 // c:@S@CyTeam@F@getBridgeBuildingCount#
-static int __cdecl mompy_3659(CyTeam* self)
+static int __cdecl mompy_3658(CyTeam* self)
 { return self->getBridgeBuildingCount(); }
 // c:@S@CyTeam@F@getBuildingClassCount#I#
-static int __cdecl mompy_3660(CyTeam* self, int a0)
+static int __cdecl mompy_3659(CyTeam* self, int a0)
 { return self->getBuildingClassCount(a0); }
 // c:@S@CyTeam@F@getBuildingClassCountPlusMaking#I#
-static int __cdecl mompy_3661(CyTeam* self, int a0)
+static int __cdecl mompy_3660(CyTeam* self, int a0)
 { return self->getBuildingClassCountPlusMaking(a0); }
 // c:@S@CyTeam@F@getBuildingClassMaking#I#
-static int __cdecl mompy_3662(CyTeam* self, int a0)
+static int __cdecl mompy_3661(CyTeam* self, int a0)
 { return self->getBuildingClassMaking(a0); }
 // c:@S@CyTeam@F@getChosenWarCount#b#
-static int __cdecl mompy_3663(CyTeam* self, bool a0)
+static int __cdecl mompy_3662(CyTeam* self, bool a0)
 { return self->getChosenWarCount(a0); }
 // c:@S@CyTeam@F@getCommerceFlexibleCount#I#
-static int __cdecl mompy_3664(CyTeam* self, int a0)
+static int __cdecl mompy_3663(CyTeam* self, int a0)
 { return self->getCommerceFlexibleCount(a0); }
 // c:@S@CyTeam@F@getCounterespionageModAgainstTeam#I#
-static int __cdecl mompy_3665(CyTeam* self, int a0)
+static int __cdecl mompy_3664(CyTeam* self, int a0)
 { return self->getCounterespionageModAgainstTeam(a0); }
 // c:@S@CyTeam@F@getCounterespionageTurnsLeftAgainstTeam#I#
-static int __cdecl mompy_3666(CyTeam* self, int a0)
+static int __cdecl mompy_3665(CyTeam* self, int a0)
 { return self->getCounterespionageTurnsLeftAgainstTeam(a0); }
 // c:@S@CyTeam@F@getDefensivePactCount#
-static int __cdecl mompy_3667(CyTeam* self)
+static int __cdecl mompy_3666(CyTeam* self)
 { return self->getDefensivePactCount(); }
 // c:@S@CyTeam@F@getDefensivePactTradingCount#
-static int __cdecl mompy_3668(CyTeam* self)
+static int __cdecl mompy_3667(CyTeam* self)
 { return self->getDefensivePactTradingCount(); }
 // c:@S@CyTeam@F@getDefensivePower#
-static int __cdecl mompy_3669(CyTeam* self)
+static int __cdecl mompy_3668(CyTeam* self)
 { return self->getDefensivePower(); }
 // c:@S@CyTeam@F@getEnemyWarWearinessModifier#1
-static int __cdecl mompy_3670(const CyTeam* self)
+static int __cdecl mompy_3669(const CyTeam* self)
 { return self->getEnemyWarWearinessModifier(); }
 // c:@S@CyTeam@F@getEspionagePointsAgainstTeam#I#
-static int __cdecl mompy_3671(CyTeam* self, int a0)
+static int __cdecl mompy_3670(CyTeam* self, int a0)
 { return self->getEspionagePointsAgainstTeam(a0); }
 // c:@S@CyTeam@F@getEspionagePointsEver#
-static int __cdecl mompy_3672(CyTeam* self)
+static int __cdecl mompy_3671(CyTeam* self)
 { return self->getEspionagePointsEver(); }
 // c:@S@CyTeam@F@getExtraMoves#I#
-static int __cdecl mompy_3673(CyTeam* self, int a0)
+static int __cdecl mompy_3672(CyTeam* self, int a0)
 { return self->getExtraMoves(a0); }
 // c:@S@CyTeam@F@getExtraWaterSeeFromCount#
-static int __cdecl mompy_3674(CyTeam* self)
+static int __cdecl mompy_3673(CyTeam* self)
 { return self->getExtraWaterSeeFromCount(); }
 // c:@S@CyTeam@F@getForceTeamVoteEligibilityCount#I#
-static int __cdecl mompy_3675(CyTeam* self, int a0)
+static int __cdecl mompy_3674(CyTeam* self, int a0)
 { return self->getForceTeamVoteEligibilityCount(a0); }
 // c:@S@CyTeam@F@getGoldTradingCount#
-static int __cdecl mompy_3676(CyTeam* self)
+static int __cdecl mompy_3675(CyTeam* self)
 { return self->getGoldTradingCount(); }
 // c:@S@CyTeam@F@getHandicapType#
-static int __cdecl mompy_3677(CyTeam* self)
+static int __cdecl mompy_3676(CyTeam* self)
 { return self->getHandicapType(); }
 // c:@S@CyTeam@F@getHasCorporationCount#I#
-static int __cdecl mompy_3678(CyTeam* self, int a0)
+static int __cdecl mompy_3677(CyTeam* self, int a0)
 { return self->getHasCorporationCount(a0); }
 // c:@S@CyTeam@F@getHasMetCivCount#b#
-static int __cdecl mompy_3679(CyTeam* self, bool a0)
+static int __cdecl mompy_3678(CyTeam* self, bool a0)
 { return self->getHasMetCivCount(a0); }
 // c:@S@CyTeam@F@getHasReligionCount#I#
-static int __cdecl mompy_3680(CyTeam* self, int a0)
+static int __cdecl mompy_3679(CyTeam* self, int a0)
 { return self->getHasReligionCount(a0); }
 // c:@S@CyTeam@F@getID#
-static int __cdecl mompy_3681(CyTeam* self)
+static int __cdecl mompy_3680(CyTeam* self)
 { return self->getID(); }
 // c:@S@CyTeam@F@getIgnoreIrrigationCount#
-static int __cdecl mompy_3682(CyTeam* self)
+static int __cdecl mompy_3681(CyTeam* self)
 { return self->getIgnoreIrrigationCount(); }
 // c:@S@CyTeam@F@getImprovementYieldChange#I#I#
-static int __cdecl mompy_3683(CyTeam* self, int a0, int a1)
+static int __cdecl mompy_3682(CyTeam* self, int a0, int a1)
 { return self->getImprovementYieldChange(a0, a1); }
 // c:@S@CyTeam@F@getIrrigationCount#
-static int __cdecl mompy_3684(CyTeam* self)
+static int __cdecl mompy_3683(CyTeam* self)
 { return self->getIrrigationCount(); }
 // c:@S@CyTeam@F@getLaunchSuccessRate#I#
-static int __cdecl mompy_3685(CyTeam* self, int a0)
+static int __cdecl mompy_3684(CyTeam* self, int a0)
 { return self->getLaunchSuccessRate(a0); }
 // c:@S@CyTeam@F@getLeaderID#
-static int __cdecl mompy_3686(CyTeam* self)
+static int __cdecl mompy_3685(CyTeam* self)
 { return self->getLeaderID(); }
 // c:@S@CyTeam@F@getMapTradingCount#
-static int __cdecl mompy_3687(CyTeam* self)
+static int __cdecl mompy_3686(CyTeam* self)
 { return self->getMapTradingCount(); }
 // c:@S@CyTeam@F@getMasterPower#1
-static int __cdecl mompy_3688(const CyTeam* self)
+static int __cdecl mompy_3687(const CyTeam* self)
 { return self->getMasterPower(); }
 // c:@S@CyTeam@F@getName#
-static const wchar_t* __cdecl mompy_3689(CyTeam* self)
+static const wchar_t* __cdecl mompy_3688(CyTeam* self)
 { static std::basic_string<unsigned short> s; s = self->getName(); return s.c_str(); }
 // c:@S@CyTeam@F@getNukeInterception#
-static int __cdecl mompy_3690(CyTeam* self)
+static int __cdecl mompy_3689(CyTeam* self)
 { return self->getNukeInterception(); }
 // c:@S@CyTeam@F@getNumCities#
-static int __cdecl mompy_3691(CyTeam* self)
+static int __cdecl mompy_3690(CyTeam* self)
 { return self->getNumCities(); }
 // c:@S@CyTeam@F@getNumMembers#
-static int __cdecl mompy_3692(CyTeam* self)
+static int __cdecl mompy_3691(CyTeam* self)
 { return self->getNumMembers(); }
 // c:@S@CyTeam@F@getNumNukeUnits#
-static int __cdecl mompy_3693(CyTeam* self)
+static int __cdecl mompy_3692(CyTeam* self)
 { return self->getNumNukeUnits(); }
 // c:@S@CyTeam@F@getObsoleteBuildingCount#I#
-static int __cdecl mompy_3694(CyTeam* self, int a0)
+static int __cdecl mompy_3693(CyTeam* self, int a0)
 { return self->getObsoleteBuildingCount(a0); }
 // c:@S@CyTeam@F@getOpenBordersTradingCount#
-static int __cdecl mompy_3695(CyTeam* self)
+static int __cdecl mompy_3694(CyTeam* self)
 { return self->getOpenBordersTradingCount(); }
 // c:@S@CyTeam@F@getPermanentAllianceTradingCount#
-static int __cdecl mompy_3696(CyTeam* self)
+static int __cdecl mompy_3695(CyTeam* self)
 { return self->getPermanentAllianceTradingCount(); }
 // c:@S@CyTeam@F@getPower#b#
-static int __cdecl mompy_3697(CyTeam* self, bool a0)
+static int __cdecl mompy_3696(CyTeam* self, bool a0)
 { return self->getPower(a0); }
 // c:@S@CyTeam@F@getProjectArtType#I#I#
-static int __cdecl mompy_3698(CyTeam* self, int a0, int a1)
+static int __cdecl mompy_3697(CyTeam* self, int a0, int a1)
 { return self->getProjectArtType(a0, a1); }
 // c:@S@CyTeam@F@getProjectCount#I#
-static int __cdecl mompy_3699(CyTeam* self, int a0)
+static int __cdecl mompy_3698(CyTeam* self, int a0)
 { return self->getProjectCount(a0); }
 // c:@S@CyTeam@F@getProjectDefaultArtType#I#
-static int __cdecl mompy_3700(CyTeam* self, int a0)
+static int __cdecl mompy_3699(CyTeam* self, int a0)
 { return self->getProjectDefaultArtType(a0); }
 // c:@S@CyTeam@F@getProjectMaking#I#
-static int __cdecl mompy_3701(CyTeam* self, int a0)
+static int __cdecl mompy_3700(CyTeam* self, int a0)
 { return self->getProjectMaking(a0); }
 // c:@S@CyTeam@F@getResearchCost#I#
-static int __cdecl mompy_3702(CyTeam* self, int a0)
+static int __cdecl mompy_3701(CyTeam* self, int a0)
 { return self->getResearchCost(a0); }
 // c:@S@CyTeam@F@getResearchLeft#I#
-static int __cdecl mompy_3703(CyTeam* self, int a0)
+static int __cdecl mompy_3702(CyTeam* self, int a0)
 { return self->getResearchLeft(a0); }
 // c:@S@CyTeam@F@getResearchProgress#I#
-static int __cdecl mompy_3704(CyTeam* self, int a0)
+static int __cdecl mompy_3703(CyTeam* self, int a0)
 { return self->getResearchProgress(a0); }
 // c:@S@CyTeam@F@getRouteChange#I#
-static int __cdecl mompy_3705(CyTeam* self, int a0)
+static int __cdecl mompy_3704(CyTeam* self, int a0)
 { return self->getRouteChange(a0); }
 // c:@S@CyTeam@F@getSecretaryID#
-static int __cdecl mompy_3706(CyTeam* self)
+static int __cdecl mompy_3705(CyTeam* self)
 { return self->getSecretaryID(); }
 // c:@S@CyTeam@F@getTechCount#I#
-static int __cdecl mompy_3707(CyTeam* self, int a0)
+static int __cdecl mompy_3706(CyTeam* self, int a0)
 { return self->getTechCount(a0); }
 // c:@S@CyTeam@F@getTechShareCount#I#
-static int __cdecl mompy_3708(CyTeam* self, int a0)
+static int __cdecl mompy_3707(CyTeam* self, int a0)
 { return self->getTechShareCount(a0); }
 // c:@S@CyTeam@F@getTechTradingCount#
-static int __cdecl mompy_3709(CyTeam* self)
+static int __cdecl mompy_3708(CyTeam* self)
 { return self->getTechTradingCount(); }
 // c:@S@CyTeam@F@getTotalLand#
-static int __cdecl mompy_3710(CyTeam* self)
+static int __cdecl mompy_3709(CyTeam* self)
 { return self->getTotalLand(); }
 // c:@S@CyTeam@F@getTotalPopulation#
-static int __cdecl mompy_3711(CyTeam* self)
+static int __cdecl mompy_3710(CyTeam* self)
 { return self->getTotalPopulation(); }
 // c:@S@CyTeam@F@getUnitClassCount#I#
-static int __cdecl mompy_3712(CyTeam* self, int a0)
+static int __cdecl mompy_3711(CyTeam* self, int a0)
 { return self->getUnitClassCount(a0); }
 // c:@S@CyTeam@F@getUnitClassCountPlusMaking#I#
-static int __cdecl mompy_3713(CyTeam* self, int a0)
+static int __cdecl mompy_3712(CyTeam* self, int a0)
 { return self->getUnitClassCountPlusMaking(a0); }
 // c:@S@CyTeam@F@getUnitClassMaking#I#
-static int __cdecl mompy_3714(CyTeam* self, int a0)
+static int __cdecl mompy_3713(CyTeam* self, int a0)
 { return self->getUnitClassMaking(a0); }
 // c:@S@CyTeam@F@getVassalPower#1
-static int __cdecl mompy_3715(const CyTeam* self)
+static int __cdecl mompy_3714(const CyTeam* self)
 { return self->getVassalPower(); }
 // c:@S@CyTeam@F@getVassalTradingCount#
-static int __cdecl mompy_3716(CyTeam* self)
+static int __cdecl mompy_3715(CyTeam* self)
 { return self->getVassalTradingCount(); }
 // c:@S@CyTeam@F@getVictoryCountdown#I#
-static int __cdecl mompy_3717(CyTeam* self, int a0)
+static int __cdecl mompy_3716(CyTeam* self, int a0)
 { return self->getVictoryCountdown(a0); }
 // c:@S@CyTeam@F@getVictoryDelay#I#
-static int __cdecl mompy_3718(CyTeam* self, int a0)
+static int __cdecl mompy_3717(CyTeam* self, int a0)
 { return self->getVictoryDelay(a0); }
 // c:@S@CyTeam@F@getWarPlanCount#I#b#
-static int __cdecl mompy_3719(CyTeam* self, int a0, bool a1)
+static int __cdecl mompy_3718(CyTeam* self, int a0, bool a1)
 { return self->getWarPlanCount(a0, a1); }
 // c:@S@CyTeam@F@getWarWeariness#I#
-static int __cdecl mompy_3720(CyTeam* self, int a0)
+static int __cdecl mompy_3719(CyTeam* self, int a0)
 { return self->getWarWeariness(a0); }
 // c:@S@CyTeam@F@getWaterWorkCount#
-static int __cdecl mompy_3721(CyTeam* self)
+static int __cdecl mompy_3720(CyTeam* self)
 { return self->getWaterWorkCount(); }
 // c:@S@CyTeam@F@hasHeadquarters#I#
-static bool __cdecl mompy_3722(CyTeam* self, int a0)
+static bool __cdecl mompy_3721(CyTeam* self, int a0)
 { return self->hasHeadquarters(a0); }
 // c:@S@CyTeam@F@hasHolyCity#I#
-static bool __cdecl mompy_3723(CyTeam* self, int a0)
+static bool __cdecl mompy_3722(CyTeam* self, int a0)
 { return self->hasHolyCity(a0); }
 // c:@S@CyTeam@F@hasMasteredTech#I#1
-static bool __cdecl mompy_3724(const CyTeam* self, int a0)
+static bool __cdecl mompy_3723(const CyTeam* self, int a0)
 { return self->hasMasteredTech(a0); }
 // c:@S@CyTeam@F@hasMetHuman#
-static bool __cdecl mompy_3725(CyTeam* self)
+static bool __cdecl mompy_3724(CyTeam* self)
 { return self->hasMetHuman(); }
 // c:@S@CyTeam@F@isAVassal#1
-static bool __cdecl mompy_3726(const CyTeam* self)
+static bool __cdecl mompy_3725(const CyTeam* self)
 { return self->isAVassal(); }
 // c:@S@CyTeam@F@isAlive#
-static bool __cdecl mompy_3727(CyTeam* self)
+static bool __cdecl mompy_3726(CyTeam* self)
 { return self->isAlive(); }
 // c:@S@CyTeam@F@isAtWar#I#
-static bool __cdecl mompy_3728(CyTeam* self, int a0)
+static bool __cdecl mompy_3727(CyTeam* self, int a0)
 { return self->isAtWar(a0); }
 // c:@S@CyTeam@F@isBarbarian#
-static bool __cdecl mompy_3729(CyTeam* self)
+static bool __cdecl mompy_3728(CyTeam* self)
 { return self->isBarbarian(); }
 // c:@S@CyTeam@F@isBridgeBuilding#
-static bool __cdecl mompy_3730(CyTeam* self)
+static bool __cdecl mompy_3729(CyTeam* self)
 { return self->isBridgeBuilding(); }
 // c:@S@CyTeam@F@isBuildingClassMaxedOut#I#I#
-static bool __cdecl mompy_3731(CyTeam* self, int a0, int a1)
+static bool __cdecl mompy_3730(CyTeam* self, int a0, int a1)
 { return self->isBuildingClassMaxedOut(a0, a1); }
 // c:@S@CyTeam@F@isCommerceFlexible#I#
-static bool __cdecl mompy_3732(CyTeam* self, int a0)
+static bool __cdecl mompy_3731(CyTeam* self, int a0)
 { return self->isCommerceFlexible(a0); }
 // c:@S@CyTeam@F@isDefensivePact#I#
-static bool __cdecl mompy_3733(CyTeam* self, int a0)
+static bool __cdecl mompy_3732(CyTeam* self, int a0)
 { return self->isDefensivePact(a0); }
 // c:@S@CyTeam@F@isDefensivePactTrading#
-static bool __cdecl mompy_3734(CyTeam* self)
+static bool __cdecl mompy_3733(CyTeam* self)
 { return self->isDefensivePactTrading(); }
 // c:@S@CyTeam@F@isEverAlive#
-static bool __cdecl mompy_3735(CyTeam* self)
+static bool __cdecl mompy_3734(CyTeam* self)
 { return self->isEverAlive(); }
 // c:@S@CyTeam@F@isExtraWaterSeeFrom#
-static bool __cdecl mompy_3736(CyTeam* self)
+static bool __cdecl mompy_3735(CyTeam* self)
 { return self->isExtraWaterSeeFrom(); }
 // c:@S@CyTeam@F@isForcePeace#I#
-static bool __cdecl mompy_3737(CyTeam* self, int a0)
+static bool __cdecl mompy_3736(CyTeam* self, int a0)
 { return self->isForcePeace(a0); }
 // c:@S@CyTeam@F@isForceTeamVoteEligible#I#
-static bool __cdecl mompy_3738(CyTeam* self, int a0)
+static bool __cdecl mompy_3737(CyTeam* self, int a0)
 { return self->isForceTeamVoteEligible(a0); }
 // c:@S@CyTeam@F@isFreeTrade#I#
-static bool __cdecl mompy_3739(CyTeam* self, int a0)
+static bool __cdecl mompy_3738(CyTeam* self, int a0)
 { return self->isFreeTrade(a0); }
 // c:@S@CyTeam@F@isGoldTrading#
-static bool __cdecl mompy_3740(CyTeam* self)
+static bool __cdecl mompy_3739(CyTeam* self)
 { return self->isGoldTrading(); }
 // c:@S@CyTeam@F@isHasCorporationSupport#I#1
-static bool __cdecl mompy_3741(const CyTeam* self, int a0)
+static bool __cdecl mompy_3740(const CyTeam* self, int a0)
 { return self->isHasCorporationSupport(a0); }
 // c:@S@CyTeam@F@isHasMet#I#
-static bool __cdecl mompy_3742(CyTeam* self, int a0)
+static bool __cdecl mompy_3741(CyTeam* self, int a0)
 { return self->isHasMet(a0); }
 // c:@S@CyTeam@F@isHasTech#I#
-static bool __cdecl mompy_3743(CyTeam* self, int a0)
+static bool __cdecl mompy_3742(CyTeam* self, int a0)
 { return self->isHasTech(a0); }
 // c:@S@CyTeam@F@isHouseErebus#1
-static bool __cdecl mompy_3744(const CyTeam* self)
+static bool __cdecl mompy_3743(const CyTeam* self)
 { return self->isHouseErebus(); }
 // c:@S@CyTeam@F@isHuman#
-static bool __cdecl mompy_3745(CyTeam* self)
+static bool __cdecl mompy_3744(CyTeam* self)
 { return self->isHuman(); }
 // c:@S@CyTeam@F@isIgnoreIrrigation#
-static bool __cdecl mompy_3746(CyTeam* self)
+static bool __cdecl mompy_3745(CyTeam* self)
 { return self->isIgnoreIrrigation(); }
 // c:@S@CyTeam@F@isIrrigation#
-static bool __cdecl mompy_3747(CyTeam* self)
+static bool __cdecl mompy_3746(CyTeam* self)
 { return self->isIrrigation(); }
 // c:@S@CyTeam@F@isMapCentering#
-static bool __cdecl mompy_3748(CyTeam* self)
+static bool __cdecl mompy_3747(CyTeam* self)
 { return self->isMapCentering(); }
 // c:@S@CyTeam@F@isMapTrading#
-static bool __cdecl mompy_3749(CyTeam* self)
+static bool __cdecl mompy_3748(CyTeam* self)
 { return self->isMapTrading(); }
 // c:@S@CyTeam@F@isMinorCiv#
-static bool __cdecl mompy_3750(CyTeam* self)
+static bool __cdecl mompy_3749(CyTeam* self)
 { return self->isMinorCiv(); }
 // c:@S@CyTeam@F@isNoTradeTech#I#
-static bool __cdecl mompy_3751(CyTeam* self, int a0)
+static bool __cdecl mompy_3750(CyTeam* self, int a0)
 { return self->isNoTradeTech(a0); }
 // c:@S@CyTeam@F@isNone#
-static bool __cdecl mompy_3752(CyTeam* self)
+static bool __cdecl mompy_3751(CyTeam* self)
 { return self->isNone(); }
 // c:@S@CyTeam@F@isObsoleteBuilding#I#
-static bool __cdecl mompy_3753(CyTeam* self, int a0)
+static bool __cdecl mompy_3752(CyTeam* self, int a0)
 { return self->isObsoleteBuilding(a0); }
 // c:@S@CyTeam@F@isOpenBorders#I#
-static bool __cdecl mompy_3754(CyTeam* self, int a0)
+static bool __cdecl mompy_3753(CyTeam* self, int a0)
 { return self->isOpenBorders(a0); }
 // c:@S@CyTeam@F@isOpenBordersTrading#
-static bool __cdecl mompy_3755(CyTeam* self)
+static bool __cdecl mompy_3754(CyTeam* self)
 { return self->isOpenBordersTrading(); }
 // c:@S@CyTeam@F@isPermanentAllianceTrading#
-static bool __cdecl mompy_3756(CyTeam* self)
+static bool __cdecl mompy_3755(CyTeam* self)
 { return self->isPermanentAllianceTrading(); }
 // c:@S@CyTeam@F@isPermanentWarPeace#I#
-static bool __cdecl mompy_3757(CyTeam* self, int a0)
+static bool __cdecl mompy_3756(CyTeam* self, int a0)
 { return self->isPermanentWarPeace(a0); }
 // c:@S@CyTeam@F@isProjectAndArtMaxedOut#I#
-static bool __cdecl mompy_3758(CyTeam* self, int a0)
+static bool __cdecl mompy_3757(CyTeam* self, int a0)
 { return self->isProjectAndArtMaxedOut(a0); }
 // c:@S@CyTeam@F@isProjectMaxedOut#I#I#
-static bool __cdecl mompy_3759(CyTeam* self, int a0, int a1)
+static bool __cdecl mompy_3758(CyTeam* self, int a0, int a1)
 { return self->isProjectMaxedOut(a0, a1); }
 // c:@S@CyTeam@F@isRiverTrade#
-static bool __cdecl mompy_3760(CyTeam* self)
+static bool __cdecl mompy_3759(CyTeam* self)
 { return self->isRiverTrade(); }
 // c:@S@CyTeam@F@isStolenVisibility#I#
-static bool __cdecl mompy_3761(CyTeam* self, int a0)
+static bool __cdecl mompy_3760(CyTeam* self, int a0)
 { return self->isStolenVisibility(a0); }
 // c:@S@CyTeam@F@isTechShare#I#
-static bool __cdecl mompy_3762(CyTeam* self, int a0)
+static bool __cdecl mompy_3761(CyTeam* self, int a0)
 { return self->isTechShare(a0); }
 // c:@S@CyTeam@F@isTechTrading#
-static bool __cdecl mompy_3763(CyTeam* self)
+static bool __cdecl mompy_3762(CyTeam* self)
 { return self->isTechTrading(); }
 // c:@S@CyTeam@F@isTerrainTrade#I#
-static bool __cdecl mompy_3764(CyTeam* self, int a0)
+static bool __cdecl mompy_3763(CyTeam* self, int a0)
 { return self->isTerrainTrade(a0); }
 // c:@S@CyTeam@F@isUnitClassMaxedOut#I#I#
-static bool __cdecl mompy_3765(CyTeam* self, int a0, int a1)
+static bool __cdecl mompy_3764(CyTeam* self, int a0, int a1)
 { return self->isUnitClassMaxedOut(a0, a1); }
 // c:@S@CyTeam@F@isVassal#I#
-static bool __cdecl mompy_3766(CyTeam* self, int a0)
+static bool __cdecl mompy_3765(CyTeam* self, int a0)
 { return self->isVassal(a0); }
 // c:@S@CyTeam@F@isVassalStateTrading#
-static bool __cdecl mompy_3767(CyTeam* self)
+static bool __cdecl mompy_3766(CyTeam* self)
 { return self->isVassalStateTrading(); }
 // c:@S@CyTeam@F@isWaterWork#
-static bool __cdecl mompy_3768(CyTeam* self)
+static bool __cdecl mompy_3767(CyTeam* self)
 { return self->isWaterWork(); }
 // c:@S@CyTeam@F@makePeace#I#
-static void __cdecl mompy_3769(CyTeam* self, int a0)
+static void __cdecl mompy_3768(CyTeam* self, int a0)
 { self->makePeace(a0); }
 // c:@S@CyTeam@F@meet#I#b#
-static void __cdecl mompy_3770(CyTeam* self, int a0, bool a1)
+static void __cdecl mompy_3769(CyTeam* self, int a0, bool a1)
 { self->meet(a0, a1); }
 // c:@S@CyTeam@F@setCounterespionageModAgainstTeam#I#I#
-static void __cdecl mompy_3771(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3770(CyTeam* self, int a0, int a1)
 { self->setCounterespionageModAgainstTeam(a0, a1); }
 // c:@S@CyTeam@F@setCounterespionageTurnsLeftAgainstTeam#I#I#
-static void __cdecl mompy_3772(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3771(CyTeam* self, int a0, int a1)
 { self->setCounterespionageTurnsLeftAgainstTeam(a0, a1); }
 // c:@S@CyTeam@F@setEspionagePointsAgainstTeam#I#I#
-static void __cdecl mompy_3773(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3772(CyTeam* self, int a0, int a1)
 { self->setEspionagePointsAgainstTeam(a0, a1); }
 // c:@S@CyTeam@F@setEspionagePointsEver#I#
-static void __cdecl mompy_3774(CyTeam* self, int a0)
+static void __cdecl mompy_3773(CyTeam* self, int a0)
 { self->setEspionagePointsEver(a0); }
 // c:@S@CyTeam@F@setHasTech#I#b#I#b#b#
-static void __cdecl mompy_3775(CyTeam* self, int a0, bool a1, int a2, bool a3, bool a4)
+static void __cdecl mompy_3774(CyTeam* self, int a0, bool a1, int a2, bool a3, bool a4)
 { self->setHasTech(a0, a1, a2, a3, a4); }
 // c:@S@CyTeam@F@setHouseErebus#b#
-static void __cdecl mompy_3776(CyTeam* self, bool a0)
+static void __cdecl mompy_3775(CyTeam* self, bool a0)
 { self->setHouseErebus(a0); }
 // c:@S@CyTeam@F@setMapCentering#b#
-static void __cdecl mompy_3777(CyTeam* self, bool a0)
+static void __cdecl mompy_3776(CyTeam* self, bool a0)
 { self->setMapCentering(a0); }
 // c:@S@CyTeam@F@setMasterPower#I#
-static void __cdecl mompy_3778(CyTeam* self, int a0)
+static void __cdecl mompy_3777(CyTeam* self, int a0)
 { self->setMasterPower(a0); }
 // c:@S@CyTeam@F@setNoTradeTech#I#b#
-static void __cdecl mompy_3779(CyTeam* self, int a0, bool a1)
+static void __cdecl mompy_3778(CyTeam* self, int a0, bool a1)
 { self->setNoTradeTech(a0, a1); }
 // c:@S@CyTeam@F@setPermanentWarPeace#I#b#
-static void __cdecl mompy_3780(CyTeam* self, int a0, bool a1)
+static void __cdecl mompy_3779(CyTeam* self, int a0, bool a1)
 { self->setPermanentWarPeace(a0, a1); }
 // c:@S@CyTeam@F@setProjectArtType#I#I#I#
-static void __cdecl mompy_3781(CyTeam* self, int a0, int a1, int a2)
+static void __cdecl mompy_3780(CyTeam* self, int a0, int a1, int a2)
 { self->setProjectArtType(a0, a1, a2); }
 // c:@S@CyTeam@F@setProjectDefaultArtType#I#I#
-static void __cdecl mompy_3782(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3781(CyTeam* self, int a0, int a1)
 { self->setProjectDefaultArtType(a0, a1); }
 // c:@S@CyTeam@F@setResearchProgress#I#I#I#
-static void __cdecl mompy_3783(CyTeam* self, int a0, int a1, int a2)
+static void __cdecl mompy_3782(CyTeam* self, int a0, int a1, int a2)
 { self->setResearchProgress(a0, a1, a2); }
 // c:@S@CyTeam@F@setVassal#I#b#b#
-static void __cdecl mompy_3784(CyTeam* self, int a0, bool a1, bool a2)
+static void __cdecl mompy_3783(CyTeam* self, int a0, bool a1, bool a2)
 { self->setVassal(a0, a1, a2); }
 // c:@S@CyTeam@F@setVassalPower#I#
-static void __cdecl mompy_3785(CyTeam* self, int a0)
+static void __cdecl mompy_3784(CyTeam* self, int a0)
 { self->setVassalPower(a0); }
 // c:@S@CyTeam@F@setWarWeariness#I#I#
-static void __cdecl mompy_3786(CyTeam* self, int a0, int a1)
+static void __cdecl mompy_3785(CyTeam* self, int a0, int a1)
 { self->setWarWeariness(a0, a1); }
 // c:@S@CyTeam@F@signDefensivePact#I#
-static void __cdecl mompy_3787(CyTeam* self, int a0)
+static void __cdecl mompy_3786(CyTeam* self, int a0)
 { self->signDefensivePact(a0); }
 // c:@S@CyTeam@F@signOpenBorders#I#
-static void __cdecl mompy_3788(CyTeam* self, int a0)
+static void __cdecl mompy_3787(CyTeam* self, int a0)
 { self->signOpenBorders(a0); }
 // c:@S@CyUnit@F@AI_getGroupflag#
-static int __cdecl mompy_3789(CyUnit* self)
+static int __cdecl mompy_3788(CyUnit* self)
 { return self->AI_getGroupflag(); }
 // c:@S@CyUnit@F@AI_getPromotionSpecialization#
-static int __cdecl mompy_3790(CyUnit* self)
+static int __cdecl mompy_3789(CyUnit* self)
 { return self->AI_getPromotionSpecialization(); }
 // c:@S@CyUnit@F@AI_setGroupflag#I#
-static void __cdecl mompy_3791(CyUnit* self, int a0)
+static void __cdecl mompy_3790(CyUnit* self, int a0)
 { self->AI_setGroupflag(a0); }
 // c:@S@CyUnit@F@AI_setPromotionSpecialization#I#
-static void __cdecl mompy_3792(CyUnit* self, int a0)
+static void __cdecl mompy_3791(CyUnit* self, int a0)
 { self->AI_setPromotionSpecialization(a0); }
 // c:@S@CyUnit@F@IsSelected#
-static bool __cdecl mompy_3793(CyUnit* self)
+static bool __cdecl mompy_3792(CyUnit* self)
 { return self->IsSelected(); }
 // c:@S@CyUnit@F@NotifyEntity#I#
-static void __cdecl mompy_3794(CyUnit* self, int a0)
+static void __cdecl mompy_3793(CyUnit* self, int a0)
 { self->NotifyEntity(a0); }
 // c:@S@CyUnit@F@airBaseCombatStr#
-static int __cdecl mompy_3795(CyUnit* self)
+static int __cdecl mompy_3794(CyUnit* self)
 { return self->airBaseCombatStr(); }
 // c:@S@CyUnit@F@airBombBaseRate#
-static int __cdecl mompy_3796(CyUnit* self)
+static int __cdecl mompy_3795(CyUnit* self)
 { return self->airBombBaseRate(); }
 // c:@S@CyUnit@F@airBombCurrRate#
-static int __cdecl mompy_3797(CyUnit* self)
+static int __cdecl mompy_3796(CyUnit* self)
 { return self->airBombCurrRate(); }
 // c:@S@CyUnit@F@airCombatDamage#*$@S@CyUnit#
-static int __cdecl mompy_3798(CyUnit* self, void* a0)
+static int __cdecl mompy_3797(CyUnit* self, void* a0)
 { return self->airCombatDamage((CyUnit*)a0); }
 // c:@S@CyUnit@F@airCombatLimit#
-static int __cdecl mompy_3799(CyUnit* self)
+static int __cdecl mompy_3798(CyUnit* self)
 { return self->airCombatLimit(); }
 // c:@S@CyUnit@F@airCurrCombatStr#*$@S@CyUnit#
-static int __cdecl mompy_3800(CyUnit* self, void* a0)
+static int __cdecl mompy_3799(CyUnit* self, void* a0)
 { return self->airCurrCombatStr((CyUnit*)a0); }
 // c:@S@CyUnit@F@airCurrCombatStrFloat#*$@S@CyUnit#
-static float __cdecl mompy_3801(CyUnit* self, void* a0)
+static float __cdecl mompy_3800(CyUnit* self, void* a0)
 { return self->airCurrCombatStrFloat((CyUnit*)a0); }
 // c:@S@CyUnit@F@airMaxCombatStr#*$@S@CyUnit#
-static int __cdecl mompy_3802(CyUnit* self, void* a0)
+static int __cdecl mompy_3801(CyUnit* self, void* a0)
 { return self->airMaxCombatStr((CyUnit*)a0); }
 // c:@S@CyUnit@F@airMaxCombatStrFloat#*$@S@CyUnit#
-static float __cdecl mompy_3803(CyUnit* self, void* a0)
+static float __cdecl mompy_3802(CyUnit* self, void* a0)
 { return self->airMaxCombatStrFloat((CyUnit*)a0); }
 // c:@S@CyUnit@F@airRange#
-static int __cdecl mompy_3804(CyUnit* self)
+static int __cdecl mompy_3803(CyUnit* self)
 { return self->airRange(); }
 // c:@S@CyUnit@F@alwaysInvisible#
-static bool __cdecl mompy_3805(CyUnit* self)
+static bool __cdecl mompy_3804(CyUnit* self)
 { return self->alwaysInvisible(); }
 // c:@S@CyUnit@F@animalCombatModifier#
-static int __cdecl mompy_3806(CyUnit* self)
+static int __cdecl mompy_3805(CyUnit* self)
 { return self->animalCombatModifier(); }
 // c:@S@CyUnit@F@area#
-static void* __cdecl mompy_3807(CyUnit* self)
+static void* __cdecl mompy_3806(CyUnit* self)
 { return (void*)self->area(); }
 // c:@S@CyUnit@F@at#I#I#
-static bool __cdecl mompy_3808(CyUnit* self, int a0, int a1)
+static bool __cdecl mompy_3807(CyUnit* self, int a0, int a1)
 { return self->at(a0, a1); }
 // c:@S@CyUnit@F@atPlot#*$@S@CyPlot#
-static bool __cdecl mompy_3809(CyUnit* self, void* a0)
+static bool __cdecl mompy_3808(CyUnit* self, void* a0)
 { return self->atPlot((CyPlot*)a0); }
 // c:@S@CyUnit@F@attack#*$@S@CyPlot#b#
-static void __cdecl mompy_3810(CyUnit* self, void* a0, bool a1)
+static void __cdecl mompy_3809(CyUnit* self, void* a0, bool a1)
 { self->attack((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@attackForDamage#*$@S@CyUnit#I#I#
-static void __cdecl mompy_3811(CyUnit* self, void* a0, int a1, int a2)
+static void __cdecl mompy_3810(CyUnit* self, void* a0, int a1, int a2)
 { self->attackForDamage((CyUnit*)a0, a1, a2); }
 // c:@S@CyUnit@F@attackXPValue#
-static int __cdecl mompy_3812(CyUnit* self)
+static int __cdecl mompy_3811(CyUnit* self)
 { return self->attackXPValue(); }
 // c:@S@CyUnit@F@baseCombatStr#
-static int __cdecl mompy_3813(CyUnit* self)
+static int __cdecl mompy_3812(CyUnit* self)
 { return self->baseCombatStr(); }
 // c:@S@CyUnit@F@baseCombatStrDefense#1
-static int __cdecl mompy_3814(const CyUnit* self)
+static int __cdecl mompy_3813(const CyUnit* self)
 { return self->baseCombatStrDefense(); }
 // c:@S@CyUnit@F@baseMoves#
-static int __cdecl mompy_3815(CyUnit* self)
+static int __cdecl mompy_3814(CyUnit* self)
 { return self->baseMoves(); }
 // c:@S@CyUnit@F@bestInterceptor#*$@S@CyPlot#
-static int __cdecl mompy_3816(CyUnit* self, void* a0, void** ppOut)
+static int __cdecl mompy_3815(CyUnit* self, void* a0, void** ppOut)
 { CyUnit* r = self->bestInterceptor((CyPlot*)a0); if (!r) return 0; *ppOut = (void*)r->getUnit(); delete r; return 1; }
 // c:@S@CyUnit@F@bombardRate#
-static int __cdecl mompy_3817(CyUnit* self)
+static int __cdecl mompy_3816(CyUnit* self)
 { return self->bombardRate(); }
 // c:@S@CyUnit@F@bombardTarget#*$@S@CyPlot#
-static int __cdecl mompy_3818(CyUnit* self, void* a0, void** ppOut)
+static int __cdecl mompy_3817(CyUnit* self, void* a0, void** ppOut)
 { CyCity* r = self->bombardTarget((CyPlot*)a0); if (!r) return 0; *ppOut = (void*)r->getCity(); delete r; return 1; }
 // c:@S@CyUnit@F@canAcquirePromotion#I#
-static bool __cdecl mompy_3819(CyUnit* self, int a0)
+static bool __cdecl mompy_3818(CyUnit* self, int a0)
 { return self->canAcquirePromotion(a0); }
 // c:@S@CyUnit@F@canAcquirePromotionAny#
-static bool __cdecl mompy_3820(CyUnit* self)
+static bool __cdecl mompy_3819(CyUnit* self)
 { return self->canAcquirePromotionAny(); }
 // c:@S@CyUnit@F@canAirAttack#
-static bool __cdecl mompy_3821(CyUnit* self)
+static bool __cdecl mompy_3820(CyUnit* self)
 { return self->canAirAttack(); }
 // c:@S@CyUnit@F@canAirBomb#*$@S@CyPlot#
-static bool __cdecl mompy_3822(CyUnit* self, void* a0)
+static bool __cdecl mompy_3821(CyUnit* self, void* a0)
 { return self->canAirBomb((CyPlot*)a0); }
 // c:@S@CyUnit@F@canAirBombAt#*$@S@CyPlot#I#I#
-static bool __cdecl mompy_3823(CyUnit* self, void* a0, int a1, int a2)
+static bool __cdecl mompy_3822(CyUnit* self, void* a0, int a1, int a2)
 { return self->canAirBombAt((CyPlot*)a0, a1, a2); }
 // c:@S@CyUnit@F@canAirDefend#*$@S@CyPlot#
-static bool __cdecl mompy_3824(CyUnit* self, void* a0)
+static bool __cdecl mompy_3823(CyUnit* self, void* a0)
 { return self->canAirDefend((CyPlot*)a0); }
 // c:@S@CyUnit@F@canAirPatrol#*$@S@CyPlot#
-static bool __cdecl mompy_3825(CyUnit* self, void* a0)
+static bool __cdecl mompy_3824(CyUnit* self, void* a0)
 { return self->canAirPatrol((CyPlot*)a0); }
 // c:@S@CyUnit@F@canAirlift#*$@S@CyPlot#
-static bool __cdecl mompy_3826(CyUnit* self, void* a0)
+static bool __cdecl mompy_3825(CyUnit* self, void* a0)
 { return self->canAirlift((CyPlot*)a0); }
 // c:@S@CyUnit@F@canAirliftAt#*$@S@CyPlot#I#I#
-static bool __cdecl mompy_3827(CyUnit* self, void* a0, int a1, int a2)
+static bool __cdecl mompy_3826(CyUnit* self, void* a0, int a1, int a2)
 { return self->canAirliftAt((CyPlot*)a0, a1, a2); }
 // c:@S@CyUnit@F@canAttack#
-static bool __cdecl mompy_3828(CyUnit* self)
+static bool __cdecl mompy_3827(CyUnit* self)
 { return self->canAttack(); }
 // c:@S@CyUnit@F@canAutomate#$@E@AutomateTypes#
-static bool __cdecl mompy_3829(CyUnit* self, AutomateTypes a0)
+static bool __cdecl mompy_3828(CyUnit* self, AutomateTypes a0)
 { return self->canAutomate(a0); }
 // c:@S@CyUnit@F@canBombard#*$@S@CyPlot#
-static bool __cdecl mompy_3830(CyUnit* self, void* a0)
+static bool __cdecl mompy_3829(CyUnit* self, void* a0)
 { return self->canBombard((CyPlot*)a0); }
 // c:@S@CyUnit@F@canBuild#*$@S@CyPlot#I#b#
-static bool __cdecl mompy_3831(CyUnit* self, void* a0, int a1, bool a2)
+static bool __cdecl mompy_3830(CyUnit* self, void* a0, int a1, bool a2)
 { return self->canBuild((CyPlot*)a0, a1, a2); }
 // c:@S@CyUnit@F@canBuildRoute#
-static bool __cdecl mompy_3832(CyUnit* self)
+static bool __cdecl mompy_3831(CyUnit* self)
 { return self->canBuildRoute(); }
 // c:@S@CyUnit@F@canCargoAllMove#
-static bool __cdecl mompy_3833(CyUnit* self)
+static bool __cdecl mompy_3832(CyUnit* self)
 { return self->canCargoAllMove(); }
 // c:@S@CyUnit@F@canCast#I#b#1
-static bool __cdecl mompy_3834(const CyUnit* self, int a0, bool a1)
+static bool __cdecl mompy_3833(const CyUnit* self, int a0, bool a1)
 { return self->canCast(a0, a1); }
 // c:@S@CyUnit@F@canCoexistWithEnemyUnit#I#
-static bool __cdecl mompy_3835(CyUnit* self, int a0)
+static bool __cdecl mompy_3834(CyUnit* self, int a0)
 { return self->canCoexistWithEnemyUnit(a0); }
 // c:@S@CyUnit@F@canConstruct#*$@S@CyPlot#I#
-static bool __cdecl mompy_3836(CyUnit* self, void* a0, int a1)
+static bool __cdecl mompy_3835(CyUnit* self, void* a0, int a1)
 { return self->canConstruct((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canDefend#*$@S@CyPlot#
-static bool __cdecl mompy_3837(CyUnit* self, void* a0)
+static bool __cdecl mompy_3836(CyUnit* self, void* a0)
 { return self->canDefend((CyPlot*)a0); }
 // c:@S@CyUnit@F@canDestroy#*$@S@CyPlot#b#
-static bool __cdecl mompy_3838(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3837(CyUnit* self, void* a0, bool a1)
 { return self->canDestroy((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canDiscover#*$@S@CyPlot#
-static bool __cdecl mompy_3839(CyUnit* self, void* a0)
+static bool __cdecl mompy_3838(CyUnit* self, void* a0)
 { return self->canDiscover((CyPlot*)a0); }
 // c:@S@CyUnit@F@canDispel#I#1
-static bool __cdecl mompy_3840(const CyUnit* self, int a0)
+static bool __cdecl mompy_3839(const CyUnit* self, int a0)
 { return self->canDispel(a0); }
 // c:@S@CyUnit@F@canDoCommand#$@E@CommandTypes#I#I#b#
-static bool __cdecl mompy_3841(CyUnit* self, CommandTypes a0, int a1, int a2, bool a3)
+static bool __cdecl mompy_3840(CyUnit* self, CommandTypes a0, int a1, int a2, bool a3)
 { return self->canDoCommand(a0, a1, a2, a3); }
 // c:@S@CyUnit@F@canEnterArea#I#*$@S@CyArea#b#
-static bool __cdecl mompy_3842(CyUnit* self, int a0, void* a1, bool a2)
+static bool __cdecl mompy_3841(CyUnit* self, int a0, void* a1, bool a2)
 { return self->canEnterArea(a0, (CyArea*)a1, a2); }
 // c:@S@CyUnit@F@canEnterTerritory#I#b#
-static bool __cdecl mompy_3843(CyUnit* self, int a0, bool a1)
+static bool __cdecl mompy_3842(CyUnit* self, int a0, bool a1)
 { return self->canEnterTerritory(a0, a1); }
 // c:@S@CyUnit@F@canEspionage#*$@S@CyPlot#
-static bool __cdecl mompy_3844(CyUnit* self, void* a0)
+static bool __cdecl mompy_3843(CyUnit* self, void* a0)
 { return self->canEspionage((CyPlot*)a0); }
 // c:@S@CyUnit@F@canFight#
-static bool __cdecl mompy_3845(CyUnit* self)
+static bool __cdecl mompy_3844(CyUnit* self)
 { return self->canFight(); }
 // c:@S@CyUnit@F@canFortify#*$@S@CyPlot#
-static bool __cdecl mompy_3846(CyUnit* self, void* a0)
+static bool __cdecl mompy_3845(CyUnit* self, void* a0)
 { return self->canFortify((CyPlot*)a0); }
 // c:@S@CyUnit@F@canFound#*$@S@CyPlot#b#
-static bool __cdecl mompy_3847(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3846(CyUnit* self, void* a0, bool a1)
 { return self->canFound((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canGarrision#1
-static bool __cdecl mompy_3848(const CyUnit* self)
+static bool __cdecl mompy_3847(const CyUnit* self)
 { return self->canGarrision(); }
 // c:@S@CyUnit@F@canGift#b#
-static bool __cdecl mompy_3849(CyUnit* self, bool a0)
+static bool __cdecl mompy_3848(CyUnit* self, bool a0)
 { return self->canGift(a0); }
 // c:@S@CyUnit@F@canGiveExperience#*$@S@CyPlot#1
-static int __cdecl mompy_3850(const CyUnit* self, void* a0)
+static int __cdecl mompy_3849(const CyUnit* self, void* a0)
 { return self->canGiveExperience((CyPlot*)a0); }
 // c:@S@CyUnit@F@canGoldenAge#*$@S@CyPlot#b#
-static bool __cdecl mompy_3851(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3850(CyUnit* self, void* a0, bool a1)
 { return self->canGoldenAge((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canGreatWork#*$@S@CyPlot#
-static bool __cdecl mompy_3852(CyUnit* self, void* a0)
+static bool __cdecl mompy_3851(CyUnit* self, void* a0)
 { return self->canGreatWork((CyPlot*)a0); }
 // c:@S@CyUnit@F@canHeal#*$@S@CyPlot#
-static bool __cdecl mompy_3853(CyUnit* self, void* a0)
+static bool __cdecl mompy_3852(CyUnit* self, void* a0)
 { return self->canHeal((CyPlot*)a0); }
 // c:@S@CyUnit@F@canHold#*$@S@CyPlot#
-static bool __cdecl mompy_3854(CyUnit* self, void* a0)
+static bool __cdecl mompy_3853(CyUnit* self, void* a0)
 { return self->canHold((CyPlot*)a0); }
 // c:@S@CyUnit@F@canHurry#*$@S@CyPlot#b#
-static bool __cdecl mompy_3855(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3854(CyUnit* self, void* a0, bool a1)
 { return self->canHurry((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canInfiltrate#*$@S@CyPlot#b#
-static bool __cdecl mompy_3856(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3855(CyUnit* self, void* a0, bool a1)
 { return self->canInfiltrate((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canJoin#*$@S@CyPlot#I#
-static bool __cdecl mompy_3857(CyUnit* self, void* a0, int a1)
+static bool __cdecl mompy_3856(CyUnit* self, void* a0, int a1)
 { return self->canJoin((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canLead#*$@S@CyPlot#I#1
-static int __cdecl mompy_3858(const CyUnit* self, void* a0, int a1)
+static int __cdecl mompy_3857(const CyUnit* self, void* a0, int a1)
 { return self->canLead((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canLoad#*$@S@CyPlot#
-static bool __cdecl mompy_3859(CyUnit* self, void* a0)
+static bool __cdecl mompy_3858(CyUnit* self, void* a0)
 { return self->canLoad((CyPlot*)a0); }
 // c:@S@CyUnit@F@canLoadUnit#*$@S@CyUnit#*$@S@CyPlot#
-static bool __cdecl mompy_3860(CyUnit* self, void* a0, void* a1)
+static bool __cdecl mompy_3859(CyUnit* self, void* a0, void* a1)
 { return self->canLoadUnit((CyUnit*)a0, (CyPlot*)a1); }
 // c:@S@CyUnit@F@canMove#
-static bool __cdecl mompy_3861(CyUnit* self)
+static bool __cdecl mompy_3860(CyUnit* self)
 { return self->canMove(); }
 // c:@S@CyUnit@F@canMoveAllTerrain#
-static bool __cdecl mompy_3862(CyUnit* self)
+static bool __cdecl mompy_3861(CyUnit* self)
 { return self->canMoveAllTerrain(); }
 // c:@S@CyUnit@F@canMoveImpassable#
-static bool __cdecl mompy_3863(CyUnit* self)
+static bool __cdecl mompy_3862(CyUnit* self)
 { return self->canMoveImpassable(); }
 // c:@S@CyUnit@F@canMoveInto#*$@S@CyPlot#b#b#b#
-static bool __cdecl mompy_3864(CyUnit* self, void* a0, bool a1, bool a2, bool a3)
+static bool __cdecl mompy_3863(CyUnit* self, void* a0, bool a1, bool a2, bool a3)
 { return self->canMoveInto((CyPlot*)a0, a1, a2, a3); }
 // c:@S@CyUnit@F@canMoveOrAttackInto#*$@S@CyPlot#b#
-static bool __cdecl mompy_3865(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3864(CyUnit* self, void* a0, bool a1)
 { return self->canMoveOrAttackInto((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canMoveThrough#*$@S@CyPlot#
-static bool __cdecl mompy_3866(CyUnit* self, void* a0)
+static bool __cdecl mompy_3865(CyUnit* self, void* a0)
 { return self->canMoveThrough((CyPlot*)a0); }
 // c:@S@CyUnit@F@canNuke#*$@S@CyPlot#
-static bool __cdecl mompy_3867(CyUnit* self, void* a0)
+static bool __cdecl mompy_3866(CyUnit* self, void* a0)
 { return self->canNuke((CyPlot*)a0); }
 // c:@S@CyUnit@F@canNukeAt#*$@S@CyPlot#I#I#
-static bool __cdecl mompy_3868(CyUnit* self, void* a0, int a1, int a2)
+static bool __cdecl mompy_3867(CyUnit* self, void* a0, int a1, int a2)
 { return self->canNukeAt((CyPlot*)a0, a1, a2); }
 // c:@S@CyUnit@F@canParadrop#*$@S@CyPlot#
-static bool __cdecl mompy_3869(CyUnit* self, void* a0)
+static bool __cdecl mompy_3868(CyUnit* self, void* a0)
 { return self->canParadrop((CyPlot*)a0); }
 // c:@S@CyUnit@F@canParadropAt#*$@S@CyPlot#I#I#
-static bool __cdecl mompy_3870(CyUnit* self, void* a0, int a1, int a2)
+static bool __cdecl mompy_3869(CyUnit* self, void* a0, int a1, int a2)
 { return self->canParadropAt((CyPlot*)a0, a1, a2); }
 // c:@S@CyUnit@F@canPillage#*$@S@CyPlot#
-static bool __cdecl mompy_3871(CyUnit* self, void* a0)
+static bool __cdecl mompy_3870(CyUnit* self, void* a0)
 { return self->canPillage((CyPlot*)a0); }
 // c:@S@CyUnit@F@canPlunder#*$@S@CyPlot#
-static bool __cdecl mompy_3872(CyUnit* self, void* a0)
+static bool __cdecl mompy_3871(CyUnit* self, void* a0)
 { return self->canPlunder((CyPlot*)a0); }
 // c:@S@CyUnit@F@canPromote#I#I#
-static bool __cdecl mompy_3873(CyUnit* self, int a0, int a1)
+static bool __cdecl mompy_3872(CyUnit* self, int a0, int a1)
 { return self->canPromote(a0, a1); }
 // c:@S@CyUnit@F@canRecon#*$@S@CyPlot#
-static bool __cdecl mompy_3874(CyUnit* self, void* a0)
+static bool __cdecl mompy_3873(CyUnit* self, void* a0)
 { return self->canRecon((CyPlot*)a0); }
 // c:@S@CyUnit@F@canReconAt#*$@S@CyPlot#I#I#
-static bool __cdecl mompy_3875(CyUnit* self, void* a0, int a1, int a2)
+static bool __cdecl mompy_3874(CyUnit* self, void* a0, int a1, int a2)
 { return self->canReconAt((CyPlot*)a0, a1, a2); }
 // c:@S@CyUnit@F@canSabotage#*$@S@CyPlot#b#
-static bool __cdecl mompy_3876(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3875(CyUnit* self, void* a0, bool a1)
 { return self->canSabotage((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canScrap#
-static bool __cdecl mompy_3877(CyUnit* self)
+static bool __cdecl mompy_3876(CyUnit* self)
 { return self->canScrap(); }
 // c:@S@CyUnit@F@canSeaPatrol#*$@S@CyPlot#
-static bool __cdecl mompy_3878(CyUnit* self, void* a0)
+static bool __cdecl mompy_3877(CyUnit* self, void* a0)
 { return self->canSeaPatrol((CyPlot*)a0); }
 // c:@S@CyUnit@F@canSentry#*$@S@CyPlot#
-static bool __cdecl mompy_3879(CyUnit* self, void* a0)
+static bool __cdecl mompy_3878(CyUnit* self, void* a0)
 { return self->canSentry((CyPlot*)a0); }
 // c:@S@CyUnit@F@canSiege#I#
-static bool __cdecl mompy_3880(CyUnit* self, int a0)
+static bool __cdecl mompy_3879(CyUnit* self, int a0)
 { return self->canSiege(a0); }
 // c:@S@CyUnit@F@canSleep#*$@S@CyPlot#
-static bool __cdecl mompy_3881(CyUnit* self, void* a0)
+static bool __cdecl mompy_3880(CyUnit* self, void* a0)
 { return self->canSleep((CyPlot*)a0); }
 // c:@S@CyUnit@F@canSpread#*$@S@CyPlot#I#b#
-static bool __cdecl mompy_3882(CyUnit* self, void* a0, int a1, bool a2)
+static bool __cdecl mompy_3881(CyUnit* self, void* a0, int a1, bool a2)
 { return self->canSpread((CyPlot*)a0, a1, a2); }
 // c:@S@CyUnit@F@canStealPlans#*$@S@CyPlot#b#
-static bool __cdecl mompy_3883(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3882(CyUnit* self, void* a0, bool a1)
 { return self->canStealPlans((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canTrade#*$@S@CyPlot#b#
-static bool __cdecl mompy_3884(CyUnit* self, void* a0, bool a1)
+static bool __cdecl mompy_3883(CyUnit* self, void* a0, bool a1)
 { return self->canTrade((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@canUnload#
-static bool __cdecl mompy_3885(CyUnit* self)
+static bool __cdecl mompy_3884(CyUnit* self)
 { return self->canUnload(); }
 // c:@S@CyUnit@F@canUnloadAll#
-static bool __cdecl mompy_3886(CyUnit* self)
+static bool __cdecl mompy_3885(CyUnit* self)
 { return self->canUnloadAll(); }
 // c:@S@CyUnit@F@canUpgrade#I#b#
-static bool __cdecl mompy_3887(CyUnit* self, int a0, bool a1)
+static bool __cdecl mompy_3886(CyUnit* self, int a0, bool a1)
 { return self->canUpgrade(a0, a1); }
 // c:@S@CyUnit@F@cargoSpace#
-static int __cdecl mompy_3888(CyUnit* self)
+static int __cdecl mompy_3887(CyUnit* self)
 { return self->cargoSpace(); }
 // c:@S@CyUnit@F@cargoSpaceAvailable#I#I#
-static int __cdecl mompy_3889(CyUnit* self, int a0, int a1)
+static int __cdecl mompy_3888(CyUnit* self, int a0, int a1)
 { return self->cargoSpaceAvailable(a0, a1); }
 // c:@S@CyUnit@F@cast#I#
-static void __cdecl mompy_3890(CyUnit* self, int a0)
+static void __cdecl mompy_3889(CyUnit* self, int a0)
 { self->cast(a0); }
 // c:@S@CyUnit@F@centerCamera#
-static void __cdecl mompy_3891(CyUnit* self)
+static void __cdecl mompy_3890(CyUnit* self)
 { self->centerCamera(); }
 // c:@S@CyUnit@F@chanceFirstStrikes#
-static int __cdecl mompy_3892(CyUnit* self)
+static int __cdecl mompy_3891(CyUnit* self)
 { return self->chanceFirstStrikes(); }
 // c:@S@CyUnit@F@changeAIControl#I#
-static void __cdecl mompy_3893(CyUnit* self, int a0)
+static void __cdecl mompy_3892(CyUnit* self, int a0)
 { self->changeAIControl(a0); }
 // c:@S@CyUnit@F@changeAllowedExplore#b#
-static void __cdecl mompy_3894(CyUnit* self, bool a0)
+static void __cdecl mompy_3893(CyUnit* self, bool a0)
 { self->changeAllowedExplore(a0); }
 // c:@S@CyUnit@F@changeAllowedPatrol#b#
-static void __cdecl mompy_3895(CyUnit* self, bool a0)
+static void __cdecl mompy_3894(CyUnit* self, bool a0)
 { self->changeAllowedPatrol(a0); }
 // c:@S@CyUnit@F@changeBaseCombatDefenseFromPotion#I#
-static void __cdecl mompy_3896(CyUnit* self, int a0)
+static void __cdecl mompy_3895(CyUnit* self, int a0)
 { self->changeBaseCombatDefenseFromPotion(a0); }
 // c:@S@CyUnit@F@changeBaseCombatFromPotion#I#
-static void __cdecl mompy_3897(CyUnit* self, int a0)
+static void __cdecl mompy_3896(CyUnit* self, int a0)
 { self->changeBaseCombatFromPotion(a0); }
 // c:@S@CyUnit@F@changeBaseCombatStr#I#
-static void __cdecl mompy_3898(CyUnit* self, int a0)
+static void __cdecl mompy_3897(CyUnit* self, int a0)
 { self->changeBaseCombatStr(a0); }
 // c:@S@CyUnit@F@changeBaseCombatStrDefense#I#
-static void __cdecl mompy_3899(CyUnit* self, int a0)
+static void __cdecl mompy_3898(CyUnit* self, int a0)
 { self->changeBaseCombatStrDefense(a0); }
 // c:@S@CyUnit@F@changeCannotLeaveCulture#I#
-static void __cdecl mompy_3900(CyUnit* self, int a0)
+static void __cdecl mompy_3899(CyUnit* self, int a0)
 { self->changeCannotLeaveCulture(a0); }
 // c:@S@CyUnit@F@changeCargoSpace#I#
-static void __cdecl mompy_3901(CyUnit* self, int a0)
+static void __cdecl mompy_3900(CyUnit* self, int a0)
 { self->changeCargoSpace(a0); }
 // c:@S@CyUnit@F@changeDamage#I#I#
-static void __cdecl mompy_3902(CyUnit* self, int a0, int a1)
+static void __cdecl mompy_3901(CyUnit* self, int a0, int a1)
 { self->changeDamage(a0, a1); }
 // c:@S@CyUnit@F@changeDurability#I#I#
-static void __cdecl mompy_3903(CyUnit* self, int a0, int a1)
+static void __cdecl mompy_3902(CyUnit* self, int a0, int a1)
 { self->changeDurability(a0, a1); }
 // c:@S@CyUnit@F@changeExperience#I#I#b#b#b#
-static void __cdecl mompy_3904(CyUnit* self, int a0, int a1, bool a2, bool a3, bool a4)
+static void __cdecl mompy_3903(CyUnit* self, int a0, int a1, bool a2, bool a3, bool a4)
 { self->changeExperience(a0, a1, a2, a3, a4); }
 // c:@S@CyUnit@F@changeFreePromotionPick#I#
-static void __cdecl mompy_3905(CyUnit* self, int a0)
+static void __cdecl mompy_3904(CyUnit* self, int a0)
 { self->changeFreePromotionPick(a0); }
 // c:@S@CyUnit@F@changeImmobileTimer#I#
-static void __cdecl mompy_3906(CyUnit* self, int a0)
+static void __cdecl mompy_3905(CyUnit* self, int a0)
 { self->changeImmobileTimer(a0); }
 // c:@S@CyUnit@F@changeImmortal#I#
-static void __cdecl mompy_3907(CyUnit* self, int a0)
+static void __cdecl mompy_3906(CyUnit* self, int a0)
 { self->changeImmortal(a0); }
 // c:@S@CyUnit@F@changeLevel#I#
-static void __cdecl mompy_3908(CyUnit* self, int a0)
+static void __cdecl mompy_3907(CyUnit* self, int a0)
 { self->changeLevel(a0); }
 // c:@S@CyUnit@F@changeMoves#I#
-static void __cdecl mompy_3909(CyUnit* self, int a0)
+static void __cdecl mompy_3908(CyUnit* self, int a0)
 { self->changeMoves(a0); }
 // c:@S@CyUnit@F@changeStrengthPotionsUsed#I#
-static void __cdecl mompy_3910(CyUnit* self, int a0)
+static void __cdecl mompy_3909(CyUnit* self, int a0)
 { self->changeStrengthPotionsUsed(a0); }
 // c:@S@CyUnit@F@cityAttackModifier#
-static int __cdecl mompy_3911(CyUnit* self)
+static int __cdecl mompy_3910(CyUnit* self)
 { return self->cityAttackModifier(); }
 // c:@S@CyUnit@F@cityDefenseModifier#
-static int __cdecl mompy_3912(CyUnit* self)
+static int __cdecl mompy_3911(CyUnit* self)
 { return self->cityDefenseModifier(); }
 // c:@S@CyUnit@F@collateralDamage#
-static int __cdecl mompy_3913(CyUnit* self)
+static int __cdecl mompy_3912(CyUnit* self)
 { return self->collateralDamage(); }
 // c:@S@CyUnit@F@collateralDamageLimit#
-static int __cdecl mompy_3914(CyUnit* self)
+static int __cdecl mompy_3913(CyUnit* self)
 { return self->collateralDamageLimit(); }
 // c:@S@CyUnit@F@collateralDamageMaxUnits#
-static int __cdecl mompy_3915(CyUnit* self)
+static int __cdecl mompy_3914(CyUnit* self)
 { return self->collateralDamageMaxUnits(); }
 // c:@S@CyUnit@F@combatLimit#
-static int __cdecl mompy_3916(CyUnit* self)
+static int __cdecl mompy_3915(CyUnit* self)
 { return self->combatLimit(); }
 // c:@S@CyUnit@F@convert#*$@S@CyUnit#
-static void __cdecl mompy_3917(CyUnit* self, void* a0)
+static void __cdecl mompy_3916(CyUnit* self, void* a0)
 { self->convert((CyUnit*)a0); }
 // c:@S@CyUnit@F@currCombatStr#*$@S@CyPlot#*$@S@CyUnit#
-static int __cdecl mompy_3918(CyUnit* self, void* a0, void* a1)
+static int __cdecl mompy_3917(CyUnit* self, void* a0, void* a1)
 { return self->currCombatStr((CyPlot*)a0, (CyUnit*)a1); }
 // c:@S@CyUnit@F@currCombatStrFloat#*$@S@CyPlot#*$@S@CyUnit#
-static float __cdecl mompy_3919(CyUnit* self, void* a0, void* a1)
+static float __cdecl mompy_3918(CyUnit* self, void* a0, void* a1)
 { return self->currCombatStrFloat((CyPlot*)a0, (CyUnit*)a1); }
 // c:@S@CyUnit@F@currFirepower#*$@S@CyPlot#*$@S@CyUnit#
-static int __cdecl mompy_3920(CyUnit* self, void* a0, void* a1)
+static int __cdecl mompy_3919(CyUnit* self, void* a0, void* a1)
 { return self->currFirepower((CyPlot*)a0, (CyUnit*)a1); }
 // c:@S@CyUnit@F@currHitPoints#
-static int __cdecl mompy_3921(CyUnit* self)
+static int __cdecl mompy_3920(CyUnit* self)
 { return self->currHitPoints(); }
 // c:@S@CyUnit@F@currInterceptionProbability#
-static int __cdecl mompy_3922(CyUnit* self)
+static int __cdecl mompy_3921(CyUnit* self)
 { return self->currInterceptionProbability(); }
 // c:@S@CyUnit@F@defenseXPValue#
-static int __cdecl mompy_3923(CyUnit* self)
+static int __cdecl mompy_3922(CyUnit* self)
 { return self->defenseXPValue(); }
 // c:@S@CyUnit@F@destroyCost#*$@S@CyPlot#
-static int __cdecl mompy_3924(CyUnit* self, void* a0)
+static int __cdecl mompy_3923(CyUnit* self, void* a0)
 { return self->destroyCost((CyPlot*)a0); }
 // c:@S@CyUnit@F@destroyProb#*$@S@CyPlot#I#
-static int __cdecl mompy_3925(CyUnit* self, void* a0, int a1)
+static int __cdecl mompy_3924(CyUnit* self, void* a0, int a1)
 { return self->destroyProb((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@displayMessagePromotionGainedInBattle#I#1
-static void __cdecl mompy_3926(const CyUnit* self, int a0)
+static void __cdecl mompy_3925(const CyUnit* self, int a0)
 { self->displayMessagePromotionGainedInBattle(a0); }
 // c:@S@CyUnit@F@doCommand#$@E@CommandTypes#I#I#
-static void __cdecl mompy_3927(CyUnit* self, CommandTypes a0, int a1, int a2)
+static void __cdecl mompy_3926(CyUnit* self, CommandTypes a0, int a1, int a2)
 { self->doCommand(a0, a1, a2); }
 // c:@S@CyUnit@F@doDamage#I#I#*$@S@CyUnit#I#b#
-static void __cdecl mompy_3928(CyUnit* self, int a0, int a1, void* a2, int a3, bool a4)
+static void __cdecl mompy_3927(CyUnit* self, int a0, int a1, void* a2, int a3, bool a4)
 { self->doDamage(a0, a1, (CyUnit*)a2, a3, a4); }
 // c:@S@CyUnit@F@doDamageNoCaster#I#I#I#b#
-static void __cdecl mompy_3929(CyUnit* self, int a0, int a1, int a2, bool a3)
+static void __cdecl mompy_3928(CyUnit* self, int a0, int a1, int a2, bool a3)
 { self->doDamageNoCaster(a0, a1, a2, a3); }
 // c:@S@CyUnit@F@doEscape#
-static void __cdecl mompy_3930(CyUnit* self)
+static void __cdecl mompy_3929(CyUnit* self)
 { self->doEscape(); }
 // c:@S@CyUnit@F@domainCargo#
-static int __cdecl mompy_3931(CyUnit* self)
+static int __cdecl mompy_3930(CyUnit* self)
 { return self->domainCargo(); }
 // c:@S@CyUnit@F@domainModifier#I#
-static int __cdecl mompy_3932(CyUnit* self, int a0)
+static int __cdecl mompy_3931(CyUnit* self, int a0)
 { return self->domainModifier(a0); }
 // c:@S@CyUnit@F@equip#I#b#
-static void __cdecl mompy_3933(CyUnit* self, int a0, bool a1)
+static void __cdecl mompy_3932(CyUnit* self, int a0, bool a1)
 { self->equip(a0, a1); }
 // c:@S@CyUnit@F@evasionProbability#
-static int __cdecl mompy_3934(CyUnit* self)
+static int __cdecl mompy_3933(CyUnit* self)
 { return self->evasionProbability(); }
 // c:@S@CyUnit@F@experienceNeeded#
-static int __cdecl mompy_3935(CyUnit* self)
+static int __cdecl mompy_3934(CyUnit* self)
 { return self->experienceNeeded(); }
 // c:@S@CyUnit@F@exploreLair#
-static void __cdecl mompy_3936(CyUnit* self)
+static void __cdecl mompy_3935(CyUnit* self)
 { self->exploreLair(); }
 // c:@S@CyUnit@F@featureAttackModifier#I#
-static int __cdecl mompy_3937(CyUnit* self, int a0)
+static int __cdecl mompy_3936(CyUnit* self, int a0)
 { return self->featureAttackModifier(a0); }
 // c:@S@CyUnit@F@featureDefenseModifier#I#
-static int __cdecl mompy_3938(CyUnit* self, int a0)
+static int __cdecl mompy_3937(CyUnit* self, int a0)
 { return self->featureDefenseModifier(a0); }
 // c:@S@CyUnit@F@finishMoves#
-static void __cdecl mompy_3939(CyUnit* self)
+static void __cdecl mompy_3938(CyUnit* self)
 { self->finishMoves(); }
 // c:@S@CyUnit@F@firstStrikes#
-static int __cdecl mompy_3940(CyUnit* self)
+static int __cdecl mompy_3939(CyUnit* self)
 { return self->firstStrikes(); }
 // c:@S@CyUnit@F@flatMovementCost#
-static bool __cdecl mompy_3941(CyUnit* self)
+static bool __cdecl mompy_3940(CyUnit* self)
 { return self->flatMovementCost(); }
 // c:@S@CyUnit@F@flavorValue#I#
-static int __cdecl mompy_3942(CyUnit* self, int a0)
+static int __cdecl mompy_3941(CyUnit* self, int a0)
 { return self->flavorValue(a0); }
 // c:@S@CyUnit@F@fortifyModifier#
-static int __cdecl mompy_3943(CyUnit* self)
+static int __cdecl mompy_3942(CyUnit* self)
 { return self->fortifyModifier(); }
 // c:@S@CyUnit@F@generatePath#*$@S@CyPlot#I#b#*I#
-static bool __cdecl mompy_3944(CyUnit* self, void* a0, int a1, bool a2, int * a3)
+static bool __cdecl mompy_3943(CyUnit* self, void* a0, int a1, bool a2, int * a3)
 { return self->generatePath((CyPlot*)a0, a1, a2, a3); }
 // c:@S@CyUnit@F@getAIGroupID#
-static int __cdecl mompy_3945(CyUnit* self)
+static int __cdecl mompy_3944(CyUnit* self)
 { return self->getAIGroupID(); }
 // c:@S@CyUnit@F@getAdjacentTileHeal#
-static int __cdecl mompy_3946(CyUnit* self)
+static int __cdecl mompy_3945(CyUnit* self)
 { return self->getAdjacentTileHeal(); }
 // c:@S@CyUnit@F@getAmphibCount#
-static int __cdecl mompy_3947(CyUnit* self)
+static int __cdecl mompy_3946(CyUnit* self)
 { return self->getAmphibCount(); }
 // c:@S@CyUnit@F@getArtInfo#I#$@E@EraTypes#1
-static void* __cdecl mompy_3948(const CyUnit* self, int a0, EraTypes a1)
+static void* __cdecl mompy_3947(const CyUnit* self, int a0, EraTypes a1)
 { return (void*)self->getArtInfo(a0, a1); }
 // c:@S@CyUnit@F@getBlitzCount#
-static int __cdecl mompy_3949(CyUnit* self)
+static int __cdecl mompy_3948(CyUnit* self)
 { return self->getBlitzCount(); }
 // c:@S@CyUnit@F@getBuildType#
-static int __cdecl mompy_3950(CyUnit* self)
+static int __cdecl mompy_3949(CyUnit* self)
 { return self->getBuildType(); }
 // c:@S@CyUnit@F@getButton#1
-static const char* __cdecl mompy_3951(const CyUnit* self)
+static const char* __cdecl mompy_3950(const CyUnit* self)
 { static std::basic_string<char> s; s = self->getButton(); return s.c_str(); }
 // c:@S@CyUnit@F@getCaptureUnitType#I#
-static int __cdecl mompy_3952(CyUnit* self, int a0)
+static int __cdecl mompy_3951(CyUnit* self, int a0)
 { return self->getCaptureUnitType(a0); }
 // c:@S@CyUnit@F@getCargo#
-static int __cdecl mompy_3953(CyUnit* self)
+static int __cdecl mompy_3952(CyUnit* self)
 { return self->getCargo(); }
 // c:@S@CyUnit@F@getCivilizationType#
-static int __cdecl mompy_3954(CyUnit* self)
+static int __cdecl mompy_3953(CyUnit* self)
 { return self->getCivilizationType(); }
 // c:@S@CyUnit@F@getCollateralDamageProtection#1
-static int __cdecl mompy_3955(const CyUnit* self)
+static int __cdecl mompy_3954(const CyUnit* self)
 { return self->getCollateralDamageProtection(); }
 // c:@S@CyUnit@F@getCombatOwner#I#
-static int __cdecl mompy_3956(CyUnit* self, int a0)
+static int __cdecl mompy_3955(CyUnit* self, int a0)
 { return self->getCombatOwner(a0); }
 // c:@S@CyUnit@F@getDamage#
-static int __cdecl mompy_3957(CyUnit* self)
+static int __cdecl mompy_3956(CyUnit* self)
 { return self->getDamage(); }
 // c:@S@CyUnit@F@getDeclareWarMove#*$@S@CyPlot#
-static int __cdecl mompy_3958(CyUnit* self, void* a0)
+static int __cdecl mompy_3957(CyUnit* self, void* a0)
 { return self->getDeclareWarMove((CyPlot*)a0); }
 // c:@S@CyUnit@F@getDelayedSpell#1
-static int __cdecl mompy_3959(const CyUnit* self)
+static int __cdecl mompy_3958(const CyUnit* self)
 { return self->getDelayedSpell(); }
 // c:@S@CyUnit@F@getDiscoverResearch#I#
-static int __cdecl mompy_3960(CyUnit* self, int a0)
+static int __cdecl mompy_3959(CyUnit* self, int a0)
 { return self->getDiscoverResearch(a0); }
 // c:@S@CyUnit@F@getDiscoveryTech#
-static int __cdecl mompy_3961(CyUnit* self)
+static int __cdecl mompy_3960(CyUnit* self)
 { return self->getDiscoveryTech(); }
 // c:@S@CyUnit@F@getDomainType#
-static int __cdecl mompy_3962(CyUnit* self)
+static int __cdecl mompy_3961(CyUnit* self)
 { return self->getDomainType(); }
 // c:@S@CyUnit@F@getDuration#1
-static int __cdecl mompy_3963(const CyUnit* self)
+static int __cdecl mompy_3962(const CyUnit* self)
 { return self->getDuration(); }
 // c:@S@CyUnit@F@getEquipment#I#1
-static int __cdecl mompy_3964(const CyUnit* self, int a0)
+static int __cdecl mompy_3963(const CyUnit* self, int a0)
 { return self->getEquipment(a0); }
 // c:@S@CyUnit@F@getEspionagePoints#*$@S@CyPlot#
-static int __cdecl mompy_3965(CyUnit* self, void* a0)
+static int __cdecl mompy_3964(CyUnit* self, void* a0)
 { return self->getEspionagePoints((CyPlot*)a0); }
 // c:@S@CyUnit@F@getExperience#
-static int __cdecl mompy_3966(CyUnit* self)
+static int __cdecl mompy_3965(CyUnit* self)
 { return self->getExperience(); }
 // c:@S@CyUnit@F@getExperiencePercent#1
-static int __cdecl mompy_3967(const CyUnit* self)
+static int __cdecl mompy_3966(const CyUnit* self)
 { return self->getExperiencePercent(); }
 // c:@S@CyUnit@F@getExtraAirRange#
-static int __cdecl mompy_3968(CyUnit* self)
+static int __cdecl mompy_3967(CyUnit* self)
 { return self->getExtraAirRange(); }
 // c:@S@CyUnit@F@getExtraChanceFirstStrikes#
-static int __cdecl mompy_3969(CyUnit* self)
+static int __cdecl mompy_3968(CyUnit* self)
 { return self->getExtraChanceFirstStrikes(); }
 // c:@S@CyUnit@F@getExtraCityAttackPercent#
-static int __cdecl mompy_3970(CyUnit* self)
+static int __cdecl mompy_3969(CyUnit* self)
 { return self->getExtraCityAttackPercent(); }
 // c:@S@CyUnit@F@getExtraCityDefensePercent#
-static int __cdecl mompy_3971(CyUnit* self)
+static int __cdecl mompy_3970(CyUnit* self)
 { return self->getExtraCityDefensePercent(); }
 // c:@S@CyUnit@F@getExtraCollateralDamage#
-static int __cdecl mompy_3972(CyUnit* self)
+static int __cdecl mompy_3971(CyUnit* self)
 { return self->getExtraCollateralDamage(); }
 // c:@S@CyUnit@F@getExtraCombatPercent#
-static int __cdecl mompy_3973(CyUnit* self)
+static int __cdecl mompy_3972(CyUnit* self)
 { return self->getExtraCombatPercent(); }
 // c:@S@CyUnit@F@getExtraDomainModifier#I#
-static int __cdecl mompy_3974(CyUnit* self, int a0)
+static int __cdecl mompy_3973(CyUnit* self, int a0)
 { return self->getExtraDomainModifier(a0); }
 // c:@S@CyUnit@F@getExtraEnemyHeal#
-static int __cdecl mompy_3975(CyUnit* self)
+static int __cdecl mompy_3974(CyUnit* self)
 { return self->getExtraEnemyHeal(); }
 // c:@S@CyUnit@F@getExtraEvasion#
-static int __cdecl mompy_3976(CyUnit* self)
+static int __cdecl mompy_3975(CyUnit* self)
 { return self->getExtraEvasion(); }
 // c:@S@CyUnit@F@getExtraFeatureAttackPercent#I#
-static int __cdecl mompy_3977(CyUnit* self, int a0)
+static int __cdecl mompy_3976(CyUnit* self, int a0)
 { return self->getExtraFeatureAttackPercent(a0); }
 // c:@S@CyUnit@F@getExtraFeatureDefensePercent#I#
-static int __cdecl mompy_3978(CyUnit* self, int a0)
+static int __cdecl mompy_3977(CyUnit* self, int a0)
 { return self->getExtraFeatureDefensePercent(a0); }
 // c:@S@CyUnit@F@getExtraFirstStrikes#
-static int __cdecl mompy_3979(CyUnit* self)
+static int __cdecl mompy_3978(CyUnit* self)
 { return self->getExtraFirstStrikes(); }
 // c:@S@CyUnit@F@getExtraFriendlyHeal#
-static int __cdecl mompy_3980(CyUnit* self)
+static int __cdecl mompy_3979(CyUnit* self)
 { return self->getExtraFriendlyHeal(); }
 // c:@S@CyUnit@F@getExtraHillsAttackPercent#
-static int __cdecl mompy_3981(CyUnit* self)
+static int __cdecl mompy_3980(CyUnit* self)
 { return self->getExtraHillsAttackPercent(); }
 // c:@S@CyUnit@F@getExtraHillsDefensePercent#
-static int __cdecl mompy_3982(CyUnit* self)
+static int __cdecl mompy_3981(CyUnit* self)
 { return self->getExtraHillsDefensePercent(); }
 // c:@S@CyUnit@F@getExtraIntercept#
-static int __cdecl mompy_3983(CyUnit* self)
+static int __cdecl mompy_3982(CyUnit* self)
 { return self->getExtraIntercept(); }
 // c:@S@CyUnit@F@getExtraMoveDiscount#
-static int __cdecl mompy_3984(CyUnit* self)
+static int __cdecl mompy_3983(CyUnit* self)
 { return self->getExtraMoveDiscount(); }
 // c:@S@CyUnit@F@getExtraMoves#
-static int __cdecl mompy_3985(CyUnit* self)
+static int __cdecl mompy_3984(CyUnit* self)
 { return self->getExtraMoves(); }
 // c:@S@CyUnit@F@getExtraNeutralHeal#
-static int __cdecl mompy_3986(CyUnit* self)
+static int __cdecl mompy_3985(CyUnit* self)
 { return self->getExtraNeutralHeal(); }
 // c:@S@CyUnit@F@getExtraTerrainAttackPercent#I#
-static int __cdecl mompy_3987(CyUnit* self, int a0)
+static int __cdecl mompy_3986(CyUnit* self, int a0)
 { return self->getExtraTerrainAttackPercent(a0); }
 // c:@S@CyUnit@F@getExtraTerrainDefensePercent#I#
-static int __cdecl mompy_3988(CyUnit* self, int a0)
+static int __cdecl mompy_3987(CyUnit* self, int a0)
 { return self->getExtraTerrainDefensePercent(a0); }
 // c:@S@CyUnit@F@getExtraUnitCombatModifier#I#
-static int __cdecl mompy_3989(CyUnit* self, int a0)
+static int __cdecl mompy_3988(CyUnit* self, int a0)
 { return self->getExtraUnitCombatModifier(a0); }
 // c:@S@CyUnit@F@getExtraVisibilityRange#
-static int __cdecl mompy_3990(CyUnit* self)
+static int __cdecl mompy_3989(CyUnit* self)
 { return self->getExtraVisibilityRange(); }
 // c:@S@CyUnit@F@getExtraWithdrawal#
-static int __cdecl mompy_3991(CyUnit* self)
+static int __cdecl mompy_3990(CyUnit* self)
 { return self->getExtraWithdrawal(); }
 // c:@S@CyUnit@F@getFacingDirection#
-static int __cdecl mompy_3992(CyUnit* self)
+static int __cdecl mompy_3991(CyUnit* self)
 { return self->getFacingDirection(); }
 // c:@S@CyUnit@F@getFortifyTurns#
-static int __cdecl mompy_3993(CyUnit* self)
+static int __cdecl mompy_3992(CyUnit* self)
 { return self->getFortifyTurns(); }
 // c:@S@CyUnit@F@getFreePromotionPick#1
-static int __cdecl mompy_3994(const CyUnit* self)
+static int __cdecl mompy_3993(const CyUnit* self)
 { return self->getFreePromotionPick(); }
 // c:@S@CyUnit@F@getGameTurnCreated#
-static int __cdecl mompy_3995(CyUnit* self)
+static int __cdecl mompy_3994(CyUnit* self)
 { return self->getGameTurnCreated(); }
 // c:@S@CyUnit@F@getGreatWorkCulture#*$@S@CyPlot#
-static int __cdecl mompy_3996(CyUnit* self, void* a0)
+static int __cdecl mompy_3995(CyUnit* self, void* a0)
 { return self->getGreatWorkCulture((CyPlot*)a0); }
 // c:@S@CyUnit@F@getGroup#
-static void* __cdecl mompy_3997(CyUnit* self)
+static void* __cdecl mompy_3996(CyUnit* self)
 { return (void*)self->getGroup(); }
 // c:@S@CyUnit@F@getGroupID#
-static int __cdecl mompy_3998(CyUnit* self)
+static int __cdecl mompy_3997(CyUnit* self)
 { return self->getGroupID(); }
 // c:@S@CyUnit@F@getHandicapType#
-static int __cdecl mompy_3999(CyUnit* self)
+static int __cdecl mompy_3998(CyUnit* self)
 { return self->getHandicapType(); }
 // c:@S@CyUnit@F@getHotKeyNumber#
-static int __cdecl mompy_4000(CyUnit* self)
+static int __cdecl mompy_3999(CyUnit* self)
 { return self->getHotKeyNumber(); }
 // c:@S@CyUnit@F@getHurryProduction#*$@S@CyPlot#
-static int __cdecl mompy_4001(CyUnit* self, void* a0)
+static int __cdecl mompy_4000(CyUnit* self, void* a0)
 { return self->getHurryProduction((CyPlot*)a0); }
 // c:@S@CyUnit@F@getID#
-static int __cdecl mompy_4002(CyUnit* self)
+static int __cdecl mompy_4001(CyUnit* self)
 { return self->getID(); }
 // c:@S@CyUnit@F@getImmobileTimer#1
-static int __cdecl mompy_4003(const CyUnit* self)
+static int __cdecl mompy_4002(const CyUnit* self)
 { return self->getImmobileTimer(); }
 // c:@S@CyUnit@F@getInvisibleType#
-static int __cdecl mompy_4004(CyUnit* self)
+static int __cdecl mompy_4003(CyUnit* self)
 { return self->getInvisibleType(); }
 // c:@S@CyUnit@F@getKamikazePercent#1
-static int __cdecl mompy_4005(const CyUnit* self)
+static int __cdecl mompy_4004(const CyUnit* self)
 { return self->getKamikazePercent(); }
 // c:@S@CyUnit@F@getLeaderUnitType#
-static int __cdecl mompy_4006(CyUnit* self)
+static int __cdecl mompy_4005(CyUnit* self)
 { return self->getLeaderUnitType(); }
 // c:@S@CyUnit@F@getLevel#
-static int __cdecl mompy_4007(CyUnit* self)
+static int __cdecl mompy_4006(CyUnit* self)
 { return self->getLevel(); }
 // c:@S@CyUnit@F@getMaxHurryProduction#*$@S@CyCity#
-static int __cdecl mompy_4008(CyUnit* self, void* a0)
+static int __cdecl mompy_4007(CyUnit* self, void* a0)
 { return self->getMaxHurryProduction((CyCity*)a0); }
 // c:@S@CyUnit@F@getMoves#
-static int __cdecl mompy_4009(CyUnit* self)
+static int __cdecl mompy_4008(CyUnit* self)
 { return self->getMoves(); }
 // c:@S@CyUnit@F@getName#
-static const wchar_t* __cdecl mompy_4010(CyUnit* self)
+static const wchar_t* __cdecl mompy_4009(CyUnit* self)
 { static std::basic_string<unsigned short> s; s = self->getName(); return s.c_str(); }
 // c:@S@CyUnit@F@getNameForm#I#
-static const wchar_t* __cdecl mompy_4011(CyUnit* self, int a0)
+static const wchar_t* __cdecl mompy_4010(CyUnit* self, int a0)
 { static std::basic_string<unsigned short> s; s = self->getNameForm(a0); return s.c_str(); }
 // c:@S@CyUnit@F@getNameKey#
-static const wchar_t* __cdecl mompy_4012(CyUnit* self)
+static const wchar_t* __cdecl mompy_4011(CyUnit* self)
 { static std::basic_string<unsigned short> s; s = self->getNameKey(); return s.c_str(); }
 // c:@S@CyUnit@F@getNameNoDesc#
-static const wchar_t* __cdecl mompy_4013(CyUnit* self)
+static const wchar_t* __cdecl mompy_4012(CyUnit* self)
 { static std::basic_string<unsigned short> s; s = self->getNameNoDesc(); return s.c_str(); }
 // c:@S@CyUnit@F@getNumSeeInvisibleTypes#
-static int __cdecl mompy_4014(CyUnit* self)
+static int __cdecl mompy_4013(CyUnit* self)
 { return self->getNumSeeInvisibleTypes(); }
 // c:@S@CyUnit@F@getOriginPlot#1
-static int __cdecl mompy_4015(const CyUnit* self, void** ppOut)
+static int __cdecl mompy_4014(const CyUnit* self, void** ppOut)
 { CyPlot* r = self->getOriginPlot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CyUnit@F@getOwner#
-static int __cdecl mompy_4016(CyUnit* self)
+static int __cdecl mompy_4015(CyUnit* self)
 { return self->getOwner(); }
 // c:@S@CyUnit@F@getPathEndTurnPlot#
-static int __cdecl mompy_4017(CyUnit* self, void** ppOut)
+static int __cdecl mompy_4016(CyUnit* self, void** ppOut)
 { CyPlot* r = self->getPathEndTurnPlot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CyUnit@F@getPillageChange#1
-static int __cdecl mompy_4018(const CyUnit* self)
+static int __cdecl mompy_4017(const CyUnit* self)
 { return self->getPillageChange(); }
 // c:@S@CyUnit@F@getPower#
-static int __cdecl mompy_4019(CyUnit* self)
+static int __cdecl mompy_4018(CyUnit* self)
 { return self->getPower(); }
 // c:@S@CyUnit@F@getRace#1
-static int __cdecl mompy_4020(const CyUnit* self)
+static int __cdecl mompy_4019(const CyUnit* self)
 { return self->getRace(); }
 // c:@S@CyUnit@F@getRawBaseCombatStr#
-static int __cdecl mompy_4021(CyUnit* self)
+static int __cdecl mompy_4020(CyUnit* self)
 { return self->getRawBaseCombatStr(); }
 // c:@S@CyUnit@F@getRawBaseCombatStrDefense#
-static int __cdecl mompy_4022(CyUnit* self)
+static int __cdecl mompy_4021(CyUnit* self)
 { return self->getRawBaseCombatStrDefense(); }
 // c:@S@CyUnit@F@getReconPlot#
-static int __cdecl mompy_4023(CyUnit* self, void** ppOut)
+static int __cdecl mompy_4022(CyUnit* self, void** ppOut)
 { CyPlot* r = self->getReconPlot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CyUnit@F@getReligion#1
-static int __cdecl mompy_4024(const CyUnit* self)
+static int __cdecl mompy_4023(const CyUnit* self)
 { return self->getReligion(); }
 // c:@S@CyUnit@F@getResistChance#*$@S@CyUnit#I#1
-static int __cdecl mompy_4025(const CyUnit* self, void* a0, int a1)
+static int __cdecl mompy_4024(const CyUnit* self, void* a0, int a1)
 { return self->getResistChance((CyUnit*)a0, a1); }
 // c:@S@CyUnit@F@getRevoltProtection#1
-static int __cdecl mompy_4026(const CyUnit* self)
+static int __cdecl mompy_4025(const CyUnit* self)
 { return self->getRevoltProtection(); }
 // c:@S@CyUnit@F@getRiverCount#
-static int __cdecl mompy_4027(CyUnit* self)
+static int __cdecl mompy_4026(CyUnit* self)
 { return self->getRiverCount(); }
 // c:@S@CyUnit@F@getSameTileHeal#
-static int __cdecl mompy_4028(CyUnit* self)
+static int __cdecl mompy_4027(CyUnit* self)
 { return self->getSameTileHeal(); }
 // c:@S@CyUnit@F@getScenarioCounter#1
-static int __cdecl mompy_4029(const CyUnit* self)
+static int __cdecl mompy_4028(const CyUnit* self)
 { return self->getScenarioCounter(); }
 // c:@S@CyUnit@F@getScriptData#1
-static const char* __cdecl mompy_4030(const CyUnit* self)
+static const char* __cdecl mompy_4029(const CyUnit* self)
 { static std::basic_string<char> s; s = self->getScriptData(); return s.c_str(); }
 // c:@S@CyUnit@F@getSeeInvisibleType#I#
-static int __cdecl mompy_4031(CyUnit* self, int a0)
+static int __cdecl mompy_4030(CyUnit* self, int a0)
 { return self->getSeeInvisibleType(a0); }
 // c:@S@CyUnit@F@getSpecialUnitType#
-static int __cdecl mompy_4032(CyUnit* self)
+static int __cdecl mompy_4031(CyUnit* self)
 { return self->getSpecialUnitType(); }
 // c:@S@CyUnit@F@getSummoner#1
-static int __cdecl mompy_4033(const CyUnit* self)
+static int __cdecl mompy_4032(const CyUnit* self)
 { return self->getSummoner(); }
 // c:@S@CyUnit@F@getTeam#
-static int __cdecl mompy_4034(CyUnit* self)
+static int __cdecl mompy_4033(CyUnit* self)
 { return self->getTeam(); }
 // c:@S@CyUnit@F@getTotalDamageTypeCombat#1
-static int __cdecl mompy_4035(const CyUnit* self)
+static int __cdecl mompy_4034(const CyUnit* self)
 { return self->getTotalDamageTypeCombat(); }
 // c:@S@CyUnit@F@getTradeGold#*$@S@CyPlot#
-static int __cdecl mompy_4036(CyUnit* self, void* a0)
+static int __cdecl mompy_4035(CyUnit* self, void* a0)
 { return self->getTradeGold((CyPlot*)a0); }
 // c:@S@CyUnit@F@getTransportUnit#1
-static int __cdecl mompy_4037(const CyUnit* self, void** ppOut)
+static int __cdecl mompy_4036(const CyUnit* self, void** ppOut)
 { CyUnit* r = self->getTransportUnit(); if (!r) return 0; *ppOut = (void*)r->getUnit(); delete r; return 1; }
 // c:@S@CyUnit@F@getUnitAICargo#$@E@UnitAITypes#
-static int __cdecl mompy_4038(CyUnit* self, UnitAITypes a0)
+static int __cdecl mompy_4037(CyUnit* self, UnitAITypes a0)
 { return self->getUnitAICargo(a0); }
 // c:@S@CyUnit@F@getUnitAIType#
-static int __cdecl mompy_4039(CyUnit* self)
+static int __cdecl mompy_4038(CyUnit* self)
 { return self->getUnitAIType(); }
 // c:@S@CyUnit@F@getUnitArtStyleType#1
-static int __cdecl mompy_4040(const CyUnit* self)
+static int __cdecl mompy_4039(const CyUnit* self)
 { return self->getUnitArtStyleType(); }
 // c:@S@CyUnit@F@getUnitClassType#
-static int __cdecl mompy_4041(CyUnit* self)
+static int __cdecl mompy_4040(CyUnit* self)
 { return self->getUnitClassType(); }
 // c:@S@CyUnit@F@getUnitCombatType#
-static int __cdecl mompy_4042(CyUnit* self)
+static int __cdecl mompy_4041(CyUnit* self)
 { return self->getUnitCombatType(); }
 // c:@S@CyUnit@F@getUnitType#
-static int __cdecl mompy_4043(CyUnit* self)
+static int __cdecl mompy_4042(CyUnit* self)
 { return self->getUnitType(); }
 // c:@S@CyUnit@F@getUpgradeDiscount#1
-static int __cdecl mompy_4044(const CyUnit* self)
+static int __cdecl mompy_4043(const CyUnit* self)
 { return self->getUpgradeDiscount(); }
 // c:@S@CyUnit@F@getVisualOwner#
-static int __cdecl mompy_4045(CyUnit* self)
+static int __cdecl mompy_4044(CyUnit* self)
 { return self->getVisualOwner(); }
 // c:@S@CyUnit@F@getX#
-static int __cdecl mompy_4046(CyUnit* self)
+static int __cdecl mompy_4045(CyUnit* self)
 { return self->getX(); }
 // c:@S@CyUnit@F@getY#
-static int __cdecl mompy_4047(CyUnit* self)
+static int __cdecl mompy_4046(CyUnit* self)
 { return self->getY(); }
 // c:@S@CyUnit@F@giveExperience#
-static bool __cdecl mompy_4048(CyUnit* self)
+static bool __cdecl mompy_4047(CyUnit* self)
 { return self->giveExperience(); }
 // c:@S@CyUnit@F@hasCargo#
-static bool __cdecl mompy_4049(CyUnit* self)
+static bool __cdecl mompy_4048(CyUnit* self)
 { return self->hasCargo(); }
 // c:@S@CyUnit@F@hasMoved#
-static bool __cdecl mompy_4050(CyUnit* self)
+static bool __cdecl mompy_4049(CyUnit* self)
 { return self->hasMoved(); }
 // c:@S@CyUnit@F@hasUpgrade#b#
-static bool __cdecl mompy_4051(CyUnit* self, bool a0)
+static bool __cdecl mompy_4050(CyUnit* self, bool a0)
 { return self->hasUpgrade(a0); }
 // c:@S@CyUnit@F@hillsAttackModifier#
-static int __cdecl mompy_4052(CyUnit* self)
+static int __cdecl mompy_4051(CyUnit* self)
 { return self->hillsAttackModifier(); }
 // c:@S@CyUnit@F@hillsDefenseModifier#
-static int __cdecl mompy_4053(CyUnit* self)
+static int __cdecl mompy_4052(CyUnit* self)
 { return self->hillsDefenseModifier(); }
 // c:@S@CyUnit@F@ignoreBuildingDefense#
-static bool __cdecl mompy_4054(CyUnit* self)
+static bool __cdecl mompy_4053(CyUnit* self)
 { return self->ignoreBuildingDefense(); }
 // c:@S@CyUnit@F@ignoreTerrainCost#
-static bool __cdecl mompy_4055(CyUnit* self)
+static bool __cdecl mompy_4054(CyUnit* self)
 { return self->ignoreTerrainCost(); }
 // c:@S@CyUnit@F@immuneToFirstStrikes#
-static bool __cdecl mompy_4056(CyUnit* self)
+static bool __cdecl mompy_4055(CyUnit* self)
 { return self->immuneToFirstStrikes(); }
 // c:@S@CyUnit@F@isActionRecommended#I#
-static bool __cdecl mompy_4057(CyUnit* self, int a0)
+static bool __cdecl mompy_4056(CyUnit* self, int a0)
 { return self->isActionRecommended(a0); }
 // c:@S@CyUnit@F@isAlive#1
-static bool __cdecl mompy_4058(const CyUnit* self)
+static bool __cdecl mompy_4057(const CyUnit* self)
 { return self->isAlive(); }
 // c:@S@CyUnit@F@isAlwaysHeal#
-static bool __cdecl mompy_4059(CyUnit* self)
+static bool __cdecl mompy_4058(CyUnit* self)
 { return self->isAlwaysHeal(); }
 // c:@S@CyUnit@F@isAmphib#
-static bool __cdecl mompy_4060(CyUnit* self)
+static bool __cdecl mompy_4059(CyUnit* self)
 { return self->isAmphib(); }
 // c:@S@CyUnit@F@isAnimal#
-static bool __cdecl mompy_4061(CyUnit* self)
+static bool __cdecl mompy_4060(CyUnit* self)
 { return self->isAnimal(); }
 // c:@S@CyUnit@F@isAttacking#
-static bool __cdecl mompy_4062(CyUnit* self)
+static bool __cdecl mompy_4061(CyUnit* self)
 { return self->isAttacking(); }
 // c:@S@CyUnit@F@isAutomated#
-static bool __cdecl mompy_4063(CyUnit* self)
+static bool __cdecl mompy_4062(CyUnit* self)
 { return self->isAutomated(); }
 // c:@S@CyUnit@F@isBarbarian#
-static bool __cdecl mompy_4064(CyUnit* self)
+static bool __cdecl mompy_4063(CyUnit* self)
 { return self->isBarbarian(); }
 // c:@S@CyUnit@F@isBetterDefenderThan#*$@S@CyUnit#S0_#
-static bool __cdecl mompy_4065(CyUnit* self, void* a0, void* a1)
+static bool __cdecl mompy_4064(CyUnit* self, void* a0, void* a1)
 { return self->isBetterDefenderThan((CyUnit*)a0, (CyUnit*)a1); }
 // c:@S@CyUnit@F@isBlitz#
-static bool __cdecl mompy_4066(CyUnit* self)
+static bool __cdecl mompy_4065(CyUnit* self)
 { return self->isBlitz(); }
 // c:@S@CyUnit@F@isCargo#
-static bool __cdecl mompy_4067(CyUnit* self)
+static bool __cdecl mompy_4066(CyUnit* self)
 { return self->isCargo(); }
 // c:@S@CyUnit@F@isCombat#
-static bool __cdecl mompy_4068(CyUnit* self)
+static bool __cdecl mompy_4067(CyUnit* self)
 { return self->isCombat(); }
 // c:@S@CyUnit@F@isCounterSpy#
-static bool __cdecl mompy_4069(CyUnit* self)
+static bool __cdecl mompy_4068(CyUnit* self)
 { return self->isCounterSpy(); }
 // c:@S@CyUnit@F@isDead#
-static bool __cdecl mompy_4070(CyUnit* self)
+static bool __cdecl mompy_4069(CyUnit* self)
 { return self->isDead(); }
 // c:@S@CyUnit@F@isDefending#
-static bool __cdecl mompy_4071(CyUnit* self)
+static bool __cdecl mompy_4070(CyUnit* self)
 { return self->isDefending(); }
 // c:@S@CyUnit@F@isDelayedDeath#1
-static bool __cdecl mompy_4072(const CyUnit* self)
+static bool __cdecl mompy_4071(const CyUnit* self)
 { return self->isDelayedDeath(); }
 // c:@S@CyUnit@F@isEnemyRoute#
-static bool __cdecl mompy_4073(CyUnit* self)
+static bool __cdecl mompy_4072(CyUnit* self)
 { return self->isEnemyRoute(); }
 // c:@S@CyUnit@F@isFeatureDoubleMove#I#
-static bool __cdecl mompy_4074(CyUnit* self, int a0)
+static bool __cdecl mompy_4073(CyUnit* self, int a0)
 { return self->isFeatureDoubleMove(a0); }
 // c:@S@CyUnit@F@isFighting#
-static bool __cdecl mompy_4075(CyUnit* self)
+static bool __cdecl mompy_4074(CyUnit* self)
 { return self->isFighting(); }
 // c:@S@CyUnit@F@isFlying#1
-static bool __cdecl mompy_4076(const CyUnit* self)
+static bool __cdecl mompy_4075(const CyUnit* self)
 { return self->isFlying(); }
 // c:@S@CyUnit@F@isFortifyable#
-static bool __cdecl mompy_4077(CyUnit* self)
+static bool __cdecl mompy_4076(CyUnit* self)
 { return self->isFortifyable(); }
 // c:@S@CyUnit@F@isFound#
-static bool __cdecl mompy_4078(CyUnit* self)
+static bool __cdecl mompy_4077(CyUnit* self)
 { return self->isFound(); }
 // c:@S@CyUnit@F@isFull#
-static bool __cdecl mompy_4079(CyUnit* self)
+static bool __cdecl mompy_4078(CyUnit* self)
 { return self->isFull(); }
 // c:@S@CyUnit@F@isGarrision#1
-static bool __cdecl mompy_4080(const CyUnit* self)
+static bool __cdecl mompy_4079(const CyUnit* self)
 { return self->isGarrision(); }
 // c:@S@CyUnit@F@isGoldenAge#
-static bool __cdecl mompy_4081(CyUnit* self)
+static bool __cdecl mompy_4080(CyUnit* self)
 { return self->isGoldenAge(); }
 // c:@S@CyUnit@F@isGroupHead#
-static bool __cdecl mompy_4082(CyUnit* self)
+static bool __cdecl mompy_4081(CyUnit* self)
 { return self->isGroupHead(); }
 // c:@S@CyUnit@F@isHasCasted#1
-static bool __cdecl mompy_4083(const CyUnit* self)
+static bool __cdecl mompy_4082(const CyUnit* self)
 { return self->isHasCasted(); }
 // c:@S@CyUnit@F@isHasPromotion#I#
-static bool __cdecl mompy_4084(CyUnit* self, int a0)
+static bool __cdecl mompy_4083(CyUnit* self, int a0)
 { return self->isHasPromotion(a0); }
 // c:@S@CyUnit@F@isHeadSelectedUnit#
-static bool __cdecl mompy_4085(CyUnit* self)
+static bool __cdecl mompy_4084(CyUnit* self)
 { return self->isHeadSelectedUnit(); }
 // c:@S@CyUnit@F@isHiddenNationality#1
-static bool __cdecl mompy_4086(const CyUnit* self)
+static bool __cdecl mompy_4085(const CyUnit* self)
 { return self->isHiddenNationality(); }
 // c:@S@CyUnit@F@isHillsDoubleMove#
-static bool __cdecl mompy_4087(CyUnit* self)
+static bool __cdecl mompy_4086(CyUnit* self)
 { return self->isHillsDoubleMove(); }
 // c:@S@CyUnit@F@isHuman#
-static bool __cdecl mompy_4088(CyUnit* self)
+static bool __cdecl mompy_4087(CyUnit* self)
 { return self->isHuman(); }
 // c:@S@CyUnit@F@isHurt#
-static bool __cdecl mompy_4089(CyUnit* self)
+static bool __cdecl mompy_4088(CyUnit* self)
 { return self->isHurt(); }
 // c:@S@CyUnit@F@isIgnoreHide#1
-static bool __cdecl mompy_4090(const CyUnit* self)
+static bool __cdecl mompy_4089(const CyUnit* self)
 { return self->isIgnoreHide(); }
 // c:@S@CyUnit@F@isImmortal#1
-static bool __cdecl mompy_4091(const CyUnit* self)
+static bool __cdecl mompy_4090(const CyUnit* self)
 { return self->isImmortal(); }
 // c:@S@CyUnit@F@isImmuneToCapture#1
-static bool __cdecl mompy_4092(const CyUnit* self)
+static bool __cdecl mompy_4091(const CyUnit* self)
 { return self->isImmuneToCapture(); }
 // c:@S@CyUnit@F@isImmuneToFear#1
-static bool __cdecl mompy_4093(const CyUnit* self)
+static bool __cdecl mompy_4092(const CyUnit* self)
 { return self->isImmuneToFear(); }
 // c:@S@CyUnit@F@isImmuneToMagic#1
-static bool __cdecl mompy_4094(const CyUnit* self)
+static bool __cdecl mompy_4093(const CyUnit* self)
 { return self->isImmuneToMagic(); }
 // c:@S@CyUnit@F@isImmuneToSpell#*$@S@CyUnit#I#1
-static bool __cdecl mompy_4095(const CyUnit* self, void* a0, int a1)
+static bool __cdecl mompy_4094(const CyUnit* self, void* a0, int a1)
 { return self->isImmuneToSpell((CyUnit*)a0, a1); }
 // c:@S@CyUnit@F@isInGroup#
-static bool __cdecl mompy_4096(CyUnit* self)
+static bool __cdecl mompy_4095(CyUnit* self)
 { return self->isInGroup(); }
 // c:@S@CyUnit@F@isInvestigate#
-static bool __cdecl mompy_4097(CyUnit* self)
+static bool __cdecl mompy_4096(CyUnit* self)
 { return self->isInvestigate(); }
 // c:@S@CyUnit@F@isInvisible#I#b#
-static bool __cdecl mompy_4098(CyUnit* self, int a0, bool a1)
+static bool __cdecl mompy_4097(CyUnit* self, int a0, bool a1)
 { return self->isInvisible(a0, a1); }
 // c:@S@CyUnit@F@isMadeAttack#
-static bool __cdecl mompy_4099(CyUnit* self)
+static bool __cdecl mompy_4098(CyUnit* self)
 { return self->isMadeAttack(); }
 // c:@S@CyUnit@F@isMadeInterception#
-static bool __cdecl mompy_4100(CyUnit* self)
+static bool __cdecl mompy_4099(CyUnit* self)
 { return self->isMadeInterception(); }
 // c:@S@CyUnit@F@isMilitaryHappiness#
-static bool __cdecl mompy_4101(CyUnit* self)
+static bool __cdecl mompy_4100(CyUnit* self)
 { return self->isMilitaryHappiness(); }
 // c:@S@CyUnit@F@isNeverInvisible#
-static bool __cdecl mompy_4102(CyUnit* self)
+static bool __cdecl mompy_4101(CyUnit* self)
 { return self->isNeverInvisible(); }
 // c:@S@CyUnit@F@isNoBadGoodies#
-static bool __cdecl mompy_4103(CyUnit* self)
+static bool __cdecl mompy_4102(CyUnit* self)
 { return self->isNoBadGoodies(); }
 // c:@S@CyUnit@F@isNoCapture#
-static bool __cdecl mompy_4104(CyUnit* self)
+static bool __cdecl mompy_4103(CyUnit* self)
 { return self->isNoCapture(); }
 // c:@S@CyUnit@F@isNone#
-static bool __cdecl mompy_4105(CyUnit* self)
+static bool __cdecl mompy_4104(CyUnit* self)
 { return self->isNone(); }
 // c:@S@CyUnit@F@isNukeImmune#
-static bool __cdecl mompy_4106(CyUnit* self)
+static bool __cdecl mompy_4105(CyUnit* self)
 { return self->isNukeImmune(); }
 // c:@S@CyUnit@F@isNukeVictim#*$@S@CyPlot#I#
-static bool __cdecl mompy_4107(CyUnit* self, void* a0, int a1)
+static bool __cdecl mompy_4106(CyUnit* self, void* a0, int a1)
 { return self->isNukeVictim((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@isOnlyDefensive#
-static bool __cdecl mompy_4108(CyUnit* self)
+static bool __cdecl mompy_4107(CyUnit* self)
 { return self->isOnlyDefensive(); }
 // c:@S@CyUnit@F@isPromotionReady#
-static bool __cdecl mompy_4109(CyUnit* self)
+static bool __cdecl mompy_4108(CyUnit* self)
 { return self->isPromotionReady(); }
 // c:@S@CyUnit@F@isPromotionValid#I#
-static bool __cdecl mompy_4110(CyUnit* self, int a0)
+static bool __cdecl mompy_4109(CyUnit* self, int a0)
 { return self->isPromotionValid(a0); }
 // c:@S@CyUnit@F@isRanged#
-static bool __cdecl mompy_4111(CyUnit* self)
+static bool __cdecl mompy_4110(CyUnit* self)
 { return self->isRanged(); }
 // c:@S@CyUnit@F@isResisted#*$@S@CyUnit#I#1
-static bool __cdecl mompy_4112(const CyUnit* self, void* a0, int a1)
+static bool __cdecl mompy_4111(const CyUnit* self, void* a0, int a1)
 { return self->isResisted((CyUnit*)a0, a1); }
 // c:@S@CyUnit@F@isRivalTerritory#
-static bool __cdecl mompy_4113(CyUnit* self)
+static bool __cdecl mompy_4112(CyUnit* self)
 { return self->isRivalTerritory(); }
 // c:@S@CyUnit@F@isRiver#
-static bool __cdecl mompy_4114(CyUnit* self)
+static bool __cdecl mompy_4113(CyUnit* self)
 { return self->isRiver(); }
 // c:@S@CyUnit@F@isTerrainDoubleMove#I#
-static bool __cdecl mompy_4115(CyUnit* self, int a0)
+static bool __cdecl mompy_4114(CyUnit* self, int a0)
 { return self->isTerrainDoubleMove(a0); }
 // c:@S@CyUnit@F@isWaiting#
-static bool __cdecl mompy_4116(CyUnit* self)
+static bool __cdecl mompy_4115(CyUnit* self)
 { return self->isWaiting(); }
 // c:@S@CyUnit@F@joinGroup#*$@S@CySelectionGroup#
-static void __cdecl mompy_4117(CyUnit* self, void* a0)
+static void __cdecl mompy_4116(CyUnit* self, void* a0)
 { self->joinGroup((CySelectionGroup*)a0); }
 // c:@S@CyUnit@F@jumpToNearestValidPlot#
-static bool __cdecl mompy_4118(CyUnit* self)
+static bool __cdecl mompy_4117(CyUnit* self)
 { return self->jumpToNearestValidPlot(); }
 // c:@S@CyUnit@F@kill#b#I#
-static void __cdecl mompy_4119(CyUnit* self, bool a0, int a1)
+static void __cdecl mompy_4118(CyUnit* self, bool a0, int a1)
 { self->kill(a0, a1); }
 // c:@S@CyUnit@F@lead#I#
-static bool __cdecl mompy_4120(CyUnit* self, int a0)
+static bool __cdecl mompy_4119(CyUnit* self, int a0)
 { return self->lead(a0); }
 // c:@S@CyUnit@F@leaveAnyMode#
-static void __cdecl mompy_4121(CyUnit* self)
+static void __cdecl mompy_4120(CyUnit* self)
 { self->leaveAnyMode(); }
 // c:@S@CyUnit@F@maxCombatStr#*$@S@CyPlot#*$@S@CyUnit#
-static int __cdecl mompy_4122(CyUnit* self, void* a0, void* a1)
+static int __cdecl mompy_4121(CyUnit* self, void* a0, void* a1)
 { return self->maxCombatStr((CyPlot*)a0, (CyUnit*)a1); }
 // c:@S@CyUnit@F@maxCombatStrFloat#*$@S@CyPlot#*$@S@CyUnit#
-static float __cdecl mompy_4123(CyUnit* self, void* a0, void* a1)
+static float __cdecl mompy_4122(CyUnit* self, void* a0, void* a1)
 { return self->maxCombatStrFloat((CyPlot*)a0, (CyUnit*)a1); }
 // c:@S@CyUnit@F@maxFirstStrikes#
-static int __cdecl mompy_4124(CyUnit* self)
+static int __cdecl mompy_4123(CyUnit* self)
 { return self->maxFirstStrikes(); }
 // c:@S@CyUnit@F@maxHitPoints#
-static int __cdecl mompy_4125(CyUnit* self)
+static int __cdecl mompy_4124(CyUnit* self)
 { return self->maxHitPoints(); }
 // c:@S@CyUnit@F@maxInterceptionProbability#
-static int __cdecl mompy_4126(CyUnit* self)
+static int __cdecl mompy_4125(CyUnit* self)
 { return self->maxInterceptionProbability(); }
 // c:@S@CyUnit@F@maxMoves#
-static int __cdecl mompy_4127(CyUnit* self)
+static int __cdecl mompy_4126(CyUnit* self)
 { return self->maxMoves(); }
 // c:@S@CyUnit@F@maxXPValue#
-static int __cdecl mompy_4128(CyUnit* self)
+static int __cdecl mompy_4127(CyUnit* self)
 { return self->maxXPValue(); }
 // c:@S@CyUnit@F@movesLeft#
-static int __cdecl mompy_4129(CyUnit* self)
+static int __cdecl mompy_4128(CyUnit* self)
 { return self->movesLeft(); }
 // c:@S@CyUnit@F@noDefensiveBonus#
-static bool __cdecl mompy_4130(CyUnit* self)
+static bool __cdecl mompy_4129(CyUnit* self)
 { return self->noDefensiveBonus(); }
 // c:@S@CyUnit@F@nukeRange#
-static int __cdecl mompy_4131(CyUnit* self)
+static int __cdecl mompy_4130(CyUnit* self)
 { return self->nukeRange(); }
 // c:@S@CyUnit@F@plot#
-static int __cdecl mompy_4132(CyUnit* self, void** ppOut)
+static int __cdecl mompy_4131(CyUnit* self, void** ppOut)
 { CyPlot* r = self->plot(); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@S@CyUnit@F@promote#I#I#
-static void __cdecl mompy_4133(CyUnit* self, int a0, int a1)
+static void __cdecl mompy_4132(CyUnit* self, int a0, int a1)
 { self->promote(a0, a1); }
 // c:@S@CyUnit@F@rangeStrike#I#I#
-static void __cdecl mompy_4134(CyUnit* self, int a0, int a1)
+static void __cdecl mompy_4133(CyUnit* self, int a0, int a1)
 { self->rangeStrike(a0, a1); }
 // c:@S@CyUnit@F@rotateFacingDirectionClockwise#
-static void __cdecl mompy_4135(CyUnit* self)
+static void __cdecl mompy_4134(CyUnit* self)
 { self->rotateFacingDirectionClockwise(); }
 // c:@S@CyUnit@F@rotateFacingDirectionCounterClockwise#
-static void __cdecl mompy_4136(CyUnit* self)
+static void __cdecl mompy_4135(CyUnit* self)
 { self->rotateFacingDirectionCounterClockwise(); }
 // c:@S@CyUnit@F@sabotageCost#*$@S@CyPlot#
-static int __cdecl mompy_4137(CyUnit* self, void* a0)
+static int __cdecl mompy_4136(CyUnit* self, void* a0)
 { return self->sabotageCost((CyPlot*)a0); }
 // c:@S@CyUnit@F@sabotageProb#*$@S@CyPlot#I#
-static int __cdecl mompy_4138(CyUnit* self, void* a0, int a1)
+static int __cdecl mompy_4137(CyUnit* self, void* a0, int a1)
 { return self->sabotageProb((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@setBaseCombatStr#I#
-static void __cdecl mompy_4139(CyUnit* self, int a0)
+static void __cdecl mompy_4138(CyUnit* self, int a0)
 { self->setBaseCombatStr(a0); }
 // c:@S@CyUnit@F@setBaseCombatStrDefense#I#
-static void __cdecl mompy_4140(CyUnit* self, int a0)
+static void __cdecl mompy_4139(CyUnit* self, int a0)
 { self->setBaseCombatStrDefense(a0); }
 // c:@S@CyUnit@F@setDamage#I#I#
-static void __cdecl mompy_4141(CyUnit* self, int a0, int a1)
+static void __cdecl mompy_4140(CyUnit* self, int a0, int a1)
 { self->setDamage(a0, a1); }
 // c:@S@CyUnit@F@setDuration#I#
-static void __cdecl mompy_4142(CyUnit* self, int a0)
+static void __cdecl mompy_4141(CyUnit* self, int a0)
 { self->setDuration(a0); }
 // c:@S@CyUnit@F@setExperience#I#I#
-static void __cdecl mompy_4143(CyUnit* self, int a0, int a1)
+static void __cdecl mompy_4142(CyUnit* self, int a0, int a1)
 { self->setExperience(a0, a1); }
 // c:@S@CyUnit@F@setFortifyTurns#I#
-static void __cdecl mompy_4144(CyUnit* self, int a0)
+static void __cdecl mompy_4143(CyUnit* self, int a0)
 { self->setFortifyTurns(a0); }
 // c:@S@CyUnit@F@setGarrision#b#
-static void __cdecl mompy_4145(CyUnit* self, bool a0)
+static void __cdecl mompy_4144(CyUnit* self, bool a0)
 { self->setGarrision(a0); }
 // c:@S@CyUnit@F@setHasCasted#b#
-static void __cdecl mompy_4146(CyUnit* self, bool a0)
+static void __cdecl mompy_4145(CyUnit* self, bool a0)
 { self->setHasCasted(a0); }
 // c:@S@CyUnit@F@setHasPromotion#I#b#
-static void __cdecl mompy_4147(CyUnit* self, int a0, bool a1)
+static void __cdecl mompy_4146(CyUnit* self, int a0, bool a1)
 { self->setHasPromotion(a0, a1); }
 // c:@S@CyUnit@F@setHotKeyNumber#I#
-static void __cdecl mompy_4148(CyUnit* self, int a0)
+static void __cdecl mompy_4147(CyUnit* self, int a0)
 { self->setHotKeyNumber(a0); }
 // c:@S@CyUnit@F@setIgnoreHide#b#
-static void __cdecl mompy_4149(CyUnit* self, bool a0)
+static void __cdecl mompy_4148(CyUnit* self, bool a0)
 { self->setIgnoreHide(a0); }
 // c:@S@CyUnit@F@setImmobileTimer#I#
-static void __cdecl mompy_4150(CyUnit* self, int a0)
+static void __cdecl mompy_4149(CyUnit* self, int a0)
 { self->setImmobileTimer(a0); }
 // c:@S@CyUnit@F@setLeaderUnitType#I#
-static void __cdecl mompy_4151(CyUnit* self, int a0)
+static void __cdecl mompy_4150(CyUnit* self, int a0)
 { self->setLeaderUnitType(a0); }
 // c:@S@CyUnit@F@setLevel#I#
-static void __cdecl mompy_4152(CyUnit* self, int a0)
+static void __cdecl mompy_4151(CyUnit* self, int a0)
 { self->setLevel(a0); }
 // c:@S@CyUnit@F@setMadeAttack#b#
-static void __cdecl mompy_4153(CyUnit* self, bool a0)
+static void __cdecl mompy_4152(CyUnit* self, bool a0)
 { self->setMadeAttack(a0); }
 // c:@S@CyUnit@F@setMadeInterception#b#
-static void __cdecl mompy_4154(CyUnit* self, bool a0)
+static void __cdecl mompy_4153(CyUnit* self, bool a0)
 { self->setMadeInterception(a0); }
 // c:@S@CyUnit@F@setMoves#I#
-static void __cdecl mompy_4155(CyUnit* self, int a0)
+static void __cdecl mompy_4154(CyUnit* self, int a0)
 { self->setMoves(a0); }
 // c:@S@CyUnit@F@setName#$@N@std@S@basic_string>#s#$@N@std@S@char_traits>#s#$@N@std@S@allocator>#s#
-static void __cdecl mompy_4156(CyUnit* self, const wchar_t* a0)
+static void __cdecl mompy_4155(CyUnit* self, const wchar_t* a0)
 { self->setName(std::basic_string<unsigned short>(a0)); }
 // c:@S@CyUnit@F@setOriginPlot#*$@S@CyPlot#
-static void __cdecl mompy_4157(CyUnit* self, void* a0)
+static void __cdecl mompy_4156(CyUnit* self, void* a0)
 { self->setOriginPlot((CyPlot*)a0); }
 // c:@S@CyUnit@F@setPromotionReady#b#
-static void __cdecl mompy_4158(CyUnit* self, bool a0)
+static void __cdecl mompy_4157(CyUnit* self, bool a0)
 { self->setPromotionReady(a0); }
 // c:@S@CyUnit@F@setReconPlot#*$@S@CyPlot#
-static void __cdecl mompy_4159(CyUnit* self, void* a0)
+static void __cdecl mompy_4158(CyUnit* self, void* a0)
 { self->setReconPlot((CyPlot*)a0); }
 // c:@S@CyUnit@F@setReligion#I#
-static void __cdecl mompy_4160(CyUnit* self, int a0)
+static void __cdecl mompy_4159(CyUnit* self, int a0)
 { self->setReligion(a0); }
 // c:@S@CyUnit@F@setScenarioCounter#I#
-static void __cdecl mompy_4161(CyUnit* self, int a0)
+static void __cdecl mompy_4160(CyUnit* self, int a0)
 { self->setScenarioCounter(a0); }
 // c:@S@CyUnit@F@setScriptData#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#
-static void __cdecl mompy_4162(CyUnit* self, const char* a0)
+static void __cdecl mompy_4161(CyUnit* self, const char* a0)
 { self->setScriptData(std::basic_string<char>(a0)); }
 // c:@S@CyUnit@F@setSummoner#I#
-static void __cdecl mompy_4163(CyUnit* self, int a0)
+static void __cdecl mompy_4162(CyUnit* self, int a0)
 { self->setSummoner(a0); }
 // c:@S@CyUnit@F@setTransportUnit#*$@S@CyUnit#
-static void __cdecl mompy_4164(CyUnit* self, void* a0)
+static void __cdecl mompy_4163(CyUnit* self, void* a0)
 { self->setTransportUnit((CyUnit*)a0); }
 // c:@S@CyUnit@F@setUnitAIType#I#
-static void __cdecl mompy_4165(CyUnit* self, int a0)
+static void __cdecl mompy_4164(CyUnit* self, int a0)
 { self->setUnitAIType(a0); }
 // c:@S@CyUnit@F@setUnitArtStyleType#I#
-static void __cdecl mompy_4166(CyUnit* self, int a0)
+static void __cdecl mompy_4165(CyUnit* self, int a0)
 { self->setUnitArtStyleType(a0); }
 // c:@S@CyUnit@F@setXY#I#I#b#b#b#
-static void __cdecl mompy_4167(CyUnit* self, int a0, int a1, bool a2, bool a3, bool a4)
+static void __cdecl mompy_4166(CyUnit* self, int a0, int a1, bool a2, bool a3, bool a4)
 { self->setXY(a0, a1, a2, a3, a4); }
 // c:@S@CyUnit@F@specialCargo#
-static int __cdecl mompy_4168(CyUnit* self)
+static int __cdecl mompy_4167(CyUnit* self)
 { return self->specialCargo(); }
 // c:@S@CyUnit@F@startConquestMode#
-static void __cdecl mompy_4169(CyUnit* self)
+static void __cdecl mompy_4168(CyUnit* self)
 { self->startConquestMode(); }
 // c:@S@CyUnit@F@startDefenseMode#
-static void __cdecl mompy_4170(CyUnit* self)
+static void __cdecl mompy_4169(CyUnit* self)
 { self->startDefenseMode(); }
 // c:@S@CyUnit@F@startDefenseNewMode#
-static void __cdecl mompy_4171(CyUnit* self)
+static void __cdecl mompy_4170(CyUnit* self)
 { self->startDefenseNewMode(); }
 // c:@S@CyUnit@F@stealPlansCost#*$@S@CyPlot#
-static int __cdecl mompy_4172(CyUnit* self, void* a0)
+static int __cdecl mompy_4171(CyUnit* self, void* a0)
 { return self->stealPlansCost((CyPlot*)a0); }
 // c:@S@CyUnit@F@stealPlansProb#*$@S@CyPlot#I#
-static int __cdecl mompy_4173(CyUnit* self, void* a0, int a1)
+static int __cdecl mompy_4172(CyUnit* self, void* a0, int a1)
 { return self->stealPlansProb((CyPlot*)a0, a1); }
 // c:@S@CyUnit@F@terrainAttackModifier#I#
-static int __cdecl mompy_4174(CyUnit* self, int a0)
+static int __cdecl mompy_4173(CyUnit* self, int a0)
 { return self->terrainAttackModifier(a0); }
 // c:@S@CyUnit@F@terrainDefenseModifier#I#
-static int __cdecl mompy_4175(CyUnit* self, int a0)
+static int __cdecl mompy_4174(CyUnit* self, int a0)
 { return self->terrainDefenseModifier(a0); }
 // c:@S@CyUnit@F@unitClassAttackModifier#I#
-static int __cdecl mompy_4176(CyUnit* self, int a0)
+static int __cdecl mompy_4175(CyUnit* self, int a0)
 { return self->unitClassAttackModifier(a0); }
 // c:@S@CyUnit@F@unitClassDefenseModifier#I#
-static int __cdecl mompy_4177(CyUnit* self, int a0)
+static int __cdecl mompy_4176(CyUnit* self, int a0)
 { return self->unitClassDefenseModifier(a0); }
 // c:@S@CyUnit@F@unitCombatModifier#I#
-static int __cdecl mompy_4178(CyUnit* self, int a0)
+static int __cdecl mompy_4177(CyUnit* self, int a0)
 { return self->unitCombatModifier(a0); }
 // c:@S@CyUnit@F@upgradeAvailable#I#I#I#
-static bool __cdecl mompy_4179(CyUnit* self, int a0, int a1, int a2)
+static bool __cdecl mompy_4178(CyUnit* self, int a0, int a1, int a2)
 { return self->upgradeAvailable(a0, a1, a2); }
 // c:@S@CyUnit@F@upgradePrice#I#
-static int __cdecl mompy_4180(CyUnit* self, int a0)
+static int __cdecl mompy_4179(CyUnit* self, int a0)
 { return self->upgradePrice(a0); }
 // c:@S@CyUnit@F@visibilityRange#
-static int __cdecl mompy_4181(CyUnit* self)
+static int __cdecl mompy_4180(CyUnit* self)
 { return self->visibilityRange(); }
 // c:@S@CyUnit@F@withdrawalProbability#
-static int __cdecl mompy_4182(CyUnit* self)
+static int __cdecl mompy_4181(CyUnit* self)
 { return self->withdrawalProbability(); }
 // c:@S@CyUnit@F@workRate#b#
-static int __cdecl mompy_4183(CyUnit* self, bool a0)
+static int __cdecl mompy_4182(CyUnit* self, bool a0)
 { return self->workRate(a0); }
 // c:@S@CyWinamp@F@GetTitleLength#
-static int __cdecl mompy_4184(CyWinamp* self)
+static int __cdecl mompy_4183(CyWinamp* self)
 { return self->GetTitleLength(); }
 // c:@S@CyWinamp@F@GetTitleName#
-static const wchar_t* __cdecl mompy_4185(CyWinamp* self)
+static const wchar_t* __cdecl mompy_4184(CyWinamp* self)
 { static std::basic_string<unsigned short> s; s = self->GetTitleName(); return s.c_str(); }
 // c:@S@CyWinamp@F@GetTitleProgress#
-static int __cdecl mompy_4186(CyWinamp* self)
+static int __cdecl mompy_4185(CyWinamp* self)
 { return self->GetTitleProgress(); }
 // c:@S@CyWinamp@F@GetVolume#
-static int __cdecl mompy_4187(CyWinamp* self)
+static int __cdecl mompy_4186(CyWinamp* self)
 { return self->GetVolume(); }
 // c:@S@CyWinamp@F@Next#
-static void __cdecl mompy_4188(CyWinamp* self)
+static void __cdecl mompy_4187(CyWinamp* self)
 { self->Next(); }
 // c:@S@CyWinamp@F@Pause#
-static void __cdecl mompy_4189(CyWinamp* self)
+static void __cdecl mompy_4188(CyWinamp* self)
 { self->Pause(); }
 // c:@S@CyWinamp@F@Play#
-static void __cdecl mompy_4190(CyWinamp* self)
+static void __cdecl mompy_4189(CyWinamp* self)
 { self->Play(); }
 // c:@S@CyWinamp@F@Prev#
-static void __cdecl mompy_4191(CyWinamp* self)
+static void __cdecl mompy_4190(CyWinamp* self)
 { self->Prev(); }
 // c:@S@CyWinamp@F@SetVolume#I#
-static void __cdecl mompy_4192(CyWinamp* self, int a0)
+static void __cdecl mompy_4191(CyWinamp* self, int a0)
 { self->SetVolume(a0); }
 // c:@S@CyWinamp@F@Stop#
-static void __cdecl mompy_4193(CyWinamp* self)
+static void __cdecl mompy_4192(CyWinamp* self)
 { self->Stop(); }
 // c:@S@CyWinamp@F@isNone#
-static bool __cdecl mompy_4194(CyWinamp* self)
+static bool __cdecl mompy_4193(CyWinamp* self)
 { return self->isNone(); }
 // c:@F@cyAtWar#I#I#
-static bool __cdecl mompy_4195(int a0, int a1)
+static bool __cdecl mompy_4194(int a0, int a1)
 { return ::cyAtWar(a0, a1); }
 // c:@F@cyCardinalDirectionToDirection#$@E@CardinalDirectionTypes#
-static DirectionTypes __cdecl mompy_4196(CardinalDirectionTypes a0)
+static DirectionTypes __cdecl mompy_4195(CardinalDirectionTypes a0)
 { return ::cyCardinalDirectionToDirection(a0); }
 // c:@F@cyDirectionXYFromInt#I#I#
-static DirectionTypes __cdecl mompy_4197(int a0, int a1)
+static DirectionTypes __cdecl mompy_4196(int a0, int a1)
 { return ::cyDirectionXYFromInt(a0, a1); }
 // c:@F@cyDirectionXYFromPlot#*$@S@CyPlot#S0_#
-static DirectionTypes __cdecl mompy_4198(void* a0, void* a1)
+static DirectionTypes __cdecl mompy_4197(void* a0, void* a1)
 { return ::cyDirectionXYFromPlot((CyPlot*)a0, (CyPlot*)a1); }
 // c:@F@cyDxWrap#I#
-static int __cdecl mompy_4199(int a0)
+static int __cdecl mompy_4198(int a0)
 { return ::cyDxWrap(a0); }
 // c:@F@cyDyWrap#I#
-static int __cdecl mompy_4200(int a0)
+static int __cdecl mompy_4199(int a0)
 { return ::cyDyWrap(a0); }
 // c:@F@cyEstimateDirection#I#I#
-static DirectionTypes __cdecl mompy_4201(int a0, int a1)
+static DirectionTypes __cdecl mompy_4200(int a0, int a1)
 { return ::cyEstimateDirection(a0, a1); }
 // c:@F@cyFinalImprovementUpgrade#I#I#
-static int __cdecl mompy_4202(int a0, int a1)
+static int __cdecl mompy_4201(int a0, int a1)
 { return ::cyFinalImprovementUpgrade(a0, a1); }
 // c:@F@cyFloatRange#f#f#f#
-static float __cdecl mompy_4203(float a0, float a1, float a2)
+static float __cdecl mompy_4202(float a0, float a1, float a2)
 { return ::cyFloatRange(a0, a1, a2); }
 // c:@F@cyGetCity#$@S@IDInfo#
-static int __cdecl mompy_4204(IDInfo a0, void** ppOut)
+static int __cdecl mompy_4203(IDInfo a0, void** ppOut)
 { CyCity* r = ::cyGetCity(a0); if (!r) return 0; *ppOut = (void*)r->getCity(); delete r; return 1; }
 // c:@F@cyGetCombatOdds#*$@S@CyUnit#S0_#
-static int __cdecl mompy_4205(void* a0, void* a1)
+static int __cdecl mompy_4204(void* a0, void* a1)
 { return ::cyGetCombatOdds((CyUnit*)a0, (CyUnit*)a1); }
 // c:@F@cyGetEspionageModifier#I#I#
-static int __cdecl mompy_4206(int a0, int a1)
+static int __cdecl mompy_4205(int a0, int a1)
 { return ::cyGetEspionageModifier(a0, a1); }
 // c:@F@cyGetLandPlotsAsset#I#
-static int __cdecl mompy_4207(int a0)
+static int __cdecl mompy_4206(int a0)
 { return ::cyGetLandPlotsAsset(a0); }
 // c:@F@cyGetLandPlotsScore#I#
-static int __cdecl mompy_4208(int a0)
+static int __cdecl mompy_4207(int a0)
 { return ::cyGetLandPlotsScore(a0); }
 // c:@F@cyGetOppositeCardinalDirection#$@E@CardinalDirectionTypes#
-static CardinalDirectionTypes __cdecl mompy_4209(CardinalDirectionTypes a0)
+static CardinalDirectionTypes __cdecl mompy_4208(CardinalDirectionTypes a0)
 { return ::cyGetOppositeCardinalDirection(a0); }
 // c:@F@cyGetPopulationAsset#I#
-static int __cdecl mompy_4210(int a0)
+static int __cdecl mompy_4209(int a0)
 { return ::cyGetPopulationAsset(a0); }
 // c:@F@cyGetPopulationPower#I#
-static int __cdecl mompy_4211(int a0)
+static int __cdecl mompy_4210(int a0)
 { return ::cyGetPopulationPower(a0); }
 // c:@F@cyGetPopulationScore#I#
-static int __cdecl mompy_4212(int a0)
+static int __cdecl mompy_4211(int a0)
 { return ::cyGetPopulationScore(a0); }
 // c:@F@cyGetTechScore#I#
-static int __cdecl mompy_4213(int a0)
+static int __cdecl mompy_4212(int a0)
 { return ::cyGetTechScore(a0); }
 // c:@F@cyGetUnit#$@S@IDInfo#
-static int __cdecl mompy_4214(IDInfo a0, void** ppOut)
+static int __cdecl mompy_4213(IDInfo a0, void** ppOut)
 { CyUnit* r = ::cyGetUnit(a0); if (!r) return 0; *ppOut = (void*)r->getUnit(); delete r; return 1; }
 // c:@F@cyGetWonderScore#I#
-static int __cdecl mompy_4215(int a0)
+static int __cdecl mompy_4214(int a0)
 { return ::cyGetWonderScore(a0); }
 // c:@F@cyGetWorldSizeMaxConscript#I#
-static int __cdecl mompy_4216(int a0)
+static int __cdecl mompy_4215(int a0)
 { return ::cyGetWorldSizeMaxConscript(a0); }
 // c:@F@cyIntRange#I#I#I#
-static int __cdecl mompy_4217(int a0, int a1, int a2)
+static int __cdecl mompy_4216(int a0, int a1, int a2)
 { return ::cyIntRange(a0, a1, a2); }
 // c:@F@cyIsCardinalDirection#$@E@DirectionTypes#
-static bool __cdecl mompy_4218(DirectionTypes a0)
+static bool __cdecl mompy_4217(DirectionTypes a0)
 { return ::cyIsCardinalDirection(a0); }
 // c:@F@cyIsLimitedProject#I#
-static bool __cdecl mompy_4219(int a0)
+static bool __cdecl mompy_4218(int a0)
 { return ::cyIsLimitedProject(a0); }
 // c:@F@cyIsLimitedUnitClass#I#
-static bool __cdecl mompy_4220(int a0)
+static bool __cdecl mompy_4219(int a0)
 { return ::cyIsLimitedUnitClass(a0); }
 // c:@F@cyIsLimitedWonderClass#I#
-static bool __cdecl mompy_4221(int a0)
+static bool __cdecl mompy_4220(int a0)
 { return ::cyIsLimitedWonderClass(a0); }
 // c:@F@cyIsNationalUnitClass#I#
-static bool __cdecl mompy_4222(int a0)
+static bool __cdecl mompy_4221(int a0)
 { return ::cyIsNationalUnitClass(a0); }
 // c:@F@cyIsNationalWonderClass#I#
-static bool __cdecl mompy_4223(int a0)
+static bool __cdecl mompy_4222(int a0)
 { return ::cyIsNationalWonderClass(a0); }
 // c:@F@cyIsPotentialEnemy#I#I#
-static bool __cdecl mompy_4224(int a0, int a1)
+static bool __cdecl mompy_4223(int a0, int a1)
 { return ::cyIsPotentialEnemy(a0, a1); }
 // c:@F@cyIsPromotionValid#I#I#b#
-static bool __cdecl mompy_4225(int a0, int a1, bool a2)
+static bool __cdecl mompy_4224(int a0, int a1, bool a2)
 { return ::cyIsPromotionValid(a0, a1, a2); }
 // c:@F@cyIsReligionTech#I#
-static bool __cdecl mompy_4226(int a0)
+static bool __cdecl mompy_4225(int a0)
 { return ::cyIsReligionTech(a0); }
 // c:@F@cyIsTeamProject#I#
-static bool __cdecl mompy_4227(int a0)
+static bool __cdecl mompy_4226(int a0)
 { return ::cyIsTeamProject(a0); }
 // c:@F@cyIsTeamUnitClass#I#
-static bool __cdecl mompy_4228(int a0)
+static bool __cdecl mompy_4227(int a0)
 { return ::cyIsTeamUnitClass(a0); }
 // c:@F@cyIsTeamWonderClass#I#
-static bool __cdecl mompy_4229(int a0)
+static bool __cdecl mompy_4228(int a0)
 { return ::cyIsTeamWonderClass(a0); }
 // c:@F@cyIsTechRequiredForBuilding#I#I#
-static bool __cdecl mompy_4230(int a0, int a1)
+static bool __cdecl mompy_4229(int a0, int a1)
 { return ::cyIsTechRequiredForBuilding(a0, a1); }
 // c:@F@cyIsTechRequiredForProject#I#I#
-static bool __cdecl mompy_4231(int a0, int a1)
+static bool __cdecl mompy_4230(int a0, int a1)
 { return ::cyIsTechRequiredForProject(a0, a1); }
 // c:@F@cyIsTechRequiredForUnit#I#I#
-static bool __cdecl mompy_4232(int a0, int a1)
+static bool __cdecl mompy_4231(int a0, int a1)
 { return ::cyIsTechRequiredForUnit(a0, a1); }
 // c:@F@cyIsWorldProject#I#
-static bool __cdecl mompy_4233(int a0)
+static bool __cdecl mompy_4232(int a0)
 { return ::cyIsWorldProject(a0); }
 // c:@F@cyIsWorldUnitClass#I#
-static bool __cdecl mompy_4234(int a0)
+static bool __cdecl mompy_4233(int a0)
 { return ::cyIsWorldUnitClass(a0); }
 // c:@F@cyIsWorldWonderClass#I#
-static bool __cdecl mompy_4235(int a0)
+static bool __cdecl mompy_4234(int a0)
 { return ::cyIsWorldWonderClass(a0); }
 // c:@F@cyPlotCardinalDirection#I#I#$@E@CardinalDirectionTypes#
-static int __cdecl mompy_4236(int a0, int a1, CardinalDirectionTypes a2, void** ppOut)
+static int __cdecl mompy_4235(int a0, int a1, CardinalDirectionTypes a2, void** ppOut)
 { CyPlot* r = ::cyPlotCardinalDirection(a0, a1, a2); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@F@cyPlotCity#I#I#I#
-static int __cdecl mompy_4237(int a0, int a1, int a2, void** ppOut)
+static int __cdecl mompy_4236(int a0, int a1, int a2, void** ppOut)
 { CyPlot* r = ::cyPlotCity(a0, a1, a2); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@F@cyPlotCityXYFromCity#*$@S@CyCity#*$@S@CyPlot#
-static int __cdecl mompy_4238(void* a0, void* a1)
+static int __cdecl mompy_4237(void* a0, void* a1)
 { return ::cyPlotCityXYFromCity((CyCity*)a0, (CyPlot*)a1); }
 // c:@F@cyPlotCityXYFromInt#I#I#
-static int __cdecl mompy_4239(int a0, int a1)
+static int __cdecl mompy_4238(int a0, int a1)
 { return ::cyPlotCityXYFromInt(a0, a1); }
 // c:@F@cyPlotDirection#I#I#$@E@DirectionTypes#
-static int __cdecl mompy_4240(int a0, int a1, DirectionTypes a2, void** ppOut)
+static int __cdecl mompy_4239(int a0, int a1, DirectionTypes a2, void** ppOut)
 { CyPlot* r = ::cyPlotDirection(a0, a1, a2); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@F@cyPlotDistance#I#I#I#I#
-static int __cdecl mompy_4241(int a0, int a1, int a2, int a3)
+static int __cdecl mompy_4240(int a0, int a1, int a2, int a3)
 { return ::cyPlotDistance(a0, a1, a2, a3); }
 // c:@F@cyPlotXY#I#I#I#I#
-static int __cdecl mompy_4242(int a0, int a1, int a2, int a3, void** ppOut)
+static int __cdecl mompy_4241(int a0, int a1, int a2, int a3, void** ppOut)
 { CyPlot* r = ::cyPlotXY(a0, a1, a2, a3); if (!r) return 0; *ppOut = (void*)r->getPlot(); delete r; return 1; }
 // c:@F@cyStepDistance#I#I#I#I#
-static int __cdecl mompy_4243(int a0, int a1, int a2, int a3)
+static int __cdecl mompy_4242(int a0, int a1, int a2, int a3)
 { return ::cyStepDistance(a0, a1, a2, a3); }
 // c:@F@cysPlotCardinalDirection#I#I#$@E@CardinalDirectionTypes#
-static int __cdecl mompy_4244(int a0, int a1, CardinalDirectionTypes a2, void** ppOut)
+static int __cdecl mompy_4243(int a0, int a1, CardinalDirectionTypes a2, void** ppOut)
 { CyPlot* r = ::cysPlotCardinalDirection(a0, a1, a2); if (!r) return 0; *ppOut = (void*)r->getPlot(); return 1; }
 // c:@F@cysPlotXY#I#I#I#I#
-static int __cdecl mompy_4245(int a0, int a1, int a2, int a3, void** ppOut)
+static int __cdecl mompy_4244(int a0, int a1, int a2, int a3, void** ppOut)
 { CyPlot* r = ::cysPlotXY(a0, a1, a2, a3); if (!r) return 0; *ppOut = (void*)r->getPlot(); return 1; }
-static void* __cdecl mompy_4246() { return new CyArea(); }
-static void* __cdecl mompy_4247(void* p) { return new CyArea(*(CyArea*)p); }
-static void __cdecl mompy_4248(void* p) { delete (CyArea*)p; }
-static void* __cdecl mompy_4249() { return new CyArtFileMgr(); }
-static void* __cdecl mompy_4250(void* p) { return new CyArtFileMgr(*(CyArtFileMgr*)p); }
-static void __cdecl mompy_4251(void* p) { delete (CyArtFileMgr*)p; }
-static void* __cdecl mompy_4252() { return new CyCombatAura(); }
-static void* __cdecl mompy_4253(void* p) { return new CyCombatAura(*(CyCombatAura*)p); }
-static void __cdecl mompy_4254(void* p) { delete (CyCombatAura*)p; }
-static void* __cdecl mompy_4255() { return new CyDeal(); }
-static void* __cdecl mompy_4256(void* p) { return new CyDeal(*(CyDeal*)p); }
-static void __cdecl mompy_4257(void* p) { delete (CyDeal*)p; }
-static void* __cdecl mompy_4258() { return new CyGame(); }
-static void* __cdecl mompy_4259(void* p) { return new CyGame(*(CyGame*)p); }
-static void __cdecl mompy_4260(void* p) { delete (CyGame*)p; }
-static void* __cdecl mompy_4261() { return new CyGameTextMgr(); }
-static void* __cdecl mompy_4262(void* p) { return new CyGameTextMgr(*(CyGameTextMgr*)p); }
-static void __cdecl mompy_4263(void* p) { delete (CyGameTextMgr*)p; }
-static void* __cdecl mompy_4264() { return new CyGlobalContext(); }
-static void* __cdecl mompy_4265(void* p) { return new CyGlobalContext(*(CyGlobalContext*)p); }
-static void __cdecl mompy_4266(void* p) { delete (CyGlobalContext*)p; }
-static void* __cdecl mompy_4267() { return new CyHallOfFameInfo(); }
-static void* __cdecl mompy_4268(void* p) { return new CyHallOfFameInfo(*(CyHallOfFameInfo*)p); }
-static void __cdecl mompy_4269(void* p) { delete (CyHallOfFameInfo*)p; }
-static void* __cdecl mompy_4270() { return new CyMap(); }
-static void* __cdecl mompy_4271(void* p) { return new CyMap(*(CyMap*)p); }
-static void __cdecl mompy_4272(void* p) { delete (CyMap*)p; }
-static void* __cdecl mompy_4273() { return new CyMapGenerator(); }
-static void* __cdecl mompy_4274(void* p) { return new CyMapGenerator(*(CyMapGenerator*)p); }
-static void __cdecl mompy_4275(void* p) { delete (CyMapGenerator*)p; }
-static void* __cdecl mompy_4276() { return new CyMessageControl(); }
-static void* __cdecl mompy_4277(void* p) { return new CyMessageControl(*(CyMessageControl*)p); }
-static void __cdecl mompy_4278(void* p) { delete (CyMessageControl*)p; }
-static void* __cdecl mompy_4279() { return new CyPlayer(); }
-static void* __cdecl mompy_4280(void* p) { return new CyPlayer(*(CyPlayer*)p); }
-static void __cdecl mompy_4281(void* p) { delete (CyPlayer*)p; }
-static void* __cdecl mompy_4282() { return new CyReplayInfo(); }
-static void* __cdecl mompy_4283(void* p) { return new CyReplayInfo(*(CyReplayInfo*)p); }
-static void __cdecl mompy_4284(void* p) { delete (CyReplayInfo*)p; }
-static void* __cdecl mompy_4285() { return new CySelectionGroup(); }
-static void* __cdecl mompy_4286(void* p) { return new CySelectionGroup(*(CySelectionGroup*)p); }
-static void __cdecl mompy_4287(void* p) { delete (CySelectionGroup*)p; }
-static void* __cdecl mompy_4288() { return new CyTeam(); }
-static void* __cdecl mompy_4289(void* p) { return new CyTeam(*(CyTeam*)p); }
-static void __cdecl mompy_4290(void* p) { delete (CyTeam*)p; }
-static void* __cdecl mompy_4291() { return new CyWinamp(); }
-static void* __cdecl mompy_4292(void* p) { return new CyWinamp(*(CyWinamp*)p); }
-static void __cdecl mompy_4293(void* p) { delete (CyWinamp*)p; }
+static void* __cdecl mompy_4245() { return new CyArea(); }
+static void* __cdecl mompy_4246(void* p) { return new CyArea(*(CyArea*)p); }
+static void __cdecl mompy_4247(void* p) { delete (CyArea*)p; }
+static void* __cdecl mompy_4248() { return new CyArtFileMgr(); }
+static void* __cdecl mompy_4249(void* p) { return new CyArtFileMgr(*(CyArtFileMgr*)p); }
+static void __cdecl mompy_4250(void* p) { delete (CyArtFileMgr*)p; }
+static void* __cdecl mompy_4251() { return new CyCombatAura(); }
+static void* __cdecl mompy_4252(void* p) { return new CyCombatAura(*(CyCombatAura*)p); }
+static void __cdecl mompy_4253(void* p) { delete (CyCombatAura*)p; }
+static void* __cdecl mompy_4254() { return new CyDeal(); }
+static void* __cdecl mompy_4255(void* p) { return new CyDeal(*(CyDeal*)p); }
+static void __cdecl mompy_4256(void* p) { delete (CyDeal*)p; }
+static void* __cdecl mompy_4257() { return new CyGame(); }
+static void* __cdecl mompy_4258(void* p) { return new CyGame(*(CyGame*)p); }
+static void __cdecl mompy_4259(void* p) { delete (CyGame*)p; }
+static void* __cdecl mompy_4260() { return new CyGameTextMgr(); }
+static void* __cdecl mompy_4261(void* p) { return new CyGameTextMgr(*(CyGameTextMgr*)p); }
+static void __cdecl mompy_4262(void* p) { delete (CyGameTextMgr*)p; }
+static void* __cdecl mompy_4263() { return new CyGlobalContext(); }
+static void* __cdecl mompy_4264(void* p) { return new CyGlobalContext(*(CyGlobalContext*)p); }
+static void __cdecl mompy_4265(void* p) { delete (CyGlobalContext*)p; }
+static void* __cdecl mompy_4266() { return new CyHallOfFameInfo(); }
+static void* __cdecl mompy_4267(void* p) { return new CyHallOfFameInfo(*(CyHallOfFameInfo*)p); }
+static void __cdecl mompy_4268(void* p) { delete (CyHallOfFameInfo*)p; }
+static void* __cdecl mompy_4269() { return new CyMap(); }
+static void* __cdecl mompy_4270(void* p) { return new CyMap(*(CyMap*)p); }
+static void __cdecl mompy_4271(void* p) { delete (CyMap*)p; }
+static void* __cdecl mompy_4272() { return new CyMapGenerator(); }
+static void* __cdecl mompy_4273(void* p) { return new CyMapGenerator(*(CyMapGenerator*)p); }
+static void __cdecl mompy_4274(void* p) { delete (CyMapGenerator*)p; }
+static void* __cdecl mompy_4275() { return new CyMessageControl(); }
+static void* __cdecl mompy_4276(void* p) { return new CyMessageControl(*(CyMessageControl*)p); }
+static void __cdecl mompy_4277(void* p) { delete (CyMessageControl*)p; }
+static void* __cdecl mompy_4278() { return new CyPlayer(); }
+static void* __cdecl mompy_4279(void* p) { return new CyPlayer(*(CyPlayer*)p); }
+static void __cdecl mompy_4280(void* p) { delete (CyPlayer*)p; }
+static void* __cdecl mompy_4281() { return new CyReplayInfo(); }
+static void* __cdecl mompy_4282(void* p) { return new CyReplayInfo(*(CyReplayInfo*)p); }
+static void __cdecl mompy_4283(void* p) { delete (CyReplayInfo*)p; }
+static void* __cdecl mompy_4284() { return new CySelectionGroup(); }
+static void* __cdecl mompy_4285(void* p) { return new CySelectionGroup(*(CySelectionGroup*)p); }
+static void __cdecl mompy_4286(void* p) { delete (CySelectionGroup*)p; }
+static void* __cdecl mompy_4287() { return new CyTeam(); }
+static void* __cdecl mompy_4288(void* p) { return new CyTeam(*(CyTeam*)p); }
+static void __cdecl mompy_4289(void* p) { delete (CyTeam*)p; }
+static void* __cdecl mompy_4290() { return new CyWinamp(); }
+static void* __cdecl mompy_4291(void* p) { return new CyWinamp(*(CyWinamp*)p); }
+static void __cdecl mompy_4292(void* p) { delete (CyWinamp*)p; }
 // exact runtime type of a CvInfoBase (0: CvInfoBase itself or unregistered), and the pointer to it
-static int __cdecl mompy_4396(void* p, void** ppAdj)
+static int __cdecl mompy_4395(void* p, void** ppAdj)
 {
 	CvInfoBase* b = (CvInfoBase*)p;
 	if (typeid(*b) == typeid(CvHotkeyInfo)) { *ppAdj = (void*)dynamic_cast<CvHotkeyInfo*>(b); return 1; }
@@ -12925,110 +12922,110 @@ static int __cdecl mompy_4396(void* p, void** ppAdj)
 	*ppAdj = p;
 	return 0;
 }
-static void* __cdecl mompy_4294(void* p) { return static_cast<CvInfoBase*>((CvHotkeyInfo*)p); }
-static void* __cdecl mompy_4295(void* p) { return static_cast<CvHotkeyInfo*>((CvAIPromotionSpecializationInfo*)p); }
-static void* __cdecl mompy_4296(void* p) { return static_cast<CvHotkeyInfo*>((CvAdventureInfo*)p); }
-static void* __cdecl mompy_4297(void* p) { return static_cast<CvHotkeyInfo*>((CvAdventureStepInfo*)p); }
-static void* __cdecl mompy_4298(void* p) { return static_cast<CvInfoBase*>((CvAssetInfoBase*)p); }
-static void* __cdecl mompy_4299(void* p) { return static_cast<CvAssetInfoBase*>((CvArtInfoAsset*)p); }
-static void* __cdecl mompy_4300(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoScalableAsset*)p); }
-static void* __cdecl mompy_4301(void* p) { return static_cast<CvScalableInfo*>((CvArtInfoScalableAsset*)p); }
-static void* __cdecl mompy_4302(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoBonus*)p); }
-static void* __cdecl mompy_4303(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoBuilding*)p); }
-static void* __cdecl mompy_4304(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoCivilization*)p); }
-static void* __cdecl mompy_4305(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoFeature*)p); }
-static void* __cdecl mompy_4306(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoImprovement*)p); }
-static void* __cdecl mompy_4307(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoInterface*)p); }
-static void* __cdecl mompy_4308(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoLeaderhead*)p); }
-static void* __cdecl mompy_4309(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoMisc*)p); }
-static void* __cdecl mompy_4310(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoMovie*)p); }
-static void* __cdecl mompy_4311(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoTerrain*)p); }
-static void* __cdecl mompy_4312(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoUnit*)p); }
-static void* __cdecl mompy_4313(void* p) { return static_cast<CvHotkeyInfo*>((CvAutomateInfo*)p); }
-static void* __cdecl mompy_4314(void* p) { return static_cast<CvInfoBase*>((CvBonusClassInfo*)p); }
-static void* __cdecl mompy_4315(void* p) { return static_cast<CvInfoBase*>((CvBonusInfo*)p); }
-static void* __cdecl mompy_4316(void* p) { return static_cast<CvHotkeyInfo*>((CvBuildInfo*)p); }
-static void* __cdecl mompy_4317(void* p) { return static_cast<CvInfoBase*>((CvBuildingClassInfo*)p); }
-static void* __cdecl mompy_4318(void* p) { return static_cast<CvHotkeyInfo*>((CvBuildingInfo*)p); }
-static void* __cdecl mompy_4319(void* p) { return static_cast<CvHotkeyInfo*>((CvCitySpecializationInfo*)p); }
-static void* __cdecl mompy_4320(void* p) { return static_cast<CvHotkeyInfo*>((CvCityStateInfo*)p); }
-static void* __cdecl mompy_4321(void* p) { return static_cast<CvInfoBase*>((CvCivicInfo*)p); }
-static void* __cdecl mompy_4322(void* p) { return static_cast<CvInfoBase*>((CvCivicOptionInfo*)p); }
-static void* __cdecl mompy_4323(void* p) { return static_cast<CvInfoBase*>((CvCivilizationInfo*)p); }
-static void* __cdecl mompy_4324(void* p) { return static_cast<CvInfoBase*>((CvClimateInfo*)p); }
-static void* __cdecl mompy_4325(void* p) { return static_cast<CvInfoBase*>((CvColorInfo*)p); }
-static void* __cdecl mompy_4326(void* p) { return static_cast<CvHotkeyInfo*>((CvCombatAuraClassInfo*)p); }
-static void* __cdecl mompy_4327(void* p) { return static_cast<CvHotkeyInfo*>((CvCombatAuraInfo*)p); }
-static void* __cdecl mompy_4328(void* p) { return static_cast<CvHotkeyInfo*>((CvCommandInfo*)p); }
-static void* __cdecl mompy_4329(void* p) { return static_cast<CvInfoBase*>((CvCommerceInfo*)p); }
-static void* __cdecl mompy_4330(void* p) { return static_cast<CvHotkeyInfo*>((CvControlInfo*)p); }
-static void* __cdecl mompy_4331(void* p) { return static_cast<CvHotkeyInfo*>((CvCorporationInfo*)p); }
-static void* __cdecl mompy_4332(void* p) { return static_cast<CvInfoBase*>((CvCultureLevelInfo*)p); }
-static void* __cdecl mompy_4333(void* p) { return static_cast<CvInfoBase*>((CvDiplomacyInfo*)p); }
-static void* __cdecl mompy_4334(void* p) { return static_cast<CvInfoBase*>((CvDiplomacyTextInfo*)p); }
-static void* __cdecl mompy_4335(void* p) { return static_cast<CvHotkeyInfo*>((CvDungeonEventInfo*)p); }
-static void* __cdecl mompy_4336(void* p) { return static_cast<CvHotkeyInfo*>((CvDungeonInfo*)p); }
-static void* __cdecl mompy_4337(void* p) { return static_cast<CvHotkeyInfo*>((CvDurabilityInfo*)p); }
-static void* __cdecl mompy_4338(void* p) { return static_cast<CvInfoBase*>((CvEffectInfo*)p); }
-static void* __cdecl mompy_4339(void* p) { return static_cast<CvScalableInfo*>((CvEffectInfo*)p); }
-static void* __cdecl mompy_4340(void* p) { return static_cast<CvInfoBase*>((CvEmphasizeInfo*)p); }
-static void* __cdecl mompy_4341(void* p) { return static_cast<CvHotkeyInfo*>((CvEquipmentCategoryInfo*)p); }
-static void* __cdecl mompy_4342(void* p) { return static_cast<CvInfoBase*>((CvEraInfo*)p); }
-static void* __cdecl mompy_4343(void* p) { return static_cast<CvInfoBase*>((CvEspionageMissionInfo*)p); }
-static void* __cdecl mompy_4344(void* p) { return static_cast<CvInfoBase*>((CvEventInfo*)p); }
-static void* __cdecl mompy_4345(void* p) { return static_cast<CvInfoBase*>((CvEventTriggerInfo*)p); }
-static void* __cdecl mompy_4346(void* p) { return static_cast<CvHotkeyInfo*>((CvFeatureClassInfo*)p); }
-static void* __cdecl mompy_4347(void* p) { return static_cast<CvInfoBase*>((CvFeatureInfo*)p); }
-static void* __cdecl mompy_4348(void* p) { return static_cast<CvInfoBase*>((CvForceControlInfo*)p); }
-static void* __cdecl mompy_4349(void* p) { return static_cast<CvInfoBase*>((CvGameOptionInfo*)p); }
-static void* __cdecl mompy_4350(void* p) { return static_cast<CvInfoBase*>((CvGameSpeedInfo*)p); }
-static void* __cdecl mompy_4351(void* p) { return static_cast<CvInfoBase*>((CvGameText*)p); }
-static void* __cdecl mompy_4352(void* p) { return static_cast<CvInfoBase*>((CvGoodyInfo*)p); }
-static void* __cdecl mompy_4353(void* p) { return static_cast<CvInfoBase*>((CvGraphicOptionInfo*)p); }
-static void* __cdecl mompy_4354(void* p) { return static_cast<CvInfoBase*>((CvHandicapInfo*)p); }
-static void* __cdecl mompy_4355(void* p) { return static_cast<CvInfoBase*>((CvHurryInfo*)p); }
-static void* __cdecl mompy_4356(void* p) { return static_cast<CvInfoBase*>((CvImprovementBonusInfo*)p); }
-static void* __cdecl mompy_4357(void* p) { return static_cast<CvInfoBase*>((CvImprovementInfo*)p); }
-static void* __cdecl mompy_4358(void* p) { return static_cast<CvHotkeyInfo*>((CvInterfaceModeInfo*)p); }
-static void* __cdecl mompy_4359(void* p) { return static_cast<CvHotkeyInfo*>((CvLairResultInfo*)p); }
-static void* __cdecl mompy_4360(void* p) { return static_cast<CvInfoBase*>((CvLeaderHeadInfo*)p); }
-static void* __cdecl mompy_4361(void* p) { return static_cast<CvInfoBase*>((CvMPOptionInfo*)p); }
-static void* __cdecl mompy_4362(void* p) { return static_cast<CvInfoBase*>((CvMainMenuInfo*)p); }
-static void* __cdecl mompy_4363(void* p) { return static_cast<CvHotkeyInfo*>((CvManaschoolInfo*)p); }
-static void* __cdecl mompy_4364(void* p) { return static_cast<CvHotkeyInfo*>((CvMissionInfo*)p); }
-static void* __cdecl mompy_4365(void* p) { return static_cast<CvHotkeyInfo*>((CvPlaneInfo*)p); }
-static void* __cdecl mompy_4366(void* p) { return static_cast<CvInfoBase*>((CvPlayerColorInfo*)p); }
-static void* __cdecl mompy_4367(void* p) { return static_cast<CvInfoBase*>((CvPlayerOptionInfo*)p); }
-static void* __cdecl mompy_4368(void* p) { return static_cast<CvInfoBase*>((CvProcessInfo*)p); }
-static void* __cdecl mompy_4369(void* p) { return static_cast<CvInfoBase*>((CvProjectInfo*)p); }
-static void* __cdecl mompy_4370(void* p) { return static_cast<CvHotkeyInfo*>((CvPromotionInfo*)p); }
-static void* __cdecl mompy_4371(void* p) { return static_cast<CvInfoBase*>((CvPythonModulesInfo*)p); }
-static void* __cdecl mompy_4372(void* p) { return static_cast<CvInfoBase*>((CvQuestInfo*)p); }
-static void* __cdecl mompy_4373(void* p) { return static_cast<CvHotkeyInfo*>((CvReligionInfo*)p); }
-static void* __cdecl mompy_4374(void* p) { return static_cast<CvInfoBase*>((CvRouteInfo*)p); }
-static void* __cdecl mompy_4375(void* p) { return static_cast<CvInfoBase*>((CvRouteModelInfo*)p); }
-static void* __cdecl mompy_4376(void* p) { return static_cast<CvInfoBase*>((CvSeaLevelInfo*)p); }
-static void* __cdecl mompy_4377(void* p) { return static_cast<CvInfoBase*>((CvSpecialBuildingInfo*)p); }
-static void* __cdecl mompy_4378(void* p) { return static_cast<CvInfoBase*>((CvSpecialUnitInfo*)p); }
-static void* __cdecl mompy_4379(void* p) { return static_cast<CvHotkeyInfo*>((CvSpecialistInfo*)p); }
-static void* __cdecl mompy_4380(void* p) { return static_cast<CvHotkeyInfo*>((CvSpellInfo*)p); }
-static void* __cdecl mompy_4381(void* p) { return static_cast<CvInfoBase*>((CvTechInfo*)p); }
-static void* __cdecl mompy_4382(void* p) { return static_cast<CvHotkeyInfo*>((CvTerrainClassInfo*)p); }
-static void* __cdecl mompy_4383(void* p) { return static_cast<CvInfoBase*>((CvTerrainInfo*)p); }
-static void* __cdecl mompy_4384(void* p) { return static_cast<CvInfoBase*>((CvTraitInfo*)p); }
-static void* __cdecl mompy_4385(void* p) { return static_cast<CvInfoBase*>((CvTurnTimerInfo*)p); }
-static void* __cdecl mompy_4386(void* p) { return static_cast<CvInfoBase*>((CvTutorialInfo*)p); }
-static void* __cdecl mompy_4387(void* p) { return static_cast<CvInfoBase*>((CvUnitArtStyleTypeInfo*)p); }
-static void* __cdecl mompy_4388(void* p) { return static_cast<CvInfoBase*>((CvUnitClassInfo*)p); }
-static void* __cdecl mompy_4389(void* p) { return static_cast<CvHotkeyInfo*>((CvUnitInfo*)p); }
-static void* __cdecl mompy_4390(void* p) { return static_cast<CvInfoBase*>((CvUpkeepInfo*)p); }
-static void* __cdecl mompy_4391(void* p) { return static_cast<CvInfoBase*>((CvVictoryInfo*)p); }
-static void* __cdecl mompy_4392(void* p) { return static_cast<CvInfoBase*>((CvVoteInfo*)p); }
-static void* __cdecl mompy_4393(void* p) { return static_cast<CvInfoBase*>((CvVoteSourceInfo*)p); }
-static void* __cdecl mompy_4394(void* p) { return static_cast<CvInfoBase*>((CvWorldInfo*)p); }
-static void* __cdecl mompy_4395(void* p) { return static_cast<CvInfoBase*>((CvYieldInfo*)p); }
+static void* __cdecl mompy_4293(void* p) { return static_cast<CvInfoBase*>((CvHotkeyInfo*)p); }
+static void* __cdecl mompy_4294(void* p) { return static_cast<CvHotkeyInfo*>((CvAIPromotionSpecializationInfo*)p); }
+static void* __cdecl mompy_4295(void* p) { return static_cast<CvHotkeyInfo*>((CvAdventureInfo*)p); }
+static void* __cdecl mompy_4296(void* p) { return static_cast<CvHotkeyInfo*>((CvAdventureStepInfo*)p); }
+static void* __cdecl mompy_4297(void* p) { return static_cast<CvInfoBase*>((CvAssetInfoBase*)p); }
+static void* __cdecl mompy_4298(void* p) { return static_cast<CvAssetInfoBase*>((CvArtInfoAsset*)p); }
+static void* __cdecl mompy_4299(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoScalableAsset*)p); }
+static void* __cdecl mompy_4300(void* p) { return static_cast<CvScalableInfo*>((CvArtInfoScalableAsset*)p); }
+static void* __cdecl mompy_4301(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoBonus*)p); }
+static void* __cdecl mompy_4302(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoBuilding*)p); }
+static void* __cdecl mompy_4303(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoCivilization*)p); }
+static void* __cdecl mompy_4304(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoFeature*)p); }
+static void* __cdecl mompy_4305(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoImprovement*)p); }
+static void* __cdecl mompy_4306(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoInterface*)p); }
+static void* __cdecl mompy_4307(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoLeaderhead*)p); }
+static void* __cdecl mompy_4308(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoMisc*)p); }
+static void* __cdecl mompy_4309(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoMovie*)p); }
+static void* __cdecl mompy_4310(void* p) { return static_cast<CvArtInfoAsset*>((CvArtInfoTerrain*)p); }
+static void* __cdecl mompy_4311(void* p) { return static_cast<CvArtInfoScalableAsset*>((CvArtInfoUnit*)p); }
+static void* __cdecl mompy_4312(void* p) { return static_cast<CvHotkeyInfo*>((CvAutomateInfo*)p); }
+static void* __cdecl mompy_4313(void* p) { return static_cast<CvInfoBase*>((CvBonusClassInfo*)p); }
+static void* __cdecl mompy_4314(void* p) { return static_cast<CvInfoBase*>((CvBonusInfo*)p); }
+static void* __cdecl mompy_4315(void* p) { return static_cast<CvHotkeyInfo*>((CvBuildInfo*)p); }
+static void* __cdecl mompy_4316(void* p) { return static_cast<CvInfoBase*>((CvBuildingClassInfo*)p); }
+static void* __cdecl mompy_4317(void* p) { return static_cast<CvHotkeyInfo*>((CvBuildingInfo*)p); }
+static void* __cdecl mompy_4318(void* p) { return static_cast<CvHotkeyInfo*>((CvCitySpecializationInfo*)p); }
+static void* __cdecl mompy_4319(void* p) { return static_cast<CvHotkeyInfo*>((CvCityStateInfo*)p); }
+static void* __cdecl mompy_4320(void* p) { return static_cast<CvInfoBase*>((CvCivicInfo*)p); }
+static void* __cdecl mompy_4321(void* p) { return static_cast<CvInfoBase*>((CvCivicOptionInfo*)p); }
+static void* __cdecl mompy_4322(void* p) { return static_cast<CvInfoBase*>((CvCivilizationInfo*)p); }
+static void* __cdecl mompy_4323(void* p) { return static_cast<CvInfoBase*>((CvClimateInfo*)p); }
+static void* __cdecl mompy_4324(void* p) { return static_cast<CvInfoBase*>((CvColorInfo*)p); }
+static void* __cdecl mompy_4325(void* p) { return static_cast<CvHotkeyInfo*>((CvCombatAuraClassInfo*)p); }
+static void* __cdecl mompy_4326(void* p) { return static_cast<CvHotkeyInfo*>((CvCombatAuraInfo*)p); }
+static void* __cdecl mompy_4327(void* p) { return static_cast<CvHotkeyInfo*>((CvCommandInfo*)p); }
+static void* __cdecl mompy_4328(void* p) { return static_cast<CvInfoBase*>((CvCommerceInfo*)p); }
+static void* __cdecl mompy_4329(void* p) { return static_cast<CvHotkeyInfo*>((CvControlInfo*)p); }
+static void* __cdecl mompy_4330(void* p) { return static_cast<CvHotkeyInfo*>((CvCorporationInfo*)p); }
+static void* __cdecl mompy_4331(void* p) { return static_cast<CvInfoBase*>((CvCultureLevelInfo*)p); }
+static void* __cdecl mompy_4332(void* p) { return static_cast<CvInfoBase*>((CvDiplomacyInfo*)p); }
+static void* __cdecl mompy_4333(void* p) { return static_cast<CvInfoBase*>((CvDiplomacyTextInfo*)p); }
+static void* __cdecl mompy_4334(void* p) { return static_cast<CvHotkeyInfo*>((CvDungeonEventInfo*)p); }
+static void* __cdecl mompy_4335(void* p) { return static_cast<CvHotkeyInfo*>((CvDungeonInfo*)p); }
+static void* __cdecl mompy_4336(void* p) { return static_cast<CvHotkeyInfo*>((CvDurabilityInfo*)p); }
+static void* __cdecl mompy_4337(void* p) { return static_cast<CvInfoBase*>((CvEffectInfo*)p); }
+static void* __cdecl mompy_4338(void* p) { return static_cast<CvScalableInfo*>((CvEffectInfo*)p); }
+static void* __cdecl mompy_4339(void* p) { return static_cast<CvInfoBase*>((CvEmphasizeInfo*)p); }
+static void* __cdecl mompy_4340(void* p) { return static_cast<CvHotkeyInfo*>((CvEquipmentCategoryInfo*)p); }
+static void* __cdecl mompy_4341(void* p) { return static_cast<CvInfoBase*>((CvEraInfo*)p); }
+static void* __cdecl mompy_4342(void* p) { return static_cast<CvInfoBase*>((CvEspionageMissionInfo*)p); }
+static void* __cdecl mompy_4343(void* p) { return static_cast<CvInfoBase*>((CvEventInfo*)p); }
+static void* __cdecl mompy_4344(void* p) { return static_cast<CvInfoBase*>((CvEventTriggerInfo*)p); }
+static void* __cdecl mompy_4345(void* p) { return static_cast<CvHotkeyInfo*>((CvFeatureClassInfo*)p); }
+static void* __cdecl mompy_4346(void* p) { return static_cast<CvInfoBase*>((CvFeatureInfo*)p); }
+static void* __cdecl mompy_4347(void* p) { return static_cast<CvInfoBase*>((CvForceControlInfo*)p); }
+static void* __cdecl mompy_4348(void* p) { return static_cast<CvInfoBase*>((CvGameOptionInfo*)p); }
+static void* __cdecl mompy_4349(void* p) { return static_cast<CvInfoBase*>((CvGameSpeedInfo*)p); }
+static void* __cdecl mompy_4350(void* p) { return static_cast<CvInfoBase*>((CvGameText*)p); }
+static void* __cdecl mompy_4351(void* p) { return static_cast<CvInfoBase*>((CvGoodyInfo*)p); }
+static void* __cdecl mompy_4352(void* p) { return static_cast<CvInfoBase*>((CvGraphicOptionInfo*)p); }
+static void* __cdecl mompy_4353(void* p) { return static_cast<CvInfoBase*>((CvHandicapInfo*)p); }
+static void* __cdecl mompy_4354(void* p) { return static_cast<CvInfoBase*>((CvHurryInfo*)p); }
+static void* __cdecl mompy_4355(void* p) { return static_cast<CvInfoBase*>((CvImprovementBonusInfo*)p); }
+static void* __cdecl mompy_4356(void* p) { return static_cast<CvInfoBase*>((CvImprovementInfo*)p); }
+static void* __cdecl mompy_4357(void* p) { return static_cast<CvHotkeyInfo*>((CvInterfaceModeInfo*)p); }
+static void* __cdecl mompy_4358(void* p) { return static_cast<CvHotkeyInfo*>((CvLairResultInfo*)p); }
+static void* __cdecl mompy_4359(void* p) { return static_cast<CvInfoBase*>((CvLeaderHeadInfo*)p); }
+static void* __cdecl mompy_4360(void* p) { return static_cast<CvInfoBase*>((CvMPOptionInfo*)p); }
+static void* __cdecl mompy_4361(void* p) { return static_cast<CvInfoBase*>((CvMainMenuInfo*)p); }
+static void* __cdecl mompy_4362(void* p) { return static_cast<CvHotkeyInfo*>((CvManaschoolInfo*)p); }
+static void* __cdecl mompy_4363(void* p) { return static_cast<CvHotkeyInfo*>((CvMissionInfo*)p); }
+static void* __cdecl mompy_4364(void* p) { return static_cast<CvHotkeyInfo*>((CvPlaneInfo*)p); }
+static void* __cdecl mompy_4365(void* p) { return static_cast<CvInfoBase*>((CvPlayerColorInfo*)p); }
+static void* __cdecl mompy_4366(void* p) { return static_cast<CvInfoBase*>((CvPlayerOptionInfo*)p); }
+static void* __cdecl mompy_4367(void* p) { return static_cast<CvInfoBase*>((CvProcessInfo*)p); }
+static void* __cdecl mompy_4368(void* p) { return static_cast<CvInfoBase*>((CvProjectInfo*)p); }
+static void* __cdecl mompy_4369(void* p) { return static_cast<CvHotkeyInfo*>((CvPromotionInfo*)p); }
+static void* __cdecl mompy_4370(void* p) { return static_cast<CvInfoBase*>((CvPythonModulesInfo*)p); }
+static void* __cdecl mompy_4371(void* p) { return static_cast<CvInfoBase*>((CvQuestInfo*)p); }
+static void* __cdecl mompy_4372(void* p) { return static_cast<CvHotkeyInfo*>((CvReligionInfo*)p); }
+static void* __cdecl mompy_4373(void* p) { return static_cast<CvInfoBase*>((CvRouteInfo*)p); }
+static void* __cdecl mompy_4374(void* p) { return static_cast<CvInfoBase*>((CvRouteModelInfo*)p); }
+static void* __cdecl mompy_4375(void* p) { return static_cast<CvInfoBase*>((CvSeaLevelInfo*)p); }
+static void* __cdecl mompy_4376(void* p) { return static_cast<CvInfoBase*>((CvSpecialBuildingInfo*)p); }
+static void* __cdecl mompy_4377(void* p) { return static_cast<CvInfoBase*>((CvSpecialUnitInfo*)p); }
+static void* __cdecl mompy_4378(void* p) { return static_cast<CvHotkeyInfo*>((CvSpecialistInfo*)p); }
+static void* __cdecl mompy_4379(void* p) { return static_cast<CvHotkeyInfo*>((CvSpellInfo*)p); }
+static void* __cdecl mompy_4380(void* p) { return static_cast<CvInfoBase*>((CvTechInfo*)p); }
+static void* __cdecl mompy_4381(void* p) { return static_cast<CvHotkeyInfo*>((CvTerrainClassInfo*)p); }
+static void* __cdecl mompy_4382(void* p) { return static_cast<CvInfoBase*>((CvTerrainInfo*)p); }
+static void* __cdecl mompy_4383(void* p) { return static_cast<CvInfoBase*>((CvTraitInfo*)p); }
+static void* __cdecl mompy_4384(void* p) { return static_cast<CvInfoBase*>((CvTurnTimerInfo*)p); }
+static void* __cdecl mompy_4385(void* p) { return static_cast<CvInfoBase*>((CvTutorialInfo*)p); }
+static void* __cdecl mompy_4386(void* p) { return static_cast<CvInfoBase*>((CvUnitArtStyleTypeInfo*)p); }
+static void* __cdecl mompy_4387(void* p) { return static_cast<CvInfoBase*>((CvUnitClassInfo*)p); }
+static void* __cdecl mompy_4388(void* p) { return static_cast<CvHotkeyInfo*>((CvUnitInfo*)p); }
+static void* __cdecl mompy_4389(void* p) { return static_cast<CvInfoBase*>((CvUpkeepInfo*)p); }
+static void* __cdecl mompy_4390(void* p) { return static_cast<CvInfoBase*>((CvVictoryInfo*)p); }
+static void* __cdecl mompy_4391(void* p) { return static_cast<CvInfoBase*>((CvVoteInfo*)p); }
+static void* __cdecl mompy_4392(void* p) { return static_cast<CvInfoBase*>((CvVoteSourceInfo*)p); }
+static void* __cdecl mompy_4393(void* p) { return static_cast<CvInfoBase*>((CvWorldInfo*)p); }
+static void* __cdecl mompy_4394(void* p) { return static_cast<CvInfoBase*>((CvYieldInfo*)p); }
 
-static void* const s_mompy[4397] = {
+static void* const s_mompy[4396] = {
 	(void*)&mompy_0,
 	(void*)&mompy_1,
 	(void*)&mompy_2,
@@ -17425,13 +17422,12 @@ static void* const s_mompy[4397] = {
 	(void*)&mompy_4393,
 	(void*)&mompy_4394,
 	(void*)&mompy_4395,
-	(void*)&mompy_4396,
 };
 
 // Handed to the shim at attach time; it checks the count and the signature hash.
 extern "C" __declspec(dllexport) int __cdecl momcore_pyTable(void* const** ppTable, unsigned* pSig)
 {
 	*ppTable = s_mompy;
-	*pSig = 0x6E299C67;
-	return 4397;
+	*pSig = 0x23CEC119;
+	return 4396;
 }

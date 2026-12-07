@@ -55,6 +55,15 @@ static void (__cdecl* s_pfnDeleteSelectionGroup)(void*) = NULL;
 static void (__cdecl* s_pfnMapSerialize)(void*, void*, int) = NULL;
 extern "C" void* shimWrapIFace_FDataStreamBase(void* p);              // generated/ifaces.cpp
 extern "C" void shimStreamReport(void (*pfnLog)(const char*));        // generated/ifaces.cpp
+// Python stand-ins (Phase 3b.4): pybind/generated/pybind.cpp and pybind/manual.cpp
+#include "pybind/ShimPyManual.h"
+extern "C" int shimPyCount();
+extern "C" unsigned shimPySig();
+extern "C" void** shimPyTable();
+extern "C" void** shimPyManualTable();
+extern "C" void* shimMakePyObject(const char* szType, void* p);
+typedef int (__cdecl* PyTableFn)(void* const** ppTable, unsigned* pSig);
+typedef int (__cdecl* PyManualTableFn)(void* const** ppTable, int* piVersion);
 static unsigned long s_entityHeals[SHIMFAM_COUNT];
 
 // Last boundary events, dumped by the crash handler. Cheap enough for the hot path.
@@ -318,7 +327,7 @@ static void __cdecl hookDestroyProxy(int family, void* pProxy)
 	}
 }
 
-static const ShimHooks s_hooks = { SHIM_CORE_ABI_VERSION, &hookCreateProxy, &hookDestroyProxy };
+static const ShimHooks s_hooks = { SHIM_CORE_ABI_VERSION, &hookCreateProxy, &hookDestroyProxy, &shimMakePyObject };
 
 static bool isGroupVtbl(const void* vt);   // defined with the selection group code below
 
@@ -546,6 +555,41 @@ extern "C" int shimXlateAttach(void* hCore, char* szErr, int cchErr)
 	s_pfnNewSelectionGroup = info.pfnNewSelectionGroup;
 	s_pfnDeleteSelectionGroup = info.pfnDeleteSelectionGroup;
 	s_pfnMapSerialize = info.pfnMapSerialize;
+
+	// Python stand-ins: both core tables must match what this shim was generated against.
+	PyTableFn pfnPy = (PyTableFn)GetProcAddress((HMODULE)hCore, "momcore_pyTable");
+	PyManualTableFn pfnPyManual = (PyManualTableFn)GetProcAddress((HMODULE)hCore, "momcore_pyManualTable");
+	if (pfnPy == NULL || pfnPyManual == NULL)
+	{
+		_snprintf(szErr, cchErr, "Shim: MoMCore.dll has no Python tables; core and shim don't match");
+		szErr[cchErr - 1] = 0;
+		return 0;
+	}
+	void* const* pTable = NULL;
+	unsigned uSig = 0;
+	int n = pfnPy(&pTable, &uSig);
+	if (n != shimPyCount() || uSig != shimPySig())
+	{
+		_snprintf(szErr, cchErr, "Shim: Python table mismatch (core %d entries, signature %08X; shim %d, %08X). "
+			"Rebuild core and shim together.", n, uSig, shimPyCount(), shimPySig());
+		szErr[cchErr - 1] = 0;
+		return 0;
+	}
+	memcpy(shimPyTable(), pTable, n * sizeof(void*));
+	int iVersion = 0;
+	int nManual = pfnPyManual(&pTable, &iVersion);
+	if (nManual != SPM_COUNT || iVersion != SHIM_PY_MANUAL_VERSION)
+	{
+		_snprintf(szErr, cchErr, "Shim: hand-written Python table mismatch (core %d/v%d, shim %d/v%d)",
+			nManual, iVersion, SPM_COUNT, SHIM_PY_MANUAL_VERSION);
+		szErr[cchErr - 1] = 0;
+		return 0;
+	}
+	memcpy(shimPyManualTable(), pTable, nManual * sizeof(void*));
+	_snprintf(sz, sizeof(sz), "# Python: %d core entries (signature %08X) + %d hand-written; bindings registered by the shim",
+		n, uSig, nManual);
+	sz[sizeof(sz) - 1] = 0;
+	logLine(sz);
 	return 1;
 }
 
