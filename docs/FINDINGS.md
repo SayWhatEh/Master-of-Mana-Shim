@@ -278,6 +278,18 @@ rounds): a VC7.1 core with `EXE_LAYOUT=1` (tag `exel`) gave oracle runs 43–44 
 the baseline (32↔43, 33↔44); audit clean; the maintainer's UI check (popups, diplomacy, combat, save/load)
 showed nothing wrong. `tools/build_vc71.sh` gained `KEEP_GOING=1` (all compile errors in one pass).
 
+**Group 2** (CvInfoBase: 12 strings and 2 vectors, the base of every info; CvGameText; CvUnitFormationInfo;
+CvEffectInfo/CvAttachableInfo paths): the getters already returned `const char*`/`const wchar*`, so callers were
+untouched. The XML loader and streams fill std strings, so those call sites go through `exeOut(x)`: a temporary
+CvString/CvWString copied back into the replica at the end of the statement (the identity in default builds).
+`CvUnitFormationInfo::getEventTypes` returns the replica vector; ShimSer.h has codecs for the replicas and the
+generated core entries send returned containers by template (`shimSerSendPtr`). No C4172 (reference to a
+temporary) in the replica build. Oracle runs 47–48 identical to each other and to the baseline (32↔47, 33↔48);
+audit clean; the maintainer's UI check (help text, Civilopedia, names, formations, save/load) fine.
+
+**Line endings:** Dev Source files are CRLF. Python text-mode edits in group 1 had rewritten nine of them as LF
+(whole-file diffs). Restored against the root commit; Dev Source edits now keep CRLF (read/write bytes).
+
 ## Phase 4.2 part 2 survey: core classes the exe allocates or reads inline (2026-12-07)
 
 Data: `abi/layouts_mod.json`, `abi/inline_access.json`, `shim/generated/REPORT.md`. Under MSVC 2022 (x86),

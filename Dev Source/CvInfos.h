@@ -105,20 +105,21 @@ protected:
 /**	TrueModular								END													**/
 /*************************************************************************************************/
 
-	CvString m_szType;
-	CvString m_szButton;				// Used for Infos that don't require an ArtAssetInfo
-	CvWString m_szTextKey;
-	CvWString m_szCivilopediaKey;
-	CvWString m_szHelpKey;
-	CvWString m_szStrategyKey;
+	// CvInfoBase is the base of CvGameText/CvUnitFormationInfo, which the exe allocates: VC7.1 layout (ExeLayout.h).
+	ExeString m_szType;
+	ExeString m_szButton;				// Used for Infos that don't require an ArtAssetInfo
+	ExeWString m_szTextKey;
+	ExeWString m_szCivilopediaKey;
+	ExeWString m_szHelpKey;
+	ExeWString m_szStrategyKey;
 
 	// translated text
-	std::vector<CvString> m_aszExtraXMLforPass3;
-	mutable std::vector<CvWString> m_aCachedDescriptions;
-	mutable CvWString m_szCachedText;
-	mutable CvWString m_szCachedHelp;
-	mutable CvWString m_szCachedStrategy;
-	mutable CvWString m_szCachedCivilopedia;
+	EXE_VECTOR(ExeString) m_aszExtraXMLforPass3;
+	mutable EXE_VECTOR(ExeWString) m_aCachedDescriptions;
+	mutable ExeWString m_szCachedText;
+	mutable ExeWString m_szCachedHelp;
+	mutable ExeWString m_szCachedStrategy;
+	mutable ExeWString m_szCachedCivilopedia;
 };
 
 //
@@ -3371,7 +3372,7 @@ public:
 /*************************************************************************************************/
 /**	TrueModular								END													**/
 /*************************************************************************************************/
-	DllExport const std::vector<EntityEventTypes> & getEventTypes() const;
+	DllExport const EXE_VECTOR(EntityEventTypes) & getEventTypes() const;
 
 	DllExport int getNumUnitEntries() const;
 	DllExport const CvUnitEntry &getUnitEntry(int index) const;
@@ -3387,12 +3388,12 @@ public:
 
 protected:
 
-	CvString m_szFormationType;
-	std::vector<EntityEventTypes>	m_vctEventTypes;		//!< The list of EntityEventTypes that this formation is intended for
+	ExeString m_szFormationType;   // the exe allocates CvUnitFormationInfo (ExeLayout.h)
+	EXE_VECTOR(EntityEventTypes)	m_vctEventTypes;		//!< The list of EntityEventTypes that this formation is intended for
 
-	std::vector<CvUnitEntry> m_vctUnitEntries;
-	std::vector<CvUnitEntry> m_vctGreatUnitEntries;
-	std::vector<CvUnitEntry> m_vctSiegeUnitEntries;
+	EXE_VECTOR(CvUnitEntry) m_vctUnitEntries;
+	EXE_VECTOR(CvUnitEntry) m_vctGreatUnitEntries;
+	EXE_VECTOR(CvUnitEntry) m_vctSiegeUnitEntries;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -9480,9 +9481,9 @@ public:
 
 protected:
 
-	CvWString m_szText;
-	CvWString m_szGender;
-	CvWString m_szPlural;
+	ExeWString m_szText;   // the exe allocates CvGameText and may read gender/plural inline (ExeLayout.h)
+	ExeWString m_szGender;
+	ExeWString m_szPlural;
 
 	static int NUM_LANGUAGES;
 };
@@ -9595,7 +9596,7 @@ public:
 /*************************************************************************************************/
 
 private:
-	CvString m_szPath;
+	ExeString m_szPath;   // the exe may read getPath() inline (ExeLayout.h)
 	float m_fUpdateRate;
 	bool m_bProjectile;
 	bool m_bSticky;
@@ -9635,7 +9636,7 @@ public:
 /*************************************************************************************************/
 
 private:
-	CvString m_szPath;
+	ExeString m_szPath;   // the exe may read getPath() inline (ExeLayout.h)
 	float m_fUpdateRate;
 };
 

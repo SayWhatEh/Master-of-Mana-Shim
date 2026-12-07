@@ -64,12 +64,12 @@ void CvInfoBase::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 /**	TrueModular								END													**/
 /*************************************************************************************************/
-	pStream->ReadString(m_szType);
-	pStream->ReadString(m_szCivilopediaKey);
-	pStream->ReadString(m_szHelpKey);
-	pStream->ReadString(m_szStrategyKey);
-	pStream->ReadString(m_szButton);
-	pStream->ReadString(m_szTextKey);
+	pStream->ReadString(exeOut(m_szType));
+	pStream->ReadString(exeOut(m_szCivilopediaKey));
+	pStream->ReadString(exeOut(m_szHelpKey));
+	pStream->ReadString(exeOut(m_szStrategyKey));
+	pStream->ReadString(exeOut(m_szButton));
+	pStream->ReadString(exeOut(m_szTextKey));
 }
 
 void CvInfoBase::write(FDataStreamBase* pStream)
@@ -84,12 +84,12 @@ void CvInfoBase::write(FDataStreamBase* pStream)
 /*************************************************************************************************/
 /**	TrueModular								END													**/
 /*************************************************************************************************/
-	pStream->WriteString(m_szType);
-	pStream->WriteString(m_szCivilopediaKey);
-	pStream->WriteString(m_szHelpKey);
-	pStream->WriteString(m_szStrategyKey);
-	pStream->WriteString(m_szButton);
-	pStream->WriteString(m_szTextKey);
+	pStream->WriteString(exeStr(m_szType));
+	pStream->WriteString(exeStr(m_szCivilopediaKey));
+	pStream->WriteString(exeStr(m_szHelpKey));
+	pStream->WriteString(exeStr(m_szStrategyKey));
+	pStream->WriteString(exeStr(m_szButton));
+	pStream->WriteString(exeStr(m_szTextKey));
 }
 
 void CvInfoBase::reset()
@@ -262,7 +262,7 @@ bool CvInfoBase::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bGraphicalOnly, "bGraphicalOnly");
 
 	// TYPE
-	pXML->GetChildXmlValByName(m_szType, "Type");
+	pXML->GetChildXmlValByName(exeOut(m_szType), "Type");
 /*************************************************************************************************/
 /**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
 /**	Most of this data is read and used immediately, rather than the typical "read and stored"	**/
@@ -342,19 +342,19 @@ bool CvInfoBase::read(CvXMLLoadUtility* pXML)
 /*************************************************************************************************/
 
 	// DESCRIPTION
-	pXML->GetChildXmlValByName(m_szTextKey, "Description");
+	pXML->GetChildXmlValByName(exeOut(m_szTextKey), "Description");
 
 	// CIVILOPEDIA
-	pXML->GetChildXmlValByName(m_szCivilopediaKey, "Civilopedia");
+	pXML->GetChildXmlValByName(exeOut(m_szCivilopediaKey), "Civilopedia");
 
 	// HELP
-	pXML->GetChildXmlValByName(m_szHelpKey, "Help");
+	pXML->GetChildXmlValByName(exeOut(m_szHelpKey), "Help");
 
 	// STRATEGY
-	pXML->GetChildXmlValByName(m_szStrategyKey, "Strategy");
+	pXML->GetChildXmlValByName(exeOut(m_szStrategyKey), "Strategy");
 
 	// BUTTON
-	pXML->GetChildXmlValByName(m_szButton, "Button");
+	pXML->GetChildXmlValByName(exeOut(m_szButton), "Button");
 
 	return true;
 }
@@ -12798,7 +12798,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	m_paszUnitNames = new CvString[m_iNumUnitNames];
 	stream->ReadString(m_iNumUnitNames, m_paszUnitNames);
 
-	stream->ReadString(m_szFormationType);
+	stream->ReadString(exeOut(m_szFormationType));
 
 	updateArtDefineButton();
 }
@@ -13074,7 +13074,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->WriteString(m_iGroupDefinitions, m_paszMiddleArtDefineTags);
 	stream->WriteString(m_iNumUnitNames, m_paszUnitNames);
 
-	stream->WriteString(m_szFormationType);
+	stream->WriteString(exeStr(m_szFormationType));
 }
 
 //
@@ -13428,7 +13428,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	pXML->GetChildXmlValByName(m_szFormationType, "FormationType");
+	pXML->GetChildXmlValByName(exeOut(m_szFormationType), "FormationType");
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"UniqueNames"))
 	{
@@ -14125,7 +14125,7 @@ const TCHAR* CvUnitFormationInfo::getFormationType() const
 	return m_szFormationType;
 }
 
-const std::vector<EntityEventTypes> & CvUnitFormationInfo::getEventTypes() const
+const EXE_VECTOR(EntityEventTypes)& CvUnitFormationInfo::getEventTypes() const
 {
 	return m_vctEventTypes;
 }
@@ -14183,7 +14183,7 @@ bool CvUnitFormationInfo::read(CvXMLLoadUtility* pXML)
 		return false;
 	}
 
-	pXML->GetChildXmlValByName(m_szFormationType, "FormationType");
+	pXML->GetChildXmlValByName(exeOut(m_szFormationType), "FormationType");
 
 	if ( gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EventMaskList" ))
 	{
@@ -36230,7 +36230,7 @@ bool CvGameText::read(CvXMLLoadUtility* pXML)
 	}
 
 	gDLL->getXMLIFace()->SetToChild(pXML->GetXML()); // Move down to Child level
-	pXML->GetXmlVal(m_szType);		// TAG
+	pXML->GetXmlVal(exeOut(m_szType));		// TAG
 
 	static const int iMaxNumLanguages = GC.getDefineINT("MAX_NUM_LANGUAGES");
 	int iNumLanguages = NUM_LANGUAGES ? NUM_LANGUAGES : iMaxNumLanguages + 1;

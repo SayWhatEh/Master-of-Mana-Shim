@@ -524,7 +524,7 @@ extern "C" CvUnit * __cdecl momcore_193(const CvPlot* self, PlayerTypes a0, Play
 { return self->CvPlot::getBestDefender(a0, a1, a2, a3, a4, a5); }
 // ?getBlendList@CvArtInfoTerrain@@QAEAAV?$vector@U?$pair@HH@std@@V?$allocator@U?$pair@HH@std@@@2@@std@@H@Z
 extern "C" void __cdecl momcore_194(CvArtInfoTerrain* self, int a0, ShimStrSink rs)
-{ const std::vector<std::pair<int, int> >* r = &self->CvArtInfoTerrain::getBlendList(a0); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(&self->CvArtInfoTerrain::getBlendList(a0), rs); }
 // ?getBonusDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 extern "C" void __cdecl momcore_195(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
 { std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getBonusDataForWB(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
@@ -806,7 +806,7 @@ extern "C" DiploCommentTypes __cdecl momcore_289(const CvDiploParameters* self)
 { return self->CvDiploParameters::getDiploComment(); }
 // ?getDiplomacy@CvPlayer@@QBEABV?$list@PAVCvDiploParameters@@V?$allocator@PAVCvDiploParameters@@@std@@@std@@XZ
 extern "C" void __cdecl momcore_290(const CvPlayer* self, ShimStrSink rs)
-{ const std::list<CvDiploParameters *>* r = &self->CvPlayer::getDiplomacy(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(&self->CvPlayer::getDiplomacy(), rs); }
 // ?getDiplomacyScreen@CvGlobals@@QAEPAVCvDiplomacyScreen@@XZ
 extern "C" CvDiplomacyScreen * __cdecl momcore_291(CvGlobals* self)
 { return self->CvGlobals::getDiplomacyScreen(); }
@@ -857,7 +857,7 @@ extern "C" int __cdecl momcore_306(CvSpaceShipInfo* self)
 { return self->CvSpaceShipInfo::getEventCode(); }
 // ?getEventTypes@CvUnitFormationInfo@@QBEABV?$vector@W4EntityEventTypes@@V?$allocator@W4EntityEventTypes@@@std@@@std@@XZ
 extern "C" void __cdecl momcore_307(const CvUnitFormationInfo* self, ShimStrSink rs)
-{ const std::vector<EntityEventTypes>* r = &self->CvUnitFormationInfo::getEventTypes(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(&self->CvUnitFormationInfo::getEventTypes(), rs); }
 // ?getExchangeAngle@CvArtInfoUnit@@QBEMXZ
 extern "C" float __cdecl momcore_308(const CvArtInfoUnit* self)
 { return self->CvArtInfoUnit::getExchangeAngle(); }
@@ -938,7 +938,7 @@ extern "C" CvGameAI & __cdecl momcore_335(CvGlobals* self)
 { return self->CvGlobals::getGame(); }
 // ?getGameMessages@CvPlayer@@QBEABV?$list@VCvTalkingHeadMessage@@V?$allocator@VCvTalkingHeadMessage@@@std@@@std@@XZ
 extern "C" void __cdecl momcore_336(const CvPlayer* self, ShimStrSink rs)
-{ const std::list<CvTalkingHeadMessage>* r = &self->CvPlayer::getGameMessages(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(&self->CvPlayer::getGameMessages(), rs); }
 // ?getGameMultiplayer@CvInitCore@@QBE_NXZ
 extern "C" bool __cdecl momcore_337(const CvInitCore* self)
 { return self->CvInitCore::getGameMultiplayer(); }
@@ -1145,7 +1145,7 @@ extern "C" void __cdecl momcore_405(CvGameTextMgr* self, const void* a0p, int a0
 { CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::getInterfaceCenterText(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?getInterfaceModeInfo@CvGlobals@@QAEAAV?$vector@PAVCvInterfaceModeInfo@@V?$allocator@PAVCvInterfaceModeInfo@@@std@@@std@@XZ
 extern "C" void __cdecl momcore_406(CvGlobals* self, ShimStrSink rs)
-{ const std::vector<CvInterfaceModeInfo *>* r = &self->CvGlobals::getInterfaceModeInfo(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(&self->CvGlobals::getInterfaceModeInfo(), rs); }
 // ?getInterfaceModeInfo@CvGlobals@@QAEAAVCvInterfaceModeInfo@@W4InterfaceModeTypes@@@Z
 extern "C" CvInterfaceModeInfo & __cdecl momcore_407(CvGlobals* self, InterfaceModeTypes a0)
 { return self->CvGlobals::getInterfaceModeInfo(a0); }
@@ -1640,7 +1640,7 @@ extern "C" int __cdecl momcore_574(CvSpaceShipInfo* self)
 { return self->CvSpaceShipInfo::getPartNumber(); }
 // ?getPath@CvAnimationPathInfo@@QAEPAV?$vector@U?$pair@HM@std@@V?$allocator@U?$pair@HM@std@@@2@@std@@XZ
 extern "C" void __cdecl momcore_575(CvAnimationPathInfo* self, ShimStrSink rs)
-{ const std::vector<std::pair<int, float> >* r = self->CvAnimationPathInfo::getPath(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(self->CvAnimationPathInfo::getPath(), rs); }
 // ?getPath@CvAssetInfoBase@@QBEPBDXZ
 extern "C" const char * __cdecl momcore_576(const CvAssetInfoBase* self)
 { return self->CvAssetInfoBase::getPath(); }
@@ -1778,7 +1778,7 @@ extern "C" float __cdecl momcore_620(const CvPlot* self)
 { return self->CvPlot::getPointY(); }
 // ?getPopups@CvPlayer@@QBEABV?$list@PAVCvPopupInfo@@V?$allocator@PAVCvPopupInfo@@@std@@@std@@XZ
 extern "C" void __cdecl momcore_621(const CvPlayer* self, ShimStrSink rs)
-{ const std::list<CvPopupInfo *>* r = &self->CvPlayer::getPopups(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(&self->CvPlayer::getPopups(), rs); }
 // ?getPortal@CvGlobals@@QAEAAVCvPortal@@XZ
 extern "C" CvPortal & __cdecl momcore_622(CvGlobals* self)
 { return self->CvGlobals::getPortal(); }
@@ -2237,7 +2237,7 @@ extern "C" bool __cdecl momcore_778(const CvInitCore* self)
 { return self->CvInitCore::getWBMapScript(); }
 // ?getWallOverridePoints@CvCity@@QBEABV?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@XZ
 extern "C" void __cdecl momcore_779(const CvCity* self, ShimStrSink rs)
-{ const std::vector<std::pair<float, float> >* r = &self->CvCity::getWallOverridePoints(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
+{ shimSerSendPtr(&self->CvCity::getWallOverridePoints(), rs); }
 // ?getWaterHeight@CvLandscapeInfo@@QBEHXZ
 extern "C" int __cdecl momcore_780(const CvLandscapeInfo* self)
 { return self->CvLandscapeInfo::getWaterHeight(); }

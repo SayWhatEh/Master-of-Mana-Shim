@@ -772,8 +772,8 @@ def emit(entries, outdir, manifest):
                        (f"{e['cls']}::{e['name']}" if e["static"] else f"::{e['name']}"))
                 get = f"{tgt}({cargs})" if rser[0] == "ptr" else f"&{tgt}({cargs})"
                 f.write(f"// {e['mangled']}\nextern \"C\" void __cdecl momcore_{i}({sig})\n")
-                f.write("{ " + cpre + f"const {rser[1]}* r = {get}; " + cpost
-                        + "if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }\n")
+                # by template: in EXE_LAYOUT builds the returned type is a replica (Dev Source/ExeLayout.h)
+                f.write("{ " + cpre + cpost + f"shimSerSendPtr({get}, rs); }}\n")
                 continue
             if form == "retstr" or (rsk and form == "plain"):
                 fargs = ", ".join(cpar + ["ShimStrSink rs"])

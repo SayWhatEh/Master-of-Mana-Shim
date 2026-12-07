@@ -29,6 +29,8 @@ typedef CvString ExeString;
 typedef CvWString ExeWString;
 #define EXE_VECTOR(T) std::vector< T >
 #define EXE_STR_RET(T) const T&     // getters of such fields keep returning references
+// exeOut(x): x for an API that fills a std::string&/std::wstring& (XML loader, streams). Identity here.
+template <class T> inline T& exeOut(T& x) { return x; }
 inline const CvString& exeStr(const ExeString& s) { return s; }
 inline const CvWString& exeStr(const ExeWString& s) { return s; }
 inline void exeReadString(FDataStreamBase& s, ExeWString& x) { s.ReadString(x); }
@@ -154,6 +156,23 @@ typedef ExeBasicString<char, CvString> ExeString;
 typedef ExeBasicString<wchar, CvWString> ExeWString;
 inline CvString exeStr(const ExeString& s) { return s.str(); }
 inline CvWString exeStr(const ExeWString& s) { return s.str(); }
+// exeOut(x): hand an API that fills a std::string&/std::wstring& (XML loader, streams) a temporary CvString/
+// CvWString; it is copied into x at the end of the full expression. Any other type: x itself.
+template <class X, class S> class ExeOutTmp
+{
+public:
+	explicit ExeOutTmp(X& x) : m_x(x), m_t(x.str()) {}
+	~ExeOutTmp() { m_x = m_t; }
+	operator S&() { return m_t; }
+private:
+	X& m_x;
+	S m_t;
+};
+inline ExeOutTmp<ExeString, CvString> exeOut(ExeString& x) { return ExeOutTmp<ExeString, CvString>(x); }
+inline ExeOutTmp<ExeWString, CvWString> exeOut(ExeWString& x) { return ExeOutTmp<ExeWString, CvWString>(x); }
+template <class T> inline T& exeOut(T& x) { return x; }
+template <class T> inline const T& exeStr(const T& x) { return x; }
+
 // Save streams take std strings: go through a copy.
 inline void exeReadString(FDataStreamBase& s, ExeWString& x) { CvWString t; s.ReadString(t); x = t; }
 inline void exeReadString(FDataStreamBase& s, ExeString& x) { CvString t; s.ReadString(t); x = t; }

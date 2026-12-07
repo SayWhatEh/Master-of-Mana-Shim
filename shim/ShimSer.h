@@ -379,6 +379,19 @@ template <> struct ShimSerT<CvStatBase*>
 	static void release(CvStatBase*& v) { delete v; v = NULL; }
 };
 
+// ---- the core's VC7.1-layout replicas (Dev Source/ExeLayout.h, EXE_LAYOUT 1) ----
+#if defined(EXE_LAYOUT) && EXE_LAYOUT
+template <class E> struct ShimSerT< ExeVector<E> > : ShimSerSeq< ExeVector<E> > {};
+template <class E, class Cv> struct ShimSerT< ExeBasicString<E, Cv> > : ShimSerStr< ExeBasicString<E, Cv> >
+{
+	typedef ExeBasicString<E, Cv> T;
+	static T make() { return T(); }
+	static void placed(T*) {}
+	static void unplaced(T*) {}
+	static void release(T&) {}
+};
+#endif
+
 // ---- entry helpers ----
 template <class C> inline void shimSerDecode(const void* p, int n, C& c)
 {
@@ -392,5 +405,10 @@ template <class C> inline void shimSerSend(const C& c, const ShimStrSink& s)
 	s.fn(s.ctx, w.b.empty() ? (const void*)"" : (const void*)&w.b[0], (int)w.b.size());
 }
 template <class C> inline void shimSerRelease(C& c) { ShimSerT<C>::release(c); }
+// A container returned by reference or pointer (the declared type may differ from the generator's view).
+template <class C> inline void shimSerSendPtr(const C* r, const ShimStrSink& s)
+{
+	if (r == NULL) s.fn(s.ctx, NULL, -1); else shimSerSend(*r, s);
+}
 
 #endif
