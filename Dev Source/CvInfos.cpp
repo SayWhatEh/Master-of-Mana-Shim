@@ -52,6 +52,7 @@ CvInfoBase::~CvInfoBase()
 
 void CvInfoBase::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	reset();
 
 	pStream->Read(&m_bGraphicalOnly);
@@ -74,6 +75,7 @@ void CvInfoBase::read(FDataStreamBase* pStream)
 
 void CvInfoBase::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_bGraphicalOnly);
 /*************************************************************************************************/
 /**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
@@ -184,7 +186,7 @@ const wchar* CvInfoBase::getText() const
 	// so they do not have gender/plurality/forms defined in the Translator system
 	if(m_szCachedText.empty())
 	{
-		m_szCachedText = gDLL->getText(m_szTextKey);
+		m_szCachedText = gDLL->getText(exeStr(m_szTextKey));
 	}
 
 	return m_szCachedText;
@@ -194,7 +196,7 @@ const wchar* CvInfoBase::getCivilopedia() const
 {
 	if(m_szCachedCivilopedia.empty())
 	{
-		m_szCachedCivilopedia = gDLL->getText(m_szCivilopediaKey);
+		m_szCachedCivilopedia = gDLL->getText(exeStr(m_szCivilopediaKey));
 	}
 
 	return m_szCachedCivilopedia;
@@ -204,7 +206,7 @@ const wchar*  CvInfoBase::getHelp() const
 {
 	if (m_szCachedHelp.empty())
 	{
-		m_szCachedHelp = gDLL->getText(m_szHelpKey);
+		m_szCachedHelp = gDLL->getText(exeStr(m_szHelpKey));
 	}
 
 	return m_szCachedHelp;
@@ -214,7 +216,7 @@ const wchar* CvInfoBase::getStrategy() const
 {
 	if (m_szCachedStrategy.empty())
 	{
-		m_szCachedStrategy = gDLL->getText(m_szStrategyKey);
+		m_szCachedStrategy = gDLL->getText(exeStr(m_szStrategyKey));
 	}
 
 	return m_szCachedStrategy;
@@ -642,6 +644,7 @@ const WCHAR* CvHotkeyInfo::getHotKeyString() const				{return m_szHotKeyString;}
 /*************************************************************************************************/
 void CvHotkeyInfo::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(pStream);
 
 	uint uiFlag=0;
@@ -658,14 +661,15 @@ void CvHotkeyInfo::read(FDataStreamBase* pStream)
 	pStream->Read(&m_bAltDownAlt);
 	pStream->Read(&m_bShiftDownAlt);
 	pStream->Read(&m_bCtrlDownAlt);
-	pStream->ReadString(m_szHotKey);
-	pStream->ReadString(m_szHotKeyDescriptionKey);
-	pStream->ReadString(m_szHotKeyAltDescriptionKey);
-	pStream->ReadString(m_szHotKeyString);
+	pStream->ReadString(exeOut(m_szHotKey));
+	pStream->ReadString(exeOut(m_szHotKeyDescriptionKey));
+	pStream->ReadString(exeOut(m_szHotKeyAltDescriptionKey));
+	pStream->ReadString(exeOut(m_szHotKeyString));
 }
 
 void CvHotkeyInfo::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(pStream);
 
 	uint uiFlag = 0;
@@ -682,10 +686,10 @@ void CvHotkeyInfo::write(FDataStreamBase* pStream)
 	pStream->Write(m_bAltDownAlt);
 	pStream->Write(m_bShiftDownAlt);
 	pStream->Write(m_bCtrlDownAlt);
-	pStream->WriteString(m_szHotKey);
-	pStream->WriteString(m_szHotKeyDescriptionKey);
-	pStream->WriteString(m_szHotKeyAltDescriptionKey);
-	pStream->WriteString(m_szHotKeyString);
+	pStream->WriteString(exeStr(m_szHotKey));
+	pStream->WriteString(exeStr(m_szHotKeyDescriptionKey));
+	pStream->WriteString(exeStr(m_szHotKeyAltDescriptionKey));
+	pStream->WriteString(exeStr(m_szHotKeyString));
 }
 
 int CvHotkeyInfo::getActionInfoIndex() const
@@ -987,6 +991,7 @@ void CvDiplomacyResponse::setDiplomacyText(int i, CvString szText)
 
 void CvDiplomacyResponse::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	stream->Read(&uiFlag);		// flag for expansion
 
@@ -1015,6 +1020,7 @@ void CvDiplomacyResponse::read(FDataStreamBase* stream)
 
 void CvDiplomacyResponse::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	stream->Write(uiFlag);		// flag for expansion
 
@@ -1636,7 +1642,7 @@ bool CvTechInfo::isRiverTrade() const
 
 std::wstring CvTechInfo::getQuote()	const
 {
-	return gDLL->getText(m_szQuoteKey);
+	return gDLL->getText(exeStr(m_szQuoteKey));
 }
 
 void CvTechInfo::setQuoteKey(const TCHAR* szVal)
@@ -1940,6 +1946,7 @@ bool CvTechInfo::isTerrainTrade(int i) const
 
 void CvTechInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -2025,9 +2032,9 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	m_pbTerrainTrade = new bool[GC.getNumTerrainInfos()];
 	stream->Read(GC.getNumTerrainInfos(), m_pbTerrainTrade);
 
-	stream->ReadString(m_szQuoteKey);
-	stream->ReadString(m_szSound);
-	stream->ReadString(m_szSoundMP);
+	stream->ReadString(exeOut(m_szQuoteKey));
+	stream->ReadString(exeOut(m_szSound));
+	stream->ReadString(exeOut(m_szSoundMP));
 
 //FfH Techs: Added by Kael 08/09/2007
 	stream->Read(&m_bWater);
@@ -2054,6 +2061,7 @@ void CvTechInfo::read(FDataStreamBase* stream)
 
 void CvTechInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -2113,9 +2121,9 @@ void CvTechInfo::write(FDataStreamBase* stream)
 		
 	stream->Write(GC.getNumTerrainInfos(), m_pbTerrainTrade);
 
-	stream->WriteString(m_szQuoteKey);
-	stream->WriteString(m_szSound);
-	stream->WriteString(m_szSoundMP);
+	stream->WriteString(exeStr(m_szQuoteKey));
+	stream->WriteString(exeStr(m_szSound));
+	stream->WriteString(exeStr(m_szSoundMP));
 
 //FfH Techs: Added by Kael 08/09/2007
 	stream->Write(m_bWater);
@@ -2372,8 +2380,8 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "PrereqBonus");
 	m_aszExtraXML3forPass3.push_back(szTextVal);
 
-	pXML->GetChildXmlValByName(m_szPyRequirement, "PyRequirement");
-	pXML->GetChildXmlValByName(m_szPicture, "Picture");
+	pXML->GetChildXmlValByName(exeOut(m_szPyRequirement), "PyRequirement");
+	pXML->GetChildXmlValByName(exeOut(m_szPicture), "Picture");
 
 	pXML->SetVariableListTagPair(&m_paiSpellDamageChanges, "SpellDamageChanges", sizeof(GC.getDamageTypeInfo((DamageTypes)0)), GC.getNumDamageTypeInfos());
 /*************************************************************************************************/
@@ -4039,6 +4047,7 @@ bool CvPromotionInfo::isMakeEquipmentDurabilityValid(int i) const
 
 void CvPromotionInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -4090,7 +4099,7 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bHillsDoubleMove);
 	stream->Read(&m_bImmuneToFirstStrikes);
 
-	stream->ReadString(m_szSound);
+	stream->ReadString(exeOut(m_szSound));
 /*************************************************************************************************/
 /**	ADDON (new Functions Definitions) Sephi					                     				**/
 /*************************************************************************************************/
@@ -4260,7 +4269,7 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iPromotionPrereqOr6);
 	stream->Read(&m_iPromotionPrereqAnd);
 	stream->Read(&m_iPromotionNextLevel);
-	stream->ReadString(m_szPyPerTurn);
+	stream->ReadString(exeOut(m_szPyPerTurn));
 	stream->Read(&m_iUnitArtStyleType);
 	stream->Read(&m_iPromotionCombatType);
 	stream->Read(&m_iPromotionCombatMod);
@@ -4319,6 +4328,7 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -4370,7 +4380,7 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bHillsDoubleMove);
 	stream->Write(m_bImmuneToFirstStrikes);
 
-	stream->WriteString(m_szSound);
+	stream->WriteString(exeStr(m_szSound));
 /*************************************************************************************************/
 /**	ADDON (new Functions Definitions) Sephi					                     				**/
 /*************************************************************************************************/
@@ -4509,7 +4519,7 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iPromotionPrereqOr6);
 	stream->Write(m_iPromotionPrereqAnd);
 	stream->Write(m_iPromotionNextLevel);
-	stream->WriteString(m_szPyPerTurn);
+	stream->WriteString(exeStr(m_szPyPerTurn));
 	stream->Write(m_iUnitArtStyleType);
 	stream->Write(m_iPromotionCombatType);
 	stream->Write(m_iPromotionCombatMod);
@@ -4670,7 +4680,7 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCaptureBeastChance, "iCaptureBeastChance");
 	pXML->GetChildXmlValByName(szTextVal, "BonusPrereq");
 	m_iBonusPrereq = GC.getInfoTypeForString(szTextVal);
-	pXML->GetChildXmlValByName(m_szPyPerTurn, "PyPerTurn");
+	pXML->GetChildXmlValByName(exeOut(m_szPyPerTurn), "PyPerTurn");
 	pXML->GetChildXmlValByName(szTextVal, "UnitArtStyleType");
 	m_aszExtraXMLforPass3.push_back(szTextVal);
 	pXML->GetChildXmlValByName(&m_iPromotionCombatMod, "iPromotionCombatMod");
@@ -6582,6 +6592,7 @@ int CvSpellInfo::getCorporationSupportMultiplier(int iCorporation) const
 
 void CvSpellInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -6682,16 +6693,16 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iDelay);
 	stream->Read(&m_iImmobileTurns);
 	stream->Read(&m_iMiscastChance);
-	stream->ReadString(m_szPyMiscast);
-	stream->ReadString(m_szPyResult);
-	stream->ReadString(m_szPyRequirement);
+	stream->ReadString(exeOut(m_szPyMiscast));
+	stream->ReadString(exeOut(m_szPyResult));
+	stream->ReadString(exeOut(m_szPyRequirement));
 	stream->Read(&m_iEffect);
-	stream->ReadString(m_szSound);
+	stream->ReadString(exeOut(m_szSound));
 	stream->Read(&m_iCommandType);
 //>>>>BUGFfH: Added by Denev 2009/09/14
 	stream->Read(&m_iTerrainOrPrereq1);
 	stream->Read(&m_iTerrainOrPrereq2);
-	stream->ReadString(m_szPyResultSecondary);
+	stream->ReadString(exeOut(m_szPyResultSecondary));
 //<<<<BUGFfH: End Add
 //>>>>Spell Interrupt Unit Cycling: Added by Denev 2009/10/17
 	stream->Read(&m_bNoInterruptUnitCycling);
@@ -6716,6 +6727,7 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 
 void CvSpellInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -6812,16 +6824,16 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iDelay);
 	stream->Write(m_iImmobileTurns);
 	stream->Write(m_iMiscastChance);
-	stream->WriteString(m_szPyMiscast);
-	stream->WriteString(m_szPyResult);
-	stream->WriteString(m_szPyRequirement);
+	stream->WriteString(exeStr(m_szPyMiscast));
+	stream->WriteString(exeStr(m_szPyResult));
+	stream->WriteString(exeStr(m_szPyRequirement));
 	stream->Write(m_iEffect);
-	stream->WriteString(m_szSound);
+	stream->WriteString(exeStr(m_szSound));
 	stream->Write(m_iCommandType);
 //>>>>BUGFfH: Added by Denev 2009/09/14
 	stream->Write(m_iTerrainOrPrereq1);
 	stream->Write(m_iTerrainOrPrereq2);
-	stream->WriteString(m_szPyResultSecondary);
+	stream->WriteString(exeStr(m_szPyResultSecondary));
 //<<<<BUGFfH: End Add
 //>>>>Spell Interrupt Unit Cycling: Added by Denev 2009/10/17
 	stream->Write(m_bNoInterruptUnitCycling);
@@ -7006,18 +7018,18 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bDomination, "bDomination");
 	pXML->GetChildXmlValByName(&m_iMiscastChance, "iMiscastChance");
 
-	pXML->GetChildXmlValByName(m_szPyMiscast, "PyMiscast");
-	pXML->GetChildXmlValByName(m_szPyResult, "PyResult");
-	pXML->GetChildXmlValByName(m_szPyRequirement, "PyRequirement");
+	pXML->GetChildXmlValByName(exeOut(m_szPyMiscast), "PyMiscast");
+	pXML->GetChildXmlValByName(exeOut(m_szPyResult), "PyResult");
+	pXML->GetChildXmlValByName(exeOut(m_szPyRequirement), "PyRequirement");
 	pXML->GetChildXmlValByName(szTextVal, "Effect");
 	if (szTextVal != "") m_iEffect = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(m_szSound, "Sound");
+	pXML->GetChildXmlValByName(exeOut(m_szSound), "Sound");
 //>>>>BUGFfH: Added by Denev 2009/09/14
 	pXML->GetChildXmlValByName(szTextVal, "TerrainOrPrereq1");
 	if (szTextVal != "") m_iTerrainOrPrereq1 = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "TerrainOrPrereq2");
 	if (szTextVal != "") m_iTerrainOrPrereq2 = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(m_szPyResultSecondary, "PyResultSecondary");
+	pXML->GetChildXmlValByName(exeOut(m_szPyResultSecondary), "PyResultSecondary");
 
 //<<<<BUGFfH: End Add
 //>>>>Spell Interrupt Unit Cycling: Added by Denev 2009/10/17
@@ -7393,6 +7405,7 @@ int CvAIPromotionSpecializationInfo::getPromotionValue(int i) const
 
 void CvAIPromotionSpecializationInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -7402,6 +7415,7 @@ void CvAIPromotionSpecializationInfo::read(FDataStreamBase* stream)
 
 void CvAIPromotionSpecializationInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -7637,6 +7651,7 @@ const TCHAR* CvAdventureInfo::getPyIsFinished() const
 
 void CvAdventureInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -7646,6 +7661,7 @@ void CvAdventureInfo::read(FDataStreamBase* stream)
 
 void CvAdventureInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -7673,7 +7689,7 @@ bool CvAdventureInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->SetVariableListTagPair(&m_piAdventureCounters, "AdventureCounters", sizeof(GC.getAdventureStepInfo((AdventureStepTypes)0)), GC.getNumAdventureStepInfos());
 
-	pXML->GetChildXmlValByName(m_szPyIsFinished, "PyIsFinished");
+	pXML->GetChildXmlValByName(exeOut(m_szPyIsFinished), "PyIsFinished");
 	return true;
 }
 //FfH: End Add
@@ -7939,6 +7955,7 @@ bool CvAdventureStepInfo::isPlunderGold() const { return m_bPlunderGold;}
 
 void CvAdventureStepInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -7948,6 +7965,7 @@ void CvAdventureStepInfo::read(FDataStreamBase* stream)
 
 void CvAdventureStepInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8166,6 +8184,7 @@ const TCHAR* CvManaschoolInfo::getPicture() const
 
 void CvManaschoolInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8175,6 +8194,7 @@ void CvManaschoolInfo::read(FDataStreamBase* stream)
 
 void CvManaschoolInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8202,7 +8222,7 @@ bool CvManaschoolInfo::read(CvXMLLoadUtility* pXML)
     pXML->GetChildXmlValByName(szTmp, "BonusIncreasedMana");
     m_iBonusIncreasedMana = pXML->FindInInfoClass(szTmp);
 
-	pXML->GetChildXmlValByName(m_szPicture, "Picture");
+	pXML->GetChildXmlValByName(exeOut(m_szPicture), "Picture");
 
     pXML->SetVariableListTagPair(&m_pbBonusLinked,"BonusLinked", sizeof(GC.getBonusInfo((BonusTypes)0)),GC.getNumBonusInfos());
     pXML->SetVariableListTagPair(&m_piTechLevel,"TechLevels", sizeof(GC.getTechInfo((TechTypes)0)),GC.getNumTechInfos());
@@ -8334,6 +8354,7 @@ bool CvCombatAuraInfo::isPromotionRemove(int iPromotion) const { return m_pbProm
 
 void CvCombatAuraInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8343,6 +8364,7 @@ void CvCombatAuraInfo::read(FDataStreamBase* stream)
 
 void CvCombatAuraInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8476,6 +8498,7 @@ CvCombatAuraClassInfo::~CvCombatAuraClassInfo()
 
 void CvCombatAuraClassInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8485,6 +8508,7 @@ void CvCombatAuraClassInfo::read(FDataStreamBase* stream)
 
 void CvCombatAuraClassInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8550,6 +8574,7 @@ int CvEquipmentCategoryInfo::getMinLevel() const { return m_iMinLevel; }
 
 void CvEquipmentCategoryInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8559,6 +8584,7 @@ void CvEquipmentCategoryInfo::read(FDataStreamBase* stream)
 
 void CvEquipmentCategoryInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8621,6 +8647,7 @@ int CvDurabilityInfo::getValidByTier() const { return m_iValidByTier; }
 
 void CvDurabilityInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8630,6 +8657,7 @@ void CvDurabilityInfo::read(FDataStreamBase* stream)
 
 void CvDurabilityInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8701,6 +8729,7 @@ bool CvDungeonInfo::isLairResult(int iLairResult) const
 
 void CvDungeonInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8710,6 +8739,7 @@ void CvDungeonInfo::read(FDataStreamBase* stream)
 
 void CvDungeonInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8786,6 +8816,7 @@ int CvUnitCombatInfo::getWithdrawal() const { return m_iWithdrawal; }
 
 void CvUnitCombatInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8795,6 +8826,7 @@ void CvUnitCombatInfo::read(FDataStreamBase* stream)
 
 void CvUnitCombatInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8896,6 +8928,7 @@ bool CvDungeonEventInfo::isPositive() const
 
 void CvDungeonEventInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8905,6 +8938,7 @@ void CvDungeonEventInfo::read(FDataStreamBase* stream)
 
 void CvDungeonEventInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9003,6 +9037,7 @@ int  CvCityStateInfo::getNativeTerrain() const { return m_iNativeTerrain; }
 
 void CvCityStateInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9012,6 +9047,7 @@ void CvCityStateInfo::read(FDataStreamBase* stream)
 
 void CvCityStateInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9133,6 +9169,7 @@ bool CvPlaneInfo::isNoRiver() const
 
 void CvPlaneInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9142,6 +9179,7 @@ void CvPlaneInfo::read(FDataStreamBase* stream)
 
 void CvPlaneInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9352,6 +9390,7 @@ void CvTerrainClassInfo::setDefaultTerrainIndex(int i)
 
 void CvTerrainClassInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9361,6 +9400,7 @@ void CvTerrainClassInfo::read(FDataStreamBase* stream)
 
 void CvTerrainClassInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9461,6 +9501,7 @@ void CvFeatureClassInfo::setDefaultFeatureIndex(int i)
 
 void CvFeatureClassInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9470,6 +9511,7 @@ void CvFeatureClassInfo::read(FDataStreamBase* stream)
 
 void CvFeatureClassInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9573,6 +9615,7 @@ int  CvCitySpecializationInfo::getCommerceMultiplier(int iCommerce) const {retur
 
 void CvCitySpecializationInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9582,6 +9625,7 @@ void CvCitySpecializationInfo::read(FDataStreamBase* stream)
 
 void CvCitySpecializationInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9667,6 +9711,7 @@ int CvLairResultInfo::getGameTurnMod() const { return m_iGameTurnMod;}
 int CvLairResultInfo::getWeight() const { return m_iWeight;}
 void CvLairResultInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9676,6 +9721,7 @@ void CvLairResultInfo::read(FDataStreamBase* stream)
 
 void CvLairResultInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9691,8 +9737,8 @@ bool CvLairResultInfo::read(CvXMLLoadUtility* pXML)
 		return false;
 	}
 
-	pXML->GetChildXmlValByName(m_szPyResult, "PyResult");
-	pXML->GetChildXmlValByName(m_szPyRequirement, "PyRequirement");
+	pXML->GetChildXmlValByName(exeOut(m_szPyResult), "PyResult");
+	pXML->GetChildXmlValByName(exeOut(m_szPyRequirement), "PyRequirement");
 	pXML->GetChildXmlValByName(&m_iValue, "iValue");
 	pXML->GetChildXmlValByName(&m_iWeight, "iWeight",100);
 	pXML->GetChildXmlValByName(&m_iGameTurnMod, "iGameTurnMod",100);
@@ -9793,7 +9839,7 @@ bool CvMissionInfo::read(CvXMLLoadUtility* pXML)
 		return false;
 	}
 
-	pXML->GetChildXmlValByName(m_szWaypoint, "Waypoint");
+	pXML->GetChildXmlValByName(exeOut(m_szWaypoint), "Waypoint");
 	pXML->GetChildXmlValByName(&m_iTime, "iTime");
 	pXML->GetChildXmlValByName(&m_bSound, "bSound");
 	pXML->GetChildXmlValByName(&m_bTarget, "bTarget");
@@ -12386,6 +12432,7 @@ const CvArtInfoUnit* CvUnitInfo::getArtInfo(int i, EraTypes eEra, UnitArtStyleTy
 
 void CvUnitInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -12567,9 +12614,9 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iUpgradeCiv);
 	stream->Read(&m_iWeaponTier);
 	stream->Read(&m_iWithdrawlProbDefensive);
-	stream->ReadString(m_szImage);
-	stream->ReadString(m_szPyPostCombatLost);
-	stream->ReadString(m_szPyPostCombatWon);
+	stream->ReadString(exeOut(m_szImage));
+	stream->ReadString(exeOut(m_szPyPostCombatLost));
+	stream->ReadString(exeOut(m_szPyPostCombatWon));
 
 	SAFE_DELETE_ARRAY(m_piBonusAffinity);
 	m_piBonusAffinity = new int[GC.getNumBonusInfos()];
@@ -12805,6 +12852,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 
 void CvUnitInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag=0;
@@ -12980,9 +13028,9 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iUpgradeCiv);
 	stream->Write(m_iWeaponTier);
 	stream->Write(m_iWithdrawlProbDefensive);
-	stream->WriteString(m_szImage);
-	stream->WriteString(m_szPyPostCombatLost);
-	stream->WriteString(m_szPyPostCombatWon);
+	stream->WriteString(exeStr(m_szImage));
+	stream->WriteString(exeStr(m_szPyPostCombatLost));
+	stream->WriteString(exeStr(m_szPyPostCombatWon));
 
 	stream->Write(GC.getNumBonusInfos(), m_piBonusAffinity);
 	stream->Write(GC.getNumDamageTypeInfos(), m_piDamageTypeCombat);
@@ -13476,7 +13524,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "PromotionFromCombat");
 	m_iPromotionFromCombat = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(&m_iPrereqGlobalCounter,"iPrereqGlobalCounter");
-	pXML->GetChildXmlValByName(m_szImage, "Image");
+	pXML->GetChildXmlValByName(exeOut(m_szImage), "Image");
 	pXML->GetChildXmlValByName(&m_iTier,"iTier");
 	pXML->GetChildXmlValByName(&m_iUnitConvertFromCombatChance,"iUnitConvertFromCombatChance");
 	pXML->GetChildXmlValByName(&m_iUnitCreateFromCombatChance,"iUnitCreateFromCombatChance");
@@ -13486,8 +13534,8 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	m_aszExtraXML1forPass3.push_back(szTextVal);
 	pXML->GetChildXmlValByName(&m_iWeaponTier,"iWeaponTier");
 	pXML->GetChildXmlValByName(&m_iWithdrawlProbDefensive,"iWithdrawlProbDefensive");
-	pXML->GetChildXmlValByName(m_szPyPostCombatLost, "PythonPostCombatLost");
-	pXML->GetChildXmlValByName(m_szPyPostCombatWon, "PythonPostCombatWon");
+	pXML->GetChildXmlValByName(exeOut(m_szPyPostCombatLost), "PythonPostCombatLost");
+	pXML->GetChildXmlValByName(exeOut(m_szPyPostCombatWon), "PythonPostCombatWon");
 	pXML->SetVariableListTagPair(&m_piDamageTypeCombat, "DamageTypeCombats", sizeof(GC.getDamageTypeInfo((DamageTypes)0)), GC.getNumDamageTypeInfos());
 	pXML->SetVariableListTagPair(&m_piBonusAffinity, "BonusAffinities", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
 //FfH: End Add
@@ -15077,6 +15125,7 @@ int CvCivicInfo::getImprovementYieldChanges(int i, int j) const
 
 void CvCivicInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -15223,11 +15272,12 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 		stream->Read(NUM_YIELD_TYPES, m_ppiImprovementYieldChanges[i]);
 	}
 
-	stream->ReadString(m_szWeLoveTheKingKey);
+	stream->ReadString(exeOut(m_szWeLoveTheKingKey));
 }
 
 void CvCivicInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -15324,7 +15374,7 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 		stream->Write(NUM_YIELD_TYPES, m_ppiImprovementYieldChanges[i]);
 	}
 
-	stream->WriteString(m_szWeLoveTheKingKey);
+	stream->WriteString(exeStr(m_szWeLoveTheKingKey));
 }
 
 bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
@@ -15545,7 +15595,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iGreatPersonRatePerCulture, "iGreatPersonRatePerCulture");
 	pXML->GetChildXmlValByName(&m_iHealthRatePerCulture, "iHealthRatePerCulture");
 	pXML->SetVariableListTagPair(&m_paiCommerceChangesPerCultureLevel, "CommerceChangesPerCultureLevel", sizeof(GC.getCommerceInfo((CommerceTypes)0)), GC.getNUM_COMMERCE_TYPES());
-	pXML->GetChildXmlValByName(m_szPyPerTurn, "PyPerTurn");
+	pXML->GetChildXmlValByName(exeOut(m_szPyPerTurn), "PyPerTurn");
 
 	pXML->SetVariableListTagPair(&m_paiCorporationSupport, "CorporationSupportValues", sizeof(GC.getCorporationInfo((CorporationTypes)0)), GC.getNumCorporationInfos());
 	pXML->SetVariableListTagPair(&m_paiCorporationSupportMod, "CorporationSupportModifierValues", sizeof(GC.getCorporationInfo((CorporationTypes)0)), GC.getNumCorporationInfos());
@@ -15831,6 +15881,7 @@ const TCHAR* CvDiplomacyInfo::getDiplomacyText(int i, int j) const
 
 void CvDiplomacyInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -15852,6 +15903,7 @@ void CvDiplomacyInfo::read(FDataStreamBase* stream)
 
 void CvDiplomacyInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -18178,6 +18230,7 @@ const TCHAR* CvBuildingInfo::getMovie() const
 //
 void CvBuildingInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -18296,9 +18349,9 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bStateReligion);
 	stream->Read(&m_bAllowsNukes);
 
-	stream->ReadString(m_szConstructSound);
-	stream->ReadString(m_szArtDefineTag);
-	stream->ReadString(m_szMovieDefineTag);
+	stream->ReadString(exeOut(m_szConstructSound));
+	stream->ReadString(exeOut(m_szArtDefineTag));
+	stream->ReadString(exeOut(m_szMovieDefineTag));
 
 //FfH Buildings: Added by Kael 08/04/2007
 	stream->Read(&m_bApplyFreePromotionOnMove);
@@ -18582,6 +18635,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 //
 void CvBuildingInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag=0;
@@ -18700,9 +18754,9 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bStateReligion);
 	stream->Write(m_bAllowsNukes);
 
-	stream->WriteString(m_szConstructSound);
-	stream->WriteString(m_szArtDefineTag);
-	stream->WriteString(m_szMovieDefineTag);
+	stream->WriteString(exeStr(m_szConstructSound));
+	stream->WriteString(exeStr(m_szArtDefineTag));
+	stream->WriteString(exeStr(m_szMovieDefineTag));
 
 //FfH Buildings: Added by Kael 08/04/2007
 	stream->Write(m_bApplyFreePromotionOnMove);
@@ -21153,6 +21207,7 @@ void CvCivilizationInfo::setDerivativeCiv(int iCiv)
 
 void CvCivilizationInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -21170,9 +21225,9 @@ void CvCivilizationInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bAIPlayable);
 	stream->Read(&m_bPlayable);
 
-	stream->ReadString(m_szArtDefineTag);
-	stream->ReadString(m_szShortDescriptionKey);
-	stream->ReadString(m_szAdjectiveKey);
+	stream->ReadString(exeOut(m_szArtDefineTag));
+	stream->ReadString(exeOut(m_szShortDescriptionKey));
+	stream->ReadString(exeOut(m_szAdjectiveKey));
 
 //FfH: Added by Kael 08/07/2007
 	stream->Read(&m_iCivTrait);
@@ -21225,6 +21280,7 @@ void CvCivilizationInfo::read(FDataStreamBase* stream)
 
 void CvCivilizationInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -21242,9 +21298,9 @@ void CvCivilizationInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bAIPlayable);
 	stream->Write(m_bPlayable);
 
-	stream->WriteString(m_szArtDefineTag);
-	stream->WriteString(m_szShortDescriptionKey);
-	stream->WriteString(m_szAdjectiveKey);
+	stream->WriteString(exeStr(m_szArtDefineTag));
+	stream->WriteString(exeStr(m_szShortDescriptionKey));
+	stream->WriteString(exeStr(m_szAdjectiveKey));
 
 //FfH: Added by Kael 08/07/2007
 	stream->Write(m_iCivTrait);
@@ -21278,10 +21334,10 @@ bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
 
 	int j, iNumSibs;
 
-	pXML->GetChildXmlValByName(m_szShortDescriptionKey, "ShortDescription");
+	pXML->GetChildXmlValByName(exeOut(m_szShortDescriptionKey), "ShortDescription");
 	// Get the Text from Text/Civ4GameTextXML.xml
 
-	pXML->GetChildXmlValByName(m_szAdjectiveKey, "Adjective");
+	pXML->GetChildXmlValByName(exeOut(m_szAdjectiveKey), "Adjective");
 	// Get the Text from Text/Civ4GameTextXML.xml
 
 	pXML->GetChildXmlValByName(szTextVal, "DefaultPlayerColor");
@@ -21559,8 +21615,8 @@ bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "DefaultUnit");
 	m_iDefaultUnit = GC.getInfoTypeForString(szTextVal);
 
-	pXML->GetChildXmlValByName(m_szFlavorScreenImage, "FlavorScreenImage");
-	pXML->GetChildXmlValByName(m_szFlavorCityScreenImage, "FlavorCityScreenImage");
+	pXML->GetChildXmlValByName(exeOut(m_szFlavorScreenImage), "FlavorScreenImage");
+	pXML->GetChildXmlValByName(exeOut(m_szFlavorCityScreenImage), "FlavorCityScreenImage");
 /*************************************************************************************************/
 /**	END	                                        												**/
 /*************************************************************************************************/
@@ -21880,7 +21936,7 @@ bool CvVictoryInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iNumCultureCities, "iNumCultureCities");
 	pXML->GetChildXmlValByName(&m_iTotalCultureRatio, "iTotalCultureRatio");
 	pXML->GetChildXmlValByName(&m_iVictoryDelayTurns, "iVictoryDelayTurns");
-	pXML->GetChildXmlValByName(m_szMovie, "VictoryMovie");
+	pXML->GetChildXmlValByName(exeOut(m_szMovie), "VictoryMovie");
 
 	return true;
 }
@@ -22485,6 +22541,7 @@ int CvHandicapInfo::isAIFreeTechs(int i) const
 
 void CvHandicapInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -22563,7 +22620,7 @@ void CvHandicapInfo::read(FDataStreamBase* stream)
 /*************************************************************************************************/
 /**	END	                                        												**/
 /*************************************************************************************************/
-	stream->ReadString(m_szHandicapName);
+	stream->ReadString(exeOut(m_szHandicapName));
 
 	// Arrays
 
@@ -22582,6 +22639,7 @@ void CvHandicapInfo::read(FDataStreamBase* stream)
 
 void CvHandicapInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -22661,7 +22719,7 @@ void CvHandicapInfo::write(FDataStreamBase* stream)
 /*************************************************************************************************/
 /**	END	                                        												**/
 /*************************************************************************************************/
-	stream->WriteString(m_szHandicapName);
+	stream->WriteString(exeStr(m_szHandicapName));
 
 	// Arrays
 
@@ -23917,6 +23975,7 @@ int CvImprovementBonusInfo::getYieldChange(int i) const
 
 void CvImprovementBonusInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -23936,6 +23995,7 @@ void CvImprovementBonusInfo::read(FDataStreamBase* stream)
 
 void CvImprovementBonusInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -24614,6 +24674,7 @@ void CvArtInfoImprovement::setShaderNIF(const TCHAR* szDesc)
 
 void CvImprovementInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -24657,7 +24718,7 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bPermanent);
 	stream->Read(&m_bOutsideBorders);
 
-	stream->ReadString(m_szArtDefineTag);
+	stream->ReadString(exeOut(m_szArtDefineTag));
 
 	stream->Read(&m_iWorldSoundscapeScriptId);
 
@@ -24671,8 +24732,8 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iBonusConvert);
 	stream->Read(&m_iFeatureUpgrade);
 	stream->Read(&m_iPrereqCivilization);
-	stream->ReadString(m_szPythonAtRange);
-	stream->ReadString(m_szPythonOnMove);
+	stream->ReadString(exeOut(m_szPythonAtRange));
+	stream->ReadString(exeOut(m_szPythonOnMove));
 	stream->Read(&m_iSpawnUnitType);
 	stream->Read(&m_iVisibilityChange);
 //FfH: End Add
@@ -24764,6 +24825,7 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -24807,7 +24869,7 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bPermanent);
 	stream->Write(m_bOutsideBorders);
 
-	stream->WriteString(m_szArtDefineTag);
+	stream->WriteString(exeStr(m_szArtDefineTag));
 
 	stream->Write(m_iWorldSoundscapeScriptId);
 
@@ -24821,8 +24883,8 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iBonusConvert);
 	stream->Write(m_iFeatureUpgrade);
 	stream->Write(m_iPrereqCivilization);
-	stream->WriteString(m_szPythonAtRange);
-	stream->WriteString(m_szPythonOnMove);
+	stream->WriteString(exeStr(m_szPythonAtRange));
+	stream->WriteString(exeStr(m_szPythonOnMove));
 	stream->Write(m_iSpawnUnitType);
 	stream->Write(m_iVisibilityChange);
 //FfH: End Add
@@ -25099,8 +25161,8 @@ bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 	m_iFeatureUpgrade = GC.getInfoTypeForString(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "PrereqCivilization");
 	m_aszExtraXML2forPass3.push_back(szTextVal);
-	pXML->GetChildXmlValByName(m_szPythonAtRange, "PythonAtRange");
-	pXML->GetChildXmlValByName(m_szPythonOnMove, "PythonOnMove");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonAtRange), "PythonAtRange");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonOnMove), "PythonOnMove");
 	pXML->GetChildXmlValByName(szTextVal, "SpawnUnitType");
 	m_aszExtraXMLforPass3.push_back(szTextVal);
 //FfH: End Add
@@ -25862,6 +25924,7 @@ const TCHAR* CvBonusInfo::getButton() const
 
 void CvBonusInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -25899,7 +25962,7 @@ void CvBonusInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bNoRiverSide);
 	stream->Read(&m_bNormalize);
 
-	stream->ReadString(m_szArtDefineTag);
+	stream->ReadString(exeOut(m_szArtDefineTag));
 
 //FfH: Added by Kael 08/16/2007
 	stream->Read(&m_bModifierPerBonus);
@@ -25940,6 +26003,7 @@ void CvBonusInfo::read(FDataStreamBase* stream)
 
 void CvBonusInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -25977,7 +26041,7 @@ void CvBonusInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bNoRiverSide);
 	stream->Write(m_bNormalize);
 
-	stream->WriteString(m_szArtDefineTag);
+	stream->WriteString(exeStr(m_szArtDefineTag));
 
 //FfH: Added by Kael 08/16/2007
 	stream->Write(m_bModifierPerBonus);
@@ -26592,7 +26656,7 @@ bool CvFeatureInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bNoImprovement, "bNoImprovement");
 	pXML->GetChildXmlValByName(&m_bVisibleAlways, "bVisibleAlways");
 	pXML->GetChildXmlValByName(&m_bNukeImmune, "bNukeImmune");
-	pXML->GetChildXmlValByName(m_szOnUnitChangeTo, "OnUnitChangeTo");
+	pXML->GetChildXmlValByName(exeOut(m_szOnUnitChangeTo), "OnUnitChangeTo");
 
 	pXML->SetVariableListTagPairForAudioScripts(&m_pi3DAudioScriptFootstepIndex, "FootstepSounds", GC.getFootstepAudioTypes(), GC.getNumFootstepAudioTypes());
 
@@ -26606,7 +26670,7 @@ bool CvFeatureInfo::read(CvXMLLoadUtility* pXML)
 		m_iWorldSoundscapeScriptId = -1;
 	}
 
-	pXML->GetChildXmlValByName(m_szEffectType, "EffectType");
+	pXML->GetChildXmlValByName(exeOut(m_szEffectType), "EffectType");
 	pXML->GetChildXmlValByName(&m_iEffectProbability, "iEffectProbability");
 
 	pXML->SetVariableListTagPair(&m_pbTerrain, "TerrainBooleans", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
@@ -26616,7 +26680,7 @@ bool CvFeatureInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bRandomTerraform, "bRandomTerraform");
 	pXML->GetChildXmlValByName(szTextVal, "PrereqStateReligion");
 	m_iPrereqStateReligion = GC.getInfoTypeForString(szTextVal);
-	pXML->GetChildXmlValByName(m_szPythonOnMove, "PythonOnMove");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonOnMove), "PythonOnMove");
 	pXML->GetChildXmlValByName(szTextVal, "RequireResist");
 	m_iRequireResist = GC.getInfoTypeForString(szTextVal);
 //FfH: End Add
@@ -28554,6 +28618,7 @@ const TCHAR* CvLeaderHeadInfo::getLeaderHead() const
 
 void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -28633,7 +28698,7 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iFavoriteCivic);
 	stream->Read(&m_iFavoriteReligion);
 
-	stream->ReadString(m_szArtDefineTag);
+	stream->ReadString(exeOut(m_szArtDefineTag));
 
 //FfH: Added by Kael 08/07/2007
 	stream->Read(&m_bFemale);
@@ -28747,6 +28812,7 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 
 void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -28826,7 +28892,7 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iFavoriteCivic);
 	stream->Write(m_iFavoriteReligion);
 
-	stream->WriteString(m_szArtDefineTag);
+	stream->WriteString(exeStr(m_szArtDefineTag));
 
 //FfH: Added by Kael 08/07/2007
 	stream->Write(m_bFemale);
@@ -30127,7 +30193,7 @@ bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 	m_iFreeUnitClass = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "NoBonus");
 	m_iNoBonus = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(m_szPyResult, "PyResult");
+	pXML->GetChildXmlValByName(exeOut(m_szPyResult), "PyResult");
 //FfH: End Add
 
 	return true;
@@ -30641,7 +30707,7 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_bSpaceship, "bSpaceship",0);
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes",0);
-	pXML->GetChildXmlValByName(m_szMovieArtDef, "MovieDefineTag");
+	pXML->GetChildXmlValByName(exeOut(m_szMovieArtDef), "MovieDefineTag");
 
 	pXML->SetVariableListTagPair(&m_piBonusProductionModifier, "BonusProductionModifiers", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
 	pXML->SetVariableListTagPair(&m_piVictoryThreshold, "VictoryThresholds", sizeof(GC.getVictoryInfo((VictoryTypes)0)), GC.getNumVictoryInfos());
@@ -30764,8 +30830,8 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
     pXML->GetChildXmlValByName(&m_iCreateUnitFromExperience, "iCreateUnitFromExperience");
 	pXML->GetChildXmlValByName(szTextVal, "UnitType");
 	m_iUnitType = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(m_szPyCanDo, "PyCanDo");
-	pXML->GetChildXmlValByName(m_szPyResult, "PyResult");
+	pXML->GetChildXmlValByName(exeOut(m_szPyCanDo), "PyCanDo");
+	pXML->GetChildXmlValByName(exeOut(m_szPyResult), "PyResult");
 	pXML->GetChildXmlValByName(szTextVal, "ClimateRitual");
 	m_iClimateRitual = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "DevilSummon");
@@ -32443,7 +32509,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 /**																								**/
 /**						                                            							**/
 /*************************************************************************************************/
-    pXML->GetChildXmlValByName(m_szTraitPyPerTurn,"PyPerTurn");
+    pXML->GetChildXmlValByName(exeOut(m_szTraitPyPerTurn),"PyPerTurn");
 	pXML->GetChildXmlValByName(&m_iManaFromImprovement, "iManaFromImprovement");
 	pXML->GetChildXmlValByName(szTextVal, "ManaFromImprovementType");
 	m_iManaFromImprovementType = pXML->FindInInfoClass(szTextVal);
@@ -33928,7 +33994,7 @@ bool CvAnimationCategoryInfo::read(CvXMLLoadUtility* pXML)
 	}
 
 	int		iBaseID;						// Temporary
-	pXML->GetChildXmlValByName( m_szDefaultTo, "DefaultTo");
+	pXML->GetChildXmlValByName(exeOut(m_szDefaultTo), "DefaultTo");
 	pXML->GetChildXmlValByName( &iBaseID, "BaseID");
 	m_kCategory.first = iBaseID;
 	return true;
@@ -34438,8 +34504,8 @@ bool CvArtInfoUnit::read(CvXMLLoadUtility* pXML)
 
 	if ( gDLL->getXMLIFace()->SetToChildByTagName( pXML->GetXML(), "ShadowDef" ))
 	{
-		pXML->GetChildXmlValByName( m_szShadowAttach, "ShadowAttachNode" );
-		pXML->GetChildXmlValByName(m_szShadowNIF, "ShadowNIF");
+		pXML->GetChildXmlValByName(exeOut(m_szShadowAttach), "ShadowAttachNode" );
+		pXML->GetChildXmlValByName(exeOut(m_szShadowNIF), "ShadowNIF");
 		pXML->GetChildXmlValByName(&m_fShadowScale, "fShadowScale");
 		gDLL->getXMLIFace()->SetToParent( pXML->GetXML());
 	}
@@ -34451,7 +34517,7 @@ bool CvArtInfoUnit::read(CvXMLLoadUtility* pXML)
 	m_fTrailWidth = -1.0f; // invalid.
 	if ( gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TrailDefinition"))
 	{
-		pXML->GetChildXmlValByName(m_szTrailTexture, "Texture" );
+		pXML->GetChildXmlValByName(exeOut(m_szTrailTexture), "Texture" );
 		pXML->GetChildXmlValByName(&m_fTrailWidth, "fWidth" );
 		pXML->GetChildXmlValByName(&m_fTrailLength, "fLength" );
 		pXML->GetChildXmlValByName(&m_fTrailTaper, "fTaper" );
@@ -34549,7 +34615,7 @@ bool CvArtInfoBuilding::read(CvXMLLoadUtility* pXML)
 		return false;
 	}
 
-	pXML->GetChildXmlValByName(m_szLSystemName, "LSystem");
+	pXML->GetChildXmlValByName(exeOut(m_szLSystemName), "LSystem");
 
 	pXML->GetChildXmlValByName(&m_bAnimated, "bAnimated");
 	return true;
@@ -35077,7 +35143,7 @@ bool CvArtInfoFeature::read(CvXMLLoadUtility* pXML)
 			}
 
 			//variety button
-			pXML->GetChildXmlValByName(featureVariety.m_szVarietyButton, "VarietyButton");
+			pXML->GetChildXmlValByName(exeOut(featureVariety.m_szVarietyButton), "VarietyButton");
 
 		} while(gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "FeatureVariety"));
 
@@ -35686,8 +35752,8 @@ bool CvEraInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iEventChancePerTurn, "iEventChancePerTurn");
 	pXML->GetChildXmlValByName(&m_iSoundtrackSpace, "iSoundtrackSpace");
 	pXML->GetChildXmlValByName(&m_bFirstSoundtrackFirst, "bFirstSoundtrackFirst");
-	pXML->GetChildXmlValByName(m_szAudioUnitVictoryScript, "AudioUnitVictoryScript");
-	pXML->GetChildXmlValByName(m_szAudioUnitDefeatScript, "AudioUnitDefeatScript");
+	pXML->GetChildXmlValByName(exeOut(m_szAudioUnitVictoryScript), "AudioUnitVictoryScript");
+	pXML->GetChildXmlValByName(exeOut(m_szAudioUnitDefeatScript), "AudioUnitDefeatScript");
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "EraInfoSoundtracks"))
 	{
@@ -36371,6 +36437,7 @@ const TCHAR* CvDiplomacyTextInfo::getDiplomacyText(int i, int j) const
 
 void CvDiplomacyTextInfo::Response::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	stream->Read(&m_iNumDiplomacyText);
 
 	SAFE_DELETE_ARRAY(m_pbCivilizationTypes);
@@ -36396,6 +36463,7 @@ void CvDiplomacyTextInfo::Response::read(FDataStreamBase* stream)
 
 void CvDiplomacyTextInfo::Response::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	stream->Write(m_iNumDiplomacyText);
 
 	stream->Write(GC.getNumCivilizationInfos(), m_pbCivilizationTypes);
@@ -36407,6 +36475,7 @@ void CvDiplomacyTextInfo::Response::write(FDataStreamBase* stream)
 
 void CvDiplomacyTextInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -36426,6 +36495,7 @@ void CvDiplomacyTextInfo::read(FDataStreamBase* stream)
 
 void CvDiplomacyTextInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -37946,6 +38016,7 @@ const TCHAR* CvEventTriggerInfo::getEventArt() const
 
 void CvEventTriggerInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	int iNumElements;
 	int iElement;
 	CvWString szElement;
@@ -38140,10 +38211,10 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 		m_aszWorldNews.push_back(szElement);
 	}
 
-	stream->ReadString(m_szPythonCallback);
-	stream->ReadString(m_szPythonCanDo);
-	stream->ReadString(m_szPythonCanDoCity);
-	stream->ReadString(m_szPythonCanDoUnit);
+	stream->ReadString(exeOut(m_szPythonCallback));
+	stream->ReadString(exeOut(m_szPythonCanDo));
+	stream->ReadString(exeOut(m_szPythonCanDoCity));
+	stream->ReadString(exeOut(m_szPythonCanDoUnit));
 
 //FfH Events: Added by Kael 08/08/2007
 	stream->Read(&m_iPrereqCrime);
@@ -38158,6 +38229,7 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 
 void CvEventTriggerInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -38300,10 +38372,10 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 		stream->WriteString(*it);
 	}
 
-	stream->WriteString(m_szPythonCallback);
-	stream->WriteString(m_szPythonCanDo);
-	stream->WriteString(m_szPythonCanDoCity);
-	stream->WriteString(m_szPythonCanDoUnit);
+	stream->WriteString(exeStr(m_szPythonCallback));
+	stream->WriteString(exeStr(m_szPythonCanDo));
+	stream->WriteString(exeStr(m_szPythonCanDoCity));
+	stream->WriteString(exeStr(m_szPythonCanDoUnit));
 
 //FfH Events: Added by Kael 08/08/2007
 	stream->Write(m_iPrereqCrime);
@@ -38845,10 +38917,10 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bProbabilityBuildingMultiply, "bProbabilityBuildingMultiply");
 	pXML->GetChildXmlValByName(&m_bPrereqEventCity, "bPrereqEventPlot");
 
-	pXML->GetChildXmlValByName(m_szPythonCallback, "PythonCallback");
-	pXML->GetChildXmlValByName(m_szPythonCanDo, "PythonCanDo");
-	pXML->GetChildXmlValByName(m_szPythonCanDoCity, "PythonCanDoCity");
-	pXML->GetChildXmlValByName(m_szPythonCanDoUnit, "PythonCanDoUnit");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonCallback), "PythonCallback");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonCanDo), "PythonCanDo");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonCanDoCity), "PythonCanDoCity");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonCanDoUnit), "PythonCanDoUnit");
 
 //FfH Events: Added by Kael 08/08/2007
 	pXML->GetChildXmlValByName(&m_iPrereqCrime, "iPrereqCrime");
@@ -38863,7 +38935,7 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 	m_iPrereqTrait = pXML->FindInInfoClass(szTextVal);
 //FfH: End Add
 // Begin EmperorFool: Events with Images
-	pXML->GetChildXmlValByName(m_szEventArt, "EventArt");
+	pXML->GetChildXmlValByName(exeOut(m_szEventArt), "EventArt");
 // End EmperorFool: Events with Images
 
 	return true;
@@ -39723,6 +39795,7 @@ const wchar* CvEventInfo::getOtherPlayerPopup() const
 
 void CvEventInfo::read(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -39877,18 +39950,19 @@ void CvEventInfo::read(FDataStreamBase* stream)
 		m_aBuildingHealthChanges.push_back(std::make_pair((BuildingClassTypes)iBuildingClass, iHealthy));
 	}
 
-	stream->ReadString(m_szUnitName);
-	stream->ReadString(m_szOtherPlayerPopup);
-	stream->ReadString(m_szQuestFailText);
-	stream->ReadString(m_szLocalInfoText);
-	stream->ReadString(m_szPythonCallback);
-	stream->ReadString(m_szPythonExpireCheck);
-	stream->ReadString(m_szPythonCanDo);
-	stream->ReadString(m_szPythonHelp);
+	stream->ReadString(exeOut(m_szUnitName));
+	stream->ReadString(exeOut(m_szOtherPlayerPopup));
+	stream->ReadString(exeOut(m_szQuestFailText));
+	stream->ReadString(exeOut(m_szLocalInfoText));
+	stream->ReadString(exeOut(m_szPythonCallback));
+	stream->ReadString(exeOut(m_szPythonExpireCheck));
+	stream->ReadString(exeOut(m_szPythonCanDo));
+	stream->ReadString(exeOut(m_szPythonHelp));
 }
 
 void CvEventInfo::write(FDataStreamBase* stream)
 {
+	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -40002,14 +40076,14 @@ void CvEventInfo::write(FDataStreamBase* stream)
 		stream->Write((*it).second);
 	}
 
-	stream->WriteString(m_szUnitName);
-	stream->WriteString(m_szOtherPlayerPopup);
-	stream->WriteString(m_szQuestFailText);
-	stream->WriteString(m_szLocalInfoText);
-	stream->WriteString(m_szPythonCallback);
-	stream->WriteString(m_szPythonExpireCheck);
-	stream->WriteString(m_szPythonCanDo);
-	stream->WriteString(m_szPythonHelp);
+	stream->WriteString(exeStr(m_szUnitName));
+	stream->WriteString(exeStr(m_szOtherPlayerPopup));
+	stream->WriteString(exeStr(m_szQuestFailText));
+	stream->WriteString(exeStr(m_szLocalInfoText));
+	stream->WriteString(exeStr(m_szPythonCallback));
+	stream->WriteString(exeStr(m_szPythonExpireCheck));
+	stream->WriteString(exeStr(m_szPythonCanDo));
+	stream->WriteString(exeStr(m_szPythonHelp));
 }
 
 bool CvEventInfo::read(CvXMLLoadUtility* pXML)
@@ -40136,14 +40210,14 @@ bool CvEventInfo::read(CvXMLLoadUtility* pXML)
 	}
 	SAFE_DELETE_ARRAY(pszPromotions);
 
-	pXML->GetChildXmlValByName(m_szUnitName, "UnitName");
-	pXML->GetChildXmlValByName(m_szOtherPlayerPopup, "OtherPlayerPopup");
-	pXML->GetChildXmlValByName(m_szQuestFailText, "QuestFailText");
-	pXML->GetChildXmlValByName(m_szLocalInfoText, "LocalInfoText");
-	pXML->GetChildXmlValByName(m_szPythonCallback, "PythonCallback");
-	pXML->GetChildXmlValByName(m_szPythonExpireCheck, "PythonExpireCheck");
-	pXML->GetChildXmlValByName(m_szPythonCanDo, "PythonCanDo");
-	pXML->GetChildXmlValByName(m_szPythonHelp, "PythonHelp");
+	pXML->GetChildXmlValByName(exeOut(m_szUnitName), "UnitName");
+	pXML->GetChildXmlValByName(exeOut(m_szOtherPlayerPopup), "OtherPlayerPopup");
+	pXML->GetChildXmlValByName(exeOut(m_szQuestFailText), "QuestFailText");
+	pXML->GetChildXmlValByName(exeOut(m_szLocalInfoText), "LocalInfoText");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonCallback), "PythonCallback");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonExpireCheck), "PythonExpireCheck");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonCanDo), "PythonCanDo");
+	pXML->GetChildXmlValByName(exeOut(m_szPythonHelp), "PythonHelp");
 
 	m_aszWorldNews.clear();
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"WorldNewsTexts"))
@@ -41091,20 +41165,20 @@ int CvVoteSourceInfo::getReligionCommerce(int i) const
 
 const CvWString CvVoteSourceInfo::getPopupText() const
 {
-	return gDLL->getText(m_szPopupText);
+	return gDLL->getText(exeStr(m_szPopupText));
 }
 
 const CvWString CvVoteSourceInfo::getSecretaryGeneralText() const
 {
-	return gDLL->getText(m_szSecretaryGeneralText);
+	return gDLL->getText(exeStr(m_szSecretaryGeneralText));
 }
 /*************************************************************************************************/
 /**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
 /**																								**/
 /**	Properly links Modular modifications to previous elements, and allows partial overwriting	**/
 /*************************************************************************************************/
-const CvString& CvVoteSourceInfo::getCopyPopupText() const				{return m_szPopupText;}
-const CvString& CvVoteSourceInfo::getCopySecretaryGeneralText() const	{return m_szSecretaryGeneralText;}
+EXE_STR_RET(CvString) CvVoteSourceInfo::getCopyPopupText() const				{return m_szPopupText;}
+EXE_STR_RET(CvString) CvVoteSourceInfo::getCopySecretaryGeneralText() const	{return m_szSecretaryGeneralText;}
 int CvVoteSourceInfo::getCivicVectorSize()								{return m_aszExtraXMLforPass3.size();}
 CvString CvVoteSourceInfo::getCivicVectorElement(int i)					{return m_aszExtraXMLforPass3[i];}
 /*************************************************************************************************/
@@ -41119,8 +41193,8 @@ bool CvVoteSourceInfo::read(CvXMLLoadUtility* pXML)
 	}
 
 	pXML->GetChildXmlValByName(&m_iVoteInterval, "iVoteInterval");
-	pXML->GetChildXmlValByName(m_szPopupText, "PopupText");
-	pXML->GetChildXmlValByName(m_szSecretaryGeneralText, "SecretaryGeneralText");
+	pXML->GetChildXmlValByName(exeOut(m_szPopupText), "PopupText");
+	pXML->GetChildXmlValByName(exeOut(m_szSecretaryGeneralText), "SecretaryGeneralText");
 
 	CvString szTextVal;
 	pXML->GetChildXmlValByName(szTextVal, "FreeSpecialist");

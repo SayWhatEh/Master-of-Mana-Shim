@@ -11384,6 +11384,7 @@ ColorTypes CvPlot::plotMinimapColor()
 //
 void CvPlot::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iI;
 	bool bVal;
 	char cCount;
@@ -11666,6 +11667,7 @@ void CvPlot::read(FDataStreamBase* pStream)
 //
 void CvPlot::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint iI;
 
 	uint uiFlag=0;

@@ -22542,6 +22542,7 @@ void CvUnit::setMissionSpell(int newvalue)
 
 void CvUnit::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// Init data before load
 	reset();
 
@@ -22771,6 +22772,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 
 void CvUnit::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=2;
 	pStream->Write(uiFlag);		// flag for expansion
 

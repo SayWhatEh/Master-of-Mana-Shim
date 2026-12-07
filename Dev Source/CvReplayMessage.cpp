@@ -95,8 +95,9 @@ ColorTypes CvReplayMessage::getColor() const
 }
 
 
-void CvReplayMessage::read(FDataStreamBase& stream)
+void CvReplayMessage::read(FDataStreamBase& streamIn)
 {
+	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
 	int iType;
 
 	stream.Read(&m_iTurn);
@@ -114,8 +115,9 @@ void CvReplayMessage::read(FDataStreamBase& stream)
 	m_eColor = (ColorTypes)iType;
 }
 
-void CvReplayMessage::write(FDataStreamBase& stream) const
+void CvReplayMessage::write(FDataStreamBase& streamIn) const
 {
+	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
 	stream.Write(m_iTurn);
 	stream.Write(m_eType);
 	stream.Write(m_iPlotX);

@@ -5104,6 +5104,7 @@ int CvSelectionGroup::getMissionData2(int iNode) const
 
 void CvSelectionGroup::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// Init saved data
 	reset();
 
@@ -5126,6 +5127,7 @@ void CvSelectionGroup::read(FDataStreamBase* pStream)
 
 void CvSelectionGroup::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	pStream->Write(uiFlag);		// flag for expansion
 

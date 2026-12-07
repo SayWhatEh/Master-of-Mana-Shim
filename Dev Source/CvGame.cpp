@@ -10305,6 +10305,7 @@ uint CvGame::getNumReplayMessages() const
 
 void CvGame::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iI;
 
 	reset(NO_HANDICAP);
@@ -10571,6 +10572,7 @@ void CvGame::read(FDataStreamBase* pStream)
 
 void CvGame::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iI;
 
 	uint uiFlag=1;
@@ -10766,8 +10768,9 @@ void CvGame::write(FDataStreamBase* pStream)
 
 }
 
-void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)
+void CvGame::writeReplay(FDataStreamBase& streamIn, PlayerTypes ePlayer)
 {
+	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
 	SAFE_DELETE(m_pReplayInfo);
 	m_pReplayInfo = new CvReplayInfo();
 	if (m_pReplayInfo)

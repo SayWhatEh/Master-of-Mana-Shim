@@ -185,6 +185,10 @@ namespace python = boost::python;
 #include "FAssert.h"
 #include "CvGameCoreDLLDefNew.h"
 #include "FDataStreamBase.h"
+// Phase 4.3: a stream the exe passes in directly (through a vtable: CvInitCore::read, network messages, ...) is the
+// exe's own object; the core may only use it through its adapter (shim/generated/core_ifaces.cpp). Idempotent.
+void* coreWrapIFace_FDataStreamBase(void* p);
+inline FDataStreamBase* coreStream(FDataStreamBase* p) { return (FDataStreamBase*)coreWrapIFace_FDataStreamBase(p); }
 #include "FFreeListArrayBase.h"
 #include "FFreeListTrashArray.h"
 #include "FFreeListArray.h"

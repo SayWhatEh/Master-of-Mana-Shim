@@ -69,7 +69,7 @@ struct DllExport CombatDetails					// Exposed to Python
 	int iCurrCombatStr;
 	PlayerTypes eOwner;
 	PlayerTypes eVisualOwner;
-	std::wstring sUnitName;
+	ExeWString sUnitName;   // copied by the shim's Boost.Python when combats are reported to Python (ExeLayout.h)
 };
 
 class CvUnit : public CvDLLEntity

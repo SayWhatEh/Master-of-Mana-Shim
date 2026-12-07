@@ -28,6 +28,8 @@ void* exeCrtMalloc(size_t n);
 void exeCrtFree(void* p);
 char* exeCrtStrdup(const char* s);
 
+typedef std::pair<int, int> ExePairII;   // for EXE_VECTOR (a macro argument cannot hold the comma)
+
 #if !EXE_LAYOUT
 
 typedef CvString ExeString;

@@ -709,10 +709,12 @@ int CvViewport::getNumLandAreas()
 // Serialization:
 void CvViewport::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 }
 
 void CvViewport::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 }
 	
 void CvViewport::setSpoofHiddenGraphics(ViewportGraphicalSpoofingState eValue)

@@ -484,11 +484,13 @@ void CvEventReporter::getPlayerStatistics(PlayerTypes ePlayer, std::vector<CvSta
 
 void CvEventReporter::readStatistics(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	m_kStatistics.reset();
 	m_kStatistics.read(pStream);
 }
 void CvEventReporter::writeStatistics(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	m_kStatistics.write(pStream);
 }
 

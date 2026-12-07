@@ -93,6 +93,7 @@ unsigned long CvRandom::getSeed()
 
 void CvRandom::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	reset();
 
 	pStream->Read(&m_ulRandomSeed);
@@ -101,5 +102,6 @@ void CvRandom::read(FDataStreamBase* pStream)
 
 void CvRandom::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ulRandomSeed);
 }

@@ -924,6 +924,7 @@ void CvArea::changeNumImprovements(ImprovementTypes eImprovement, int iChange)
 
 void CvArea::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iI;
 
 	// Init saved data
@@ -987,6 +988,7 @@ void CvArea::read(FDataStreamBase* pStream)
 
 void CvArea::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iI;
 
 	uint uiFlag=0;

@@ -1418,6 +1418,7 @@ void CvMap::calculateCanalAndChokePoints()
 //
 void CvMap::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvMapInitData defaultMapData;
 
 	// Init data before load
@@ -1475,6 +1476,7 @@ void CvMap::read(FDataStreamBase* pStream)
 //
 void CvMap::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	pStream->Write(uiFlag);		// flag for expansion
 

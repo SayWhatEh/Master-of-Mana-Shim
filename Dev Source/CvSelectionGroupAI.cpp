@@ -1009,6 +1009,7 @@ CvUnit* CvSelectionGroupAI::AI_ejectBestDefender(CvPlot* pDefendPlot)
 
 void CvSelectionGroupAI::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvSelectionGroup::read(pStream);
 
 	uint uiFlag=0;
@@ -1032,6 +1033,7 @@ void CvSelectionGroupAI::read(FDataStreamBase* pStream)
 
 void CvSelectionGroupAI::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvSelectionGroup::write(pStream);
 
 	uint uiFlag=0;

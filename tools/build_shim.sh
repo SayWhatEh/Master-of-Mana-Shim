@@ -77,12 +77,16 @@ NATIVE_RENAMES=(); for c in CvTalkingHeadMessage CvWBData CvGlobeLayerData CvPlo
 python3 -I - "$ROOT/Dev Source/CvTalkingHeadMessage.cpp" "$OUT/obj/ShimTHM.cpp" <<'PYEOF'
 import re, sys
 s = open(sys.argv[1]).read()
-m = re.search(r"\nint CvTalkingHeadMessage::getExpireTurn\(\)\s*\{", s)
-assert m, "getExpireTurn not found"
-i, depth = m.end(), 1
-while depth:
-    depth += {"{": 1, "}": -1}.get(s[i], 0); i += 1
-open(sys.argv[2], "w").write(s[:m.start()] + "\n// getExpireTurn: core only (tools/build_shim.sh)\n" + s[i:])
+# getExpireTurn needs the game; read/write use the core's stream adapter (Phase 4.3). The shim needs none of them.
+for sig in (r"\nint CvTalkingHeadMessage::getExpireTurn\(\)\s*\{", r"\nvoid CvTalkingHeadMessage::read\([^)]*\)\s*\{",
+            r"\nvoid CvTalkingHeadMessage::write\([^)]*\)\s*const\s*\{"):
+    m = re.search(sig, s)
+    assert m, sig
+    i, depth = m.end(), 1
+    while depth:
+        depth += {"{": 1, "}": -1}.get(s[i], 0); i += 1
+    s = s[:m.start()] + "\n// (removed: core only, tools/build_shim.sh)\n" + s[i:]
+open(sys.argv[2], "w").write(s)
 PYEOF
 # Renamed in these files: the shim's copies must not take the exported names (the stubs own those).
 for src in ShimValues.cpp generated/sercalls.cpp "$OUT/obj/ShimTHM.cpp"; do

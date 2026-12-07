@@ -135,3 +135,11 @@ SHIM_EXE_SIZE(CvReplayInfo, 336);
 SHIM_EXE_SIZE(CvXMLLoadUtility, 16);
 SHIM_EXE_SIZE(CvArtFileMgr, 260);
 SHIM_EXE_SIZE(CvInitCore, 420);
+// The exe reads info strings through code inlined from Firaxis' own headers (not the released SDK): every string
+// field of the info classes keeps the VC7.1 layout. CvWaterPlaneInfo is the one that showed it (Phase 4.3).
+#include "CvInfoWater.h"
+SHIM_EXE_SIZE(CvWaterPlaneInfo, 428);
+// Structs the shim's Boost.Python copies (events and combats reported to Python): VC7.1 sizes measured with VC7.1.
+#include "CvUnit.h"
+SHIM_EXE_SIZE(EventTriggeredData, 108);
+SHIM_EXE_SIZE(CombatDetails, 192);

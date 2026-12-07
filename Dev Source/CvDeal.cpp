@@ -698,6 +698,7 @@ const CLinkList<TradeData>* CvDeal::getSecondTrades() const
 
 void CvDeal::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	pStream->Write(uiFlag);		// flag for expansion
 
@@ -713,6 +714,7 @@ void CvDeal::write(FDataStreamBase* pStream)
 
 void CvDeal::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 

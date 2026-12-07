@@ -551,8 +551,9 @@ const char* CvReplayInfo::getModName() const
 }
 
 
-bool CvReplayInfo::read(FDataStreamBase& stream)
+bool CvReplayInfo::read(FDataStreamBase& streamIn)
 {
+	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
 	int iType;
 	int iNumTypes;
 	bool bSuccess = true;
@@ -662,8 +663,9 @@ bool CvReplayInfo::read(FDataStreamBase& stream)
 	return bSuccess;
 }
 
-void CvReplayInfo::write(FDataStreamBase& stream)
+void CvReplayInfo::write(FDataStreamBase& streamIn)
 {
+	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
 	stream.Write(REPLAY_VERSION);
 	stream.Write(m_iActivePlayer);
 	stream.Write((int)m_eDifficulty);

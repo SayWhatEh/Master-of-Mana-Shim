@@ -103,6 +103,7 @@ PopupReturn &PopupReturn::operator=(const PopupReturn &source)
 // 
 void PopupReturn::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iSize;
 	int iValue;
 	int i;
@@ -170,6 +171,7 @@ void PopupReturn::read(FDataStreamBase* pStream)
 // 
 void PopupReturn::write(FDataStreamBase* pStream) const
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	unsigned int iI;
 	//char szString[1024];
 	

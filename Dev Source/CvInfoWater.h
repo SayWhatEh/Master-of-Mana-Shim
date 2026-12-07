@@ -71,8 +71,8 @@ protected:
 	NiColor	m_kMaterialEmmisive;	// The water plane's material emmisive color
 	float m_fMaterialAlpha;			// The water plane's material alpha
 
-	CvString m_szBaseTexture;		// The filename of the base texture
-	CvString m_szTransitionTexture;	// The filename of the transition texture
+	ExeString m_szBaseTexture;		// The filename of the base texture
+	ExeString m_szTransitionTexture;	// The filename of the transition texture
 
 	float m_BaseTextureScale;		// Texture scaling
 	float m_fURate;					// Texture scroll rate
@@ -127,7 +127,7 @@ protected:
 	float m_fMaterialAlpha;			// The terrain plane's material alpha
 	float m_fCloseAlpha;
 
-	CvString m_szBaseTexture;		// The filename of the base texture
+	ExeString m_szBaseTexture;		// The filename of the base texture
 
 	float m_BaseTextureScaleU;		// Texture scaling
 	float m_BaseTextureScaleV;		// Texture scaling
@@ -172,7 +172,7 @@ public:
 protected:
 
 	bool m_bVisible;
-	CvString m_szBaseTexture;		// The filename of the base texture
+	ExeString m_szBaseTexture;		// The filename of the base texture
 	CameraOverlayTypes m_eCameraOverlayType;
 };
 

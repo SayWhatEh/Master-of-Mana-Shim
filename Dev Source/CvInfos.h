@@ -239,10 +239,10 @@ protected:
 	bool m_bShiftDownAlt;
 	bool m_bCtrlDownAlt;
 
-	CvString m_szHotKey;
-	CvWString m_szHotKeyDescriptionKey;
-	CvWString m_szHotKeyAltDescriptionKey;
-	CvWString m_szHotKeyString;
+	ExeString m_szHotKey;
+	ExeWString m_szHotKeyDescriptionKey;
+	ExeWString m_szHotKeyAltDescriptionKey;
+	ExeWString m_szHotKeyString;
 
 };
 
@@ -364,7 +364,7 @@ protected:
 
 	bool m_bVisible;				// Exposed to Python
 
-	CvString m_szTexture;
+	ExeString m_szTexture;
 
 	// Arrays
 
@@ -576,9 +576,9 @@ protected:
 	bool m_bWaterWork;
 	bool m_bRiverTrade;
 
-	CvString m_szQuoteKey;
-	CvString m_szSound;
-	CvString m_szSoundMP;
+	ExeString m_szQuoteKey;
+	ExeString m_szSound;
+	ExeString m_szSoundMP;
 
 //FfH Techs: Added by Kael 08/09/2007
 	bool m_bWater;
@@ -630,8 +630,8 @@ protected:
 	int m_iIncreaseStrengthOfRegularUnits;
 	int m_iPrereqBonus;
 
-	CvString m_szPyRequirement;
-	CvString m_szPicture;
+	ExeString m_szPyRequirement;
+	ExeString m_szPicture;
 
 	int* m_paiSpellDamageChanges;
 /*************************************************************************************************/
@@ -1028,7 +1028,7 @@ protected:
 	bool m_bHillsDoubleMove;
 	bool m_bImmuneToFirstStrikes;
 
-	CvString m_szSound;
+	ExeString m_szSound;
 /*************************************************************************************************/
 /**	ADDON (new Functions Definitions) Sephi					                     				**/
 /*************************************************************************************************/
@@ -1228,7 +1228,7 @@ protected:
 	int m_iPromotionPrereqOr6;
 	int m_iPromotionPrereqAnd;
 	int m_iPromotionNextLevel;
-	CvString m_szPyPerTurn;
+	ExeString m_szPyPerTurn;
 	int m_iUnitArtStyleType;
 	int m_iPromotionCombatType;
 	int m_iPromotionCombatMod;
@@ -1551,15 +1551,15 @@ protected:
     int m_iMiscastChance;
 	int m_iEffect;
 	int m_iCommandType;
-	CvString m_szPyMiscast;
-	CvString m_szPyResult;
-	CvString m_szPyRequirement;
-	CvString m_szSound;
+	ExeString m_szPyMiscast;
+	ExeString m_szPyResult;
+	ExeString m_szPyRequirement;
+	ExeString m_szSound;
 
 //>>>>BUGFfH: Added by Denev 2009/09/14
 	int m_iTerrainOrPrereq1;
 	int m_iTerrainOrPrereq2;
-	CvString m_szPyResultSecondary;
+	ExeString m_szPyResultSecondary;
 //<<<<BUGFfH: End Add
 //>>>>Spell Interrupt Unit Cycling: Added by Denev 2009/10/17
 	bool m_bNoInterruptUnitCycling;
@@ -1812,8 +1812,8 @@ public:
 
 protected:
 
-	CvString m_szPyResult;
-	CvString m_szPyRequirement;
+	ExeString m_szPyResult;
+	ExeString m_szPyRequirement;
 	int m_iValue;
 	int m_iGameTurnMod;
 	int m_iWeight;
@@ -2112,7 +2112,7 @@ protected:
     bool* m_pbPrereqCivsMet;
     bool* m_pbPrereqReligionsFounded;
 
-	CvString m_szPyIsFinished;
+	ExeString m_szPyIsFinished;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -2310,7 +2310,7 @@ protected:
 	int m_iBonusIncreasedTerraformEffect;
 	int m_iBonusIncreasedMana;
 
-	CvString m_szPicture;
+	ExeString m_szPicture;
 
     bool* m_pbBonusLinked;
     int* m_piTechLevel;
@@ -2493,7 +2493,7 @@ protected:
 	bool m_bVisible;
 	EntityEventTypes m_eEntityEvent;
 
-	CvString m_szWaypoint;
+	ExeString m_szWaypoint;
 
 };
 
@@ -3194,9 +3194,9 @@ protected:
 	int m_iWithdrawlProbDefensive;
 	int* m_piBonusAffinity;
 	int* m_piDamageTypeCombat;
-	CvString m_szPyPostCombatLost;
-	CvString m_szPyPostCombatWon;
-	CvString m_szImage;
+	ExeString m_szPyPostCombatLost;
+	ExeString m_szPyPostCombatWon;
+	ExeString m_szImage;
 //FfH: End Add
 /*************************************************************************************************/
 /**	ADDON (New Functions Definition) Sephi                                     					**/
@@ -3317,8 +3317,8 @@ protected:
 	CvString* m_paszLateArtDefineTags;
 	CvString* m_paszMiddleArtDefineTags;
 	CvString* m_paszUnitNames;
-	CvString m_szFormationType;
-	CvString m_szArtDefineButton;
+	ExeString m_szFormationType;
+	ExeString m_szArtDefineButton;
 
 	std::vector<int> m_aiSeeInvisibleTypes;
 };
@@ -3669,7 +3669,7 @@ protected:
 	bool m_bStateReligion;
 	bool m_bNoNonStateReligionSpread;
 
-	CvWString m_szWeLoveTheKingKey;
+	ExeWString m_szWeLoveTheKingKey;
 
 //FfH Civics: Added by Kael 08/11/2007
 	bool m_bHidden;
@@ -3689,7 +3689,7 @@ protected:
 /**																								**/
 /**						                                            							**/
 /*************************************************************************************************/
-	CvString m_szPyPerTurn;
+	ExeString m_szPyPerTurn;
 	int m_iGreatPersonRatePerCulture;
 	int m_iHealthRatePerCulture;
 	int m_iNationalism;
@@ -4294,9 +4294,9 @@ protected:
 	bool m_bStateReligion;
 	bool m_bAllowsNukes;
 
-	CvString m_szConstructSound;
-	CvString m_szArtDefineTag;
-	CvString m_szMovieDefineTag;
+	ExeString m_szConstructSound;
+	ExeString m_szArtDefineTag;
+	ExeString m_szMovieDefineTag;
 
 //FfH Buildings: Added by Kael 08/04/2007
     bool m_bApplyFreePromotionOnMove;
@@ -4650,8 +4650,8 @@ public:
 
 protected:
 
-	CvString m_szModelFile;					// The model filename
-	CvString m_szBorderFile;				// The border filename
+	ExeString m_szModelFile;					// The model filename
+	ExeString m_szBorderFile;				// The border filename
 
 	TCHAR		m_szDeltaString[32];		// The delta type
 	TCHAR		m_szConnectString[32];		// The connections this cell makes ( N S E W NE NW SE SW )
@@ -4707,9 +4707,9 @@ protected:
 
 	RouteTypes	m_eRouteType;			// The route type
 
-	CvString m_szModelFile;				// The model filename
-	CvString m_szLateModelFile;				// The model filename
-	CvString m_szModelFileKey;			// The model file key reference
+	ExeString m_szModelFile;				// The model filename
+	ExeString m_szLateModelFile;				// The model filename
+	ExeString m_szModelFileKey;			// The model file key reference
 	bool m_bAnimated;
 
 	TCHAR		m_szConnectString[32];	// The connections this cell makes ( N S E W NE NW SE SW )
@@ -4853,9 +4853,9 @@ protected:
 	bool m_bAIPlayable;
 	bool m_bPlayable;
 
-	CvString m_szArtDefineTag;
-	CvWString m_szShortDescriptionKey;
-	CvWString m_szAdjectiveKey;
+	ExeString m_szArtDefineTag;
+	ExeWString m_szShortDescriptionKey;
+	ExeWString m_szAdjectiveKey;
 	// Arrays
 
 	int* m_piCivilizationBuildings;
@@ -4901,8 +4901,8 @@ protected:
 	int m_iDefaultUnit;
     int m_iFavoredYield;
 	int* m_piFlavorValue;
-	CvString m_szFlavorScreenImage;
-	CvString m_szFlavorCityScreenImage;
+	ExeString m_szFlavorScreenImage;
+	ExeString m_szFlavorCityScreenImage;
 /*************************************************************************************************/
 /**	END	                                        												**/
 /*************************************************************************************************/
@@ -4975,7 +4975,7 @@ protected:
 	bool m_bDiploVote;
 	bool m_bPermanent;
 
-	CvString m_szMovie;
+	ExeString m_szMovie;
 
 };
 
@@ -5221,7 +5221,7 @@ protected:
 /*************************************************************************************************/
 /**	END	                                        												**/
 /*************************************************************************************************/
-	CvString m_szHandicapName;
+	ExeString m_szHandicapName;
 
 	// Arrays
 
@@ -5312,7 +5312,7 @@ protected:
 	int m_iVictoryDelayPercent;
 	int m_iNumTurnIncrements;
 
-	CvString m_szGameSpeedName;
+	ExeString m_szGameSpeedName;
 	GameTurnInfo* m_pGameTurnInfo;
 };
 
@@ -5498,7 +5498,7 @@ protected:
 	bool m_bTech;
 	bool m_bBad;
 
-	CvString m_szSound;
+	ExeString m_szSound;
 
 };
 
@@ -5808,7 +5808,7 @@ protected:
 	bool m_bPermanent;
 	bool m_bOutsideBorders;
 
-	CvString m_szArtDefineTag;
+	ExeString m_szArtDefineTag;
 
 
 	int m_iWorldSoundscapeScriptId;
@@ -5824,8 +5824,8 @@ protected:
 	int m_iBonusConvert;
 	int m_iFeatureUpgrade;
 	int m_iPrereqCivilization;
-	CvString m_szPythonAtRange;
-	CvString m_szPythonOnMove;
+	ExeString m_szPythonAtRange;
+	ExeString m_szPythonOnMove;
 	int m_iSpawnUnitType;
 	int m_iVisibilityChange;
 
@@ -6053,7 +6053,7 @@ protected:
 	bool m_bNoTrade;
 	bool m_bNormalize;
 
-	CvString m_szArtDefineTag;
+	ExeString m_szArtDefineTag;
 
 //FfH: Added by Kael 08/16/2007
 	bool m_bModifierPerBonus;
@@ -6199,11 +6199,11 @@ protected:
 	bool m_bNoImprovement;
 	bool m_bVisibleAlways;
 	bool m_bNukeImmune;
-	CvString m_szOnUnitChangeTo;
+	ExeString m_szOnUnitChangeTo;
 
 	int m_iWorldSoundscapeScriptId;
 
-	CvString m_szEffectType;
+	ExeString m_szEffectType;
 	int m_iEffectProbability;
 
 //FfH: Added by Kael 08/26/2007
@@ -6211,7 +6211,7 @@ protected:
 	int m_iFeatureUpgrade;
 	int m_iPrereqStateReligion;
 	int m_iRequireResist;
-	CvString m_szPythonOnMove;
+	ExeString m_szPythonOnMove;
 //FfH: End Add
 
 	bool m_bRandomTerraform;
@@ -6227,7 +6227,7 @@ protected:
 
 private:
 
-	CvString m_szArtDefineTag;
+	ExeString m_szArtDefineTag;
 
 };
 
@@ -6457,7 +6457,7 @@ protected:
 
 private:
 
-	CvString m_szArtDefineTag;
+	ExeString m_szArtDefineTag;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -6544,8 +6544,8 @@ public:
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
-	CvString m_szTexture;
-	std::vector< std::pair< int, int > > m_vctEnableDisableCodes;
+	ExeString m_szTexture;
+	EXE_VECTOR(ExePairII) m_vctEnableDisableCodes;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -6808,7 +6808,7 @@ protected:
 	int m_iFavoriteCivic;
 	int m_iFavoriteReligion;
 
-	CvString m_szArtDefineTag;
+	ExeString m_szArtDefineTag;
 
 //FfH: Added by Kael 08/07/2007
     bool m_bFemale;
@@ -7194,7 +7194,7 @@ protected:
 	int m_iFreeUnits;
 	int m_iFreeUnitClass;
     int m_iNoBonus;
-	CvString m_szPyResult;
+	ExeString m_szPyResult;
 //FfH: End Add
 
 	// Arrays
@@ -7388,8 +7388,8 @@ protected:
 	bool m_bSpaceship;
 	bool m_bAllowsNukes;
 
-	CvString m_szCreateSound;
-	CvString m_szMovieArtDef;
+	ExeString m_szCreateSound;
+	ExeString m_szMovieArtDef;
 
 //FfH: Added by Kael 08/26/2008
 	int m_iAIWeight;
@@ -7480,8 +7480,8 @@ protected:
 	bool m_bAddBuildingToCities;
 	int m_iCreateUnitFromExperience;
 	int m_iUnitType;
-	CvString m_szPyCanDo;
-	CvString m_szPyResult;
+	ExeString m_szPyCanDo;
+	ExeString m_szPyResult;
 	int m_iPrereqReligion;
 	int m_iPrereqAlignment;
 	int m_iBlockedAlignment;
@@ -7610,12 +7610,12 @@ protected:
 	int m_iSpreadFactor;
 	int m_iMissionType;
 
-	CvString m_szTechButton;
-	CvString m_szGenericTechButton;
-	CvString m_szMovieFile;
-	CvString m_szMovieSound;
-	CvString m_szSound;
-	CvWString m_szAdjectiveKey;
+	ExeString m_szTechButton;
+	ExeString m_szGenericTechButton;
+	ExeString m_szMovieFile;
+	ExeString m_szMovieSound;
+	ExeString m_szSound;
+	ExeWString m_szAdjectiveKey;
 
 /*************************************************************************************************/
 /**	New Tag Defs	(ReligionInfos)			05/15/08								Xienwolf	**/
@@ -7764,9 +7764,9 @@ protected:
 	int m_iMissionType;
 	int m_iBonusProduced;
 
-	CvString m_szMovieFile;
-	CvString m_szMovieSound;
-	CvString m_szSound;
+	ExeString m_szMovieFile;
+	ExeString m_szMovieSound;
+	ExeString m_szSound;
 
 	// Arrays
 
@@ -7948,7 +7948,7 @@ protected:
 /**																								**/
 /**						                                            							**/
 /*************************************************************************************************/
-	CvString m_szTraitPyPerTurn;
+	ExeString m_szTraitPyPerTurn;
 	int m_iManaFromImprovement;
 	int m_iManaFromImprovementType;
 	int m_iImprovementUpgradeRateModifier;
@@ -7983,7 +7983,7 @@ protected:
 /**	END	                                        												**/
 /*************************************************************************************************/
 
-	CvString m_szShortDescription;
+	ExeString m_szShortDescription;
 
 	// Arrays
 
@@ -8029,7 +8029,7 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szPath;
+	ExeString m_szPath;
 
 };
 
@@ -8065,7 +8065,7 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szFileName;
+	ExeString m_szFileName;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -8111,8 +8111,8 @@ protected:
 	int m_iFromState;
 	int m_iToState;
 	int m_iAnimation;
-	CvString m_szEvent;
-	CvString m_szNodeName;
+	ExeString m_szEvent;
+	ExeString m_szNodeName;
 
 };
 
@@ -8152,11 +8152,11 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szArtStyleType;
-	CvString m_szEraType;
-	CvString m_szFileName;
-	std::vector<CvString> m_aNodeNames;
-	std::vector<CvString> m_aTextureNames;
+	ExeString m_szArtStyleType;
+	ExeString m_szEraType;
+	ExeString m_szFileName;
+	EXE_VECTOR(ExeString) m_aNodeNames;
+	EXE_VECTOR(ExeString) m_aTextureNames;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -8196,8 +8196,8 @@ public:
 protected:
 
 	float m_fStartTime;
-	CvString m_szPath;
-	CvString m_szTransitionType;
+	ExeString m_szPath;
+	ExeString m_szTransitionType;
 
 };
 
@@ -8233,7 +8233,7 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szPath;
+	ExeString m_szPath;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -8278,12 +8278,12 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szMapName;
-	CvString m_szModelFile;
-	std::vector<float> m_aSizes;
-	std::vector<CvString> m_aClimates;
-	std::vector<CvString> m_aWaterLevelDecals;
-	std::vector<CvString> m_aWaterLevelGloss;
+	ExeString m_szMapName;
+	ExeString m_szModelFile;
+	EXE_VECTOR(float) m_aSizes;
+	EXE_VECTOR(ExeString) m_aClimates;
+	EXE_VECTOR(ExeString) m_aWaterLevelDecals;
+	EXE_VECTOR(ExeString) m_aWaterLevelGloss;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -8326,8 +8326,8 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szNodeName;
-	CvString m_szProjectName;
+	ExeString m_szNodeName;
+	ExeString m_szProjectName;
 	ProjectTypes m_eProjectType;
 	AxisTypes m_eCameraUpAxis;
 	int m_iPartNumber;
@@ -8411,7 +8411,7 @@ class CvAnimationCategoryInfo : public CvInfoBase
 	private:
 
 		CvAnimationCategoryDefinition	m_kCategory;		//!< The pair(base IDs, default categories) defining the animation categories
-		CvString						m_szDefaultTo;		//!< Holds the default to parameter, until all categories are read
+		ExeString						m_szDefaultTo;		//!< Holds the default to parameter, until all categories are read
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -8450,8 +8450,8 @@ class CvEntityEventInfo : public CvInfoBase
 		//---------------------------------------PRIVATE MEMBER VARIABLES---------------------------------
 	private:
 
-		std::vector<AnimationPathTypes>	m_vctAnimationPathType;
-		std::vector<EffectTypes>		m_vctEffectTypes;
+		EXE_VECTOR(AnimationPathTypes) m_vctAnimationPathType;
+		EXE_VECTOR(EffectTypes) m_vctEffectTypes;
 		bool							m_bUpdateFormation;
 };
 
@@ -8493,7 +8493,7 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szPath;
+	ExeString m_szPath;
 
 };
 
@@ -8524,8 +8524,8 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
-	CvString m_szKFM;
-	CvString m_szNIF;
+	ExeString m_szKFM;
+	ExeString m_szNIF;
 };
 
 //
@@ -8636,9 +8636,9 @@ public:
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
-	CvString m_szShaderNIF;		//!< The NIF used if the graphics card supports shaders
-	CvString m_szShadowNIF;		//!< The shadow blob NIF to use for the unit
-	CvString m_szShadowAttach;	//!< The name of the node to which the shadow takes its x,y position
+	ExeString m_szShaderNIF;		//!< The NIF used if the graphics card supports shaders
+	ExeString m_szShadowNIF;		//!< The shadow blob NIF to use for the unit
+	ExeString m_szShadowAttach;	//!< The name of the node to which the shadow takes its x,y position
 
 	float m_fShadowScale;		//!< the scale of the unit's shadow.
 
@@ -8649,7 +8649,7 @@ protected:
 	bool m_bCombatExempt;		//!< true if the unit is 'exempt' from combat - ie. it just flees instead of dying
 	bool m_bSmoothMove;			//!< true if the unit should do non-linear interpolation for moves
 
-	CvString m_szTrailTexture;	//!< The trail texture of the unit
+	ExeString m_szTrailTexture;	//!< The trail texture of the unit
 	float m_fTrailWidth;		//!< The width of the trail
 	float m_fTrailLength;		//!< The length of the trail
 	float m_fTrailTaper;		//!< Tapering of the trail
@@ -8662,7 +8662,7 @@ protected:
 	float m_fAngleInterRate;	//!< The rate at which the units' angle interpolates
 	float m_fBankRate;
 
-	CvString m_szTrainSound;
+	ExeString m_szTrainSound;
 	int m_iRunLoopSoundTag;
 	int m_iRunEndSoundTag;
 	int m_iPatrolSoundTag;
@@ -8694,7 +8694,7 @@ public:
 protected:
 
 	bool m_bAnimated;
-	CvString m_szLSystemName;
+	ExeString m_szLSystemName;
 
 };
 
@@ -8749,8 +8749,8 @@ public:
 
 protected:
 
-	CvString m_szNoShaderNIF;
-	CvString m_szBackgroundKFM;
+	ExeString m_szNoShaderNIF;
+	ExeString m_szBackgroundKFM;
 };
 
 class CvArtInfoBonus : public CvArtInfoScalableAsset
@@ -8776,7 +8776,7 @@ public:
 /*************************************************************************************************/
 
 protected:
-	CvString m_szShaderNIF;		//!< The NIF used if the graphics card supports shaders
+	ExeString m_szShaderNIF;		//!< The NIF used if the graphics card supports shaders
 	int m_iFontButtonIndex;
 };
 
@@ -8804,13 +8804,14 @@ public:
 /*************************************************************************************************/
 
 protected:
-	CvString m_szShaderNIF;		//!< The NIF used if the graphics card supports shaders
+	ExeString m_szShaderNIF;		//!< The NIF used if the graphics card supports shaders
 
 	bool m_bExtraAnimations;
 
 };
 
-typedef std::vector<std::pair<int, int> > CvTextureBlendSlotList;
+typedef std::pair<int, int> CvTextureBlendSlot;
+typedef EXE_VECTOR(CvTextureBlendSlot) CvTextureBlendSlotList;   // the exe may read blend lists inline (ExeLayout.h)
 
 class CvArtInfoTerrain : public CvArtInfoAsset
 {
@@ -8842,8 +8843,8 @@ public:
 
 protected:
 
-	CvString m_szDetailTexture;				//!< Detail texture associated with the Terrain base texture
-	CvString m_szGridTexture;
+	ExeString m_szDetailTexture;				//!< Detail texture associated with the Terrain base texture
+	ExeString m_szGridTexture;
 
 	int m_iLayerOrder;									//!< Layering order of texture
 	bool m_bAlphaShader;
@@ -8883,7 +8884,7 @@ public:
 			m_eRotation = rotation;
 		}
 
-		const CvString &getModelFile() const
+		EXE_STR_RET(CvString) getModelFile() const
 		{
 			return m_szModelFile;
 		}
@@ -8894,7 +8895,7 @@ public:
 		}
 
 	private:
-		CvString m_szModelFile;
+		ExeString m_szModelFile;
 		RotationTypes m_eRotation;
 	};
 
@@ -8923,7 +8924,7 @@ public:
 		}
 
 	private:
-		std::vector<FeatureArtModel> m_aArtModels;
+		EXE_VECTOR(FeatureArtModel) m_aArtModels;   // the exe walks these inline (ExeLayout.h)
 		int m_iConnectionMask;
 
 		friend CvArtInfoFeature;
@@ -8949,8 +8950,8 @@ public:
 		}
 
 	private:
-		CvString m_szTag;
-		CvString m_szName;
+		ExeString m_szTag;
+		ExeString m_szName;
 	};
 
 	class FeatureVariety
@@ -8960,7 +8961,7 @@ public:
 		{
 		}
 
-		const CvString &getVarietyButton() const
+		EXE_STR_RET(CvString) getVarietyButton() const
 		{
 			return m_szVarietyButton;
 		}
@@ -9020,9 +9021,9 @@ public:
 		}
 
 	private:
-		std::vector<FeatureArtPiece> m_aFeatureArtPieces;
-		std::vector<FeatureDummyNode> m_aFeatureDummyNodes;
-		CvString m_szVarietyButton;
+		EXE_VECTOR(FeatureArtPiece) m_aFeatureArtPieces;
+		EXE_VECTOR(FeatureDummyNode) m_aFeatureDummyNodes;
+		ExeString m_szVarietyButton;
 
 		friend CvArtInfoFeature;
 	};
@@ -9040,7 +9041,7 @@ protected:
 	bool m_bRiverArt;
 	TileArtTypes m_eTileArtType;
 	LightTypes m_eLightType;
-	std::vector<FeatureVariety> m_aFeatureVarieties;
+	EXE_VECTOR(FeatureVariety) m_aFeatureVarieties;   // the exe walks the varieties inline (ExeLayout.h)
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -9271,8 +9272,8 @@ protected:
 	int m_iEventChancePerTurn;
 	int m_iSoundtrackSpace;
 	int m_iNumSoundtracks;
-	CvString m_szAudioUnitVictoryScript;
-	CvString m_szAudioUnitDefeatScript;
+	ExeString m_szAudioUnitVictoryScript;
+	ExeString m_szAudioUnitDefeatScript;
 
 	bool m_bNoGoodies;
 	bool m_bNoAnimals;
@@ -9444,11 +9445,11 @@ class CvLandscapeInfo :
 		bool m_bUseLightmap;
 		bool m_bRandomMap;
 
-		CvString m_szSkyArt;
-		CvString m_szHeightMap;
-		CvString m_szTerrainMap;
-		CvString m_szNormalMap;
-		CvString m_szBlendMap;
+		ExeString m_szSkyArt;
+		ExeString m_szHeightMap;
+		ExeString m_szTerrainMap;
+		ExeString m_szNormalMap;
+		ExeString m_szBlendMap;
 
 };
 
@@ -9671,7 +9672,7 @@ public:
 /*************************************************************************************************/
 
 private:
-	CvString m_szPath;
+	ExeString m_szPath;
 };
 
 
@@ -9694,8 +9695,8 @@ public:
 		{
 		}
 
-	CvString m_szQuestLinkType;
-	CvString m_szQuestLinkName;
+	ExeString m_szQuestLinkType;
+	ExeString m_szQuestLinkName;
 	};
 
 	DllExport CvQuestInfo();
@@ -9739,9 +9740,9 @@ private:
 	int m_iNumQuestLinks;
 	int m_iNumQuestSounds;
 
-	CvString m_szQuestObjective;
-	CvString m_szQuestBodyText;
-	CvString m_szQuestScript;
+	ExeString m_szQuestObjective;
+	ExeString m_szQuestBodyText;
+	ExeString m_szQuestScript;
 
 	CvString* m_paszQuestMessages;
 	QuestLink* m_pQuestLinks;
@@ -9775,9 +9776,9 @@ public:
 
 private:
 	int m_iNumTutorialScripts;
-	CvString m_szTutorialMessageText;
-	CvString m_szTutorialMessageImage;
-	CvString m_szTutorialMessageSound;
+	ExeString m_szTutorialMessageText;
+	ExeString m_szTutorialMessageImage;
+	ExeString m_szTutorialMessageSound;
 	CvString* m_paszTutorialScripts;
 };
 
@@ -9810,7 +9811,7 @@ public:
 /*************************************************************************************************/
 
 private:
-	CvString m_szNextTutorialInfoType;
+	ExeString m_szNextTutorialInfoType;
 	int m_iNumTutorialMessages;
 	CvTutorialMessage* m_paTutorialMessages;
 };
@@ -10172,10 +10173,10 @@ private:
 	bool m_bProbabilityBuildingMultiply;
 	bool m_bPrereqEventCity;
 
-	CvString m_szPythonCallback;
-	CvString m_szPythonCanDo;
-	CvString m_szPythonCanDoCity;
-	CvString m_szPythonCanDoUnit;
+	ExeString m_szPythonCallback;
+	ExeString m_szPythonCanDo;
+	ExeString m_szPythonCanDoCity;
+	ExeString m_szPythonCanDoUnit;
 
 //FfH Events: Added by Kael 08/08/2007
 	int m_iPrereqCrime;
@@ -10186,7 +10187,7 @@ private:
 	int m_iPrereqTrait;
 //FfH: End Add
 // Start EmperorFool: Events with Images
-	CvString m_szEventArt;
+	ExeString m_szEventArt;
 // End EmperorFool: Events with Images
 
 };
@@ -10401,14 +10402,14 @@ private:
 	BuildingChangeArray m_aBuildingHappyChanges;
 	BuildingChangeArray m_aBuildingHealthChanges;
 
-	CvString m_szPythonCallback;
-	CvString m_szPythonExpireCheck;
-	CvString m_szPythonCanDo;
-	CvString m_szPythonHelp;
-	CvWString m_szUnitName;
-	CvWString m_szOtherPlayerPopup;
-	CvWString m_szQuestFailText;
-	CvWString m_szLocalInfoText;
+	ExeString m_szPythonCallback;
+	ExeString m_szPythonExpireCheck;
+	ExeString m_szPythonCanDo;
+	ExeString m_szPythonHelp;
+	ExeWString m_szUnitName;
+	ExeWString m_szOtherPlayerPopup;
+	ExeWString m_szQuestFailText;
+	ExeWString m_szLocalInfoText;
 	std::vector<CvWString> m_aszWorldNews;
 };
 
@@ -10576,8 +10577,8 @@ public:
 /**																								**/
 /**	Properly links Modular modifications to previous elements, and allows partial overwriting	**/
 /*************************************************************************************************/
-	const CvString& getCopyPopupText() const;
-	const CvString& getCopySecretaryGeneralText() const;
+	EXE_STR_RET(CvString) getCopyPopupText() const;
+	EXE_STR_RET(CvString) getCopySecretaryGeneralText() const;
 	int getCivicVectorSize();
 	CvString getCivicVectorElement(int i);
 	void copyNonDefaults(CvVoteSourceInfo* pClassInfo, CvXMLLoadUtility* pXML);
@@ -10601,8 +10602,8 @@ protected:
 	int* m_aiReligionYields;
 	int* m_aiReligionCommerces;
 
-	CvString m_szPopupText;
-	CvString m_szSecretaryGeneralText;
+	ExeString m_szPopupText;
+	ExeString m_szSecretaryGeneralText;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

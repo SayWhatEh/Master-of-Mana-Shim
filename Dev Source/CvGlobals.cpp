@@ -4265,72 +4265,86 @@ bool CvGlobals::isDLLProfilerEnabled() const
 
 bool CvGlobals::readBuildingInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paBuildingInfo, "CvBuildingInfo");
 }
 
 void CvGlobals::writeBuildingInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paBuildingInfo);
 }
 
 bool CvGlobals::readTechInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paTechInfo, "CvTechInfo");
 }
 
 void CvGlobals::writeTechInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paTechInfo);
 }
 
 bool CvGlobals::readUnitInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paUnitInfo, "CvUnitInfo");
 }
 
 void CvGlobals::writeUnitInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paUnitInfo);
 }
 
 bool CvGlobals::readLeaderHeadInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paLeaderHeadInfo, "CvLeaderHeadInfo");
 }
 
 void CvGlobals::writeLeaderHeadInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paLeaderHeadInfo);
 }
 
 bool CvGlobals::readCivilizationInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paCivilizationInfo, "CvCivilizationInfo");
 }
 
 void CvGlobals::writeCivilizationInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paCivilizationInfo);
 }
 
 bool CvGlobals::readPromotionInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paPromotionInfo, "CvPromotionInfo");
 }
 
 void CvGlobals::writePromotionInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paPromotionInfo);
 }
 
 //FfH: Added by Kael 07/23/2007
 bool CvGlobals::readSpellInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paSpellInfo, "CvSpellInfo");
 }
 
 void CvGlobals::writeSpellInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paSpellInfo);
 }
 //FfH: End Add
@@ -4342,62 +4356,74 @@ void CvGlobals::writeSpellInfoArray(FDataStreamBase* pStream)
 /*************************************************************************************************/
 bool CvGlobals::readAIPromotionSpecializationInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paAIPromotionSpecializationInfo, "CvAIPromotionSpecializationInfo");
 }
 
 void CvGlobals::writeAIPromotionSpecializationInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paAIPromotionSpecializationInfo);
 }
 /**	ADDON (Adventures) Sephi                                                      					**/
 bool CvGlobals::readAdventureInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paAdventureInfo, "CvAdventureInfo");
 }
 
 void CvGlobals::writeAdventureInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paAdventureInfo);
 }
 
 bool CvGlobals::readAdventureStepInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paAdventureStepInfo, "CvAdventureStepInfo");
 }
 
 void CvGlobals::writeAdventureStepInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paAdventureStepInfo);
 }
 
 /**	ADDON (Mana Schools) Sephi                                                      					**/
 bool CvGlobals::readManaschoolInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paManaschoolInfo, "CvManaschoolInfo");
 }
 
 void CvGlobals::writeManaschoolInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paManaschoolInfo);
 }
 /**	ADDON (Combatauras) Sephi																	**/
 bool CvGlobals::readCombatAuraInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paCombatAuraInfo, "CvCombatAuraInfo");
 }
 
 void CvGlobals::writeCombatAuraInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paCombatAuraInfo);
 }
 
 bool CvGlobals::readCombatAuraClassInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paCombatAuraClassInfo, "CvCombatAuraClassInfo");
 }
 
 void CvGlobals::writeCombatAuraClassInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paCombatAuraClassInfo);
 }
 
@@ -4407,71 +4433,85 @@ void CvGlobals::writeCombatAuraClassInfoArray(FDataStreamBase* pStream)
 
 bool CvGlobals::readDiplomacyInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paDiplomacyInfo, "CvDiplomacyInfo");
 }
 
 void CvGlobals::writeDiplomacyInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paDiplomacyInfo);
 }
 
 bool CvGlobals::readCivicInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paCivicInfo, "CvCivicInfo");
 }
 
 void CvGlobals::writeCivicInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paCivicInfo);
 }
 
 bool CvGlobals::readHandicapInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paHandicapInfo, "CvHandicapInfo");
 }
 
 void CvGlobals::writeHandicapInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paHandicapInfo);
 }
 
 bool CvGlobals::readBonusInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paBonusInfo, "CvBonusInfo");
 }
 
 void CvGlobals::writeBonusInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paBonusInfo);
 }
 
 bool CvGlobals::readImprovementInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paImprovementInfo, "CvImprovementInfo");
 }
 
 void CvGlobals::writeImprovementInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paImprovementInfo);
 }
 
 bool CvGlobals::readEventInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paEventInfo, "CvEventInfo");
 }
 
 void CvGlobals::writeEventInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paEventInfo);
 }
 
 bool CvGlobals::readEventTriggerInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	return readInfoArray(pStream, m_paEventTriggerInfo, "CvEventTriggerInfo");
 }
 
 void CvGlobals::writeEventTriggerInfoArray(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	writeInfoArray(pStream, m_paEventTriggerInfo);
 }
 

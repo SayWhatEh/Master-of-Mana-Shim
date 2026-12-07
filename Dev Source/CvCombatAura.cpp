@@ -264,6 +264,7 @@ const CombatAuraTypes CvCombatAura::getCombatAuraType() const
 
 void CvCombatAura::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// Init data before load
 	reset();
 
@@ -312,6 +313,7 @@ void CvCombatAura::read(FDataStreamBase* pStream)
 
 void CvCombatAura::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=2;
 	pStream->Write(uiFlag);		// flag for expansion
 

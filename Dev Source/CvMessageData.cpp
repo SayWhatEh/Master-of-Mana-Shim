@@ -99,11 +99,13 @@ void CvNetExtendedGame::Execute()
 
 void CvNetExtendedGame::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 }
 
 void CvNetExtendedGame::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 }
 
@@ -126,11 +128,13 @@ void CvNetAutoMoves::Execute()
 
 void CvNetAutoMoves::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 }
 
 void CvNetAutoMoves::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 }
 
@@ -153,11 +157,13 @@ void CvNetTurnComplete::Execute()
 
 void CvNetTurnComplete::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 }
 
 void CvNetTurnComplete::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 }
 
@@ -193,6 +199,7 @@ void CvNetPushOrder::Execute()
 
 void CvNetPushOrder::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iCityID);
 	pStream->Write(m_eOrder);
@@ -204,6 +211,7 @@ void CvNetPushOrder::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetPushOrder::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iCityID);
 	pStream->Read((int*)&m_eOrder);
@@ -245,6 +253,7 @@ void CvNetPopOrder::Execute()
 
 void CvNetPopOrder::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iCityID);
 	pStream->Write(m_iNum);
@@ -252,6 +261,7 @@ void CvNetPopOrder::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetPopOrder::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iCityID);
 	pStream->Read(&m_iNum);
@@ -284,6 +294,7 @@ void CvNetDoTask::Execute()
 
 void CvNetDoTask::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iCityID);
 	pStream->Write(m_eTask);
@@ -297,6 +308,7 @@ void CvNetDoTask::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetDoTask::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iCityID);
 	pStream->Read((int*)&m_eTask);
@@ -332,6 +344,7 @@ void CvNetUpdateCivics::Execute()
 
 void CvNetUpdateCivics::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	for (int i = 0; i < GC.getNumCivicOptionInfos(); i++) 
 	{
@@ -341,6 +354,7 @@ void CvNetUpdateCivics::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetUpdateCivics::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	for (int i = 0; i < GC.getNumCivicOptionInfos(); i++) 
 	{
@@ -432,6 +446,7 @@ void CvNetResearch::Execute()
 
 void CvNetResearch::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iDiscover);
 	pStream->Write(m_bShift);
@@ -440,6 +455,7 @@ void CvNetResearch::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetResearch::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iDiscover);
 	pStream->Read(&m_bShift);
@@ -469,6 +485,7 @@ void CvNetEspionageChange::Execute()
 	
 void CvNetEspionageChange::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_eTargetTeam);
 	pStream->Write(m_iChange);
@@ -476,6 +493,7 @@ void CvNetEspionageChange::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetEspionageChange::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eTargetTeam);
 	pStream->Read(&m_iChange);
@@ -509,6 +527,7 @@ void CvNetAdvancedStartAction::Execute()
 
 void CvNetAdvancedStartAction::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_eAction);
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iX);
@@ -519,6 +538,7 @@ void CvNetAdvancedStartAction::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetAdvancedStartAction::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_eAction);
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iX);
@@ -543,6 +563,7 @@ void CvNetModNetMessage::Execute()
 
 void CvNetModNetMessage::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_iData1);
 	pStream->Write(m_iData2);
 	pStream->Write(m_iData3);
@@ -552,6 +573,7 @@ void CvNetModNetMessage::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetModNetMessage::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read(&m_iData1);
 	pStream->Read(&m_iData2);
 	pStream->Read(&m_iData3);
@@ -578,12 +600,14 @@ void CvNetConvert::Execute()
 
 void CvNetConvert::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_eReligion);
 }
 
 void CvNetConvert::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eReligion);
 }
@@ -609,12 +633,14 @@ void CvNetEmpireSplit::Execute()
 
 void CvNetEmpireSplit::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iAreaId);
 }
 
 void CvNetEmpireSplit::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iAreaId);
 }
@@ -641,6 +667,7 @@ void CvNetFoundReligion::Execute()
 
 void CvNetFoundReligion::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_eReligion);
 	pStream->Write(m_eSlotReligion);
@@ -648,6 +675,7 @@ void CvNetFoundReligion::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetFoundReligion::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eReligion);
 	pStream->Read((int*)&m_eSlotReligion);
@@ -674,12 +702,14 @@ void CvNetLaunchSpaceship::Execute()
 
 void CvNetLaunchSpaceship::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_eVictory);
 }
 
 void CvNetLaunchSpaceship::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eVictory);
 }
@@ -706,6 +736,7 @@ void CvNetEventTriggered::Execute()
 
 void CvNetEventTriggered::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_eEvent);
 	pStream->Write(m_iEventTriggeredId);
@@ -713,6 +744,7 @@ void CvNetEventTriggered::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetEventTriggered::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eEvent);
 	pStream->Read((int*)&m_iEventTriggeredId);
@@ -753,6 +785,7 @@ void CvNetJoinGroup::Execute()
 
 void CvNetJoinGroup::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iUnitID);
 	pStream->Write(m_iHeadID);
@@ -760,6 +793,7 @@ void CvNetJoinGroup::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetJoinGroup::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iUnitID);
 	pStream->Read(&m_iHeadID);
@@ -796,6 +830,7 @@ void CvNetPushMission::Execute()
 
 void CvNetPushMission::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iUnitID);
 	pStream->Write(m_eMission);
@@ -807,6 +842,7 @@ void CvNetPushMission::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetPushMission::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iUnitID);
 	pStream->Read((int*)&m_eMission);
@@ -847,12 +883,14 @@ void CvNetAutoMission::Execute()
 
 void CvNetAutoMission::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iUnitID);
 }
 
 void CvNetAutoMission::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iUnitID);
 }
@@ -914,6 +952,7 @@ void CvNetDoCommand::Execute()
 
 void CvNetDoCommand::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iUnitID);
 	pStream->Write(m_eCommand);
@@ -924,6 +963,7 @@ void CvNetDoCommand::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetDoCommand::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iUnitID);
 	pStream->Read((int*)&m_eCommand);
@@ -955,6 +995,7 @@ void CvNetPercentChange::Execute()
 
 void CvNetPercentChange::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iChange);
 	pStream->Write(m_eCommerce);
@@ -962,6 +1003,7 @@ void CvNetPercentChange::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetPercentChange::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iChange);
 	pStream->Read((int*)&m_eCommerce);
@@ -991,6 +1033,7 @@ void CvNetChangeVassal::Execute()
 
 void CvNetChangeVassal::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_eMasterTeam);
 	pStream->Write(m_bVassal);
@@ -999,6 +1042,7 @@ void CvNetChangeVassal::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetChangeVassal::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eMasterTeam);
 	pStream->Read(&m_bVassal);
@@ -1025,6 +1069,7 @@ void CvNetChooseElection::Execute()
 
 void CvNetChooseElection::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iSelection);
 	pStream->Write(m_iVoteId);
@@ -1032,6 +1077,7 @@ void CvNetChooseElection::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetChooseElection::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iSelection);
 	pStream->Read(&m_iVoteId);
@@ -1057,6 +1103,7 @@ void CvNetDiploVote::Execute()
 
 void CvNetDiploVote::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iVoteId);
 	pStream->Write(m_eChoice);
@@ -1064,6 +1111,7 @@ void CvNetDiploVote::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetDiploVote::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iVoteId);
 	pStream->Read((int*)&m_eChoice);
@@ -1105,6 +1153,7 @@ void CvNetChangeWar::Execute()
 
 void CvNetChangeWar::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_eRivalTeam);
 	pStream->Write(m_bWar);
@@ -1112,6 +1161,7 @@ void CvNetChangeWar::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetChangeWar::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eRivalTeam);
 	pStream->Read(&m_bWar);
@@ -1128,6 +1178,7 @@ void CvNetPing::Debug(char* szAddendum)
 
 void CvNetPing::PutInBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_ePlayer);
 	pStream->Write(m_iX);
 	pStream->Write(m_iY);
@@ -1135,6 +1186,7 @@ void CvNetPing::PutInBuffer(FDataStreamBase* pStream)
 
 void CvNetPing::SetFromBuffer(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);

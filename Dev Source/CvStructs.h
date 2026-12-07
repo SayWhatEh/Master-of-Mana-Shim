@@ -89,8 +89,9 @@ struct EventTriggeredData
 	ReligionTypes m_eReligion;
 	CorporationTypes m_eCorporation;
 	BuildingTypes m_eBuilding;
-	CvWString m_szText;
-	CvWString m_szGlobalText;
+	// Python receives EventTriggeredData through the shim, whose Boost.Python copies it with VC7.1 code (ExeLayout.h).
+	ExeWString m_szText;
+	ExeWString m_szGlobalText;
 
 	int getID() const;
 	void setID(int iID);

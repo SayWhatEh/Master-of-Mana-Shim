@@ -9891,6 +9891,7 @@ void CvCityAI::AI_setCitySpecialization(CitySpecializationTypes eSpecialization)
 //
 void CvCityAI::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvCity::read(pStream);
 
 	uint uiFlag=0;
@@ -9955,6 +9956,7 @@ void CvCityAI::read(FDataStreamBase* pStream)
 //
 void CvCityAI::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvCity::write(pStream);
 
 	uint uiFlag=0;

@@ -56,6 +56,7 @@ EraTypes CvGameRecord::getEra() const
 
 void CvGameRecord::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// reset before loading
 	reset();
 
@@ -69,6 +70,7 @@ void CvGameRecord::read(FDataStreamBase* pStream)
 
 void CvGameRecord::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	pStream->Write(uiFlag);	// flags for expansion
 
@@ -269,6 +271,7 @@ int CvPlayerRecord::getNumGoldenAges() const
 
 void CvPlayerRecord::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// reset before loading
 	reset();
 
@@ -294,6 +297,7 @@ void CvPlayerRecord::read(FDataStreamBase* pStream)
 
 void CvPlayerRecord::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	pStream->Write(uiFlag);	// flags for expansion
 
@@ -424,6 +428,7 @@ void CvStatistics::goldenAge( PlayerTypes ePlayer )
 
 void CvStatistics::read(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// Read game data into record
 	m_GameRecord.read(pStream);
 
@@ -439,6 +444,7 @@ void CvStatistics::read(FDataStreamBase* pStream)
 
 void CvStatistics::write(FDataStreamBase* pStream)
 {
+	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// Write game data into record
 	m_GameRecord.write(pStream);
 
