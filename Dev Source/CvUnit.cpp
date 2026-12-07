@@ -69,7 +69,7 @@ void perFormanceTest()
 					{
 						int i=iI*(iJ+iL)-iK;
 						i=i*i;
-						i=sqrt((double)i);
+						i=dm_sqrt((double)i);
 					}
 				}
 			}
@@ -7895,7 +7895,7 @@ bool CvUnit::pillage()
 			}
 
 			if(eYield != NO_YIELD) {
-				iPlunder = (int)pow((float)iPlunder, 1.7f);
+				iPlunder = (int)dm_pow((float)iPlunder, 1.7f);
 				iPlunder *= 12;
 				iPlunder += (iPlunder * GET_PLAYER(getOwnerINLINE()).getPillagingGold()) / 100;
 				iPlunder += (iPlunder * getPillageChange()) / 100;
@@ -24544,8 +24544,8 @@ void CvUnit::setFlamingArrows(bool bNewValue)
 int CvUnit::getGlobalYieldNeededForEquipmentBonus() const
 {
 	int iValue = 0;
-	iValue += (int)sqrt((double)GC.getUnitInfo((UnitTypes)getUnitType()).getCombat());
-	iValue += (int)sqrt((double)GC.getUnitInfo((UnitTypes)getUnitType()).getCombatDefense());
+	iValue += (int)dm_sqrt((double)GC.getUnitInfo((UnitTypes)getUnitType()).getCombat());
+	iValue += (int)dm_sqrt((double)GC.getUnitInfo((UnitTypes)getUnitType()).getCombatDefense());
 	iValue *= 6;
 	return iValue;
 }
@@ -25182,7 +25182,7 @@ void CvUnit::influencePlots(CvPlot* pCentralPlot, PlayerTypes eTargetPlayer, flo
 	fGameSpeedMultiplier /= 100;
 	fGameSpeedMultiplier *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getConstructPercent();
 	fGameSpeedMultiplier /= 100;
-	fGameSpeedMultiplier = sqrt(fGameSpeedMultiplier);
+	fGameSpeedMultiplier = dm_sqrt(fGameSpeedMultiplier);
 
 	float fExperienceFactor = 0.01f;  // default: each point of experience increases influence by 1%
 	if (GC.getDefineFLOAT("IDW_EXPERIENCE_FACTOR"))
@@ -25269,7 +25269,7 @@ void CvUnit::influencePlots(CvPlot* pCentralPlot, PlayerTypes eTargetPlayer, flo
 								continue;
 							if (iTargetCulture>pLoopPlot->getCulture(eTargetPlayer))
 								continue;
-							int iCultureTransfer = int (fBaseMultiplier * fDistanceMultiplier * sqrt((float) iTargetCulture));
+							int iCultureTransfer = int (fBaseMultiplier * fDistanceMultiplier * dm_sqrt((float) iTargetCulture));
 							if (iTargetCulture < iCultureTransfer)
 							{
 								// cannot transfer more culture than remaining target culure
@@ -25334,7 +25334,7 @@ float CvUnit::doPillageInfluence()
 	fGameSpeedMultiplier /= 100;
 	fGameSpeedMultiplier *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getConstructPercent();
 	fGameSpeedMultiplier /= 100;
-	fGameSpeedMultiplier = sqrt(fGameSpeedMultiplier);
+	fGameSpeedMultiplier = dm_sqrt(fGameSpeedMultiplier);
 
 	PlayerTypes eTargetPlayer = pPlot->getOwner();
 	int iTargetCulture = pPlot->getCulture(eTargetPlayer);
@@ -25343,7 +25343,7 @@ float CvUnit::doPillageInfluence()
 		//should not happen
 		return 0.0f;
 	}
-	int iCultureTransfer = int (fBasePillageInfluence * fGameSpeedMultiplier * sqrt((float) iTargetCulture));
+	int iCultureTransfer = int (fBasePillageInfluence * fGameSpeedMultiplier * dm_sqrt((float) iTargetCulture));
 	if (iTargetCulture < iCultureTransfer)
 	{
 		// cannot transfer more culture than remaining target culure

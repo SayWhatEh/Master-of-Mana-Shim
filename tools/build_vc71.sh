@@ -34,7 +34,10 @@ SDK=$ROOT/sdk
 
 w() { printf 'Z:%s' "${1//\//\\}"; }   # unix path -> wine path
 
-GLOBAL_CFLAGS=(/nologo /GR /Gy /W3 /EHsc /Gd /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS)
+# Phase 4.1: SSE2 floating point, so game rules that use floats give the same bits with VC7.1 and MSVC 2022
+# (with Dev Source/DetMath.cpp for pow/sqrt/atan2). ARCH= (empty) restores the original x87 build.
+ARCH=${ARCH-/arch:SSE2}
+GLOBAL_CFLAGS=(/nologo /GR /Gy /W3 /EHsc /Gd /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS $ARCH)
 case "$CONFIG" in
   release) CFLAGS=(/MD /O2 /Oy /Oi /G7 /DNDEBUG /DFINAL_RELEASE);
            LDFLAGS=(/INCREMENTAL:NO /OPT:REF /OPT:ICF);;

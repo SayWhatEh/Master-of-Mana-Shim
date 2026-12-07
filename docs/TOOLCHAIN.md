@@ -81,3 +81,20 @@ Override paths with `VC71`, `PSDK`, `WINE`, `WINEPREFIX`. Flags are the same as
 Not byte-identical. The string literals are identical, so the difference is in code generation:
 33 bytes of `.text` and 48 of `.rdata`. The likely cause is compiler 3052 vs 3077, or a small
 edit after the last release. Behavioral equivalence is checked with the oracle (DESIGN §8), not here.
+
+## MSVC 2022 (Phase 4, the core's future compiler)
+
+Installed 2026-12-07 with msvc-wine's downloader (license accepted by the maintainer):
+
+```
+mkdir -p ~/dl/msvc-wine && cd ~/dl/msvc-wine
+curl -sLO https://raw.githubusercontent.com/mstorsjo/msvc-wine/master/vsdownload.py   # sha256 7b64ac2557a5...
+cd ~ && python3 -I ~/dl/msvc-wine/vsdownload.py --major 17 --accept-license --architecture x86 \
+    --cache ~/dl/vscache --dest ~/toolchain/msvc2022
+```
+
+Result: MSVC 14.44.35207 (Visual Studio 2022 17.14.45) and Windows SDK 10.0.26100.0, 3.6 GB (1.2 GB download).
+The compiler is `VC/Tools/MSVC/14.44.35207/bin/Hostx64/x86/cl.exe` (64-bit host, x86 target); it runs under the
+same WineHQ 11 prefix as VC7.1, with `INCLUDE`/`LIB` pointing at `VC/Tools/MSVC/*/include|lib/x86` and the SDK's
+`ucrt`, `um`, `shared`. A `/MT` DLL built with it depends on `KERNEL32.dll` only. The first run takes about 40 s
+(wine starting its 64-bit side). `tools/detmath_check.sh` uses both compilers.

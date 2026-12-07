@@ -177,6 +177,7 @@ namespace python = boost::python;
 #include "CvString.h"
 #include "CvEnums.h"
 #include "CvStructs.h"
+#include "DetMath.h"   // deterministic pow/sqrt/atan2 for game rules (Phase 4.1)
 #include "CvDLLUtilityIFaceBase.h"
 
 //jason tests

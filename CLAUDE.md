@@ -120,6 +120,8 @@ goes through the shim). Oracle identical. **Phase 3b is complete.** `tools/build
 the Python stand-ins (about 10 extra minutes; `SKIP_PYBIND=1` reuses them, `PYGEN=1` regenerates).
 
 Phase 4 recon is done (2026-12-07): FINDINGS "Phase 4 recon", docs/ABI_CROSSINGS.md (`tools/abi_crossings.py`).
-Two decisions wait on the maintainer: accepting Microsoft's Build Tools license (toolchain), and
-re-baselining the oracle with SSE2 + one math library + defined iteration order (DESIGN §9 step 4.1).
+Both approved by the maintainer (2026-12-07). Phase 4.0: MSVC 2022 under wine (`docs/TOOLCHAIN.md`).
+Phase 4.1: re-baselining built (`/arch:SSE2`, `Dev Source/DetMath.cpp` from fdlibm, ordered event expiry;
+`tools/detmath_check.sh` shows identical math bits from both compilers). Waiting on the two oracle runs that
+set the new baseline.
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.

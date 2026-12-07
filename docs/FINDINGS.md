@@ -257,6 +257,23 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 4.0–4.1: toolchain and re-baselining (2026-12-07)
+
+- **MSVC 2022 runs here** (14.44, under wine, installed with msvc-wine; `docs/TOOLCHAIN.md`). A `/MT` DLL
+  built with it needs only `KERNEL32.dll`, so a release ships no extra runtime.
+- **Re-baselining changes** (in every build of the core, VC7.1 included):
+  - `/arch:SSE2` (`tools/build_vc71.sh`, `ARCH=` restores x87).
+  - `Dev Source/DetMath.cpp` (generated from fdlibm by `tools/gen_detmath.py`): `dm_pow`, `dm_atan2` (fdlibm)
+    and `dm_sqrt` (the SSE2 instruction). The 22 game-rule call sites use them (combat odds, city size,
+    plunder, culture transfer, AI). Not changed: `NiPoint3::length` in the Gamebryo header the exe shares.
+  - `CvPlayer`'s event expiry runs in ascending event order instead of hash-map order.
+  - Checked: the two sorts flagged in the recon have no ties that matter (`AI_War` sorts unique
+    (value, team) pairs; `CvCity` sorts buildings to draw).
+- **Cross-compiler check** (`tools/detmath_check.sh`): DetMath compiled by VC7.1 and by MSVC 2022, both
+  `/arch:SSE2`, gives bit-identical results over 200,000 inputs × 6 functions (same hash).
+- Side note: under x87 the result of float math in this process also depends on the FPU precision mode,
+  which Direct3D typically lowers to 24 bits. SSE2 isn't affected by it.
+
 ## Phase 4 recon: what stands between the core and a modern compiler (2026-12-07)
 
 **1. C++ types still crossing the boundary** (`tools/abi_crossings.py`, `docs/ABI_CROSSINGS.md`):

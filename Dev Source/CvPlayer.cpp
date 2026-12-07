@@ -23006,17 +23006,21 @@ void CvPlayer::doEvents()
 		return;
 	}
 
-	CvEventMap::iterator it = m_mapEventsOccured.begin();
-	while (it != m_mapEventsOccured.end())
+	// Phase 4.1 (determinism): expire in ascending event order. Hash-map iteration order is an implementation
+	// detail of the STL (it differs between VC7.1 and MSVC 2022), and expireEvent has side effects.
+	std::vector<EventTypes> aeOccured;
+	for (CvEventMap::iterator itKey = m_mapEventsOccured.begin(); itKey != m_mapEventsOccured.end(); ++itKey)
 	{
-		if (checkExpireEvent(it->first, it->second))
+		aeOccured.push_back(itKey->first);
+	}
+	std::sort(aeOccured.begin(), aeOccured.end());
+	for (std::vector<EventTypes>::iterator itEvent = aeOccured.begin(); itEvent != aeOccured.end(); ++itEvent)
+	{
+		CvEventMap::iterator it = m_mapEventsOccured.find(*itEvent);
+		if (it != m_mapEventsOccured.end() && checkExpireEvent(it->first, it->second))
 		{
 			expireEvent(it->first, it->second, true);
-			it = m_mapEventsOccured.erase(it);
-		}
-		else
-		{
-			++it;
+			m_mapEventsOccured.erase(it);
 		}
 	}
 
@@ -30794,7 +30798,7 @@ int CvPlayer::getCombatBonusFromEquipment(const CvUnit* pUnit) const
 
 	iMod /= iGlobalYieldNeeded;
 
-	iMod = pow(iMod, 0.66);
+	iMod = dm_pow(iMod, 0.66);
 
 	iMod = std::min(1.0, iMod);
 

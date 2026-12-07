@@ -814,7 +814,7 @@ bool CvPlayerAI::AI_isValidCityforWar(CvCity* pTargetCity, int* piValue)
 		iValue*=2;
 	}
 
-	iValue/=int(10+sqrt((float)iDistance)*3.0f);
+	iValue/=int(10+dm_sqrt((float)iDistance)*3.0f);
 	iValue*=100;
 	iValue/=100+3*pTargetCity->getDefenseModifier(false);
 //	int iTheirStrength=AI_getEnemyPlotStrength(pTargetCity->plot(),0,true,false);
