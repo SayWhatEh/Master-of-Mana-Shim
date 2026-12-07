@@ -257,6 +257,27 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 3b.4 step C: the switch (2026-12-07)
+
+- The `DLLPublishToPython` export now runs the core's original `CvDLLPython.cpp` compiled in the shim, so
+  every Python class is the shim's; the core's `makePythonObject` goes through the shim; the shim checks
+  both core tables (count + signature) at load.
+- **The exe imports 51 of the functions the bindings use** (info getters such as
+  `CvMainMenuInfo::getSoundtrack`, `CvRandom::get`/`init`, `CyPlot::getPoint`, `CvGameText`'s constructor).
+  The shim already exports those names, so the first link had two definitions of each. Stand-ins of core
+  classes now get their own C++ names in the shim (`#define CvRandom ShimPy_CvRandom` in its
+  `CvGameCoreDLL.h`; Python names come from the binding strings and don't change). The one wrapper method
+  among them, `CyPlot::getPoint`, is provided by the export itself (a stand-in is a valid core `CyPlot`).
+- Result: both runs identical to the baseline, clean exit, no warnings; Python ran through the shim every
+  turn (MoM's spells, events and AI callbacks). Run 1 had 2–3× the crossings of run 2 (more Python/UI
+  activity in that session), still identical game state.
+- **Phase 3b is complete:** the exe sees only stand-ins for the objects it reads directly, its own
+  selection group lives in the shim, save streams are wrapped, and Python talks only to the shim. What the
+  core still shares with the exe at the C++ level is listed for Phase 4: STL/`CvString` types in the
+  `momcore_` entry signatures (DESIGN §3 risk 4), plain structs crossing by layout (`EventTriggeredData`
+  has `CvWString` members), the `FDataStreamBase` string methods, and memory allocated on one side and
+  freed on the other.
+
 ## Phase 3b.4 step B: hand-written parts, the Python-object service, exact types (2026-12-06)
 
 - **The exe builds `CyPlot`, `CyCity` and `CyUnit` objects itself** (it imports their constructors) and gives

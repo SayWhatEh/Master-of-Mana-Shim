@@ -114,7 +114,11 @@ Phase 3b.4 step B is done (2026-12-06): `CyPlot`/`CyCity`/`CyUnit` stand-ins hav
 core_manual.cpp); `makePythonObject` asks the shim first (hook still NULL); exact runtime types for the 19
 `CvInfoBase*` getters. Both sides build.
 
-Remaining before Phase 3b is complete:
-3. Phase 3b.4 step C: link the stand-ins into the shim, load both core tables at attach (count + signature
-   check), point the `DLLPublishToPython` export at the shim, set `pfnMakePyObject`, then oracle runs.
+Phase 3b.4 step C is done (2026-12-07): the shim owns the Python bindings (DLLPublishToPython runs the
+original CvDLLPython.cpp compiled against the stand-ins; both core tables checked at load; makePythonObject
+goes through the shim). Oracle identical. **Phase 3b is complete.** `tools/build_shim.sh` now also builds
+the Python stand-ins (about 10 extra minutes; `SKIP_PYBIND=1` reuses them, `PYGEN=1` regenerates).
+
+Next: Phase 4 (DESIGN §9), the core on a modern compiler. First a recon of what still crosses at the C++
+level (FINDINGS "Phase 3b.4 step C" lists it).
 Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.
