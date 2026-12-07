@@ -6,6 +6,7 @@
 #include <string>
 #include <new>
 #include "../ShimStr.h"
+extern "C" void shimSerFree(void*);   // generated/sercalls.cpp
 
 #pragma warning(disable: 4100)
 
@@ -144,9 +145,11 @@ static void __fastcall shimfwd_73(void* self, int /*edx*/)
 // ?addGoodies@CvMapGenerator@@QAEXXZ
 static void __fastcall shimfwd_74(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[74])(self); }
+extern "C" void* shimSerPut_75_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_75_0(void*, const void*, int);
 // ?addMessage@CvPlayer@@QAEXABVCvTalkingHeadMessage@@@Z
 static void __fastcall shimfwd_75(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(10)); ((void (__cdecl*)(void*, int))g_coreFn[75])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(10)); const void* p0; int n0; void* h0 = shimSerPut_75_0((const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[75])(self, p0, n0); shimSerFree(h0);  }
 // ?addPopup@CvPlayer@@QAEXPAVCvPopupInfo@@_N@Z
 static void __fastcall shimfwd_76(void* self, int /*edx*/, int a0, int a1)
 { self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(11)); ((void (__cdecl*)(void*, int, int))g_coreFn[76])(self, a0, a1); }
@@ -168,9 +171,11 @@ static float __fastcall shimfwd_81(void* self, int /*edx*/, int a0)
 // ?airMaxCombatStrFloat@CvUnit@@QBEMPBV1@@Z
 static float __fastcall shimfwd_82(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(16)); a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(17)); return ((float (__cdecl*)(void*, int))g_coreFn[82])(self, a0); }
+extern "C" void* shimSerPut_83_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_83_0(void*, const void*, int);
 // ?applyFlyoutMenu@CvGame@@QAEXABUCvFlyoutMenuData@@@Z
 static void __fastcall shimfwd_83(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(18)); ((void (__cdecl*)(void*, int))g_coreFn[83])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(18)); const void* p0; int n0; void* h0 = shimSerPut_83_0((const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[83])(self, p0, n0); shimSerFree(h0);  }
 // ?areStaticsInitialized@CvPlayerAI@@SA_NXZ
 static int __cdecl shimfwd_84(void)
 { return ((int (__cdecl*)(void))g_coreFn[84])(); }
@@ -498,12 +503,17 @@ static int __fastcall shimfwd_192(void* self, int /*edx*/, int a0)
 // ?getBestDefender@CvPlot@@QBEPAVCvUnit@@W4PlayerTypes@@0PBV2@_N22@Z
 static int __fastcall shimfwd_193(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4, int a5)
 { self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(96)); a2 = (int)shimToCore(SHIMFAM_Unit, (void*)a2, SHIM_SITE_FWD(97)); return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int, int, int, int, int, int))g_coreFn[193])(self, a0, a1, a2, a3, a4, a5), SHIM_SITE_FWD(98)); }
+extern "C" void* shimSerSlot_194(void*, int);
+extern "C" void __cdecl shimSerRetSink_194(void*, const void*, int);
+extern "C" void* shimSerRetObj_194(void*);
 // ?getBlendList@CvArtInfoTerrain@@QAEAAV?$vector@U?$pair@HH@std@@V?$allocator@U?$pair@HH@std@@@2@@std@@H@Z
 static int __fastcall shimfwd_194(void* self, int /*edx*/, int a0)
-{ return ((int (__cdecl*)(void*, int))g_coreFn[194])(self, a0); }
+{ void* rr = shimSerSlot_194((void*)self, (int)a0); ShimStrSink rs = { &shimSerRetSink_194, rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[194])(self, a0, rs); return (int)shimSerRetObj_194(rr); }
+extern "C" void* shimSerPut_195_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_195_0(void*, const void*, int);
 // ?getBonusDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_195(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[195])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_195_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_195_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[195])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getBonusInfo@CvGlobals@@QAEAAVCvBonusInfo@@W4BonusTypes@@@Z
 static int __fastcall shimfwd_196(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(99)); return ((int (__cdecl*)(void*, int))g_coreFn[196])(self, a0); }
@@ -519,9 +529,11 @@ static int __fastcall shimfwd_199(void* self, int /*edx*/)
 // ?getBuildInfo@CvGlobals@@QAEAAVCvBuildInfo@@W4BuildTypes@@@Z
 static int __fastcall shimfwd_200(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(102)); return ((int (__cdecl*)(void*, int))g_coreFn[200])(self, a0); }
+extern "C" void* shimSerPut_201_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_201_0(void*, const void*, int);
 // ?getBuildQueue@CvCity@@QBEXAAV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z
 static void __fastcall shimfwd_201(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(103)); ((void (__cdecl*)(void*, int))g_coreFn[201])(self, a0); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(103)); const void* p0; int n0; void* h0 = shimSerPut_201_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_201_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[201])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getBuildType@CvUnit@@QBE?AW4BuildTypes@@XZ
 static int __fastcall shimfwd_202(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(104)); return ((int (__cdecl*)(void*))g_coreFn[202])(self); }
@@ -531,9 +543,11 @@ static int __fastcall shimfwd_203(void* self, int /*edx*/, int a0)
 // ?getBuildingArtInfo@CvGame@@QBEPBVCvArtInfoBuilding@@W4BuildingTypes@@@Z
 static int __fastcall shimfwd_204(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(106)); return ((int (__cdecl*)(void*, int))g_coreFn[204])(self, a0); }
+extern "C" void* shimSerPut_205_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_205_1(void*, const void*, int);
 // ?getBuildingDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_205(void* self, int /*edx*/, int a0, int a1)
-{ ((void (__cdecl*)(void*, int, int))g_coreFn[205])(self, a0, a1); }
+{ const void* p1; int n1; void* h1 = shimSerPut_205_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_205_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[205])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?getBuildingVisibilityPriority@CvCity@@QBEMW4BuildingTypes@@@Z
 static float __fastcall shimfwd_206(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(107)); return ((float (__cdecl*)(void*, int))g_coreFn[206])(self, a0); }
@@ -600,21 +614,31 @@ static int __fastcall shimfwd_226(void* self, int /*edx*/)
 // ?getCity@CvPlayer@@QBEPAVCvCity@@H@Z
 static int __fastcall shimfwd_228(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(124)); return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(void*, int))g_coreFn[228])(self, a0), SHIM_SITE_FWD(125)); }
+extern "C" void* shimSerPut_229_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_229_1(void*, const void*, int);
 // ?getCityBillboardFoodbarColors@CvGameTextMgr@@QAEXPAVCvCity@@AAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@@Z
 static void __fastcall shimfwd_229(void* self, int /*edx*/, int a0, int a1)
-{ a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(126)); ((void (__cdecl*)(void*, int, int))g_coreFn[229])(self, a0, a1); }
+{ a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(126)); const void* p1; int n1; void* h1 = shimSerPut_229_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_229_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[229])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?getCityBillboardProductionIcon@CvCity@@QBEPBDXZ
 static int __fastcall shimfwd_230(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(127)); return ((int (__cdecl*)(void*))g_coreFn[230])(self); }
+extern "C" void* shimSerPut_231_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_231_1(void*, const void*, int);
 // ?getCityBillboardProductionbarColors@CvGameTextMgr@@QAEXPAVCvCity@@AAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@@Z
 static void __fastcall shimfwd_231(void* self, int /*edx*/, int a0, int a1)
-{ a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(128)); ((void (__cdecl*)(void*, int, int))g_coreFn[231])(self, a0, a1); }
+{ a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(128)); const void* p1; int n1; void* h1 = shimSerPut_231_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_231_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[231])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?getCityBillboardSizeIconColors@CvCity@@QBEXAAVNiColorA@@0@Z
 static void __fastcall shimfwd_232(void* self, int /*edx*/, int a0, int a1)
 { self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(129)); ((void (__cdecl*)(void*, int, int))g_coreFn[232])(self, a0, a1); }
+extern "C" void* shimSerPut_233_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_233_0(void*, const void*, int);
+extern "C" void* shimSerPut_233_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_233_1(void*, const void*, int);
+extern "C" void* shimSerPut_233_2(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_233_2(void*, const void*, int);
 // ?getCityDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@00@Z
 static void __fastcall shimfwd_233(void* self, int /*edx*/, int a0, int a1, int a2)
-{ ((void (__cdecl*)(void*, int, int, int))g_coreFn[233])(self, a0, a1, a2); }
+{ const void* p0; int n0; void* h0 = shimSerPut_233_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_233_0, (void*)a0 }; const void* p1; int n1; void* h1 = shimSerPut_233_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_233_1, (void*)a1 }; const void* p2; int n2; void* h2 = shimSerPut_233_2((const void*)a2, &p2, &n2); ShimStrSink s2 = { &shimSerGet_233_2, (void*)a2 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[233])(self, p0, n0, s0, p1, n1, s1, p2, n2, s2); shimSerFree(h0); shimSerFree(h1); shimSerFree(h2);  }
 // ?getCiv@CvInitCore@@QBE?AW4CivilizationTypes@@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_234(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[234])(self, a0); }
@@ -684,18 +708,22 @@ static int __fastcall shimfwd_255(void* self, int /*edx*/)
 // ?getCombatUnit@CvUnit@@QBEPAV1@XZ
 static int __fastcall shimfwd_256(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(144)); return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*))g_coreFn[256])(self), SHIM_SITE_FWD(145)); }
+extern "C" void* shimSerPut_257_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_257_0(void*, const void*, int);
 // ?getCompletedSpaceshipProjects@CvTeam@@QBEXAAV?$map@W4ProjectTypes@@HU?$less@W4ProjectTypes@@@std@@V?$allocator@U?$pair@$$CBW4ProjectTypes@@H@std@@@3@@std@@@Z
 static void __fastcall shimfwd_257(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(146)); ((void (__cdecl*)(void*, int))g_coreFn[257])(self, a0); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(146)); const void* p0; int n0; void* h0 = shimSerPut_257_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_257_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[257])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getConnectString@CvRiverModelInfo@@QBEPBDXZ
 static int __fastcall shimfwd_258(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[258])(self); }
 // ?getConnectString@CvRouteModelInfo@@QBEPBDXZ
 static int __fastcall shimfwd_259(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[259])(self); }
+extern "C" void* shimSerPut_260_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_260_1(void*, const void*, int);
 // ?getCorporationDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_260(void* self, int /*edx*/, int a0, int a1)
-{ ((void (__cdecl*)(void*, int, int))g_coreFn[260])(self, a0, a1); }
+{ const void* p1; int n1; void* h1 = shimSerPut_260_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_260_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[260])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?getCurrentEra@CvPlayer@@QBE?AW4EraTypes@@XZ
 static int __fastcall shimfwd_261(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(147)); return ((int (__cdecl*)(void*))g_coreFn[261])(self); }
@@ -774,18 +802,18 @@ static int __fastcall shimfwd_285(void* self, int /*edx*/)
 // ?getDescription@CvInfoBase@@QBEPBGI@Z
 static int __fastcall shimfwd_286(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[286])(self, a0); }
-// ?getDescription@CvTalkingHeadMessage@@QBEPBGXZ
-static int __fastcall shimfwd_287(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[287])(self); }
 // ?getDetailTexture@CvArtInfoTerrain@@QAEPBDXZ
 static int __fastcall shimfwd_288(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[288])(self); }
 // ?getDiploComment@CvDiploParameters@@QBE?AW4DiploCommentTypes@@XZ
 static int __fastcall shimfwd_289(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[289])(self); }
+extern "C" void* shimSerSlot_290(void*, int);
+extern "C" void __cdecl shimSerRetSink_290(void*, const void*, int);
+extern "C" void* shimSerRetObj_290(void*);
 // ?getDiplomacy@CvPlayer@@QBEABV?$list@PAVCvDiploParameters@@V?$allocator@PAVCvDiploParameters@@@std@@@std@@XZ
 static int __fastcall shimfwd_290(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(159)); return ((int (__cdecl*)(void*))g_coreFn[290])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(159)); void* rr = shimSerSlot_290((void*)self, (int)0); ShimStrSink rs = { &shimSerRetSink_290, rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[290])(self, rs); return (int)shimSerRetObj_290(rr); }
 // ?getDiplomacyScreen@CvGlobals@@QAEPAVCvDiplomacyScreen@@XZ
 static int __fastcall shimfwd_291(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(160)); return ((int (__cdecl*)(void*))g_coreFn[291])(self); }
@@ -834,9 +862,12 @@ static int __fastcall shimfwd_305(void* self, int /*edx*/)
 // ?getEventCode@CvSpaceShipInfo@@QAEHXZ
 static int __fastcall shimfwd_306(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[306])(self); }
+extern "C" void* shimSerSlot_307(void*, int);
+extern "C" void __cdecl shimSerRetSink_307(void*, const void*, int);
+extern "C" void* shimSerRetObj_307(void*);
 // ?getEventTypes@CvUnitFormationInfo@@QBEABV?$vector@W4EntityEventTypes@@V?$allocator@W4EntityEventTypes@@@std@@@std@@XZ
 static int __fastcall shimfwd_307(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[307])(self); }
+{ void* rr = shimSerSlot_307((void*)self, (int)0); ShimStrSink rs = { &shimSerRetSink_307, rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[307])(self, rs); return (int)shimSerRetObj_307(rr); }
 // ?getExchangeAngle@CvArtInfoUnit@@QBEMXZ
 static float __fastcall shimfwd_308(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[308])(self); }
@@ -885,21 +916,24 @@ static int __fastcall shimfwd_322(void* self, int /*edx*/)
 // ?getFlags@CvPopupInfo@@QBEHXZ
 static int __fastcall shimfwd_323(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[323])(self); }
-// ?getFlashColor@CvTalkingHeadMessage@@QBE?AW4ColorTypes@@XZ
-static int __fastcall shimfwd_324(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[324])(self); }
 // ?getFloat@CvRandom@@QAEMXZ
 static float __fastcall shimfwd_325(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[325])(self); }
 // ?getFogType@CvTerrainPlaneInfo@@QBE?AW4FogTypes@@XZ
 static int __fastcall shimfwd_326(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[326])(self); }
+extern "C" void* shimSerPut_327_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_327_0(void*, const void*, int);
+extern "C" void* shimSerPut_327_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_327_1(void*, const void*, int);
 // ?getFontSymbols@CvGameTextMgr@@QAEXAAV?$vector@V?$vector@GV?$allocator@G@std@@@std@@V?$allocator@V?$vector@GV?$allocator@G@std@@@std@@@2@@std@@AAV?$vector@HV?$allocator@H@std@@@3@@Z
 static void __fastcall shimfwd_327(void* self, int /*edx*/, int a0, int a1)
-{ ((void (__cdecl*)(void*, int, int))g_coreFn[327])(self, a0, a1); }
+{ const void* p0; int n0; void* h0 = shimSerPut_327_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_327_0, (void*)a0 }; const void* p1; int n1; void* h1 = shimSerPut_327_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_327_1, (void*)a1 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[327])(self, p0, n0, s0, p1, n1, s1); shimSerFree(h0); shimSerFree(h1);  }
+extern "C" void* shimSerPut_328_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_328_0(void*, const void*, int);
 // ?getFoodBarPercentages@CvCity@@QBE_NAAV?$vector@MV?$allocator@M@std@@@std@@@Z
 static int __fastcall shimfwd_328(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(180)); return ((int (__cdecl*)(void*, int))g_coreFn[328])(self, a0); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(180)); const void* p0; int n0; void* h0 = shimSerPut_328_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_328_0, (void*)a0 }; int r_ = ((int (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[328])(self, p0, n0, s0); shimSerFree(h0); return r_; }
 // ?getFootstepAudioTags@CvGlobals@@QAEAAVCvString@@H@Z
 static int __fastcall shimfwd_329(void* self, int /*edx*/, int a0)
 { self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(182)); void* rr = shimStrRing(1, 181); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[329])(self, a0, rs); return (int)rr; }
@@ -912,18 +946,18 @@ static int __fastcall shimfwd_331(void* self, int /*edx*/)
 // ?getFormationType@CvUnitFormationInfo@@QBEPBDXZ
 static int __fastcall shimfwd_332(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[332])(self); }
-// ?getFromPlayer@CvTalkingHeadMessage@@QBE?AW4PlayerTypes@@XZ
-static int __fastcall shimfwd_333(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[333])(self); }
 // ?getFromState@CvThroneRoomInfo@@QAEHXZ
 static int __fastcall shimfwd_334(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[334])(self); }
 // ?getGame@CvGlobals@@QAEAAVCvGameAI@@XZ
 static int __fastcall shimfwd_335(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(184)); return (int)shimToExe(SHIMFAM_Game, (void*)((int (__cdecl*)(void*))g_coreFn[335])(self), SHIM_SITE_FWD(185)); }
+extern "C" void* shimSerSlot_336(void*, int);
+extern "C" void __cdecl shimSerRetSink_336(void*, const void*, int);
+extern "C" void* shimSerRetObj_336(void*);
 // ?getGameMessages@CvPlayer@@QBEABV?$list@VCvTalkingHeadMessage@@V?$allocator@VCvTalkingHeadMessage@@@std@@@std@@XZ
 static int __fastcall shimfwd_336(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(186)); return ((int (__cdecl*)(void*))g_coreFn[336])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(186)); void* rr = shimSerSlot_336((void*)self, (int)0); ShimStrSink rs = { &shimSerRetSink_336, rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[336])(self, rs); return (int)shimSerRetObj_336(rr); }
 // ?getGameMultiplayer@CvInitCore@@QBE_NXZ
 static int __fastcall shimfwd_337(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[337])(self); }
@@ -942,21 +976,29 @@ static int __fastcall shimfwd_341(void* self, int /*edx*/, int a0)
 // ?getGameState@CvGame@@QBE?AW4GameStateTypes@@XZ
 static int __fastcall shimfwd_342(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(192)); return ((int (__cdecl*)(void*))g_coreFn[342])(self); }
+extern "C" void* shimSerPut_343_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_343_0(void*, const void*, int);
 // ?getGameStatistics@CvEventReporter@@QAEXAAV?$vector@PAUCvStatBase@@V?$allocator@PAUCvStatBase@@@std@@@std@@@Z
 static void __fastcall shimfwd_343(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[343])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_343_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_343_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[343])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getGameTurn@CvGame@@QAEHXZ
 static int __fastcall shimfwd_344(void* self, int /*edx*/)
 { self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(193)); return ((int (__cdecl*)(void*))g_coreFn[344])(self); }
+extern "C" void* shimSerPut_345_2(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_345_2(void*, const void*, int);
+extern "C" void* shimSerPut_345_3(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_345_3(void*, const void*, int);
 // ?getGlobeLayerColors@CvPlayer@@QBEXW4GlobeLayerTypes@@HAAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@AAV?$vector@UCvPlotIndicatorData@@V?$allocator@UCvPlotIndicatorData@@@std@@@4@@Z
 static void __fastcall shimfwd_345(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(194)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[345])(self, a0, a1, a2, a3); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(194)); const void* p2; int n2; void* h2 = shimSerPut_345_2((const void*)a2, &p2, &n2); ShimStrSink s2 = { &shimSerGet_345_2, (void*)a2 }; const void* p3 = 0; int n3 = 0; ShimStrSink s3 = { &shimSerGet_345_3, (void*)a3 }; ((void (__cdecl*)(void*, int, int, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[345])(self, a0, a1, p2, n2, s2, p3, n3, s3); shimSerFree(h2);  }
 // ?getGlobeLayerName@CvGameTextMgr@@QAEXW4GlobeLayerTypes@@HAAVCvWString@@@Z
 static void __fastcall shimfwd_346(void* self, int /*edx*/, int a0, int a1, int a2)
 { const void* p2; int n2; shimStrIn(0, (const void*)a2, &p2, &n2); ShimStrSink s2 = { shimStrSinkFn(0), (void*)a2 }; ((void (__cdecl*)(void*, int, int, const void*, int, ShimStrSink))g_coreFn[346])(self, a0, a1, p2, n2, s2); }
+extern "C" void* shimSerPut_347_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_347_0(void*, const void*, int);
 // ?getGlobeLayers@CvGame@@QBEXAAV?$vector@UCvGlobeLayerData@@V?$allocator@UCvGlobeLayerData@@@std@@@std@@@Z
 static void __fastcall shimfwd_347(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(195)); ((void (__cdecl*)(void*, int))g_coreFn[347])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(195)); const void* p0; int n0; void* h0 = shimSerPut_347_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_347_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[347])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getGlobeviewConfigurationParameters@CvGame@@QAEXW4TeamTypes@@AA_N1@Z
 static void __fastcall shimfwd_348(void* self, int /*edx*/, int a0, int a1, int a2)
 { self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(196)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[348])(self, a0, a1, a2); }
@@ -1080,33 +1122,36 @@ static void* __fastcall shimfwd_387(void* self, int /*edx*/, void* r)
 // ?getIDInfo@CvUnit@@QBE?AUIDInfo@@XZ
 static void* __fastcall shimfwd_388(void* self, int /*edx*/, void* r)
 { self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(219)); ((void (__cdecl*)(void*, void*))g_coreFn[388])(self, r); return r; }
-// ?getIcon@CvTalkingHeadMessage@@QBEABVCvString@@XZ
-static int __fastcall shimfwd_389(void* self, int /*edx*/)
-{ void* rr = shimStrRing(1, 220); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[389])(self, rs); return (int)rr; }
+extern "C" void* shimSerPut_390_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_390_0(void*, const void*, int);
+extern "C" void* shimSerPut_390_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_390_1(void*, const void*, int);
 // ?getImprovementDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@0@Z
 static void __fastcall shimfwd_390(void* self, int /*edx*/, int a0, int a1)
-{ ((void (__cdecl*)(void*, int, int))g_coreFn[390])(self, a0, a1); }
+{ const void* p0; int n0; void* h0 = shimSerPut_390_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_390_0, (void*)a0 }; const void* p1; int n1; void* h1 = shimSerPut_390_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_390_1, (void*)a1 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[390])(self, p0, n0, s0, p1, n1, s1); shimSerFree(h0); shimSerFree(h1);  }
+extern "C" void* shimSerPut_391_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_391_0(void*, const void*, int);
 // ?getImprovementDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_391(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[391])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_391_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_391_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[391])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getImprovementInfo@CvGlobals@@QAEAAVCvImprovementInfo@@W4ImprovementTypes@@@Z
 static int __fastcall shimfwd_392(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(221)); return ((int (__cdecl*)(void*, int))g_coreFn[392])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(220)); return ((int (__cdecl*)(void*, int))g_coreFn[392])(self, a0); }
 // ?getImprovementType@CvPlot@@QBE?AW4ImprovementTypes@@XZ
 static int __fastcall shimfwd_393(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(222)); return ((int (__cdecl*)(void*))g_coreFn[393])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(221)); return ((int (__cdecl*)(void*))g_coreFn[393])(self); }
 // ?getIndexAfterLastDeal@CvGame@@QAEHXZ
 static int __fastcall shimfwd_394(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(223)); return ((int (__cdecl*)(void*))g_coreFn[394])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(222)); return ((int (__cdecl*)(void*))g_coreFn[394])(self); }
 // ?getInfoTypeForString@CvGlobals@@QBEHPBD_N@Z
 static int __fastcall shimfwd_395(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(224)); return ((int (__cdecl*)(void*, int, int))g_coreFn[395])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(223)); return ((int (__cdecl*)(void*, int, int))g_coreFn[395])(self, a0, a1); }
 // ?getIniInitCore@CvGlobals@@QAEAAVCvInitCore@@XZ
 static int __fastcall shimfwd_396(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(225)); return ((int (__cdecl*)(void*))g_coreFn[396])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(224)); return ((int (__cdecl*)(void*))g_coreFn[396])(self); }
 // ?getInitCore@CvGlobals@@QAEAAVCvInitCore@@XZ
 static int __fastcall shimfwd_397(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(226)); return ((int (__cdecl*)(void*))g_coreFn[397])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(225)); return ((int (__cdecl*)(void*))g_coreFn[397])(self); }
 // ?getInstance@CvDLLButtonPopup@@SAAAV1@XZ
 static int __cdecl shimfwd_398(void)
 { return ((int (__cdecl*)(void))g_coreFn[398])(); }
@@ -1118,40 +1163,43 @@ static int __cdecl shimfwd_400(void)
 { return ((int (__cdecl*)(void))g_coreFn[400])(); }
 // ?getInstance@CvGlobals@@SAAAV1@XZ
 static int __cdecl shimfwd_401(void)
-{ return (int)shimToExe(SHIMFAM_Globals, (void*)((int (__cdecl*)(void))g_coreFn[401])(), SHIM_SITE_FWD(227)); }
+{ return (int)shimToExe(SHIMFAM_Globals, (void*)((int (__cdecl*)(void))g_coreFn[401])(), SHIM_SITE_FWD(226)); }
 // ?getInstance@CvMessageControl@@SAAAV1@XZ
 static int __cdecl shimfwd_402(void)
 { return ((int (__cdecl*)(void))g_coreFn[402])(); }
 // ?getInterface@CvGlobals@@QAEAAVCvInterface@@XZ
 static int __fastcall shimfwd_403(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(228)); return ((int (__cdecl*)(void*))g_coreFn[403])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(227)); return ((int (__cdecl*)(void*))g_coreFn[403])(self); }
 // ?getInterfaceArtInfo@CvArtFileMgr@@QBEPAVCvArtInfoInterface@@PBD@Z
 static int __fastcall shimfwd_404(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[404])(self, a0); }
 // ?getInterfaceCenterText@CvGameTextMgr@@QAEXAAVCvWString@@@Z
 static void __fastcall shimfwd_405(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[405])(self, p0, n0, s0); }
+extern "C" void* shimSerSlot_406(void*, int);
+extern "C" void __cdecl shimSerRetSink_406(void*, const void*, int);
+extern "C" void* shimSerRetObj_406(void*);
 // ?getInterfaceModeInfo@CvGlobals@@QAEAAV?$vector@PAVCvInterfaceModeInfo@@V?$allocator@PAVCvInterfaceModeInfo@@@std@@@std@@XZ
 static int __fastcall shimfwd_406(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(229)); return ((int (__cdecl*)(void*))g_coreFn[406])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(228)); void* rr = shimSerSlot_406((void*)self, (int)0); ShimStrSink rs = { &shimSerRetSink_406, rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[406])(self, rs); return (int)shimSerRetObj_406(rr); }
 // ?getInterfaceModeInfo@CvGlobals@@QAEAAVCvInterfaceModeInfo@@W4InterfaceModeTypes@@@Z
 static int __fastcall shimfwd_407(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(230)); return ((int (__cdecl*)(void*, int))g_coreFn[407])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(229)); return ((int (__cdecl*)(void*, int))g_coreFn[407])(self, a0); }
 // ?getInterfacePathFinder@CvGlobals@@QAEAAVFAStar@@XZ
 static int __fastcall shimfwd_408(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(231)); return ((int (__cdecl*)(void*))g_coreFn[408])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(230)); return ((int (__cdecl*)(void*))g_coreFn[408])(self); }
 // ?getInterfacePtr@CvGlobals@@QAEPAVCvInterface@@XZ
 static int __fastcall shimfwd_409(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(232)); return ((int (__cdecl*)(void*))g_coreFn[409])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(231)); return ((int (__cdecl*)(void*))g_coreFn[409])(self); }
 // ?getInterfaceScale@CvScalableInfo@@QBEMXZ
 static float __fastcall shimfwd_410(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[410])(self); }
 // ?getIntroMusicScriptId@CvPlayer@@QBEHW4PlayerTypes@@@Z
 static int __fastcall shimfwd_411(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(233)); return ((int (__cdecl*)(void*, int))g_coreFn[411])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(232)); return ((int (__cdecl*)(void*, int))g_coreFn[411])(self, a0); }
 // ?getItemTradeString@CvPlayer@@QBE_NW4PlayerTypes@@_N1ABUTradeData@@AAVCvWString@@AAVCvString@@@Z
 static int __fastcall shimfwd_412(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4, int a5)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(234)); const void* p4; int n4; shimStrIn(0, (const void*)a4, &p4, &n4); ShimStrSink s4 = { shimStrSinkFn(0), (void*)a4 }; const void* p5; int n5; shimStrIn(1, (const void*)a5, &p5, &n5); ShimStrSink s5 = { shimStrSinkFn(1), (void*)a5 }; return ((int (__cdecl*)(void*, int, int, int, int, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[412])(self, a0, a1, a2, a3, p4, n4, s4, p5, n5, s5); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(233)); const void* p4; int n4; shimStrIn(0, (const void*)a4, &p4, &n4); ShimStrSink s4 = { shimStrSinkFn(0), (void*)a4 }; const void* p5; int n5; shimStrIn(1, (const void*)a5, &p5, &n5); ShimStrSink s5 = { shimStrSinkFn(1), (void*)a5 }; return ((int (__cdecl*)(void*, int, int, int, int, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[412])(self, a0, a1, a2, a3, p4, n4, s4, p5, n5, s5); }
 // ?getKFM@CvArtInfoAsset@@QBEPBDXZ
 static int __fastcall shimfwd_413(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[413])(self); }
@@ -1160,13 +1208,15 @@ static int __fastcall shimfwd_414(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[414])(self); }
 // ?getLandscapeInfo@CvGlobals@@QAEAAVCvLandscapeInfo@@H@Z
 static int __fastcall shimfwd_415(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(235)); return ((int (__cdecl*)(void*, int))g_coreFn[415])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(234)); return ((int (__cdecl*)(void*, int))g_coreFn[415])(self, a0); }
 // ?getLateModelFile@CvRouteModelInfo@@QBEPBDXZ
 static int __fastcall shimfwd_416(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[416])(self); }
+extern "C" void* shimSerPut_417_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_417_0(void*, const void*, int);
 // ?getLayerAnimationPaths@CvUnit@@QBEXAAV?$vector@W4AnimationPathTypes@@V?$allocator@W4AnimationPathTypes@@@std@@@std@@@Z
 static void __fastcall shimfwd_417(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(236)); ((void (__cdecl*)(void*, int))g_coreFn[417])(self, a0); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(235)); const void* p0; int n0; void* h0 = shimSerPut_417_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_417_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[417])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getLayerOrder@CvArtInfoTerrain@@QAEHXZ
 static int __fastcall shimfwd_418(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[418])(self); }
@@ -1175,28 +1225,25 @@ static int __fastcall shimfwd_419(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[419])(self, a0); }
 // ?getLeaderHeadInfo@CvGlobals@@QAEAAVCvLeaderHeadInfo@@W4LeaderHeadTypes@@@Z
 static int __fastcall shimfwd_420(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(237)); return ((int (__cdecl*)(void*, int))g_coreFn[420])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(236)); return ((int (__cdecl*)(void*, int))g_coreFn[420])(self, a0); }
 // ?getLeaderName@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@I@Z
 static int __fastcall shimfwd_421(void* self, int /*edx*/, int a0, int a1)
-{ void* rr = shimStrRing(0, 238); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, int, int, ShimStrSink))g_coreFn[421])(self, a0, a1, rs); return (int)rr; }
+{ void* rr = shimStrRing(0, 237); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, int, int, ShimStrSink))g_coreFn[421])(self, a0, a1, rs); return (int)rr; }
 // ?getLeaderNameKey@CvInitCore@@QBEABVCvWString@@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_422(void* self, int /*edx*/, int a0)
-{ void* rr = shimStrRing(0, 239); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[422])(self, a0, rs); return (int)rr; }
+{ void* rr = shimStrRing(0, 238); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[422])(self, a0, rs); return (int)rr; }
 // ?getLeaderType@CvPlayer@@QBE?AW4LeaderHeadTypes@@XZ
 static int __fastcall shimfwd_423(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(240)); return ((int (__cdecl*)(void*))g_coreFn[423])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(239)); return ((int (__cdecl*)(void*))g_coreFn[423])(self); }
 // ?getLeaderUnitType@CvUnit@@QBE?BW4UnitTypes@@XZ
 static int __fastcall shimfwd_424(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(241)); return ((int (__cdecl*)(void*))g_coreFn[424])(self); }
-// ?getLength@CvTalkingHeadMessage@@QBEHXZ
-static int __fastcall shimfwd_425(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[425])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(240)); return ((int (__cdecl*)(void*))g_coreFn[424])(self); }
 // ?getLightType@CvArtInfoFeature@@QBE?AW4LightTypes@@XZ
 static int __fastcall shimfwd_426(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[426])(self); }
 // ?getLoadedInitCore@CvGlobals@@QAEAAVCvInitCore@@XZ
 static int __fastcall shimfwd_427(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(242)); return ((int (__cdecl*)(void*))g_coreFn[427])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(241)); return ((int (__cdecl*)(void*))g_coreFn[427])(self); }
 // ?getLoading@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 static void* __fastcall shimfwd_428(void* self, int /*edx*/, void* r)
 { shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[428])(self, rs); return r; }
@@ -1205,28 +1252,28 @@ static void* __fastcall shimfwd_429(void* self, int /*edx*/, void* r)
 { shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[429])(self, rs); return r; }
 // ?getLogging@CvGlobals@@QAEAA_NXZ
 static int __fastcall shimfwd_430(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(243)); return ((int (__cdecl*)(void*))g_coreFn[430])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(242)); return ((int (__cdecl*)(void*))g_coreFn[430])(self); }
 // ?getMAX_CIV_PLAYERS@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_431(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(244)); return ((int (__cdecl*)(void*))g_coreFn[431])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(243)); return ((int (__cdecl*)(void*))g_coreFn[431])(self); }
 // ?getMAX_PLOT_LIST_ROWS@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_432(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(245)); return ((int (__cdecl*)(void*))g_coreFn[432])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(244)); return ((int (__cdecl*)(void*))g_coreFn[432])(self); }
 // ?getMPDiplomacyScreen@CvGlobals@@QAEPAVCMPDiplomacyScreen@@XZ
 static int __fastcall shimfwd_433(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(246)); return ((int (__cdecl*)(void*))g_coreFn[433])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(245)); return ((int (__cdecl*)(void*))g_coreFn[433])(self); }
 // ?getMPOption@CvInitCore@@QBE_NW4MultiplayerOptionTypes@@@Z
 static int __fastcall shimfwd_434(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[434])(self, a0); }
 // ?getMPOptionInfo@CvGlobals@@QAEAAVCvMPOptionInfo@@W4MultiplayerOptionTypes@@@Z
 static int __fastcall shimfwd_435(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(247)); return ((int (__cdecl*)(void*, int))g_coreFn[435])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(246)); return ((int (__cdecl*)(void*, int))g_coreFn[435])(self, a0); }
 // ?getMainMenus@CvGlobals@@QAEAAVCvMainMenuInfo@@H@Z
 static int __fastcall shimfwd_436(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(248)); return ((int (__cdecl*)(void*, int))g_coreFn[436])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(247)); return ((int (__cdecl*)(void*, int))g_coreFn[436])(self, a0); }
 // ?getMap@CvGlobals@@QAEAAVCvMap@@XZ
 static int __fastcall shimfwd_437(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(249)); return (int)shimToExe(SHIMFAM_Map, (void*)((int (__cdecl*)(void*))g_coreFn[437])(self), SHIM_SITE_FWD(250)); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(248)); return (int)shimToExe(SHIMFAM_Map, (void*)((int (__cdecl*)(void*))g_coreFn[437])(self), SHIM_SITE_FWD(249)); }
 // ?getMapHeight@CvReplayInfo@@QBEHXZ
 static int __fastcall shimfwd_438(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[438])(self); }
@@ -1250,22 +1297,19 @@ static float __fastcall shimfwd_444(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[444])(self); }
 // ?getMaxCivPlayers@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_445(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(251)); return ((int (__cdecl*)(void*))g_coreFn[445])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(250)); return ((int (__cdecl*)(void*))g_coreFn[445])(self); }
 // ?getMaxNumSymbols@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_446(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(252)); return ((int (__cdecl*)(void*))g_coreFn[446])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(251)); return ((int (__cdecl*)(void*))g_coreFn[446])(self); }
 // ?getMessageCodes@CvGlobals@@QAEAAVCvMessageCodeTranslator@@XZ
 static int __fastcall shimfwd_447(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(253)); return ((int (__cdecl*)(void*))g_coreFn[447])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(252)); return ((int (__cdecl*)(void*))g_coreFn[447])(self); }
 // ?getMessageControl@CvGlobals@@QAEAAVCMessageControl@@XZ
 static int __fastcall shimfwd_448(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(254)); return ((int (__cdecl*)(void*))g_coreFn[448])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(253)); return ((int (__cdecl*)(void*))g_coreFn[448])(self); }
 // ?getMessageQueue@CvGlobals@@QAEAAVCMessageQueue@@XZ
 static int __fastcall shimfwd_449(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(255)); return ((int (__cdecl*)(void*))g_coreFn[449])(self); }
-// ?getMessageType@CvTalkingHeadMessage@@QBE?AW4InterfaceMessageTypes@@XZ
-static int __fastcall shimfwd_450(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[450])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(254)); return ((int (__cdecl*)(void*))g_coreFn[449])(self); }
 // ?getMinimapPixels@CvReplayInfo@@QBEPBEXZ
 static int __fastcall shimfwd_451(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[451])(self); }
@@ -1280,7 +1324,7 @@ static int __fastcall shimfwd_454(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[454])(self, a0); }
 // ?getMissionInfo@CvGlobals@@QAEAAVCvMissionInfo@@W4MissionTypes@@@Z
 static int __fastcall shimfwd_455(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(256)); return ((int (__cdecl*)(void*, int))g_coreFn[455])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(255)); return ((int (__cdecl*)(void*, int))g_coreFn[455])(self, a0); }
 // ?getMissionTime@CvMissionDefinition@@QBEMXZ
 static float __fastcall shimfwd_456(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[456])(self); }
@@ -1313,64 +1357,64 @@ static int __fastcall shimfwd_465(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[465])(self); }
 // ?getMusicScriptId@CvCity@@QBEHXZ
 static int __fastcall shimfwd_466(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(257)); return ((int (__cdecl*)(void*))g_coreFn[466])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(256)); return ((int (__cdecl*)(void*))g_coreFn[466])(self); }
 // ?getMusicScriptId@CvPlayer@@QBEHW4PlayerTypes@@@Z
 static int __fastcall shimfwd_467(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(258)); return ((int (__cdecl*)(void*, int))g_coreFn[467])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(257)); return ((int (__cdecl*)(void*, int))g_coreFn[467])(self, a0); }
 // ?getNIF@CvArtInfoAsset@@QBEPBDXZ
 static int __fastcall shimfwd_468(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[468])(self); }
 // ?getNUM_ENGINE_DIRTY_BITS@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_469(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(259)); return ((int (__cdecl*)(void*))g_coreFn[469])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(258)); return ((int (__cdecl*)(void*))g_coreFn[469])(self); }
 // ?getNUM_FORCECONTROL_TYPES@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_470(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(260)); return ((int (__cdecl*)(void*))g_coreFn[470])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(259)); return ((int (__cdecl*)(void*))g_coreFn[470])(self); }
 // ?getNUM_HEALTHBAR_TYPES@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_471(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(261)); return ((int (__cdecl*)(void*))g_coreFn[471])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(260)); return ((int (__cdecl*)(void*))g_coreFn[471])(self); }
 // ?getNUM_INFOBAR_TYPES@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_472(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(262)); return ((int (__cdecl*)(void*))g_coreFn[472])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(261)); return ((int (__cdecl*)(void*))g_coreFn[472])(self); }
 // ?getNUM_INTERFACE_DIRTY_BITS@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_473(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(263)); return ((int (__cdecl*)(void*))g_coreFn[473])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(262)); return ((int (__cdecl*)(void*))g_coreFn[473])(self); }
 // ?getNUM_LEADERANIM_TYPES@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_474(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(264)); return ((int (__cdecl*)(void*))g_coreFn[474])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(263)); return ((int (__cdecl*)(void*))g_coreFn[474])(self); }
 // ?getNUM_YIELD_TYPES@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_475(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(265)); return ((int (__cdecl*)(void*))g_coreFn[475])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(264)); return ((int (__cdecl*)(void*))g_coreFn[475])(self); }
 // ?getName@CvCity@@QBE?BVCvWString@@I@Z
 static void* __fastcall shimfwd_476(void* self, int /*edx*/, void* r, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(266)); shimStrConstruct(0, r); ShimStrSink rs = { shimStrSinkFn(0), r }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[476])(self, a0, rs); return r; }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(265)); shimStrConstruct(0, r); ShimStrSink rs = { shimStrSinkFn(0), r }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[476])(self, a0, rs); return r; }
 // ?getName@CvGame@@QAEABVCvWString@@XZ
 static int __fastcall shimfwd_477(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(268)); void* rr = shimStrRing(0, 267); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[477])(self, rs); return (int)rr; }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(267)); void* rr = shimStrRing(0, 266); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[477])(self, rs); return (int)rr; }
 // ?getName@CvPlayer@@QBEPBGI@Z
 static int __fastcall shimfwd_478(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(269)); return ((int (__cdecl*)(void*, int))g_coreFn[478])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(268)); return ((int (__cdecl*)(void*, int))g_coreFn[478])(self, a0); }
 // ?getName@CvUnit@@QBE?BVCvWString@@I@Z
 static void* __fastcall shimfwd_479(void* self, int /*edx*/, void* r, int a0)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(270)); shimStrConstruct(0, r); ShimStrSink rs = { shimStrSinkFn(0), r }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[479])(self, a0, rs); return r; }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(269)); shimStrConstruct(0, r); ShimStrSink rs = { shimStrSinkFn(0), r }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[479])(self, a0, rs); return r; }
 // ?getNameKey@CvCity@@QBEPBGXZ
 static int __fastcall shimfwd_480(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(271)); return ((int (__cdecl*)(void*))g_coreFn[480])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(270)); return ((int (__cdecl*)(void*))g_coreFn[480])(self); }
 // ?getNameKey@CvPlayer@@QBEPBGXZ
 static int __fastcall shimfwd_481(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(272)); return ((int (__cdecl*)(void*))g_coreFn[481])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(271)); return ((int (__cdecl*)(void*))g_coreFn[481])(self); }
 // ?getNetID@CvInitCore@@QBEHW4PlayerTypes@@@Z
 static int __fastcall shimfwd_482(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[482])(self, a0); }
 // ?getNetID@CvPlayer@@QBEHXZ
 static int __fastcall shimfwd_483(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(273)); return ((int (__cdecl*)(void*))g_coreFn[483])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(272)); return ((int (__cdecl*)(void*))g_coreFn[483])(self); }
 // ?getNewHighlightPlot@CvGame@@QBEPAVCvPlot@@XZ
 static int __fastcall shimfwd_484(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(274)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[484])(self), SHIM_SITE_FWD(275)); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(273)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[484])(self), SHIM_SITE_FWD(274)); }
 // ?getNextSoundtrack@CvGame@@QBEHW4EraTypes@@H@Z
 static int __fastcall shimfwd_485(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(276)); return ((int (__cdecl*)(void*, int, int))g_coreFn[485])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(275)); return ((int (__cdecl*)(void*, int, int))g_coreFn[485])(self, a0, a1); }
 // ?getNoShaderNIF@CvArtInfoLeaderhead@@QBEPBDXZ
 static int __fastcall shimfwd_486(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[486])(self); }
@@ -1382,34 +1426,34 @@ static int __fastcall shimfwd_488(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[488])(self); }
 // ?getNumAIPlayableCivilizationInfos@CvGlobals@@QAEAAHXZ
 static int __fastcall shimfwd_489(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(277)); return ((int (__cdecl*)(void*))g_coreFn[489])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(276)); return ((int (__cdecl*)(void*))g_coreFn[489])(self); }
 // ?getNumActionInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_490(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(278)); return ((int (__cdecl*)(void*))g_coreFn[490])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(277)); return ((int (__cdecl*)(void*))g_coreFn[490])(self); }
 // ?getNumAlive@CvBattleRound@@QBEHW4BattleUnitTypes@@@Z
 static int __fastcall shimfwd_491(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[491])(self, a0); }
 // ?getNumArtStyleTypes@CvGlobals@@QAEAAHXZ
 static int __fastcall shimfwd_492(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(279)); return ((int (__cdecl*)(void*))g_coreFn[492])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(278)); return ((int (__cdecl*)(void*))g_coreFn[492])(self); }
 // ?getNumBasicItems@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_493(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(280)); return ((int (__cdecl*)(void*))g_coreFn[493])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(279)); return ((int (__cdecl*)(void*))g_coreFn[493])(self); }
 // ?getNumBattleRounds@CvBattleDefinition@@QBEHXZ
 static int __fastcall shimfwd_494(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[494])(self); }
 // ?getNumBonusInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_495(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(281)); return ((int (__cdecl*)(void*))g_coreFn[495])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(280)); return ((int (__cdecl*)(void*))g_coreFn[495])(self); }
 // ?getNumBuildingsBuilt@CvPlayerRecord@@QBEHW4BuildingTypes@@@Z
 static int __fastcall shimfwd_496(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[496])(self, a0); }
 // ?getNumCameraOverlayInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_497(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(282)); return ((int (__cdecl*)(void*))g_coreFn[497])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(281)); return ((int (__cdecl*)(void*))g_coreFn[497])(self); }
 // ?getNumCities@CvPlayer@@QBEHXZ
 static int __fastcall shimfwd_498(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(283)); return ((int (__cdecl*)(void*))g_coreFn[498])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(282)); return ((int (__cdecl*)(void*))g_coreFn[498])(self); }
 // ?getNumCitiesBuilt@CvPlayerRecord@@QBEHXZ
 static int __fastcall shimfwd_499(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[499])(self); }
@@ -1418,58 +1462,58 @@ static int __fastcall shimfwd_500(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[500])(self); }
 // ?getNumCivilizationInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_501(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(284)); return ((int (__cdecl*)(void*))g_coreFn[501])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(283)); return ((int (__cdecl*)(void*))g_coreFn[501])(self); }
 // ?getNumClimateInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_502(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(285)); return ((int (__cdecl*)(void*))g_coreFn[502])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(284)); return ((int (__cdecl*)(void*))g_coreFn[502])(self); }
 // ?getNumClimates@CvWorldPickerInfo@@QAEHXZ
 static int __fastcall shimfwd_503(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[503])(self); }
 // ?getNumCursorInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_504(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(286)); return ((int (__cdecl*)(void*))g_coreFn[504])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(285)); return ((int (__cdecl*)(void*))g_coreFn[504])(self); }
 // ?getNumDefinedPlayers@CvInitCore@@QBEHXZ
 static int __fastcall shimfwd_505(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[505])(self); }
 // ?getNumDirections@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_506(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(287)); return ((int (__cdecl*)(void*))g_coreFn[506])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(286)); return ((int (__cdecl*)(void*))g_coreFn[506])(self); }
 // ?getNumEraInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_507(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(288)); return ((int (__cdecl*)(void*))g_coreFn[507])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(287)); return ((int (__cdecl*)(void*))g_coreFn[507])(self); }
 // ?getNumFeatureInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_508(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(289)); return ((int (__cdecl*)(void*))g_coreFn[508])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(288)); return ((int (__cdecl*)(void*))g_coreFn[508])(self); }
 // ?getNumFootstepAudioTypes@CvGlobals@@QAEAAHXZ
 static int __fastcall shimfwd_509(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(290)); return ((int (__cdecl*)(void*))g_coreFn[509])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(289)); return ((int (__cdecl*)(void*))g_coreFn[509])(self); }
 // ?getNumGameOptions@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_510(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(291)); return ((int (__cdecl*)(void*))g_coreFn[510])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(290)); return ((int (__cdecl*)(void*))g_coreFn[510])(self); }
 // ?getNumGameSpeedInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_511(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(292)); return ((int (__cdecl*)(void*))g_coreFn[511])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(291)); return ((int (__cdecl*)(void*))g_coreFn[511])(self); }
 // ?getNumGoldenAges@CvPlayerRecord@@QBEHXZ
 static int __fastcall shimfwd_512(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[512])(self); }
 // ?getNumGraphicLevels@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_513(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(293)); return ((int (__cdecl*)(void*))g_coreFn[513])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(292)); return ((int (__cdecl*)(void*))g_coreFn[513])(self); }
 // ?getNumGraphicOptions@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_514(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(294)); return ((int (__cdecl*)(void*))g_coreFn[514])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(293)); return ((int (__cdecl*)(void*))g_coreFn[514])(self); }
 // ?getNumHandicapInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_515(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(295)); return ((int (__cdecl*)(void*))g_coreFn[515])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(294)); return ((int (__cdecl*)(void*))g_coreFn[515])(self); }
 // ?getNumHints@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_516(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(296)); return ((int (__cdecl*)(void*))g_coreFn[516])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(295)); return ((int (__cdecl*)(void*))g_coreFn[516])(self); }
 // ?getNumHumanPlayers@CvGame@@QAEHXZ
 static int __fastcall shimfwd_517(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(297)); return ((int (__cdecl*)(void*))g_coreFn[517])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(296)); return ((int (__cdecl*)(void*))g_coreFn[517])(self); }
 // ?getNumImprovementInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_518(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(298)); return ((int (__cdecl*)(void*))g_coreFn[518])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(297)); return ((int (__cdecl*)(void*))g_coreFn[518])(self); }
 // ?getNumKilled@CvBattleRound@@QBEHW4BattleUnitTypes@@@Z
 static int __fastcall shimfwd_519(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[519])(self, a0); }
@@ -1478,91 +1522,91 @@ static int __fastcall shimfwd_520(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[520])(self); }
 // ?getNumLeaderHeadInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_521(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(299)); return ((int (__cdecl*)(void*))g_coreFn[521])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(298)); return ((int (__cdecl*)(void*))g_coreFn[521])(self); }
 // ?getNumMPOptions@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_522(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(300)); return ((int (__cdecl*)(void*))g_coreFn[522])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(299)); return ((int (__cdecl*)(void*))g_coreFn[522])(self); }
 // ?getNumMembers@CvTeam@@QBEHXZ
 static int __fastcall shimfwd_523(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(301)); return ((int (__cdecl*)(void*))g_coreFn[523])(self); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(300)); return ((int (__cdecl*)(void*))g_coreFn[523])(self); }
 // ?getNumOrdersQueued@CvCity@@QBEHXZ
 static int __fastcall shimfwd_524(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(302)); return ((int (__cdecl*)(void*))g_coreFn[524])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(301)); return ((int (__cdecl*)(void*))g_coreFn[524])(self); }
 // ?getNumPathDefinitions@CvAnimationPathInfo@@QAEHXZ
 static int __fastcall shimfwd_525(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[525])(self); }
 // ?getNumPlayableCivilizationInfos@CvGlobals@@QAEAAHXZ
 static int __fastcall shimfwd_526(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(303)); return ((int (__cdecl*)(void*))g_coreFn[526])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(302)); return ((int (__cdecl*)(void*))g_coreFn[526])(self); }
 // ?getNumPlayerColorInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_527(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(304)); return ((int (__cdecl*)(void*))g_coreFn[527])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(303)); return ((int (__cdecl*)(void*))g_coreFn[527])(self); }
 // ?getNumPlayerOptionInfos@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_528(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(305)); return ((int (__cdecl*)(void*))g_coreFn[528])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(304)); return ((int (__cdecl*)(void*))g_coreFn[528])(self); }
 // ?getNumPythonButtons@CvPopupInfo@@QBEHXZ
 static int __fastcall shimfwd_529(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[529])(self); }
 // ?getNumRiverModelInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_530(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(306)); return ((int (__cdecl*)(void*))g_coreFn[530])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(305)); return ((int (__cdecl*)(void*))g_coreFn[530])(self); }
 // ?getNumRouteInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_531(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(307)); return ((int (__cdecl*)(void*))g_coreFn[531])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(306)); return ((int (__cdecl*)(void*))g_coreFn[531])(self); }
 // ?getNumRouteModelInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_532(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(308)); return ((int (__cdecl*)(void*))g_coreFn[532])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(307)); return ((int (__cdecl*)(void*))g_coreFn[532])(self); }
 // ?getNumSeaLevelInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_533(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(309)); return ((int (__cdecl*)(void*))g_coreFn[533])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(308)); return ((int (__cdecl*)(void*))g_coreFn[533])(self); }
 // ?getNumSizes@CvWorldPickerInfo@@QAEHXZ
 static int __fastcall shimfwd_534(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[534])(self); }
 // ?getNumSlideShowInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_535(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(310)); return ((int (__cdecl*)(void*))g_coreFn[535])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(309)); return ((int (__cdecl*)(void*))g_coreFn[535])(self); }
 // ?getNumSlideShowRandomInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_536(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(311)); return ((int (__cdecl*)(void*))g_coreFn[536])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(310)); return ((int (__cdecl*)(void*))g_coreFn[536])(self); }
 // ?getNumSpaceShipInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_537(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(312)); return ((int (__cdecl*)(void*))g_coreFn[537])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(311)); return ((int (__cdecl*)(void*))g_coreFn[537])(self); }
 // ?getNumSpecialOptions@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_538(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(313)); return ((int (__cdecl*)(void*))g_coreFn[538])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(312)); return ((int (__cdecl*)(void*))g_coreFn[538])(self); }
 // ?getNumTerrainInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_539(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(314)); return ((int (__cdecl*)(void*))g_coreFn[539])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(313)); return ((int (__cdecl*)(void*))g_coreFn[539])(self); }
 // ?getNumTerrainPlaneInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_540(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(315)); return ((int (__cdecl*)(void*))g_coreFn[540])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(314)); return ((int (__cdecl*)(void*))g_coreFn[540])(self); }
 // ?getNumThroneRoomInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_541(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(316)); return ((int (__cdecl*)(void*))g_coreFn[541])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(315)); return ((int (__cdecl*)(void*))g_coreFn[541])(self); }
 // ?getNumThroneRoomStyleInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_542(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(317)); return ((int (__cdecl*)(void*))g_coreFn[542])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(316)); return ((int (__cdecl*)(void*))g_coreFn[542])(self); }
 // ?getNumTradeableHeadings@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_543(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(318)); return ((int (__cdecl*)(void*))g_coreFn[543])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(317)); return ((int (__cdecl*)(void*))g_coreFn[543])(self); }
 // ?getNumTradeableItems@CvGlobals@@QBEHXZ
 static int __fastcall shimfwd_544(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(319)); return ((int (__cdecl*)(void*))g_coreFn[544])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(318)); return ((int (__cdecl*)(void*))g_coreFn[544])(self); }
 // ?getNumTurnTimerInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_545(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(320)); return ((int (__cdecl*)(void*))g_coreFn[545])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(319)); return ((int (__cdecl*)(void*))g_coreFn[545])(self); }
 // ?getNumUnitEntries@CvUnitFormationInfo@@QBEHXZ
 static int __fastcall shimfwd_546(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[546])(self); }
 // ?getNumUnitFormationInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_547(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(321)); return ((int (__cdecl*)(void*))g_coreFn[547])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(320)); return ((int (__cdecl*)(void*))g_coreFn[547])(self); }
 // ?getNumUnits@CvPlayer@@QBEHXZ
 static int __fastcall shimfwd_548(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(322)); return ((int (__cdecl*)(void*))g_coreFn[548])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(321)); return ((int (__cdecl*)(void*))g_coreFn[548])(self); }
 // ?getNumUnits@CvSelectionGroup@@QBEHXZ
 static int __fastcall shimfwd_549(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(323)); return ((int (__cdecl*)(void*))g_coreFn[549])(self); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(322)); return ((int (__cdecl*)(void*))g_coreFn[549])(self); }
 // ?getNumUnitsBuilt@CvPlayerRecord@@QBEHH@Z
 static int __fastcall shimfwd_550(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[550])(self, a0); }
@@ -1577,10 +1621,10 @@ static int __fastcall shimfwd_553(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[553])(self); }
 // ?getNumVictoryInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_554(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(324)); return ((int (__cdecl*)(void*))g_coreFn[554])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(323)); return ((int (__cdecl*)(void*))g_coreFn[554])(self); }
 // ?getNumVisibleUnits@CvPlot@@QBEHW4PlayerTypes@@@Z
 static int __fastcall shimfwd_555(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(325)); return ((int (__cdecl*)(void*, int))g_coreFn[555])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(324)); return ((int (__cdecl*)(void*, int))g_coreFn[555])(self, a0); }
 // ?getNumWaterLevelDecals@CvWorldPickerInfo@@QAEHXZ
 static int __fastcall shimfwd_556(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[556])(self); }
@@ -1589,22 +1633,16 @@ static int __fastcall shimfwd_557(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[557])(self); }
 // ?getNumWorldInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_558(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(326)); return ((int (__cdecl*)(void*))g_coreFn[558])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(325)); return ((int (__cdecl*)(void*))g_coreFn[558])(self); }
 // ?getNumWorldPickerInfos@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_559(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(327)); return ((int (__cdecl*)(void*))g_coreFn[559])(self); }
-// ?getOffScreenArrows@CvTalkingHeadMessage@@QBE_NXZ
-static int __fastcall shimfwd_560(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[560])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(326)); return ((int (__cdecl*)(void*))g_coreFn[559])(self); }
 // ?getOnClickedPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ
 static int __fastcall shimfwd_561(void* self, int /*edx*/)
-{ void* rr = shimStrRing(1, 328); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[561])(self, rs); return (int)rr; }
+{ void* rr = shimStrRing(1, 327); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[561])(self, rs); return (int)rr; }
 // ?getOnFocusPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ
 static int __fastcall shimfwd_562(void* self, int /*edx*/)
-{ void* rr = shimStrRing(1, 329); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[562])(self, rs); return (int)rr; }
-// ?getOnScreenArrows@CvTalkingHeadMessage@@QBE_NXZ
-static int __fastcall shimfwd_563(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[563])(self); }
+{ void* rr = shimStrRing(1, 328); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[562])(self, rs); return (int)rr; }
 // ?getOption1@CvPopupInfo@@QBE_NXZ
 static int __fastcall shimfwd_564(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[564])(self); }
@@ -1616,7 +1654,7 @@ static int __fastcall shimfwd_566(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[566])(self, a0); }
 // ?getOrderData@CvCity@@QBE?AUOrderData@@H@Z
 static void* __fastcall shimfwd_567(void* self, int /*edx*/, void* r, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(330)); ((void (__cdecl*)(void*, void*, int))g_coreFn[567])(self, r, a0); return r; }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(329)); ((void (__cdecl*)(void*, void*, int))g_coreFn[567])(self, r, a0); return r; }
 // ?getOurOfferList@CvDiploParameters@@QBEABV?$CLinkList@UTradeData@@@@XZ
 static int __fastcall shimfwd_568(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[568])(self); }
@@ -1625,22 +1663,25 @@ static int __fastcall shimfwd_569(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[569])(self); }
 // ?getOwner@CvCity@@QBE?AW4PlayerTypes@@XZ
 static int __fastcall shimfwd_570(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(331)); return ((int (__cdecl*)(void*))g_coreFn[570])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(330)); return ((int (__cdecl*)(void*))g_coreFn[570])(self); }
 // ?getOwner@CvPlot@@QBE?AW4PlayerTypes@@XZ
 static int __fastcall shimfwd_571(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(332)); return ((int (__cdecl*)(void*))g_coreFn[571])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(331)); return ((int (__cdecl*)(void*))g_coreFn[571])(self); }
 // ?getOwner@CvUnit@@QBE?AW4PlayerTypes@@XZ
 static int __fastcall shimfwd_572(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(333)); return ((int (__cdecl*)(void*))g_coreFn[572])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(332)); return ((int (__cdecl*)(void*))g_coreFn[572])(self); }
 // ?getPLOT_SIZE@CvGlobals@@QAEMXZ
 static float __fastcall shimfwd_573(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(334)); return ((float (__cdecl*)(void*))g_coreFn[573])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(333)); return ((float (__cdecl*)(void*))g_coreFn[573])(self); }
 // ?getPartNumber@CvSpaceShipInfo@@QAEHXZ
 static int __fastcall shimfwd_574(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[574])(self); }
+extern "C" void* shimSerSlot_575(void*, int);
+extern "C" void __cdecl shimSerRetSink_575(void*, const void*, int);
+extern "C" void* shimSerRetObj_575(void*);
 // ?getPath@CvAnimationPathInfo@@QAEPAV?$vector@U?$pair@HM@std@@V?$allocator@U?$pair@HM@std@@@2@@std@@XZ
 static int __fastcall shimfwd_575(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[575])(self); }
+{ void* rr = shimSerSlot_575((void*)self, (int)0); ShimStrSink rs = { &shimSerRetSink_575, rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[575])(self, rs); return (int)shimSerRetObj_575(rr); }
 // ?getPath@CvAssetInfoBase@@QBEPBDXZ
 static int __fastcall shimfwd_576(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[576])(self); }
@@ -1664,19 +1705,19 @@ static int __fastcall shimfwd_582(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[582])(self, a0); }
 // ?getPathFinder@CvGlobals@@QAEAAVFAStar@@XZ
 static int __fastcall shimfwd_583(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(335)); return ((int (__cdecl*)(void*))g_coreFn[583])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(334)); return ((int (__cdecl*)(void*))g_coreFn[583])(self); }
 // ?getPatrolSoundTag@CvArtInfoUnit@@QBEHXZ
 static int __fastcall shimfwd_584(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[584])(self); }
 // ?getPausePlayer@CvGame@@QBE?AW4PlayerTypes@@XZ
 static int __fastcall shimfwd_585(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(336)); return ((int (__cdecl*)(void*))g_coreFn[585])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(335)); return ((int (__cdecl*)(void*))g_coreFn[585])(self); }
 // ?getPbem@CvInitCore@@QBE_NXZ
 static int __fastcall shimfwd_586(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[586])(self); }
 // ?getPbemEmailAddress@CvPlayer@@QBE?BVCvString@@XZ
 static void* __fastcall shimfwd_587(void* self, int /*edx*/, void* r)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(337)); shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[587])(self, rs); return r; }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(336)); shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[587])(self, rs); return r; }
 // ?getPeaceItem@CvDeal@@SA?AW4TradeableItems@@XZ
 static int __cdecl shimfwd_588(void)
 { return ((int (__cdecl*)(void))g_coreFn[588])(); }
@@ -1700,64 +1741,68 @@ static int __fastcall shimfwd_594(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[594])(self, a0); }
 // ?getPlayerColor@CvPlayer@@QBE?AW4PlayerColorTypes@@XZ
 static int __fastcall shimfwd_595(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(338)); return ((int (__cdecl*)(void*))g_coreFn[595])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(337)); return ((int (__cdecl*)(void*))g_coreFn[595])(self); }
 // ?getPlayerColorInfo@CvGlobals@@QAEAAVCvPlayerColorInfo@@W4PlayerColorTypes@@@Z
 static int __fastcall shimfwd_596(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(339)); return ((int (__cdecl*)(void*, int))g_coreFn[596])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(338)); return ((int (__cdecl*)(void*, int))g_coreFn[596])(self, a0); }
 // ?getPlayerNonInl@CvPlayerAI@@SAAAV1@W4PlayerTypes@@@Z
 static int __cdecl shimfwd_597(int a0)
-{ return (int)shimToExe(SHIMFAM_Player, (void*)((int (__cdecl*)(int))g_coreFn[597])(a0), SHIM_SITE_FWD(340)); }
+{ return (int)shimToExe(SHIMFAM_Player, (void*)((int (__cdecl*)(int))g_coreFn[597])(a0), SHIM_SITE_FWD(339)); }
 // ?getPlayerOptionInfo@CvGlobals@@QAEAAVCvPlayerOptionInfo@@W4PlayerOptionTypes@@@Z
 static int __fastcall shimfwd_598(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(341)); return ((int (__cdecl*)(void*, int))g_coreFn[598])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(340)); return ((int (__cdecl*)(void*, int))g_coreFn[598])(self, a0); }
 // ?getPlayerRecord@CvStatistics@@QAEPAVCvPlayerRecord@@H@Z
 static int __fastcall shimfwd_599(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[599])(self, a0); }
+extern "C" void* shimSerPut_600_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_600_1(void*, const void*, int);
 // ?getPlayerStatistics@CvEventReporter@@QAEXW4PlayerTypes@@AAV?$vector@PAUCvStatBase@@V?$allocator@PAUCvStatBase@@@std@@@std@@@Z
 static void __fastcall shimfwd_600(void* self, int /*edx*/, int a0, int a1)
-{ ((void (__cdecl*)(void*, int, int))g_coreFn[600])(self, a0, a1); }
+{ const void* p1; int n1; void* h1 = shimSerPut_600_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_600_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[600])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?getPlayerTextColorB@CvPlayer@@QBEHXZ
 static int __fastcall shimfwd_601(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(342)); return ((int (__cdecl*)(void*))g_coreFn[601])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(341)); return ((int (__cdecl*)(void*))g_coreFn[601])(self); }
 // ?getPlayerTextColorG@CvPlayer@@QBEHXZ
 static int __fastcall shimfwd_602(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(343)); return ((int (__cdecl*)(void*))g_coreFn[602])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(342)); return ((int (__cdecl*)(void*))g_coreFn[602])(self); }
 // ?getPlayerTextColorR@CvPlayer@@QBEHXZ
 static int __fastcall shimfwd_603(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(344)); return ((int (__cdecl*)(void*))g_coreFn[603])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(343)); return ((int (__cdecl*)(void*))g_coreFn[603])(self); }
 // ?getPlot@CvMissionDefinition@@QBEPBVCvPlot@@XZ
 static int __fastcall shimfwd_604(void* self, int /*edx*/)
-{ return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[604])(self), SHIM_SITE_FWD(345)); }
+{ return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[604])(self), SHIM_SITE_FWD(344)); }
 // ?getPlotCardinalDirectionX@CvGlobals@@QAEPAHXZ
 static int __fastcall shimfwd_605(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(346)); return ((int (__cdecl*)(void*))g_coreFn[605])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(345)); return ((int (__cdecl*)(void*))g_coreFn[605])(self); }
 // ?getPlotCardinalDirectionY@CvGlobals@@QAEPAHXZ
 static int __fastcall shimfwd_606(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(347)); return ((int (__cdecl*)(void*))g_coreFn[606])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(346)); return ((int (__cdecl*)(void*))g_coreFn[606])(self); }
 // ?getPlotCity@CvPlot@@QBEPAVCvCity@@XZ
 static int __fastcall shimfwd_607(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(348)); return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(void*))g_coreFn[607])(self), SHIM_SITE_FWD(349)); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(347)); return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(void*))g_coreFn[607])(self), SHIM_SITE_FWD(348)); }
 // ?getPlotDirectionX@CvGlobals@@QAEPAHXZ
 static int __fastcall shimfwd_608(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(350)); return ((int (__cdecl*)(void*))g_coreFn[608])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(349)); return ((int (__cdecl*)(void*))g_coreFn[608])(self); }
 // ?getPlotDirectionY@CvGlobals@@QAEPAHXZ
 static int __fastcall shimfwd_609(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(351)); return ((int (__cdecl*)(void*))g_coreFn[609])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(350)); return ((int (__cdecl*)(void*))g_coreFn[609])(self); }
 // ?getPlotGroupFinder@CvGlobals@@QAEAAVFAStar@@XZ
 static int __fastcall shimfwd_610(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(352)); return ((int (__cdecl*)(void*))g_coreFn[610])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(351)); return ((int (__cdecl*)(void*))g_coreFn[610])(self); }
 // ?getPlotHelp@CvGameTextMgr@@QAEXPAVCvPlot@@PAVCvCity@@0_NAAVCvWStringBuffer@@@Z
 static void __fastcall shimfwd_611(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4)
-{ a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(353)); a1 = (int)shimToCore(SHIMFAM_City, (void*)a1, SHIM_SITE_FWD(354)); a2 = (int)shimToCore(SHIMFAM_Plot, (void*)a2, SHIM_SITE_FWD(355)); const void* p4; int n4; shimStrIn(2, (const void*)a4, &p4, &n4); ShimStrSink s4 = { shimStrSinkFn(2), (void*)a4 }; ((void (__cdecl*)(void*, int, int, int, int, const void*, int, ShimStrSink))g_coreFn[611])(self, a0, a1, a2, a3, p4, n4, s4); }
+{ a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(352)); a1 = (int)shimToCore(SHIMFAM_City, (void*)a1, SHIM_SITE_FWD(353)); a2 = (int)shimToCore(SHIMFAM_Plot, (void*)a2, SHIM_SITE_FWD(354)); const void* p4; int n4; shimStrIn(2, (const void*)a4, &p4, &n4); ShimStrSink s4 = { shimStrSinkFn(2), (void*)a4 }; ((void (__cdecl*)(void*, int, int, int, int, const void*, int, ShimStrSink))g_coreFn[611])(self, a0, a1, a2, a3, p4, n4, s4); }
 // ?getPlotHighlightColor@CvGame@@QBE?AW4ColorTypes@@PAVCvPlot@@@Z
 static int __fastcall shimfwd_612(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(356)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(357)); return ((int (__cdecl*)(void*, int))g_coreFn[612])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(355)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(356)); return ((int (__cdecl*)(void*, int))g_coreFn[612])(self, a0); }
 // ?getPlotUnit@CvGame@@QBEPAVCvUnit@@PBVCvPlot@@H@Z
 static int __fastcall shimfwd_613(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(358)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(359)); return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[613])(self, a0, a1), SHIM_SITE_FWD(360)); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(357)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(358)); return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[613])(self, a0, a1), SHIM_SITE_FWD(359)); }
+extern "C" void* shimSerPut_614_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_614_1(void*, const void*, int);
 // ?getPlotUnits@CvGame@@QBEXPBVCvPlot@@AAV?$vector@PAVCvUnit@@V?$allocator@PAVCvUnit@@@std@@@std@@@Z
 static void __fastcall shimfwd_614(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(361)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(362)); ((void (__cdecl*)(void*, int, int))g_coreFn[614])(self, a0, a1); shimVecToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_FWD(363));  }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(360)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(361)); const void* p1 = 0; int n1 = 0; ShimStrSink s1 = { &shimSerGet_614_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[614])(self, a0, p1, n1, s1); shimVecToExe(SHIMFAM_Unit, (void*)a1, SHIM_SITE_FWD(362));  }
 // ?getPlotsPerCellX@CvLandscapeInfo@@QBEHXZ
 static int __fastcall shimfwd_615(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[615])(self); }
@@ -1766,91 +1811,100 @@ static int __fastcall shimfwd_616(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[616])(self); }
 // ?getPoint@CvPlot@@QBE?AVNiPoint3@@XZ
 static void* __fastcall shimfwd_617(void* self, int /*edx*/, void* r)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(364)); ((void (__cdecl*)(void*, void*))g_coreFn[617])(self, r); return r; }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(363)); ((void (__cdecl*)(void*, void*))g_coreFn[617])(self, r); return r; }
 // ?getPoint@CyPlot@@QAE?AVNiPoint3@@XZ
 static void* __fastcall shimfwd_618(void* self, int /*edx*/, void* r)
 { ((void (__cdecl*)(void*, void*))g_coreFn[618])(self, r); return r; }
 // ?getPointX@CvPlot@@QBEMXZ
 static float __fastcall shimfwd_619(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(365)); return ((float (__cdecl*)(void*))g_coreFn[619])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(364)); return ((float (__cdecl*)(void*))g_coreFn[619])(self); }
 // ?getPointY@CvPlot@@QBEMXZ
 static float __fastcall shimfwd_620(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(366)); return ((float (__cdecl*)(void*))g_coreFn[620])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(365)); return ((float (__cdecl*)(void*))g_coreFn[620])(self); }
+extern "C" void* shimSerSlot_621(void*, int);
+extern "C" void __cdecl shimSerRetSink_621(void*, const void*, int);
+extern "C" void* shimSerRetObj_621(void*);
 // ?getPopups@CvPlayer@@QBEABV?$list@PAVCvPopupInfo@@V?$allocator@PAVCvPopupInfo@@@std@@@std@@XZ
 static int __fastcall shimfwd_621(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(367)); return ((int (__cdecl*)(void*))g_coreFn[621])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(366)); void* rr = shimSerSlot_621((void*)self, (int)0); ShimStrSink rs = { &shimSerRetSink_621, rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[621])(self, rs); return (int)shimSerRetObj_621(rr); }
 // ?getPortal@CvGlobals@@QAEAAVCvPortal@@XZ
 static int __fastcall shimfwd_622(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(368)); return ((int (__cdecl*)(void*))g_coreFn[622])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(367)); return ((int (__cdecl*)(void*))g_coreFn[622])(self); }
+extern "C" void* shimSerPut_623_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_623_0(void*, const void*, int);
 // ?getProductionBarPercentages@CvCity@@QBE_NAAV?$vector@MV?$allocator@M@std@@@std@@@Z
 static int __fastcall shimfwd_623(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(369)); return ((int (__cdecl*)(void*, int))g_coreFn[623])(self, a0); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(368)); const void* p0; int n0; void* h0 = shimSerPut_623_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_623_0, (void*)a0 }; int r_ = ((int (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[623])(self, p0, n0, s0); shimSerFree(h0); return r_; }
 // ?getProjectArtType@CvTeam@@QBEHW4ProjectTypes@@H@Z
 static int __fastcall shimfwd_624(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(370)); return ((int (__cdecl*)(void*, int, int))g_coreFn[624])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(369)); return ((int (__cdecl*)(void*, int, int))g_coreFn[624])(self, a0, a1); }
 // ?getProjectDefaultArtType@CvTeam@@QBEHW4ProjectTypes@@@Z
 static int __fastcall shimfwd_625(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(371)); return ((int (__cdecl*)(void*, int))g_coreFn[625])(self, a0); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(370)); return ((int (__cdecl*)(void*, int))g_coreFn[625])(self, a0); }
 // ?getProjectName@CvSpaceShipInfo@@QAEPBDXZ
 static int __fastcall shimfwd_626(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[626])(self); }
 // ?getProjectPartNumber@CvTeam@@QBEHW4ProjectTypes@@_N@Z
 static int __fastcall shimfwd_627(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(372)); return ((int (__cdecl*)(void*, int, int))g_coreFn[627])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(371)); return ((int (__cdecl*)(void*, int, int))g_coreFn[627])(self, a0, a1); }
 // ?getProjectType@CvSpaceShipInfo@@QAE?AW4ProjectTypes@@XZ
 static int __fastcall shimfwd_628(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[628])(self); }
+extern "C" void* shimSerPut_629_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_629_0(void*, const void*, int);
 // ?getPromotionDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_629(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[629])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_629_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_629_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[629])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getPythonButtonArt@CvPopupInfo@@QBEABVCvString@@H@Z
 static int __fastcall shimfwd_630(void* self, int /*edx*/, int a0)
-{ void* rr = shimStrRing(1, 373); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[630])(self, a0, rs); return (int)rr; }
+{ void* rr = shimStrRing(1, 372); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[630])(self, a0, rs); return (int)rr; }
 // ?getPythonButtonText@CvPopupInfo@@QBEABVCvWString@@H@Z
 static int __fastcall shimfwd_631(void* self, int /*edx*/, int a0)
-{ void* rr = shimStrRing(0, 374); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[631])(self, a0, rs); return (int)rr; }
+{ void* rr = shimStrRing(0, 373); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[631])(self, a0, rs); return (int)rr; }
 // ?getPythonCheck@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_632(void* self, int /*edx*/, int a0)
-{ void* rr = shimStrRing(1, 375); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[632])(self, a0, rs); return (int)rr; }
+{ void* rr = shimStrRing(1, 374); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[632])(self, a0, rs); return (int)rr; }
 // ?getPythonModule@CvPopupInfo@@QBEABVCvString@@XZ
 static int __fastcall shimfwd_633(void* self, int /*edx*/)
-{ void* rr = shimStrRing(1, 376); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[633])(self, rs); return (int)rr; }
+{ void* rr = shimStrRing(1, 375); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[633])(self, rs); return (int)rr; }
 // ?getRandLogging@CvGlobals@@QAEAA_NXZ
 static int __fastcall shimfwd_634(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(377)); return ((int (__cdecl*)(void*))g_coreFn[634])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(376)); return ((int (__cdecl*)(void*))g_coreFn[634])(self); }
 // ?getRangedDeathTime@CvArtInfoUnit@@QBEMXZ
 static float __fastcall shimfwd_635(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[635])(self); }
 // ?getReady@CvInitCore@@QBE_NW4PlayerTypes@@@Z
 static int __fastcall shimfwd_636(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[636])(self, a0); }
+extern "C" void* shimSerPut_637_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_637_1(void*, const void*, int);
 // ?getReligionDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_637(void* self, int /*edx*/, int a0, int a1)
-{ ((void (__cdecl*)(void*, int, int))g_coreFn[637])(self, a0, a1); }
+{ const void* p1; int n1; void* h1 = shimSerPut_637_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_637_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[637])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?getReligionFounded@CvPlayerRecord@@QBE_NW4ReligionTypes@@@Z
 static int __fastcall shimfwd_638(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[638])(self, a0); }
 // ?getRenderPriority@CvUnit@@QBEHW4UnitSubEntityTypes@@HH@Z
 static int __fastcall shimfwd_639(void* self, int /*edx*/, int a0, int a1, int a2)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(378)); return ((int (__cdecl*)(void*, int, int, int))g_coreFn[639])(self, a0, a1, a2); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(377)); return ((int (__cdecl*)(void*, int, int, int))g_coreFn[639])(self, a0, a1, a2); }
 // ?getRenegotiate@CvDiploParameters@@QBE_NXZ
 static int __fastcall shimfwd_640(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[640])(self); }
 // ?getRevealedOwner@CvPlot@@QBE?AW4PlayerTypes@@W4TeamTypes@@_N@Z
 static int __fastcall shimfwd_641(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(379)); return ((int (__cdecl*)(void*, int, int))g_coreFn[641])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(378)); return ((int (__cdecl*)(void*, int, int))g_coreFn[641])(self, a0, a1); }
 // ?getRiverModelInfo@CvGlobals@@QAEAAVCvRiverModelInfo@@H@Z
 static int __fastcall shimfwd_642(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(380)); return ((int (__cdecl*)(void*, int))g_coreFn[642])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(379)); return ((int (__cdecl*)(void*, int))g_coreFn[642])(self, a0); }
 // ?getRiverNSDirection@CvPlot@@QBE?AW4CardinalDirectionTypes@@XZ
 static int __fastcall shimfwd_643(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(381)); return ((int (__cdecl*)(void*))g_coreFn[643])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(380)); return ((int (__cdecl*)(void*))g_coreFn[643])(self); }
 // ?getRiverSymbol@CvPlot@@QBEPAVCvRiver@@XZ
 static int __fastcall shimfwd_644(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(382)); return ((int (__cdecl*)(void*))g_coreFn[644])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(381)); return ((int (__cdecl*)(void*))g_coreFn[644])(self); }
 // ?getRiverWEDirection@CvPlot@@QBE?AW4CardinalDirectionTypes@@XZ
 static int __fastcall shimfwd_645(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(383)); return ((int (__cdecl*)(void*))g_coreFn[645])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(382)); return ((int (__cdecl*)(void*))g_coreFn[645])(self); }
 // ?getRotateString@CvRiverModelInfo@@QBEPBDXZ
 static int __fastcall shimfwd_646(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[646])(self); }
@@ -1859,13 +1913,13 @@ static int __fastcall shimfwd_647(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[647])(self); }
 // ?getRouteFinder@CvGlobals@@QAEAAVFAStar@@XZ
 static int __fastcall shimfwd_648(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(384)); return ((int (__cdecl*)(void*))g_coreFn[648])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(383)); return ((int (__cdecl*)(void*))g_coreFn[648])(self); }
 // ?getRouteModelInfo@CvGlobals@@QAEAAVCvRouteModelInfo@@H@Z
 static int __fastcall shimfwd_649(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(385)); return ((int (__cdecl*)(void*, int))g_coreFn[649])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(384)); return ((int (__cdecl*)(void*, int))g_coreFn[649])(self, a0); }
 // ?getRouteSymbol@CvPlot@@QBEPAVCvRoute@@XZ
 static int __fastcall shimfwd_650(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(386)); return ((int (__cdecl*)(void*))g_coreFn[650])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(385)); return ((int (__cdecl*)(void*))g_coreFn[650])(self); }
 // ?getRouteType@CvRouteModelInfo@@QBE?AW4RouteTypes@@XZ
 static int __fastcall shimfwd_651(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[651])(self); }
@@ -1877,7 +1931,7 @@ static int __fastcall shimfwd_653(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[653])(self); }
 // ?getSHADOW_SCALE@CvGlobals@@QAEMXZ
 static float __fastcall shimfwd_654(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(387)); return ((float (__cdecl*)(void*))g_coreFn[654])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(386)); return ((float (__cdecl*)(void*))g_coreFn[654])(self); }
 // ?getSavedGame@CvInitCore@@QBE_NXZ
 static int __fastcall shimfwd_655(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[655])(self); }
@@ -1892,19 +1946,19 @@ static void* __fastcall shimfwd_658(void* self, int /*edx*/, void* r)
 { shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[658])(self, rs); return r; }
 // ?getSeaLevelInfo@CvGlobals@@QAEAAVCvSeaLevelInfo@@W4SeaLevelTypes@@@Z
 static int __fastcall shimfwd_659(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(388)); return ((int (__cdecl*)(void*, int))g_coreFn[659])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(387)); return ((int (__cdecl*)(void*, int))g_coreFn[659])(self, a0); }
 // ?getSeaLevelKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z
 static int __fastcall shimfwd_660(void* self, int /*edx*/, int a0)
-{ const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; void* rr = shimStrRing(0, 389); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, ShimStrSink))g_coreFn[660])(self, p0, n0, s0, rs); return (int)rr; }
+{ const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; void* rr = shimStrRing(0, 388); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, ShimStrSink))g_coreFn[660])(self, p0, n0, s0, rs); return (int)rr; }
 // ?getSecondPlayer@CvDeal@@QBE?AW4PlayerTypes@@XZ
 static int __fastcall shimfwd_661(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(390)); return ((int (__cdecl*)(void*))g_coreFn[661])(self); }
+{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(389)); return ((int (__cdecl*)(void*))g_coreFn[661])(self); }
 // ?getSelectionSoundScript@CvUnit@@QBEHXZ
 static int __fastcall shimfwd_662(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(391)); return ((int (__cdecl*)(void*))g_coreFn[662])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(390)); return ((int (__cdecl*)(void*))g_coreFn[662])(self); }
 // ?getSetupData@CvGlobals@@QAEAAVCvSetupData@@XZ
 static int __fastcall shimfwd_663(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(392)); return ((int (__cdecl*)(void*))g_coreFn[663])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(391)); return ((int (__cdecl*)(void*))g_coreFn[663])(self); }
 // ?getShaderNIF@CvArtInfoBonus@@QBEPBDXZ
 static int __fastcall shimfwd_664(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[664])(self); }
@@ -1934,10 +1988,10 @@ static float __fastcall shimfwd_672(void* self, int /*edx*/, int a0)
 { return ((float (__cdecl*)(void*, int))g_coreFn[672])(self, a0); }
 // ?getSlideShowInfo@CvGlobals@@QAEAAVCvSlideShowInfo@@H@Z
 static int __fastcall shimfwd_673(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(393)); return ((int (__cdecl*)(void*, int))g_coreFn[673])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(392)); return ((int (__cdecl*)(void*, int))g_coreFn[673])(self, a0); }
 // ?getSlideShowRandomInfo@CvGlobals@@QAEAAVCvSlideShowRandomInfo@@H@Z
 static int __fastcall shimfwd_674(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(394)); return ((int (__cdecl*)(void*, int))g_coreFn[674])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(393)); return ((int (__cdecl*)(void*, int))g_coreFn[674])(self, a0); }
 // ?getSlotClaim@CvInitCore@@QBE?AW4SlotClaim@@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_675(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[675])(self, a0); }
@@ -1949,112 +2003,120 @@ static int __fastcall shimfwd_677(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[677])(self, a0); }
 // ?getSmtpHost@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_678(void* self, int /*edx*/, int a0)
-{ void* rr = shimStrRing(1, 395); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[678])(self, a0, rs); return (int)rr; }
+{ void* rr = shimStrRing(1, 394); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[678])(self, a0, rs); return (int)rr; }
 // ?getSmtpHost@CvPlayer@@QBE?BVCvString@@XZ
 static void* __fastcall shimfwd_679(void* self, int /*edx*/, void* r)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(396)); shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[679])(self, rs); return r; }
-// ?getSound@CvTalkingHeadMessage@@QBEABVCvString@@XZ
-static int __fastcall shimfwd_680(void* self, int /*edx*/)
-{ void* rr = shimStrRing(1, 397); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[680])(self, rs); return (int)rr; }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(395)); shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[679])(self, rs); return r; }
 // ?getSoundScriptId@CvPlot@@QBEHXZ
 static int __fastcall shimfwd_681(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(398)); return ((int (__cdecl*)(void*))g_coreFn[681])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(396)); return ((int (__cdecl*)(void*))g_coreFn[681])(self); }
 // ?getSoundscapeScriptId@CvCity@@QBEHXZ
 static int __fastcall shimfwd_682(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(399)); return ((int (__cdecl*)(void*))g_coreFn[682])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(397)); return ((int (__cdecl*)(void*))g_coreFn[682])(self); }
 // ?getSoundtrack@CvMainMenuInfo@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 static void* __fastcall shimfwd_683(void* self, int /*edx*/, void* r)
 { shimStrConstruct(1, r); ShimStrSink rs = { shimStrSinkFn(1), r }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[683])(self, rs); return r; }
 // ?getSoundtrackSpace@CvGame@@QBEHXZ
 static int __fastcall shimfwd_684(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(400)); return ((int (__cdecl*)(void*))g_coreFn[684])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(398)); return ((int (__cdecl*)(void*))g_coreFn[684])(self); }
 // ?getSpaceShipInfo@CvGlobals@@QAEAAVCvSpaceShipInfo@@H@Z
 static int __fastcall shimfwd_685(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(401)); return ((int (__cdecl*)(void*, int))g_coreFn[685])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(399)); return ((int (__cdecl*)(void*, int))g_coreFn[685])(self, a0); }
 // ?getSpaceShipInfoType@CvSpaceShipInfo@@QAE?AW4SpaceShipInfoTypes@@XZ
 static int __fastcall shimfwd_686(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[686])(self); }
 // ?getSpaceVictory@CvGame@@QBE?AW4VictoryTypes@@XZ
 static int __fastcall shimfwd_687(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(402)); return ((int (__cdecl*)(void*))g_coreFn[687])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(400)); return ((int (__cdecl*)(void*))g_coreFn[687])(self); }
 // ?getStartTime@CvSlideShowInfo@@QAEMXZ
 static float __fastcall shimfwd_688(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[688])(self); }
 // ?getStatsReporter@CvGlobals@@QAEAAVCvStatsReporter@@XZ
 static int __fastcall shimfwd_689(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(403)); return ((int (__cdecl*)(void*))g_coreFn[689])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(401)); return ((int (__cdecl*)(void*))g_coreFn[689])(self); }
 // ?getStepFinder@CvGlobals@@QAEAAVFAStar@@XZ
 static int __fastcall shimfwd_690(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(404)); return ((int (__cdecl*)(void*))g_coreFn[690])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(402)); return ((int (__cdecl*)(void*))g_coreFn[690])(self); }
 // ?getSubType@CvActionInfo@@QBE?AW4ActionSubTypes@@XZ
 static int __fastcall shimfwd_691(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[691])(self); }
 // ?getSubUnitsAlive@CvUnit@@QBEHXZ
 static int __fastcall shimfwd_692(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(405)); return ((int (__cdecl*)(void*))g_coreFn[692])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(403)); return ((int (__cdecl*)(void*))g_coreFn[692])(self); }
 // ?getSymbolOffsetX@CvPlot@@QBEMH@Z
 static float __fastcall shimfwd_693(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(406)); return ((float (__cdecl*)(void*, int))g_coreFn[693])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(404)); return ((float (__cdecl*)(void*, int))g_coreFn[693])(self, a0); }
 // ?getSymbolOffsetY@CvPlot@@QBEMH@Z
 static float __fastcall shimfwd_694(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(407)); return ((float (__cdecl*)(void*, int))g_coreFn[694])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(405)); return ((float (__cdecl*)(void*, int))g_coreFn[694])(self, a0); }
 // ?getSyncRandSeed@CvInitCore@@QBEIXZ
 static int __fastcall shimfwd_695(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[695])(self); }
 // ?getSynchLogging@CvGlobals@@QAEAA_NXZ
 static int __fastcall shimfwd_696(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(408)); return ((int (__cdecl*)(void*))g_coreFn[696])(self); }
-// ?getTarget@CvTalkingHeadMessage@@QBE?AW4ChatTargetTypes@@XZ
-static int __fastcall shimfwd_697(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[697])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(406)); return ((int (__cdecl*)(void*))g_coreFn[696])(self); }
 // ?getTeam@CvCity@@QBE?AW4TeamTypes@@XZ
 static int __fastcall shimfwd_698(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(409)); return ((int (__cdecl*)(void*))g_coreFn[698])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(407)); return ((int (__cdecl*)(void*))g_coreFn[698])(self); }
 // ?getTeam@CvInitCore@@QBE?AW4TeamTypes@@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_699(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[699])(self, a0); }
 // ?getTeam@CvPlayer@@QBE?AW4TeamTypes@@XZ
 static int __fastcall shimfwd_700(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(410)); return ((int (__cdecl*)(void*))g_coreFn[700])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(408)); return ((int (__cdecl*)(void*))g_coreFn[700])(self); }
 // ?getTeam@CvUnit@@QBE?AW4TeamTypes@@XZ
 static int __fastcall shimfwd_701(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(411)); return ((int (__cdecl*)(void*))g_coreFn[701])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(409)); return ((int (__cdecl*)(void*))g_coreFn[701])(self); }
 // ?getTeamNonInl@CvTeamAI@@SAAAV1@W4TeamTypes@@@Z
 static int __cdecl shimfwd_702(int a0)
-{ return (int)shimToExe(SHIMFAM_Team, (void*)((int (__cdecl*)(int))g_coreFn[702])(a0), SHIM_SITE_FWD(412)); }
+{ return (int)shimToExe(SHIMFAM_Team, (void*)((int (__cdecl*)(int))g_coreFn[702])(a0), SHIM_SITE_FWD(410)); }
 // ?getTeamScore@CvGame@@QBEHW4TeamTypes@@@Z
 static int __fastcall shimfwd_703(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(413)); return ((int (__cdecl*)(void*, int))g_coreFn[703])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(411)); return ((int (__cdecl*)(void*, int))g_coreFn[703])(self, a0); }
+extern "C" void* shimSerPut_704_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_704_0(void*, const void*, int);
 // ?getTechDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_704(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[704])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_704_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_704_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[704])(self, p0, n0, s0); shimSerFree(h0);  }
+extern "C" void* shimSerPut_705_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_705_0(void*, const void*, int);
 // ?getTechDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_705(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[705])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_705_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_705_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[705])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getTerrainArtInfo@CvArtFileMgr@@QBEPAVCvArtInfoTerrain@@PBD@Z
 static int __fastcall shimfwd_706(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[706])(self, a0); }
+extern "C" void* shimSerPut_707_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_707_0(void*, const void*, int);
+extern "C" void* shimSerPut_707_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_707_1(void*, const void*, int);
+extern "C" void* shimSerPut_707_2(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_707_2(void*, const void*, int);
+extern "C" void* shimSerPut_707_3(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_707_3(void*, const void*, int);
 // ?getTerrainDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@000@Z
 static void __fastcall shimfwd_707(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[707])(self, a0, a1, a2, a3); }
+{ const void* p0; int n0; void* h0 = shimSerPut_707_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_707_0, (void*)a0 }; const void* p1; int n1; void* h1 = shimSerPut_707_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_707_1, (void*)a1 }; const void* p2; int n2; void* h2 = shimSerPut_707_2((const void*)a2, &p2, &n2); ShimStrSink s2 = { &shimSerGet_707_2, (void*)a2 }; const void* p3; int n3; void* h3 = shimSerPut_707_3((const void*)a3, &p3, &n3); ShimStrSink s3 = { &shimSerGet_707_3, (void*)a3 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[707])(self, p0, n0, s0, p1, n1, s1, p2, n2, s2, p3, n3, s3); shimSerFree(h0); shimSerFree(h1); shimSerFree(h2); shimSerFree(h3);  }
 // ?getTerrainInfo@CvGlobals@@QAEAAVCvTerrainInfo@@W4TerrainTypes@@@Z
 static int __fastcall shimfwd_708(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(414)); return ((int (__cdecl*)(void*, int))g_coreFn[708])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(412)); return ((int (__cdecl*)(void*, int))g_coreFn[708])(self, a0); }
 // ?getTerrainPlaneInfo@CvGlobals@@QAEAAVCvTerrainPlaneInfo@@H@Z
 static int __fastcall shimfwd_709(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(415)); return ((int (__cdecl*)(void*, int))g_coreFn[709])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(413)); return ((int (__cdecl*)(void*, int))g_coreFn[709])(self, a0); }
 // ?getTerrainType@CvPlot@@QBE?AW4TerrainTypes@@XZ
 static int __fastcall shimfwd_710(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(416)); return ((int (__cdecl*)(void*))g_coreFn[710])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(414)); return ((int (__cdecl*)(void*))g_coreFn[710])(self); }
+extern "C" void* shimSerPut_711_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_711_0(void*, const void*, int);
 // ?getTerritoryDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_711(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[711])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_711_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_711_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[711])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getText@CvInfoBase@@QBEPBGXZ
 static int __fastcall shimfwd_712(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[712])(self); }
 // ?getText@CvPopupInfo@@QBEABVCvWString@@XZ
 static int __fastcall shimfwd_713(void* self, int /*edx*/)
-{ void* rr = shimStrRing(0, 417); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[713])(self, rs); return (int)rr; }
+{ void* rr = shimStrRing(0, 415); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[713])(self, rs); return (int)rr; }
 // ?getTextKeyWide@CvInfoBase@@QBEPBGXZ
 static int __fastcall shimfwd_714(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[714])(self); }
@@ -2090,13 +2152,13 @@ static int __fastcall shimfwd_724(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[724])(self); }
 // ?getThroneRoomCamera@CvGlobals@@QAEAAVCvThroneRoomCamera@@H@Z
 static int __fastcall shimfwd_725(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(418)); return ((int (__cdecl*)(void*, int))g_coreFn[725])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(416)); return ((int (__cdecl*)(void*, int))g_coreFn[725])(self, a0); }
 // ?getThroneRoomInfo@CvGlobals@@QAEAAVCvThroneRoomInfo@@H@Z
 static int __fastcall shimfwd_726(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(419)); return ((int (__cdecl*)(void*, int))g_coreFn[726])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(417)); return ((int (__cdecl*)(void*, int))g_coreFn[726])(self, a0); }
 // ?getThroneRoomStyleInfo@CvGlobals@@QAEAAVCvThroneRoomStyleInfo@@H@Z
 static int __fastcall shimfwd_727(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(420)); return ((int (__cdecl*)(void*, int))g_coreFn[727])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(418)); return ((int (__cdecl*)(void*, int))g_coreFn[727])(self, a0); }
 // ?getTileArtType@CvArtInfoFeature@@QBE?AW4TileArtTypes@@XZ
 static int __fastcall shimfwd_728(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[728])(self); }
@@ -2109,9 +2171,11 @@ static int __fastcall shimfwd_730(void* self, int /*edx*/)
 // ?getTradeScreenHeader@CvGameTextMgr@@QAEXAAVCvWString@@W4PlayerTypes@@1_N@Z
 static void __fastcall shimfwd_732(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, int, int, int))g_coreFn[732])(self, p0, n0, s0, a1, a2, a3); }
+extern "C" void* shimSerPut_733_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_733_0(void*, const void*, int);
 // ?getTradeScreenIcons@CvGameTextMgr@@QAEXAAV?$vector@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@V?$allocator@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@@2@@std@@W4PlayerTypes@@@Z
 static void __fastcall shimfwd_733(void* self, int /*edx*/, int a0, int a1)
-{ ((void (__cdecl*)(void*, int, int))g_coreFn[733])(self, a0, a1); }
+{ const void* p0; int n0; void* h0 = shimSerPut_733_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_733_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, int))g_coreFn[733])(self, p0, n0, s0, a1); shimSerFree(h0);  }
 // ?getTradeScreenTitleIcon@CvGameTextMgr@@QAEXAAVCvString@@AAUCvWidgetDataStruct@@W4PlayerTypes@@@Z
 static void __fastcall shimfwd_734(void* self, int /*edx*/, int a0, int a1, int a2)
 { const void* p0; int n0; shimStrIn(1, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(1), (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, int, int))g_coreFn[734])(self, p0, n0, s0, a1, a2); }
@@ -2139,15 +2203,12 @@ static int __fastcall shimfwd_741(void* self, int /*edx*/)
 // ?getTransitionType@CvSlideShowInfo@@QAEPBDXZ
 static int __fastcall shimfwd_742(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[742])(self); }
-// ?getTurn@CvTalkingHeadMessage@@QBEHXZ
-static int __fastcall shimfwd_743(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[743])(self); }
 // ?getTurnSlice@CvGame@@QBEHXZ
 static int __fastcall shimfwd_744(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(421)); return ((int (__cdecl*)(void*))g_coreFn[744])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(419)); return ((int (__cdecl*)(void*))g_coreFn[744])(self); }
 // ?getTurnTimerInfo@CvGlobals@@QAEAAVCvTurnTimerInfo@@W4TurnTimerTypes@@@Z
 static int __fastcall shimfwd_745(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(422)); return ((int (__cdecl*)(void*, int))g_coreFn[745])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(420)); return ((int (__cdecl*)(void*, int))g_coreFn[745])(self, a0); }
 // ?getTurnTimerText@CvGameTextMgr@@QAEXAAVCvWString@@@Z
 static void __fastcall shimfwd_746(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[746])(self, p0, n0, s0); }
@@ -2162,49 +2223,53 @@ static int __fastcall shimfwd_749(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[749])(self); }
 // ?getTypesEnum@CvGlobals@@QBEHPBD@Z
 static int __fastcall shimfwd_750(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(423)); return ((int (__cdecl*)(void*, int))g_coreFn[750])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(421)); return ((int (__cdecl*)(void*, int))g_coreFn[750])(self, a0); }
 // ?getUNIT_MULTISELECT_DISTANCE@CvGlobals@@QAEMXZ
 static float __fastcall shimfwd_751(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(424)); return ((float (__cdecl*)(void*))g_coreFn[751])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(422)); return ((float (__cdecl*)(void*))g_coreFn[751])(self); }
 // ?getUNIT_MULTISELECT_MAX@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_752(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(425)); return ((int (__cdecl*)(void*))g_coreFn[752])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(423)); return ((int (__cdecl*)(void*))g_coreFn[752])(self); }
 // ?getUSE_FINISH_TEXT_CALLBACK@CvGlobals@@QAEHXZ
 static int __fastcall shimfwd_753(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(426)); return ((int (__cdecl*)(void*))g_coreFn[753])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(424)); return ((int (__cdecl*)(void*))g_coreFn[753])(self); }
 // ?getUnit@CvMissionDefinition@@QBEPAVCvUnit@@W4BattleUnitTypes@@@Z
 static int __fastcall shimfwd_755(void* self, int /*edx*/, int a0)
-{ return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int))g_coreFn[755])(self, a0), SHIM_SITE_FWD(427)); }
+{ return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int))g_coreFn[755])(self, a0), SHIM_SITE_FWD(425)); }
 // ?getUnitArtInfo@CvArtFileMgr@@QBEPAVCvArtInfoUnit@@PBD@Z
 static int __fastcall shimfwd_756(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[756])(self, a0); }
 // ?getUnitArtInfo@CvPlayer@@QBEPBVCvArtInfoUnit@@W4UnitTypes@@H@Z
 static int __fastcall shimfwd_757(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(428)); return ((int (__cdecl*)(void*, int, int))g_coreFn[757])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(426)); return ((int (__cdecl*)(void*, int, int))g_coreFn[757])(self, a0, a1); }
+extern "C" void* shimSerPut_758_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_758_0(void*, const void*, int);
 // ?getUnitDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_758(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[758])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_758_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_758_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[758])(self, p0, n0, s0); shimSerFree(h0);  }
+extern "C" void* shimSerPut_759_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_759_0(void*, const void*, int);
 // ?getUnitDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_759(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[759])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_759_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_759_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[759])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getUnitDomain@CvGame@@QBE?AW4DomainTypes@@W4UnitTypes@@@Z
 static int __fastcall shimfwd_760(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(429)); return ((int (__cdecl*)(void*, int))g_coreFn[760])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(427)); return ((int (__cdecl*)(void*, int))g_coreFn[760])(self, a0); }
 // ?getUnitEntry@CvUnitFormationInfo@@QBEABVCvUnitEntry@@H@Z
 static int __fastcall shimfwd_761(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[761])(self, a0); }
 // ?getUnitFormationInfo@CvGlobals@@QAEAAVCvUnitFormationInfo@@H@Z
 static int __fastcall shimfwd_762(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(430)); return ((int (__cdecl*)(void*, int))g_coreFn[762])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(428)); return ((int (__cdecl*)(void*, int))g_coreFn[762])(self, a0); }
 // ?getUnitGroupRequired@CvUnit@@QBEHH@Z
 static int __fastcall shimfwd_763(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(431)); return ((int (__cdecl*)(void*, int))g_coreFn[763])(self, a0); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(429)); return ((int (__cdecl*)(void*, int))g_coreFn[763])(self, a0); }
 // ?getUnitIndex@CvSelectionGroup@@QBEHPAVCvUnit@@H@Z
 static int __fastcall shimfwd_764(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(432)); a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(433)); return ((int (__cdecl*)(void*, int, int))g_coreFn[764])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(430)); a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(431)); return ((int (__cdecl*)(void*, int, int))g_coreFn[764])(self, a0, a1); }
 // ?getUnitType@CvUnit@@QBE?BW4UnitTypes@@XZ
 static int __fastcall shimfwd_765(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(434)); return ((int (__cdecl*)(void*))g_coreFn[765])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(432)); return ((int (__cdecl*)(void*))g_coreFn[765])(self); }
 // ?getVariety@CvArtInfoFeature@@QBEABVFeatureVariety@1@H@Z
 static int __fastcall shimfwd_766(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[766])(self, a0); }
@@ -2219,34 +2284,43 @@ static int __fastcall shimfwd_769(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[769])(self, a0); }
 // ?getVictoryInfo@CvGlobals@@QAEAAVCvVictoryInfo@@W4VictoryTypes@@@Z
 static int __fastcall shimfwd_770(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(435)); return ((int (__cdecl*)(void*, int))g_coreFn[770])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(433)); return ((int (__cdecl*)(void*, int))g_coreFn[770])(self, a0); }
+extern "C" void* shimSerPut_771_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_771_0(void*, const void*, int);
 // ?getVisibilityDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
 static void __fastcall shimfwd_771(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[771])(self, a0); }
+{ const void* p0; int n0; void* h0 = shimSerPut_771_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_771_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[771])(self, p0, n0, s0); shimSerFree(h0);  }
 // ?getVisible@CvGameOptionInfo@@QBE_NXZ
 static int __fastcall shimfwd_772(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[772])(self); }
 // ?getVisibleBonusState@CvPlot@@QAEXAAW4BonusTypes@@AA_N1@Z
 static void __fastcall shimfwd_773(void* self, int /*edx*/, int a0, int a1, int a2)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(436)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[773])(self, a0, a1, a2); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(434)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[773])(self, a0, a1, a2); }
+extern "C" void* shimSerPut_774_0(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_774_0(void*, const void*, int);
 // ?getVisibleBuildings@CvCity@@QAEXAAV?$list@W4BuildingTypes@@V?$allocator@W4BuildingTypes@@@std@@@std@@AAH@Z
 static void __fastcall shimfwd_774(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(437)); ((void (__cdecl*)(void*, int, int))g_coreFn[774])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(435)); const void* p0; int n0; void* h0 = shimSerPut_774_0((const void*)a0, &p0, &n0); ShimStrSink s0 = { &shimSerGet_774_0, (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, int))g_coreFn[774])(self, p0, n0, s0, a1); shimSerFree(h0);  }
+extern "C" void* shimSerPut_775_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_775_1(void*, const void*, int);
 // ?getVisibleEffects@CvCity@@QAEXW4ZoomLevelTypes@@AAV?$vector@PBDV?$allocator@PBD@std@@@std@@@Z
 static void __fastcall shimfwd_775(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(438)); ((void (__cdecl*)(void*, int, int))g_coreFn[775])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(436)); const void* p1; int n1; void* h1 = shimSerPut_775_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_775_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[775])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?getVisibleImprovementState@CvPlot@@QAEXAAW4ImprovementTypes@@AA_N@Z
 static void __fastcall shimfwd_776(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(439)); ((void (__cdecl*)(void*, int, int))g_coreFn[776])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(437)); ((void (__cdecl*)(void*, int, int))g_coreFn[776])(self, a0, a1); }
 // ?getVisualOwner@CvUnit@@QBE?AW4PlayerTypes@@W4TeamTypes@@@Z
 static int __fastcall shimfwd_777(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(440)); return ((int (__cdecl*)(void*, int))g_coreFn[777])(self, a0); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(438)); return ((int (__cdecl*)(void*, int))g_coreFn[777])(self, a0); }
 // ?getWBMapScript@CvInitCore@@QBE_NXZ
 static int __fastcall shimfwd_778(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[778])(self); }
+extern "C" void* shimSerSlot_779(void*, int);
+extern "C" void __cdecl shimSerRetSink_779(void*, const void*, int);
+extern "C" void* shimSerRetObj_779(void*);
 // ?getWallOverridePoints@CvCity@@QBEABV?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@XZ
 static int __fastcall shimfwd_779(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(441)); return ((int (__cdecl*)(void*))g_coreFn[779])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(439)); void* rr = shimSerSlot_779((void*)self, (int)0); ShimStrSink rs = { &shimSerRetSink_779, rr }; ((void (__cdecl*)(void*, ShimStrSink))g_coreFn[779])(self, rs); return (int)shimSerRetObj_779(rr); }
 // ?getWaterHeight@CvLandscapeInfo@@QBEHXZ
 static int __fastcall shimfwd_780(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[780])(self); }
@@ -2258,7 +2332,7 @@ static int __fastcall shimfwd_782(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[782])(self, a0); }
 // ?getWaterPlaneInfo@CvGlobals@@QAEAAVCvWaterPlaneInfo@@H@Z
 static int __fastcall shimfwd_783(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(442)); return ((int (__cdecl*)(void*, int))g_coreFn[783])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(440)); return ((int (__cdecl*)(void*, int))g_coreFn[783])(self, a0); }
 // ?getWaveSize@CvBattleRound@@QBEHXZ
 static int __fastcall shimfwd_784(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[784])(self); }
@@ -2270,55 +2344,49 @@ static int __fastcall shimfwd_786(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[786])(self); }
 // ?getWidgetShow@CvGame@@QBE?AW4CivilopediaWidgetShowTypes@@W4BonusTypes@@@Z
 static int __fastcall shimfwd_787(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(443)); return ((int (__cdecl*)(void*, int))g_coreFn[787])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(441)); return ((int (__cdecl*)(void*, int))g_coreFn[787])(self, a0); }
 // ?getWidgetShow@CvGame@@QBE?AW4CivilopediaWidgetShowTypes@@W4ImprovementTypes@@@Z
 static int __fastcall shimfwd_788(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(444)); return ((int (__cdecl*)(void*, int))g_coreFn[788])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(442)); return ((int (__cdecl*)(void*, int))g_coreFn[788])(self, a0); }
 // ?getWorldInfo@CvGlobals@@QAEAAVCvWorldInfo@@W4WorldSizeTypes@@@Z
 static int __fastcall shimfwd_789(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(445)); return ((int (__cdecl*)(void*, int))g_coreFn[789])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(443)); return ((int (__cdecl*)(void*, int))g_coreFn[789])(self, a0); }
 // ?getWorldPickerInfo@CvGlobals@@QAEAAVCvWorldPickerInfo@@H@Z
 static int __fastcall shimfwd_790(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(446)); return ((int (__cdecl*)(void*, int))g_coreFn[790])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(444)); return ((int (__cdecl*)(void*, int))g_coreFn[790])(self, a0); }
 // ?getWorldSize@CvMap@@QAE?AW4WorldSizeTypes@@XZ
 static int __fastcall shimfwd_791(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(447)); return ((int (__cdecl*)(void*))g_coreFn[791])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(445)); return ((int (__cdecl*)(void*))g_coreFn[791])(self); }
 // ?getWorldSizeKey@CvInitCore@@QBEABVCvWString@@AAV2@@Z
 static int __fastcall shimfwd_792(void* self, int /*edx*/, int a0)
-{ const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; void* rr = shimStrRing(0, 448); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, ShimStrSink))g_coreFn[792])(self, p0, n0, s0, rs); return (int)rr; }
+{ const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; void* rr = shimStrRing(0, 446); ShimStrSink rs = { shimStrSinkFn(0), rr }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, ShimStrSink))g_coreFn[792])(self, p0, n0, s0, rs); return (int)rr; }
 // ?getX@CvCity@@QBEHXZ
 static int __fastcall shimfwd_793(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(449)); return ((int (__cdecl*)(void*))g_coreFn[793])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(447)); return ((int (__cdecl*)(void*))g_coreFn[793])(self); }
 // ?getX@CvPlot@@QBEHXZ
 static int __fastcall shimfwd_794(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(450)); return ((int (__cdecl*)(void*))g_coreFn[794])(self); }
-// ?getX@CvTalkingHeadMessage@@QBEHXZ
-static int __fastcall shimfwd_795(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[795])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(448)); return ((int (__cdecl*)(void*))g_coreFn[794])(self); }
 // ?getX@CvUnit@@QBEHXZ
 static int __fastcall shimfwd_796(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(451)); return ((int (__cdecl*)(void*))g_coreFn[796])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(449)); return ((int (__cdecl*)(void*))g_coreFn[796])(self); }
 // ?getXMLCheck@CvInitCore@@QBEABVCvString@@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_797(void* self, int /*edx*/, int a0)
-{ void* rr = shimStrRing(1, 452); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[797])(self, a0, rs); return (int)rr; }
+{ void* rr = shimStrRing(1, 450); ShimStrSink rs = { shimStrSinkFn(1), rr }; ((void (__cdecl*)(void*, int, ShimStrSink))g_coreFn[797])(self, a0, rs); return (int)rr; }
 // ?getXYDirection@CvGlobals@@QAE?AW4DirectionTypes@@HH@Z
 static int __fastcall shimfwd_798(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(453)); return ((int (__cdecl*)(void*, int, int))g_coreFn[798])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(451)); return ((int (__cdecl*)(void*, int, int))g_coreFn[798])(self, a0, a1); }
 // ?getY@CvCity@@QBEHXZ
 static int __fastcall shimfwd_799(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(454)); return ((int (__cdecl*)(void*))g_coreFn[799])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(452)); return ((int (__cdecl*)(void*))g_coreFn[799])(self); }
 // ?getY@CvPlot@@QBEHXZ
 static int __fastcall shimfwd_800(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(455)); return ((int (__cdecl*)(void*))g_coreFn[800])(self); }
-// ?getY@CvTalkingHeadMessage@@QBEHXZ
-static int __fastcall shimfwd_801(void* self, int /*edx*/)
-{ return ((int (__cdecl*)(void*))g_coreFn[801])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(453)); return ((int (__cdecl*)(void*))g_coreFn[800])(self); }
 // ?getY@CvUnit@@QBEHXZ
 static int __fastcall shimfwd_802(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(456)); return ((int (__cdecl*)(void*))g_coreFn[802])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(454)); return ((int (__cdecl*)(void*))g_coreFn[802])(self); }
 // ?getYield@CvPlot@@QBEHW4YieldTypes@@@Z
 static int __fastcall shimfwd_803(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(457)); return ((int (__cdecl*)(void*, int))g_coreFn[803])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(455)); return ((int (__cdecl*)(void*, int))g_coreFn[803])(self, a0); }
 // ?getZHeight@CvTerrainPlaneInfo@@QBEMXZ
 static float __fastcall shimfwd_804(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[804])(self); }
@@ -2327,127 +2395,131 @@ static float __fastcall shimfwd_805(void* self, int /*edx*/)
 { return ((float (__cdecl*)(void*))g_coreFn[805])(self); }
 // ?gotoPlotSet@CvEventReporter@@QAEXPAVCvPlot@@W4PlayerTypes@@@Z
 static void __fastcall shimfwd_806(void* self, int /*edx*/, int a0, int a1)
-{ a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(458)); ((void (__cdecl*)(void*, int, int))g_coreFn[806])(self, a0, a1); }
+{ a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(456)); ((void (__cdecl*)(void*, int, int))g_coreFn[806])(self, a0, a1); }
 // ?handleAction@CvGame@@QAEXH@Z
 static void __fastcall shimfwd_807(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(459)); ((void (__cdecl*)(void*, int))g_coreFn[807])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(457)); ((void (__cdecl*)(void*, int))g_coreFn[807])(self, a0); }
 // ?handleCityPlotRightPicked@CvGame@@QBEXPAVCvCity@@PAVCvPlot@@_N22@Z
 static void __fastcall shimfwd_808(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(460)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(461)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(462)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[808])(self, a0, a1, a2, a3, a4); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(458)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(459)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(460)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[808])(self, a0, a1, a2, a3, a4); }
 // ?handleCityScreenPlotDoublePicked@CvGame@@QBEXPAVCvCity@@PAVCvPlot@@_N22@Z
 static void __fastcall shimfwd_809(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(463)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(464)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(465)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[809])(self, a0, a1, a2, a3, a4); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(461)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(462)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(463)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[809])(self, a0, a1, a2, a3, a4); }
 // ?handleCityScreenPlotPicked@CvGame@@QBEXPAVCvCity@@PAVCvPlot@@_N22@Z
 static void __fastcall shimfwd_810(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(466)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(467)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(468)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[810])(self, a0, a1, a2, a3, a4); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(464)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(465)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(466)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[810])(self, a0, a1, a2, a3, a4); }
 // ?handleCityScreenPlotRightPicked@CvGame@@QBEXPAVCvCity@@PAVCvPlot@@_N22@Z
 static void __fastcall shimfwd_811(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(469)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(470)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(471)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[811])(self, a0, a1, a2, a3, a4); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(467)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(468)); a1 = (int)shimToCore(SHIMFAM_Plot, (void*)a1, SHIM_SITE_FWD(469)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[811])(self, a0, a1, a2, a3, a4); }
 // ?handleDiploEvent@CvPlayer@@QAEXW4DiploEventTypes@@W4PlayerTypes@@HH@Z
 static void __fastcall shimfwd_812(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(472)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[812])(self, a0, a1, a2, a3); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(470)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[812])(self, a0, a1, a2, a3); }
 // ?handleDiplomacySetAIComment@CvGame@@QBEXW4DiploCommentTypes@@@Z
 static void __fastcall shimfwd_813(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(473)); ((void (__cdecl*)(void*, int))g_coreFn[813])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(471)); ((void (__cdecl*)(void*, int))g_coreFn[813])(self, a0); }
 // ?handleMiddleMouse@CvGame@@QAEX_N00@Z
 static void __fastcall shimfwd_814(void* self, int /*edx*/, int a0, int a1, int a2)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(474)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[814])(self, a0, a1, a2); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(472)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[814])(self, a0, a1, a2); }
 // ?hasBusyUnit@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_815(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(475)); return ((int (__cdecl*)(void*))g_coreFn[815])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(473)); return ((int (__cdecl*)(void*))g_coreFn[815])(self); }
 // ?hasData@CvDeal@@SA_NW4TradeableItems@@@Z
 static int __cdecl shimfwd_816(int a0)
 { return ((int (__cdecl*)(int))g_coreFn[816])(a0); }
 // ?hasLaunched@CvTeam@@QBE_NXZ
 static int __fastcall shimfwd_817(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(476)); return ((int (__cdecl*)(void*))g_coreFn[817])(self); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(474)); return ((int (__cdecl*)(void*))g_coreFn[817])(self); }
 // ?hasMoved@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_818(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(477)); return ((int (__cdecl*)(void*))g_coreFn[818])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(475)); return ((int (__cdecl*)(void*))g_coreFn[818])(self); }
 // ?hasSpaceshipArrived@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_819(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(478)); return ((int (__cdecl*)(void*))g_coreFn[819])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(476)); return ((int (__cdecl*)(void*))g_coreFn[819])(self); }
 // ?headFirstTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@XZ
 static int __fastcall shimfwd_820(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(479)); return ((int (__cdecl*)(void*))g_coreFn[820])(self); }
+{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(477)); return ((int (__cdecl*)(void*))g_coreFn[820])(self); }
 // ?headMissionQueueNode@CvSelectionGroup@@QBEPAV?$CLLNode@UMissionData@@@@XZ
 static int __fastcall shimfwd_821(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(480)); return ((int (__cdecl*)(void*))g_coreFn[821])(self); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(478)); return ((int (__cdecl*)(void*))g_coreFn[821])(self); }
 // ?headSecondTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@XZ
 static int __fastcall shimfwd_822(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(481)); return ((int (__cdecl*)(void*))g_coreFn[822])(self); }
+{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(479)); return ((int (__cdecl*)(void*))g_coreFn[822])(self); }
 // ?headUnitNode@CvPlot@@QBEPAV?$CLLNode@UIDInfo@@@@XZ
 static int __fastcall shimfwd_823(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(482)); return ((int (__cdecl*)(void*))g_coreFn[823])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(480)); return ((int (__cdecl*)(void*))g_coreFn[823])(self); }
 // ?headUnitNode@CvSelectionGroup@@QBEPAV?$CLLNode@UIDInfo@@@@XZ
 static int __fastcall shimfwd_824(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(483)); return ((int (__cdecl*)(void*))g_coreFn[824])(self); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(481)); return ((int (__cdecl*)(void*))g_coreFn[824])(self); }
 // ?implementDeal@CvGame@@QAEXW4PlayerTypes@@0PAV?$CLinkList@UTradeData@@@@1_N@Z
 static void __fastcall shimfwd_825(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(484)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[825])(self, a0, a1, a2, a3, a4); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(482)); ((void (__cdecl*)(void*, int, int, int, int, int))g_coreFn[825])(self, a0, a1, a2, a3, a4); }
 // ?infoTypeFromStringReset@CvGlobals@@QAEXXZ
 static void __fastcall shimfwd_826(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(485)); ((void (__cdecl*)(void*))g_coreFn[826])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(483)); ((void (__cdecl*)(void*))g_coreFn[826])(self); }
 // ?infosReset@CvGlobals@@QAEXXZ
 static void __fastcall shimfwd_827(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(486)); ((void (__cdecl*)(void*))g_coreFn[827])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(484)); ((void (__cdecl*)(void*))g_coreFn[827])(self); }
 // ?init@CvEventReporter@@QAEXXZ
 static void __fastcall shimfwd_828(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[828])(self); }
 // ?init@CvGame@@QAEXW4HandicapTypes@@@Z
 static void __fastcall shimfwd_829(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(487)); ((void (__cdecl*)(void*, int))g_coreFn[829])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(485)); ((void (__cdecl*)(void*, int))g_coreFn[829])(self, a0); }
 // ?init@CvGlobals@@QAEXXZ
 static void __fastcall shimfwd_830(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(488)); ((void (__cdecl*)(void*))g_coreFn[830])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(486)); ((void (__cdecl*)(void*))g_coreFn[830])(self); }
 // ?init@CvInitCore@@QAEXW4GameMode@@@Z
 static void __fastcall shimfwd_831(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[831])(self, a0); }
 // ?init@CvMap@@QAEXPAUCvMapInitData@@@Z
 static void __fastcall shimfwd_832(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(489)); ((void (__cdecl*)(void*, int))g_coreFn[832])(self, a0); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(487)); ((void (__cdecl*)(void*, int))g_coreFn[832])(self, a0); }
 // ?init@CvPlayer@@QAEXW4PlayerTypes@@@Z
 static void __fastcall shimfwd_833(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(490)); ((void (__cdecl*)(void*, int))g_coreFn[833])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(488)); ((void (__cdecl*)(void*, int))g_coreFn[833])(self, a0); }
 // ?init@CvRandom@@QAEXK@Z
 static void __fastcall shimfwd_834(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[834])(self, a0); }
 // ?init@CvSelectionGroup@@QAEXHW4PlayerTypes@@@Z
 static void __fastcall shimfwd_835(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(491)); ((void (__cdecl*)(void*, int, int))g_coreFn[835])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(489)); ((void (__cdecl*)(void*, int, int))g_coreFn[835])(self, a0, a1); }
 // ?init@CvTeam@@QAEXW4TeamTypes@@@Z
 static void __fastcall shimfwd_836(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(492)); ((void (__cdecl*)(void*, int))g_coreFn[836])(self, a0); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(490)); ((void (__cdecl*)(void*, int))g_coreFn[836])(self, a0); }
 // ?initDiplomacy@CvGame@@QAEXXZ
 static void __fastcall shimfwd_837(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(493)); ((void (__cdecl*)(void*))g_coreFn[837])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(491)); ((void (__cdecl*)(void*))g_coreFn[837])(self); }
 // ?initEvents@CvGame@@QAEXXZ
 static void __fastcall shimfwd_838(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(494)); ((void (__cdecl*)(void*))g_coreFn[838])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(492)); ((void (__cdecl*)(void*))g_coreFn[838])(self); }
 // ?initFreeUnits@CvGame@@QAEXXZ
 static void __fastcall shimfwd_839(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(495)); ((void (__cdecl*)(void*))g_coreFn[839])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(493)); ((void (__cdecl*)(void*))g_coreFn[839])(self); }
 // ?initScoreCalculation@CvGame@@QAEXXZ
 static void __fastcall shimfwd_840(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(496)); ((void (__cdecl*)(void*))g_coreFn[840])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(494)); ((void (__cdecl*)(void*))g_coreFn[840])(self); }
 // ?initSelection@CvGame@@QBEXXZ
 static void __fastcall shimfwd_841(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(497)); ((void (__cdecl*)(void*))g_coreFn[841])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(495)); ((void (__cdecl*)(void*))g_coreFn[841])(self); }
+extern "C" void* shimSerPut_842_7(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_842_7(void*, const void*, int);
+extern "C" void* shimSerPut_842_8(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_842_8(void*, const void*, int);
 // ?initializeTags@CvDllTranslator@@SAXAAVCvWString@@000000AAV?$map@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@U?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@@std@@@2@@std@@1@Z
 static void __cdecl shimfwd_842(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
-{ const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; const void* p1; int n1; shimStrIn(0, (const void*)a1, &p1, &n1); ShimStrSink s1 = { shimStrSinkFn(0), (void*)a1 }; const void* p2; int n2; shimStrIn(0, (const void*)a2, &p2, &n2); ShimStrSink s2 = { shimStrSinkFn(0), (void*)a2 }; const void* p3; int n3; shimStrIn(0, (const void*)a3, &p3, &n3); ShimStrSink s3 = { shimStrSinkFn(0), (void*)a3 }; const void* p4; int n4; shimStrIn(0, (const void*)a4, &p4, &n4); ShimStrSink s4 = { shimStrSinkFn(0), (void*)a4 }; const void* p5; int n5; shimStrIn(0, (const void*)a5, &p5, &n5); ShimStrSink s5 = { shimStrSinkFn(0), (void*)a5 }; const void* p6; int n6; shimStrIn(0, (const void*)a6, &p6, &n6); ShimStrSink s6 = { shimStrSinkFn(0), (void*)a6 }; ((void (__cdecl*)(const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, int, int))g_coreFn[842])(p0, n0, s0, p1, n1, s1, p2, n2, s2, p3, n3, s3, p4, n4, s4, p5, n5, s5, p6, n6, s6, a7, a8); }
+{ const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; const void* p1; int n1; shimStrIn(0, (const void*)a1, &p1, &n1); ShimStrSink s1 = { shimStrSinkFn(0), (void*)a1 }; const void* p2; int n2; shimStrIn(0, (const void*)a2, &p2, &n2); ShimStrSink s2 = { shimStrSinkFn(0), (void*)a2 }; const void* p3; int n3; shimStrIn(0, (const void*)a3, &p3, &n3); ShimStrSink s3 = { shimStrSinkFn(0), (void*)a3 }; const void* p4; int n4; shimStrIn(0, (const void*)a4, &p4, &n4); ShimStrSink s4 = { shimStrSinkFn(0), (void*)a4 }; const void* p5; int n5; shimStrIn(0, (const void*)a5, &p5, &n5); ShimStrSink s5 = { shimStrSinkFn(0), (void*)a5 }; const void* p6; int n6; shimStrIn(0, (const void*)a6, &p6, &n6); ShimStrSink s6 = { shimStrSinkFn(0), (void*)a6 }; const void* p7; int n7; void* h7 = shimSerPut_842_7((const void*)a7, &p7, &n7); ShimStrSink s7 = { &shimSerGet_842_7, (void*)a7 }; const void* p8; int n8; void* h8 = shimSerPut_842_8((const void*)a8, &p8, &n8); ShimStrSink s8 = { &shimSerGet_842_8, (void*)a8 }; ((void (__cdecl*)(const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink, const void*, int, ShimStrSink))g_coreFn[842])(p0, n0, s0, p1, n1, s1, p2, n2, s2, p3, n3, s3, p4, n4, s4, p5, n5, s5, p6, n6, s6, p7, n7, s7, p8, n8, s8); shimSerFree(h7); shimSerFree(h8);  }
 // ?isAIPlayable@CvCivilizationInfo@@QBE_NXZ
 static int __fastcall shimfwd_843(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[843])(self); }
 // ?isActiveVisible@CvPlot@@QBE_N_N@Z
 static int __fastcall shimfwd_844(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(498)); return ((int (__cdecl*)(void*, int))g_coreFn[844])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(496)); return ((int (__cdecl*)(void*, int))g_coreFn[844])(self, a0); }
 // ?isAdvanceSquare@CvBattleDefinition@@QBE_NXZ
 static int __fastcall shimfwd_845(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[845])(self); }
 // ?isAlive@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_846(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(499)); return ((int (__cdecl*)(void*))g_coreFn[846])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(497)); return ((int (__cdecl*)(void*))g_coreFn[846])(self); }
 // ?isAltDown@CvActionInfo@@QBE_NXZ
 static int __fastcall shimfwd_847(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[847])(self); }
@@ -2462,25 +2534,25 @@ static int __fastcall shimfwd_850(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[850])(self); }
 // ?isAtWar@CvTeam@@QBE_NW4TeamTypes@@@Z
 static int __fastcall shimfwd_851(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(500)); return ((int (__cdecl*)(void*, int))g_coreFn[851])(self, a0); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(498)); return ((int (__cdecl*)(void*, int))g_coreFn[851])(self, a0); }
 // ?isAttacking@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_852(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(501)); return ((int (__cdecl*)(void*))g_coreFn[852])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(499)); return ((int (__cdecl*)(void*))g_coreFn[852])(self); }
 // ?isBarbarian@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_853(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(502)); return ((int (__cdecl*)(void*))g_coreFn[853])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(500)); return ((int (__cdecl*)(void*))g_coreFn[853])(self); }
 // ?isBusy@CvSelectionGroup@@QAE_NXZ
 static int __fastcall shimfwd_854(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(503)); return ((int (__cdecl*)(void*))g_coreFn[854])(self); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(501)); return ((int (__cdecl*)(void*))g_coreFn[854])(self); }
 // ?isCancelable@CvDeal@@QAE_NW4PlayerTypes@@PAVCvWString@@@Z
 static int __fastcall shimfwd_855(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(504)); const void* p1; int n1; shimStrIn(0, (const void*)a1, &p1, &n1); ShimStrSink s1 = { shimStrSinkFn(0), (void*)a1 }; return ((int (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[855])(self, a0, p1, n1, s1); }
+{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(502)); const void* p1; int n1; shimStrIn(0, (const void*)a1, &p1, &n1); ShimStrSink s1 = { shimStrSinkFn(0), (void*)a1 }; return ((int (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[855])(self, a0, p1, n1, s1); }
 // ?isCardinalDirection@@YA_NW4DirectionTypes@@@Z
 static int __cdecl shimfwd_856(int a0)
 { return ((int (__cdecl*)(int))g_coreFn[856])(a0); }
 // ?isCity@CvPlot@@QBE_N_NW4TeamTypes@@@Z
 static int __fastcall shimfwd_857(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(505)); return ((int (__cdecl*)(void*, int, int))g_coreFn[857])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(503)); return ((int (__cdecl*)(void*, int, int))g_coreFn[857])(self, a0, a1); }
 // ?isCtrlDown@CvActionInfo@@QBE_NXZ
 static int __fastcall shimfwd_858(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[858])(self); }
@@ -2492,13 +2564,13 @@ static int __fastcall shimfwd_860(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[860])(self, a0); }
 // ?isDead@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_861(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(506)); return ((int (__cdecl*)(void*))g_coreFn[861])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(504)); return ((int (__cdecl*)(void*))g_coreFn[861])(self); }
 // ?isDebugMode@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_862(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(507)); return ((int (__cdecl*)(void*))g_coreFn[862])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(505)); return ((int (__cdecl*)(void*))g_coreFn[862])(self); }
 // ?isDefending@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_863(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(508)); return ((int (__cdecl*)(void*))g_coreFn[863])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(506)); return ((int (__cdecl*)(void*))g_coreFn[863])(self); }
 // ?isDual@CvDeal@@SA_NW4TradeableItems@@_N@Z
 static int __cdecl shimfwd_864(int a0, int a1)
 { return ((int (__cdecl*)(int, int))g_coreFn[864])(a0, a1); }
@@ -2507,16 +2579,16 @@ static int __cdecl shimfwd_865(int a0)
 { return ((int (__cdecl*)(int))g_coreFn[865])(a0); }
 // ?isFighting@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_866(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(509)); return ((int (__cdecl*)(void*))g_coreFn[866])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(507)); return ((int (__cdecl*)(void*))g_coreFn[866])(self); }
 // ?isFighting@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_867(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(510)); return ((int (__cdecl*)(void*))g_coreFn[867])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(508)); return ((int (__cdecl*)(void*))g_coreFn[867])(self); }
 // ?isFinalInitialized@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_868(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(511)); return ((int (__cdecl*)(void*))g_coreFn[868])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(509)); return ((int (__cdecl*)(void*))g_coreFn[868])(self); }
 // ?isGameMultiPlayer@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_869(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(512)); return ((int (__cdecl*)(void*))g_coreFn[869])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(510)); return ((int (__cdecl*)(void*))g_coreFn[869])(self); }
 // ?isGold@CvDeal@@SA_NW4TradeableItems@@@Z
 static int __cdecl shimfwd_870(int a0)
 { return ((int (__cdecl*)(int))g_coreFn[870])(a0); }
@@ -2525,43 +2597,43 @@ static int __fastcall shimfwd_871(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[871])(self); }
 // ?isGoody@CvPlot@@QBE_NW4TeamTypes@@@Z
 static int __fastcall shimfwd_872(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(513)); return ((int (__cdecl*)(void*, int))g_coreFn[872])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(511)); return ((int (__cdecl*)(void*, int))g_coreFn[872])(self, a0); }
 // ?isGroundPlane@CvTerrainPlaneInfo@@QBE_NXZ
 static int __fastcall shimfwd_873(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[873])(self); }
 // ?isHills@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_874(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(514)); return ((int (__cdecl*)(void*))g_coreFn[874])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(512)); return ((int (__cdecl*)(void*))g_coreFn[874])(self); }
 // ?isHotSeat@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_875(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(515)); return ((int (__cdecl*)(void*))g_coreFn[875])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(513)); return ((int (__cdecl*)(void*))g_coreFn[875])(self); }
 // ?isHuman@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_876(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(516)); return ((int (__cdecl*)(void*))g_coreFn[876])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(514)); return ((int (__cdecl*)(void*))g_coreFn[876])(self); }
 // ?isInfoBarDirty@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_877(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(517)); return ((int (__cdecl*)(void*))g_coreFn[877])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(515)); return ((int (__cdecl*)(void*))g_coreFn[877])(self); }
 // ?isInfoDirty@CvCity@@QBE_NXZ
 static int __fastcall shimfwd_878(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(518)); return ((int (__cdecl*)(void*))g_coreFn[878])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(516)); return ((int (__cdecl*)(void*))g_coreFn[878])(self); }
 // ?isInvisible@CvUnit@@QBE_NW4TeamTypes@@_N1@Z
 static int __fastcall shimfwd_879(void* self, int /*edx*/, int a0, int a1, int a2)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(519)); return ((int (__cdecl*)(void*, int, int, int))g_coreFn[879])(self, a0, a1, a2); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(517)); return ((int (__cdecl*)(void*, int, int, int))g_coreFn[879])(self, a0, a1, a2); }
 // ?isIrrigationAvailable@CvPlot@@QBE_N_N@Z
 static int __fastcall shimfwd_880(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(520)); return ((int (__cdecl*)(void*, int))g_coreFn[880])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(518)); return ((int (__cdecl*)(void*, int))g_coreFn[880])(self, a0); }
 // ?isLake@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_881(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(521)); return ((int (__cdecl*)(void*))g_coreFn[881])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(519)); return ((int (__cdecl*)(void*))g_coreFn[881])(self); }
 // ?isLayoutDirty@CvCity@@QBE_NXZ
 static int __fastcall shimfwd_882(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(522)); return ((int (__cdecl*)(void*))g_coreFn[882])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(520)); return ((int (__cdecl*)(void*))g_coreFn[882])(self); }
 // ?isLayoutDirty@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_883(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(523)); return ((int (__cdecl*)(void*))g_coreFn[883])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(521)); return ((int (__cdecl*)(void*))g_coreFn[883])(self); }
 // ?isLayoutStateDifferent@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_884(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(524)); return ((int (__cdecl*)(void*))g_coreFn[884])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(522)); return ((int (__cdecl*)(void*))g_coreFn[884])(self); }
 // ?isLeaders@CvCivilizationInfo@@QBE_NH@Z
 static int __fastcall shimfwd_885(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[885])(self, a0); }
@@ -2570,85 +2642,85 @@ static int __fastcall shimfwd_886(void* self, int /*edx*/, int a0)
 { return ((int (__cdecl*)(void*, int))g_coreFn[886])(self, a0); }
 // ?isMPOption@CvGame@@QBE_NW4MultiplayerOptionTypes@@@Z
 static int __fastcall shimfwd_887(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(525)); return ((int (__cdecl*)(void*, int))g_coreFn[887])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(523)); return ((int (__cdecl*)(void*, int))g_coreFn[887])(self, a0); }
 // ?isMechUnit@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_888(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(526)); return ((int (__cdecl*)(void*))g_coreFn[888])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(524)); return ((int (__cdecl*)(void*))g_coreFn[888])(self); }
 // ?isMissionPath@CvAnimationPathInfo@@QBE_NXZ
 static int __fastcall shimfwd_889(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[889])(self); }
 // ?isNOfRiver@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_890(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(527)); return ((int (__cdecl*)(void*))g_coreFn[890])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(525)); return ((int (__cdecl*)(void*))g_coreFn[890])(self); }
 // ?isNetworkMultiPlayer@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_891(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(528)); return ((int (__cdecl*)(void*))g_coreFn[891])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(526)); return ((int (__cdecl*)(void*))g_coreFn[891])(self); }
 // ?isOption@CvPlayer@@QBE_NW4PlayerOptionTypes@@@Z
 static int __fastcall shimfwd_892(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(529)); return ((int (__cdecl*)(void*, int))g_coreFn[892])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(527)); return ((int (__cdecl*)(void*, int))g_coreFn[892])(self, a0); }
 // ?isPaused@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_893(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(530)); return ((int (__cdecl*)(void*))g_coreFn[893])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(528)); return ((int (__cdecl*)(void*))g_coreFn[893])(self); }
 // ?isPbem@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_894(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(531)); return ((int (__cdecl*)(void*))g_coreFn[894])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(529)); return ((int (__cdecl*)(void*))g_coreFn[894])(self); }
 // ?isPbemNewTurn@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_895(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(532)); return ((int (__cdecl*)(void*))g_coreFn[895])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(530)); return ((int (__cdecl*)(void*))g_coreFn[895])(self); }
 // ?isPeak@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_896(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(533)); return ((int (__cdecl*)(void*))g_coreFn[896])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(531)); return ((int (__cdecl*)(void*))g_coreFn[896])(self); }
 // ?isPermanent@CvVictoryInfo@@QBE_NXZ
 static int __fastcall shimfwd_897(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[897])(self); }
 // ?isPitboss@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_898(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(534)); return ((int (__cdecl*)(void*))g_coreFn[898])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(532)); return ((int (__cdecl*)(void*))g_coreFn[898])(self); }
 // ?isPlayable@CvCivilizationInfo@@QBE_NXZ
 static int __fastcall shimfwd_899(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[899])(self); }
 // ?isPlot@CvMap@@QBE_NHH@Z
 static int __fastcall shimfwd_900(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(535)); return ((int (__cdecl*)(void*, int, int))g_coreFn[900])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(533)); return ((int (__cdecl*)(void*, int, int))g_coreFn[900])(self, a0, a1); }
 // ?isProjectAndArtMaxedOut@CvTeam@@QBE_NW4ProjectTypes@@@Z
 static int __fastcall shimfwd_901(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(536)); return ((int (__cdecl*)(void*, int))g_coreFn[901])(self, a0); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(534)); return ((int (__cdecl*)(void*, int))g_coreFn[901])(self, a0); }
 // ?isPromotionReady@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_902(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(537)); return ((int (__cdecl*)(void*))g_coreFn[902])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(535)); return ((int (__cdecl*)(void*))g_coreFn[902])(self); }
 // ?isRanged@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_903(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(538)); return ((int (__cdecl*)(void*))g_coreFn[903])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(536)); return ((int (__cdecl*)(void*))g_coreFn[903])(self); }
 // ?isRangedRound@CvBattleRound@@QBE_NXZ
 static int __fastcall shimfwd_904(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[904])(self); }
 // ?isRenderAlways@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_905(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(539)); return ((int (__cdecl*)(void*))g_coreFn[905])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(537)); return ((int (__cdecl*)(void*))g_coreFn[905])(self); }
 // ?isRenderBelowWater@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_906(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(540)); return ((int (__cdecl*)(void*))g_coreFn[906])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(538)); return ((int (__cdecl*)(void*))g_coreFn[906])(self); }
 // ?isRequiresRiverSide@CvImprovementInfo@@QBE_NXZ
 static int __fastcall shimfwd_907(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[907])(self); }
 // ?isRevealed@CvCity@@QBE_NW4TeamTypes@@_N@Z
 static int __fastcall shimfwd_908(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(541)); return ((int (__cdecl*)(void*, int, int))g_coreFn[908])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(539)); return ((int (__cdecl*)(void*, int, int))g_coreFn[908])(self, a0, a1); }
 // ?isRevealed@CvPlot@@QBE_NW4TeamTypes@@_N@Z
 static int __fastcall shimfwd_909(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(542)); return ((int (__cdecl*)(void*, int, int))g_coreFn[909])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(540)); return ((int (__cdecl*)(void*, int, int))g_coreFn[909])(self, a0, a1); }
 // ?isRiverArt@CvArtInfoFeature@@QBE_NXZ
 static int __fastcall shimfwd_910(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[910])(self); }
 // ?isRiverCrossing@CvPlot@@QBE_NW4DirectionTypes@@@Z
 static int __fastcall shimfwd_911(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(543)); return ((int (__cdecl*)(void*, int))g_coreFn[911])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(541)); return ((int (__cdecl*)(void*, int))g_coreFn[911])(self, a0); }
 // ?isRiverCrossingFlowClockwise@CvPlot@@QBE_NW4DirectionTypes@@@Z
 static int __fastcall shimfwd_912(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(544)); return ((int (__cdecl*)(void*, int))g_coreFn[912])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(542)); return ((int (__cdecl*)(void*, int))g_coreFn[912])(self, a0); }
 // ?isRoute@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_913(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(545)); return ((int (__cdecl*)(void*))g_coreFn[913])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(543)); return ((int (__cdecl*)(void*))g_coreFn[913])(self); }
 // ?isShiftDown@CvActionInfo@@QBE_NXZ
 static int __fastcall shimfwd_914(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[914])(self); }
@@ -2657,25 +2729,25 @@ static int __fastcall shimfwd_915(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[915])(self); }
 // ?isSoundtrackOverride@CvGame@@QBE_NAAVCvString@@@Z
 static int __fastcall shimfwd_916(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(546)); const void* p0; int n0; shimStrIn(1, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(1), (void*)a0 }; return ((int (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[916])(self, p0, n0, s0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(544)); const void* p0; int n0; shimStrIn(1, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(1), (void*)a0 }; return ((int (__cdecl*)(void*, const void*, int, ShimStrSink))g_coreFn[916])(self, p0, n0, s0); }
 // ?isStarCity@CvCity@@QBE_NXZ
 static int __fastcall shimfwd_917(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(547)); return ((int (__cdecl*)(void*))g_coreFn[917])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(545)); return ((int (__cdecl*)(void*))g_coreFn[917])(self); }
 // ?isSuicide@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_918(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(548)); return ((int (__cdecl*)(void*))g_coreFn[918])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(546)); return ((int (__cdecl*)(void*))g_coreFn[918])(self); }
 // ?isTarget@CvMissionInfo@@QBE_NXZ
 static int __fastcall shimfwd_919(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[919])(self); }
 // ?isTeamGame@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_920(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(549)); return ((int (__cdecl*)(void*))g_coreFn[920])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(547)); return ((int (__cdecl*)(void*))g_coreFn[920])(self); }
 // ?isTurnActive@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_921(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(550)); return ((int (__cdecl*)(void*))g_coreFn[921])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(548)); return ((int (__cdecl*)(void*))g_coreFn[921])(self); }
 // ?isTurnDone@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_922(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(551)); return ((int (__cdecl*)(void*))g_coreFn[922])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(549)); return ((int (__cdecl*)(void*))g_coreFn[922])(self); }
 // ?isVassalTributeDeal@CvDeal@@SA_NPBV?$CLinkList@UTradeData@@@@@Z
 static int __cdecl shimfwd_923(int a0)
 { return ((int (__cdecl*)(int))g_coreFn[923])(a0); }
@@ -2687,64 +2759,64 @@ static int __fastcall shimfwd_925(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[925])(self); }
 // ?isVisible@CvCity@@QBE_NW4TeamTypes@@_N@Z
 static int __fastcall shimfwd_926(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(552)); return ((int (__cdecl*)(void*, int, int))g_coreFn[926])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(550)); return ((int (__cdecl*)(void*, int, int))g_coreFn[926])(self, a0, a1); }
 // ?isVisible@CvTerrainPlaneInfo@@QBE_NXZ
 static int __fastcall shimfwd_927(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[927])(self); }
 // ?isVisibleEnemyUnit@CvPlot@@QBE_NW4PlayerTypes@@@Z
 static int __fastcall shimfwd_928(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(553)); return ((int (__cdecl*)(void*, int))g_coreFn[928])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(551)); return ((int (__cdecl*)(void*, int))g_coreFn[928])(self, a0); }
 // ?isWOfRiver@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_929(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(554)); return ((int (__cdecl*)(void*))g_coreFn[929])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(552)); return ((int (__cdecl*)(void*))g_coreFn[929])(self); }
 // ?isWaiting@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_930(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(555)); return ((int (__cdecl*)(void*))g_coreFn[930])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(553)); return ((int (__cdecl*)(void*))g_coreFn[930])(self); }
 // ?isWallOverride@CvCity@@QBE_NXZ
 static int __fastcall shimfwd_931(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(556)); return ((int (__cdecl*)(void*))g_coreFn[931])(self); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(554)); return ((int (__cdecl*)(void*))g_coreFn[931])(self); }
 // ?isWater@CvPlot@@QBE_NXZ
 static int __fastcall shimfwd_932(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(557)); return ((int (__cdecl*)(void*))g_coreFn[932])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(555)); return ((int (__cdecl*)(void*))g_coreFn[932])(self); }
 // ?isWaterBuilding@CvGame@@QBE_NW4BuildingTypes@@@Z
 static int __fastcall shimfwd_933(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(558)); return ((int (__cdecl*)(void*, int))g_coreFn[933])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(556)); return ((int (__cdecl*)(void*, int))g_coreFn[933])(self, a0); }
 // ?isWhiteFlag@CvPlayer@@QBE_NXZ
 static int __fastcall shimfwd_934(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(559)); return ((int (__cdecl*)(void*))g_coreFn[934])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(557)); return ((int (__cdecl*)(void*))g_coreFn[934])(self); }
 // ?isWrap@CvMap@@QAE_NXZ
 static int __fastcall shimfwd_935(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(560)); return ((int (__cdecl*)(void*))g_coreFn[935])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(558)); return ((int (__cdecl*)(void*))g_coreFn[935])(self); }
 // ?isWrapX@CvMap@@QAE_NXZ
 static int __fastcall shimfwd_936(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(561)); return ((int (__cdecl*)(void*))g_coreFn[936])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(559)); return ((int (__cdecl*)(void*))g_coreFn[936])(self); }
 // ?isWrapY@CvMap@@QAE_NXZ
 static int __fastcall shimfwd_937(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(562)); return ((int (__cdecl*)(void*))g_coreFn[937])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(560)); return ((int (__cdecl*)(void*))g_coreFn[937])(self); }
 // ?kbdEvent@CvEventReporter@@QAE_NHHHH@Z
 static int __fastcall shimfwd_938(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
 { return ((int (__cdecl*)(void*, int, int, int, int))g_coreFn[938])(self, a0, a1, a2, a3); }
 // ?kill@CvDeal@@QAEX_N@Z
 static void __fastcall shimfwd_939(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(563)); ((void (__cdecl*)(void*, int))g_coreFn[939])(self, a0); }
+{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(561)); ((void (__cdecl*)(void*, int))g_coreFn[939])(self, a0); }
 // ?lastMissionPlot@CvSelectionGroup@@QAEPAVCvPlot@@XZ
 static int __fastcall shimfwd_940(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(564)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[940])(self), SHIM_SITE_FWD(565)); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(562)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[940])(self), SHIM_SITE_FWD(563)); }
 // ?launchButtonPopup@CvDLLButtonPopup@@QAE_NPAVCvPopup@@AAVCvPopupInfo@@@Z
 static int __fastcall shimfwd_941(void* self, int /*edx*/, int a0, int a1)
 { return ((int (__cdecl*)(void*, int, int))g_coreFn[941])(self, a0, a1); }
 // ?loadBuildQueue@CvGame@@QBEXABVCvString@@@Z
 static void __fastcall shimfwd_942(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(566)); const void* p0; int n0; shimStrIn(1, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[942])(self, p0, n0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(564)); const void* p0; int n0; shimStrIn(1, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[942])(self, p0, n0); }
 // ?makeFunctionArgs@CyArgsList@@QAEPAXXZ
 static int __fastcall shimfwd_943(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[943])(self); }
 // ?maxCombatStrFloat@CvUnit@@QBEMPBVCvPlot@@PBV1@@Z
 static float __fastcall shimfwd_944(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(567)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(568)); a1 = (int)shimToCore(SHIMFAM_Unit, (void*)a1, SHIM_SITE_FWD(569)); return ((float (__cdecl*)(void*, int, int))g_coreFn[944])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(565)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(566)); a1 = (int)shimToCore(SHIMFAM_Unit, (void*)a1, SHIM_SITE_FWD(567)); return ((float (__cdecl*)(void*, int, int))g_coreFn[944])(self, a0, a1); }
 // ?maxHitPoints@CvUnit@@QBEHXZ
 static int __fastcall shimfwd_945(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(570)); return ((int (__cdecl*)(void*))g_coreFn[945])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(568)); return ((int (__cdecl*)(void*))g_coreFn[945])(self); }
 // ?mouseEvent@CvEventReporter@@QAE_NHHH_N@Z
 static int __fastcall shimfwd_946(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
 { return ((int (__cdecl*)(void*, int, int, int, int))g_coreFn[946])(self, a0, a1, a2, a3); }
@@ -2756,34 +2828,34 @@ static void __fastcall shimfwd_948(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[948])(self, a0); }
 // ?nextActivePlayer@CvGame@@QAEX_N@Z
 static void __fastcall shimfwd_949(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(571)); ((void (__cdecl*)(void*, int))g_coreFn[949])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(569)); ((void (__cdecl*)(void*, int))g_coreFn[949])(self, a0); }
 // ?nextCity@CvPlayer@@QBEPAVCvCity@@PAH_N@Z
 static int __fastcall shimfwd_950(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(572)); return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[950])(self, a0, a1), SHIM_SITE_FWD(573)); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(570)); return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[950])(self, a0, a1), SHIM_SITE_FWD(571)); }
 // ?nextFirstTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@PAV2@@Z
 static int __fastcall shimfwd_951(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(574)); return ((int (__cdecl*)(void*, int))g_coreFn[951])(self, a0); }
+{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(572)); return ((int (__cdecl*)(void*, int))g_coreFn[951])(self, a0); }
 // ?nextMissionQueueNode@CvSelectionGroup@@QBEPAV?$CLLNode@UMissionData@@@@PAV2@@Z
 static int __fastcall shimfwd_952(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(575)); return ((int (__cdecl*)(void*, int))g_coreFn[952])(self, a0); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(573)); return ((int (__cdecl*)(void*, int))g_coreFn[952])(self, a0); }
 // ?nextSecondTradesNode@CvDeal@@QBEPAV?$CLLNode@UTradeData@@@@PAV2@@Z
 static int __fastcall shimfwd_953(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(576)); return ((int (__cdecl*)(void*, int))g_coreFn[953])(self, a0); }
+{ self = shimToCore(SHIMFAM_Deal, self, SHIM_SITE_FWD(574)); return ((int (__cdecl*)(void*, int))g_coreFn[953])(self, a0); }
 // ?nextUnit@CvPlayer@@QBEPAVCvUnit@@PAH_N@Z
 static int __fastcall shimfwd_954(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(577)); return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[954])(self, a0, a1), SHIM_SITE_FWD(578)); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(575)); return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[954])(self, a0, a1), SHIM_SITE_FWD(576)); }
 // ?nextUnitNode@CvPlot@@QBEPAV?$CLLNode@UIDInfo@@@@PAV2@@Z
 static int __fastcall shimfwd_955(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(579)); return ((int (__cdecl*)(void*, int))g_coreFn[955])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(577)); return ((int (__cdecl*)(void*, int))g_coreFn[955])(self, a0); }
 // ?nextUnitNode@CvSelectionGroup@@QBEPAV?$CLLNode@UIDInfo@@@@PAV2@@Z
 static int __fastcall shimfwd_956(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(580)); return ((int (__cdecl*)(void*, int))g_coreFn[956])(self, a0); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(578)); return ((int (__cdecl*)(void*, int))g_coreFn[956])(self, a0); }
 // ?numPlots@CvMap@@QBEHXZ
 static int __fastcall shimfwd_957(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(581)); return ((int (__cdecl*)(void*))g_coreFn[957])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(579)); return ((int (__cdecl*)(void*))g_coreFn[957])(self); }
 // ?overwriteLogs@CvGlobals@@QAEAA_NXZ
 static int __fastcall shimfwd_958(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(582)); return ((int (__cdecl*)(void*))g_coreFn[958])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(580)); return ((int (__cdecl*)(void*))g_coreFn[958])(self); }
 // ?parseCivInfos@CvGameTextMgr@@QAEXAAVCvWStringBuffer@@W4CivilizationTypes@@_N2@Z
 static void __fastcall shimfwd_959(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
 { const void* p0; int n0; shimStrIn(2, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(2), (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, int, int, int))g_coreFn[959])(self, p0, n0, s0, a1, a2, a3); }
@@ -2798,37 +2870,37 @@ static void __fastcall shimfwd_962(void* self, int /*edx*/, int a0, int a1, int 
 { const void* p0; int n0; shimStrIn(2, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(2), (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, int, int, int, int))g_coreFn[962])(self, p0, n0, s0, a1, a2, a3, a4); }
 // ?plot@CvCity@@QBEPAVCvPlot@@XZ
 static int __fastcall shimfwd_963(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(583)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[963])(self), SHIM_SITE_FWD(584)); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(581)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[963])(self), SHIM_SITE_FWD(582)); }
 // ?plot@CvMap@@QBEPAVCvPlot@@HH@Z
 static int __fastcall shimfwd_964(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(585)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[964])(self, a0, a1), SHIM_SITE_FWD(586)); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(583)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*, int, int))g_coreFn[964])(self, a0, a1), SHIM_SITE_FWD(584)); }
 // ?plot@CvSelectionGroup@@QBEPAVCvPlot@@XZ
 static int __fastcall shimfwd_965(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(587)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[965])(self), SHIM_SITE_FWD(588)); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(585)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[965])(self), SHIM_SITE_FWD(586)); }
 // ?plot@CvUnit@@QBEPAVCvPlot@@XZ
 static int __fastcall shimfwd_966(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(589)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[966])(self), SHIM_SITE_FWD(590)); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(587)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*))g_coreFn[966])(self), SHIM_SITE_FWD(588)); }
 // ?plotByIndex@CvMap@@QBEPAVCvPlot@@H@Z
 static int __fastcall shimfwd_967(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(591)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*, int))g_coreFn[967])(self, a0), SHIM_SITE_FWD(592)); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(589)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*, int))g_coreFn[967])(self, a0), SHIM_SITE_FWD(590)); }
 // ?plotPicked@CvEventReporter@@QAEXPAVCvPlot@@@Z
 static void __fastcall shimfwd_968(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(593)); ((void (__cdecl*)(void*, int))g_coreFn[968])(self, a0); }
+{ a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(591)); ((void (__cdecl*)(void*, int))g_coreFn[968])(self, a0); }
 // ?plotXToPointX@CvMap@@QAEMH@Z
 static float __fastcall shimfwd_969(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(594)); return ((float (__cdecl*)(void*, int))g_coreFn[969])(self, a0); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(592)); return ((float (__cdecl*)(void*, int))g_coreFn[969])(self, a0); }
 // ?plotYToPointY@CvMap@@QAEMH@Z
 static float __fastcall shimfwd_970(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(595)); return ((float (__cdecl*)(void*, int))g_coreFn[970])(self, a0); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(593)); return ((float (__cdecl*)(void*, int))g_coreFn[970])(self, a0); }
 // ?pointToPlot@CvMap@@QAEPAVCvPlot@@MM@Z
 static int __fastcall shimfwd_971(void* self, int /*edx*/, float a0, float a1)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(596)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*, float, float))g_coreFn[971])(self, a0, a1), SHIM_SITE_FWD(597)); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(594)); return (int)shimToExe(SHIMFAM_Plot, (void*)((int (__cdecl*)(void*, float, float))g_coreFn[971])(self, a0, a1), SHIM_SITE_FWD(595)); }
 // ?popFrontDiplomacy@CvPlayer@@QAEPAVCvDiploParameters@@XZ
 static int __fastcall shimfwd_972(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(598)); return ((int (__cdecl*)(void*))g_coreFn[972])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(596)); return ((int (__cdecl*)(void*))g_coreFn[972])(self); }
 // ?popFrontPopup@CvPlayer@@QAEPAVCvPopupInfo@@XZ
 static int __fastcall shimfwd_973(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(599)); return ((int (__cdecl*)(void*))g_coreFn[973])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(597)); return ((int (__cdecl*)(void*))g_coreFn[973])(self); }
 // ?preSave@CvEventReporter@@QAEXXZ
 static void __fastcall shimfwd_974(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[974])(self); }
@@ -2846,55 +2918,55 @@ static void __fastcall shimfwd_978(void* self, int /*edx*/, int a0)
 { a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[978])(self, a0); }
 // ?readBonusInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_979(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(600)); return ((int (__cdecl*)(void*, int))g_coreFn[979])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(598)); return ((int (__cdecl*)(void*, int))g_coreFn[979])(self, a0); }
 // ?readBuildingInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_980(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(601)); return ((int (__cdecl*)(void*, int))g_coreFn[980])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(599)); return ((int (__cdecl*)(void*, int))g_coreFn[980])(self, a0); }
 // ?readCivicInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_981(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(602)); return ((int (__cdecl*)(void*, int))g_coreFn[981])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(600)); return ((int (__cdecl*)(void*, int))g_coreFn[981])(self, a0); }
 // ?readCivilizationInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_982(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(603)); return ((int (__cdecl*)(void*, int))g_coreFn[982])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(601)); return ((int (__cdecl*)(void*, int))g_coreFn[982])(self, a0); }
 // ?readDiplomacyInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_983(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(604)); return ((int (__cdecl*)(void*, int))g_coreFn[983])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(602)); return ((int (__cdecl*)(void*, int))g_coreFn[983])(self, a0); }
 // ?readEventInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_984(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(605)); return ((int (__cdecl*)(void*, int))g_coreFn[984])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(603)); return ((int (__cdecl*)(void*, int))g_coreFn[984])(self, a0); }
 // ?readEventTriggerInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_985(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(606)); return ((int (__cdecl*)(void*, int))g_coreFn[985])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(604)); return ((int (__cdecl*)(void*, int))g_coreFn[985])(self, a0); }
 // ?readHandicapInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_986(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(607)); return ((int (__cdecl*)(void*, int))g_coreFn[986])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(605)); return ((int (__cdecl*)(void*, int))g_coreFn[986])(self, a0); }
 // ?readImprovementInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_987(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(608)); return ((int (__cdecl*)(void*, int))g_coreFn[987])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(606)); return ((int (__cdecl*)(void*, int))g_coreFn[987])(self, a0); }
 // ?readLeaderHeadInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_988(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(609)); return ((int (__cdecl*)(void*, int))g_coreFn[988])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(607)); return ((int (__cdecl*)(void*, int))g_coreFn[988])(self, a0); }
 // ?readPromotionInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_989(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(610)); return ((int (__cdecl*)(void*, int))g_coreFn[989])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(608)); return ((int (__cdecl*)(void*, int))g_coreFn[989])(self, a0); }
 // ?readStatistics@CvEventReporter@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_990(void* self, int /*edx*/, int a0)
 { a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[990])(self, a0); }
 // ?readTechInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_991(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(611)); return ((int (__cdecl*)(void*, int))g_coreFn[991])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(609)); return ((int (__cdecl*)(void*, int))g_coreFn[991])(self, a0); }
 // ?readUnitInfoArray@CvGlobals@@QAE_NPAVFDataStreamBase@@@Z
 static int __fastcall shimfwd_992(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(612)); return ((int (__cdecl*)(void*, int))g_coreFn[992])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(610)); return ((int (__cdecl*)(void*, int))g_coreFn[992])(self, a0); }
 // ?readyToSelect@CvSelectionGroup@@QAE_N_N@Z
 static int __fastcall shimfwd_993(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(613)); return ((int (__cdecl*)(void*, int))g_coreFn[993])(self, a0); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(611)); return ((int (__cdecl*)(void*, int))g_coreFn[993])(self, a0); }
 // ?reassignPlayer@CvInitCore@@QAEXW4PlayerTypes@@0@Z
 static void __fastcall shimfwd_994(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[994])(self, a0, a1); }
 // ?regenerateMap@CvGame@@QAEXXZ
 static void __fastcall shimfwd_995(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(614)); ((void (__cdecl*)(void*))g_coreFn[995])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(612)); ((void (__cdecl*)(void*))g_coreFn[995])(self); }
 // ?reopenInactiveSlots@CvInitCore@@QAEXXZ
 static void __fastcall shimfwd_996(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[996])(self); }
@@ -2906,19 +2978,19 @@ static int __cdecl shimfwd_998(int a0, int a1, int a2)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); const void* p2; int n2; shimStrIn(0, (const void*)a2, &p2, &n2); ShimStrSink s2 = { shimStrSinkFn(0), (void*)a2 }; return ((int (__cdecl*)(const void*, int, int, const void*, int, ShimStrSink))g_coreFn[998])(p0, n0, a1, p2, n2, s2); }
 // ?reset@CvGame@@QAEXW4HandicapTypes@@_N@Z
 static void __fastcall shimfwd_999(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(615)); ((void (__cdecl*)(void*, int, int))g_coreFn[999])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(613)); ((void (__cdecl*)(void*, int, int))g_coreFn[999])(self, a0, a1); }
 // ?reset@CvMap@@QAEXPAUCvMapInitData@@@Z
 static void __fastcall shimfwd_1000(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(616)); ((void (__cdecl*)(void*, int))g_coreFn[1000])(self, a0); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(614)); ((void (__cdecl*)(void*, int))g_coreFn[1000])(self, a0); }
 // ?reset@CvPlayer@@QAEXW4PlayerTypes@@_N@Z
 static void __fastcall shimfwd_1001(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(617)); ((void (__cdecl*)(void*, int, int))g_coreFn[1001])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(615)); ((void (__cdecl*)(void*, int, int))g_coreFn[1001])(self, a0, a1); }
 // ?reset@CvSelectionGroup@@QAEXHW4PlayerTypes@@_N@Z
 static void __fastcall shimfwd_1002(void* self, int /*edx*/, int a0, int a1, int a2)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(618)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[1002])(self, a0, a1, a2); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(616)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[1002])(self, a0, a1, a2); }
 // ?reset@CvTeam@@QAEXW4TeamTypes@@_N@Z
 static void __fastcall shimfwd_1003(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(619)); ((void (__cdecl*)(void*, int, int))g_coreFn[1003])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(617)); ((void (__cdecl*)(void*, int, int))g_coreFn[1003])(self, a0, a1); }
 // ?resetAdvancedStartPoints@CvInitCore@@QAEXXZ
 static void __fastcall shimfwd_1004(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[1004])(self); }
@@ -2939,31 +3011,31 @@ static void __fastcall shimfwd_1009(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[1009])(self); }
 // ?reviveActivePlayer@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1010(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(620)); ((void (__cdecl*)(void*))g_coreFn[1010])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(618)); ((void (__cdecl*)(void*))g_coreFn[1010])(self); }
 // ?selectAll@CvGame@@QBEXPAVCvPlot@@@Z
 static void __fastcall shimfwd_1011(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(621)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(622)); ((void (__cdecl*)(void*, int))g_coreFn[1011])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(619)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(620)); ((void (__cdecl*)(void*, int))g_coreFn[1011])(self, a0); }
 // ?selectCity@CvGame@@QBE_NPAVCvCity@@_N11@Z
 static int __fastcall shimfwd_1012(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(623)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(624)); return ((int (__cdecl*)(void*, int, int, int, int))g_coreFn[1012])(self, a0, a1, a2, a3); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(621)); a0 = (int)shimToCore(SHIMFAM_City, (void*)a0, SHIM_SITE_FWD(622)); return ((int (__cdecl*)(void*, int, int, int, int))g_coreFn[1012])(self, a0, a1, a2, a3); }
 // ?selectGroup@CvGame@@QBEXPAVCvUnit@@_N11@Z
 static void __fastcall shimfwd_1013(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(625)); a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(626)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1013])(self, a0, a1, a2, a3); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(623)); a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(624)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1013])(self, a0, a1, a2, a3); }
 // ?selectUnit@CvGame@@QBEXPAVCvUnit@@_N11@Z
 static void __fastcall shimfwd_1014(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(627)); a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(628)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1014])(self, a0, a1, a2, a3); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(625)); a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(626)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1014])(self, a0, a1, a2, a3); }
 // ?selectedCitiesGameNetMessage@CvGame@@QBEXHHHH_N000@Z
 static void __fastcall shimfwd_1015(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(629)); ((void (__cdecl*)(void*, int, int, int, int, int, int, int, int))g_coreFn[1015])(self, a0, a1, a2, a3, a4, a5, a6, a7); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(627)); ((void (__cdecl*)(void*, int, int, int, int, int, int, int, int))g_coreFn[1015])(self, a0, a1, a2, a3, a4, a5, a6, a7); }
 // ?selectionListGameNetMessage@CvGame@@QBEXHHHHH_N0@Z
 static void __fastcall shimfwd_1016(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4, int a5, int a6)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(630)); ((void (__cdecl*)(void*, int, int, int, int, int, int, int))g_coreFn[1016])(self, a0, a1, a2, a3, a4, a5, a6); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(628)); ((void (__cdecl*)(void*, int, int, int, int, int, int, int))g_coreFn[1016])(self, a0, a1, a2, a3, a4, a5, a6); }
 // ?selectionListIgnoreBuildingDefense@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1017(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(631)); return ((int (__cdecl*)(void*))g_coreFn[1017])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(629)); return ((int (__cdecl*)(void*))g_coreFn[1017])(self); }
 // ?selectionListMove@CvGame@@QBEXPAVCvPlot@@_N11@Z
 static void __fastcall shimfwd_1018(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(632)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(633)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1018])(self, a0, a1, a2, a3); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(630)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(631)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1018])(self, a0, a1, a2, a3); }
 // ?sendAdvancedStartAction@CvMessageControl@@QAEXW4AdvancedStartActionTypes@@W4PlayerTypes@@HHH_N@Z
 static void __fastcall shimfwd_1019(void* self, int /*edx*/, int a0, int a1, int a2, int a3, int a4, int a5)
 { ((void (__cdecl*)(void*, int, int, int, int, int, int))g_coreFn[1019])(self, a0, a1, a2, a3, a4, a5); }
@@ -2981,13 +3053,13 @@ static void __fastcall shimfwd_1023(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1023])(self, a0, a1); }
 // ?setAIAutoPlay@CvGame@@QAEXH@Z
 static void __fastcall shimfwd_1024(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(634)); ((void (__cdecl*)(void*, int))g_coreFn[1024])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(632)); ((void (__cdecl*)(void*, int))g_coreFn[1024])(self, a0); }
 // ?setActiveLandscapeID@CvGlobals@@QAEXH@Z
 static void __fastcall shimfwd_1025(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(635)); ((void (__cdecl*)(void*, int))g_coreFn[1025])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(633)); ((void (__cdecl*)(void*, int))g_coreFn[1025])(self, a0); }
 // ?setActivePlayer@CvGame@@QAEXW4PlayerTypes@@_N@Z
 static void __fastcall shimfwd_1026(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(636)); ((void (__cdecl*)(void*, int, int))g_coreFn[1026])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(634)); ((void (__cdecl*)(void*, int, int))g_coreFn[1026])(self, a0, a1); }
 // ?setActivePlayer@CvInitCore@@QAEXW4PlayerTypes@@@Z
 static void __fastcall shimfwd_1027(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1027])(self, a0); }
@@ -2996,13 +3068,13 @@ static void __fastcall shimfwd_1028(void* self, int /*edx*/, int a0, int a1)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int, int))g_coreFn[1028])(self, p0, n0, a1); }
 // ?setAreaFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 static void __fastcall shimfwd_1029(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(637)); ((void (__cdecl*)(void*, int))g_coreFn[1029])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(635)); ((void (__cdecl*)(void*, int))g_coreFn[1029])(self, a0); }
 // ?setArtStyle@CvInitCore@@QAEXW4PlayerTypes@@W4ArtStyleTypes@@@Z
 static void __fastcall shimfwd_1030(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1030])(self, a0, a1); }
 // ?setBorderFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 static void __fastcall shimfwd_1031(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(638)); ((void (__cdecl*)(void*, int))g_coreFn[1031])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(636)); ((void (__cdecl*)(void*, int))g_coreFn[1031])(self, a0); }
 // ?setButtonPopupType@CvPopupInfo@@QAEXW4ButtonPopupTypes@@@Z
 static void __fastcall shimfwd_1032(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1032])(self, a0); }
@@ -3038,10 +3110,10 @@ static void __fastcall shimfwd_1042(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1042])(self, a0, a1); }
 // ?setDLLIFace@CvGlobals@@QAEXPAVCvDLLUtilityIFaceBase@@@Z
 static void __fastcall shimfwd_1043(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_CvDLLUtilityIFaceBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(639)); ((void (__cdecl*)(void*, int))g_coreFn[1043])(self, a0); }
+{ a0 = (int)shimWrapIFace_CvDLLUtilityIFaceBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(637)); ((void (__cdecl*)(void*, int))g_coreFn[1043])(self, a0); }
 // ?setDLLProfiler@CvGlobals@@QAEXPAVFProfiler@@@Z
 static void __fastcall shimfwd_1044(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(640)); ((void (__cdecl*)(void*, int))g_coreFn[1044])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(638)); ((void (__cdecl*)(void*, int))g_coreFn[1044])(self, a0); }
 // ?setData1@CvPopupInfo@@QAEXH@Z
 static void __fastcall shimfwd_1045(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1045])(self, a0); }
@@ -3053,22 +3125,22 @@ static void __fastcall shimfwd_1047(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1047])(self, a0); }
 // ?setDiplomacyScreen@CvGlobals@@QAEXPAVCvDiplomacyScreen@@@Z
 static void __fastcall shimfwd_1048(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(641)); ((void (__cdecl*)(void*, int))g_coreFn[1048])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(639)); ((void (__cdecl*)(void*, int))g_coreFn[1048])(self, a0); }
 // ?setDropMgr@CvGlobals@@QAEXPAVCvDropMgr@@@Z
 static void __fastcall shimfwd_1049(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(642)); ((void (__cdecl*)(void*, int))g_coreFn[1049])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(640)); ((void (__cdecl*)(void*, int))g_coreFn[1049])(self, a0); }
 // ?setEmail@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z
 static void __fastcall shimfwd_1050(void* self, int /*edx*/, int a0, int a1)
 { const void* p1; int n1; shimStrIn(1, (const void*)a1, &p1, &n1); ((void (__cdecl*)(void*, int, const void*, int))g_coreFn[1050])(self, a0, p1, n1); }
 // ?setEndTurn@CvPlayer@@QAEX_N@Z
 static void __fastcall shimfwd_1051(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(643)); ((void (__cdecl*)(void*, int))g_coreFn[1051])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(641)); ((void (__cdecl*)(void*, int))g_coreFn[1051])(self, a0); }
 // ?setEra@CvInitCore@@QAEXABVCvWString@@@Z
 static void __fastcall shimfwd_1052(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[1052])(self, p0, n0); }
 // ?setFinalInitialized@CvGame@@QAEX_N@Z
 static void __fastcall shimfwd_1053(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(644)); ((void (__cdecl*)(void*, int))g_coreFn[1053])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(642)); ((void (__cdecl*)(void*, int))g_coreFn[1053])(self, a0); }
 // ?setFlagDecal@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
 static void __fastcall shimfwd_1054(void* self, int /*edx*/, int a0, int a1)
 { const void* p1; int n1; shimStrIn(0, (const void*)a1, &p1, &n1); ((void (__cdecl*)(void*, int, const void*, int))g_coreFn[1054])(self, a0, p1, n1); }
@@ -3078,9 +3150,6 @@ static void __fastcall shimfwd_1055(void* self, int /*edx*/, int a0)
 // ?setForceControl@CvInitCore@@QAEXW4ForceControlTypes@@_N@Z
 static void __fastcall shimfwd_1056(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1056])(self, a0, a1); }
-// ?setFromPlayer@CvTalkingHeadMessage@@QAEXW4PlayerTypes@@@Z
-static void __fastcall shimfwd_1057(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1057])(self, a0); }
 // ?setGameName@CvInitCore@@QAEXABVCvWString@@@Z
 static void __fastcall shimfwd_1058(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[1058])(self, p0, n0); }
@@ -3092,58 +3161,55 @@ static void __fastcall shimfwd_1060(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[1060])(self, p0, n0); }
 // ?setGameState@CvGame@@QAEXW4GameStateTypes@@@Z
 static void __fastcall shimfwd_1061(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(645)); ((void (__cdecl*)(void*, int))g_coreFn[1061])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(643)); ((void (__cdecl*)(void*, int))g_coreFn[1061])(self, a0); }
 // ?setGold@CvPlayer@@QAEXH@Z
 static void __fastcall shimfwd_1062(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(646)); ((void (__cdecl*)(void*, int))g_coreFn[1062])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(644)); ((void (__cdecl*)(void*, int))g_coreFn[1062])(self, a0); }
 // ?setHandicap@CvInitCore@@QAEXW4PlayerTypes@@W4HandicapTypes@@@Z
 static void __fastcall shimfwd_1063(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1063])(self, a0, a1); }
 // ?setHotJoinMessageQueue@CvGlobals@@QAEXPAVCMessageQueue@@@Z
 static void __fastcall shimfwd_1064(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(647)); ((void (__cdecl*)(void*, int))g_coreFn[1064])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(645)); ((void (__cdecl*)(void*, int))g_coreFn[1064])(self, a0); }
 // ?setHumanDiplo@CvDiploParameters@@QAEX_N@Z
 static void __fastcall shimfwd_1065(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1065])(self, a0); }
 // ?setInfoBarDirty@CvUnit@@QAEX_N@Z
 static void __fastcall shimfwd_1066(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(648)); ((void (__cdecl*)(void*, int))g_coreFn[1066])(self, a0); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(646)); ((void (__cdecl*)(void*, int))g_coreFn[1066])(self, a0); }
 // ?setInfoDirty@CvCity@@QAEX_N@Z
 static void __fastcall shimfwd_1067(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(649)); ((void (__cdecl*)(void*, int))g_coreFn[1067])(self, a0); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(647)); ((void (__cdecl*)(void*, int))g_coreFn[1067])(self, a0); }
 // ?setInitialItems@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1068(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(650)); ((void (__cdecl*)(void*))g_coreFn[1068])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(648)); ((void (__cdecl*)(void*))g_coreFn[1068])(self); }
 // ?setInitialTime@CvGame@@QAEXI@Z
 static void __fastcall shimfwd_1069(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(651)); ((void (__cdecl*)(void*, int))g_coreFn[1069])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(649)); ((void (__cdecl*)(void*, int))g_coreFn[1069])(self, a0); }
 // ?setInterface@CvGlobals@@QAEXPAVCvInterface@@@Z
 static void __fastcall shimfwd_1070(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(652)); ((void (__cdecl*)(void*, int))g_coreFn[1070])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(650)); ((void (__cdecl*)(void*, int))g_coreFn[1070])(self, a0); }
 // ?setInterfacePathFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 static void __fastcall shimfwd_1071(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(653)); ((void (__cdecl*)(void*, int))g_coreFn[1071])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(651)); ((void (__cdecl*)(void*, int))g_coreFn[1071])(self, a0); }
 // ?setLayoutDirty@CvCity@@QAEX_N@Z
 static void __fastcall shimfwd_1072(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(654)); ((void (__cdecl*)(void*, int))g_coreFn[1072])(self, a0); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(652)); ((void (__cdecl*)(void*, int))g_coreFn[1072])(self, a0); }
 // ?setLayoutDirty@CvPlot@@QAEX_N@Z
 static void __fastcall shimfwd_1073(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(655)); ((void (__cdecl*)(void*, int))g_coreFn[1073])(self, a0); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(653)); ((void (__cdecl*)(void*, int))g_coreFn[1073])(self, a0); }
 // ?setLayoutStateToCurrent@CvPlot@@QAEXXZ
 static void __fastcall shimfwd_1074(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(656)); ((void (__cdecl*)(void*))g_coreFn[1074])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(654)); ((void (__cdecl*)(void*))g_coreFn[1074])(self); }
 // ?setLeader@CvInitCore@@QAEXW4PlayerTypes@@W4LeaderHeadTypes@@@Z
 static void __fastcall shimfwd_1075(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1075])(self, a0, a1); }
 // ?setLeaderName@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
 static void __fastcall shimfwd_1076(void* self, int /*edx*/, int a0, int a1)
 { const void* p1; int n1; shimStrIn(0, (const void*)a1, &p1, &n1); ((void (__cdecl*)(void*, int, const void*, int))g_coreFn[1076])(self, a0, p1, n1); }
-// ?setLength@CvTalkingHeadMessage@@QAEXH@Z
-static void __fastcall shimfwd_1077(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1077])(self, a0); }
 // ?setMPDiplomacyScreen@CvGlobals@@QAEXPAVCMPDiplomacyScreen@@@Z
 static void __fastcall shimfwd_1078(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(657)); ((void (__cdecl*)(void*, int))g_coreFn[1078])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(655)); ((void (__cdecl*)(void*, int))g_coreFn[1078])(self, a0); }
 // ?setMPOption@CvInitCore@@QAEXW4MultiplayerOptionTypes@@_N@Z
 static void __fastcall shimfwd_1079(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1079])(self, a0, a1); }
@@ -3155,13 +3221,13 @@ static void __fastcall shimfwd_1081(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[1081])(self, p0, n0); }
 // ?setMessageCodeTranslator@CvGlobals@@QAEXPAVCvMessageCodeTranslator@@@Z
 static void __fastcall shimfwd_1082(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(658)); ((void (__cdecl*)(void*, int))g_coreFn[1082])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(656)); ((void (__cdecl*)(void*, int))g_coreFn[1082])(self, a0); }
 // ?setMessageControl@CvGlobals@@QAEXPAVCMessageControl@@@Z
 static void __fastcall shimfwd_1083(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(659)); ((void (__cdecl*)(void*, int))g_coreFn[1083])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(657)); ((void (__cdecl*)(void*, int))g_coreFn[1083])(self, a0); }
 // ?setMessageQueue@CvGlobals@@QAEXPAVCMessageQueue@@@Z
 static void __fastcall shimfwd_1084(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(660)); ((void (__cdecl*)(void*, int))g_coreFn[1084])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(658)); ((void (__cdecl*)(void*, int))g_coreFn[1084])(self, a0); }
 // ?setMinimizePopupHelp@CvGameTextMgr@@QAEXAAVCvWString@@ABVCvPopupInfo@@@Z
 static void __fastcall shimfwd_1085(void* self, int /*edx*/, int a0, int a1)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ShimStrSink s0 = { shimStrSinkFn(0), (void*)a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, int))g_coreFn[1085])(self, p0, n0, s0, a1); }
@@ -3176,7 +3242,7 @@ static void __fastcall shimfwd_1088(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1088])(self, a0, a1); }
 // ?setNetID@CvPlayer@@QAEXH@Z
 static void __fastcall shimfwd_1089(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(661)); ((void (__cdecl*)(void*, int))g_coreFn[1089])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(659)); ((void (__cdecl*)(void*, int))g_coreFn[1089])(self, a0); }
 // ?setNumAlive@CvBattleRound@@QAEXW4BattleUnitTypes@@H@Z
 static void __fastcall shimfwd_1090(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1090])(self, a0, a1); }
@@ -3203,7 +3269,7 @@ static void __fastcall shimfwd_1097(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1097])(self, a0, a1); }
 // ?setOption@CvPlayer@@QAEXW4PlayerOptionTypes@@_N@Z
 static void __fastcall shimfwd_1098(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(662)); ((void (__cdecl*)(void*, int, int))g_coreFn[1098])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(660)); ((void (__cdecl*)(void*, int, int))g_coreFn[1098])(self, a0, a1); }
 // ?setOurOfferList@CvDiploParameters@@QAEXABV?$CLinkList@UTradeData@@@@@Z
 static void __fastcall shimfwd_1099(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1099])(self, a0); }
@@ -3212,19 +3278,19 @@ static void __fastcall shimfwd_1100(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1100])(self, a0); }
 // ?setPathFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 static void __fastcall shimfwd_1101(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(663)); ((void (__cdecl*)(void*, int))g_coreFn[1101])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(661)); ((void (__cdecl*)(void*, int))g_coreFn[1101])(self, a0); }
 // ?setPausePlayer@CvGame@@QAEXW4PlayerTypes@@@Z
 static void __fastcall shimfwd_1102(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(664)); ((void (__cdecl*)(void*, int))g_coreFn[1102])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(662)); ((void (__cdecl*)(void*, int))g_coreFn[1102])(self, a0); }
 // ?setPbemEmailAddress@CvPlayer@@QAEXPBD@Z
 static void __fastcall shimfwd_1103(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(665)); ((void (__cdecl*)(void*, int))g_coreFn[1103])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(663)); ((void (__cdecl*)(void*, int))g_coreFn[1103])(self, a0); }
 // ?setPbemNewTurn@CvPlayer@@QAEX_N@Z
 static void __fastcall shimfwd_1104(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(666)); ((void (__cdecl*)(void*, int))g_coreFn[1104])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(664)); ((void (__cdecl*)(void*, int))g_coreFn[1104])(self, a0); }
 // ?setPbemTurnSent@CvGame@@QAEX_N@Z
 static void __fastcall shimfwd_1105(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(667)); ((void (__cdecl*)(void*, int))g_coreFn[1105])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(665)); ((void (__cdecl*)(void*, int))g_coreFn[1105])(self, a0); }
 // ?setPendingDelete@CvDiploParameters@@QAEX_N@Z
 static void __fastcall shimfwd_1106(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1106])(self, a0); }
@@ -3239,16 +3305,16 @@ static void __fastcall shimfwd_1109(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1109])(self, a0, a1); }
 // ?setPlotGroupFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 static void __fastcall shimfwd_1110(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(668)); ((void (__cdecl*)(void*, int))g_coreFn[1110])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(666)); ((void (__cdecl*)(void*, int))g_coreFn[1110])(self, a0); }
 // ?setPortal@CvGlobals@@QAEXPAVCvPortal@@@Z
 static void __fastcall shimfwd_1111(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(669)); ((void (__cdecl*)(void*, int))g_coreFn[1111])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(667)); ((void (__cdecl*)(void*, int))g_coreFn[1111])(self, a0); }
 // ?setProjectArtType@CvTeam@@QAEXW4ProjectTypes@@HH@Z
 static void __fastcall shimfwd_1112(void* self, int /*edx*/, int a0, int a1, int a2)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(670)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[1112])(self, a0, a1, a2); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(668)); ((void (__cdecl*)(void*, int, int, int))g_coreFn[1112])(self, a0, a1, a2); }
 // ?setProjectDefaultArtType@CvTeam@@QAEXW4ProjectTypes@@H@Z
 static void __fastcall shimfwd_1113(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(671)); ((void (__cdecl*)(void*, int, int))g_coreFn[1113])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Team, self, SHIM_SITE_FWD(669)); ((void (__cdecl*)(void*, int, int))g_coreFn[1113])(self, a0, a1); }
 // ?setPythonCheck@CvInitCore@@QAEXW4PlayerTypes@@ABVCvString@@@Z
 static void __fastcall shimfwd_1114(void* self, int /*edx*/, int a0, int a1)
 { const void* p1; int n1; shimStrIn(1, (const void*)a1, &p1, &n1); ((void (__cdecl*)(void*, int, const void*, int))g_coreFn[1114])(self, a0, p1, n1); }
@@ -3260,19 +3326,16 @@ static void __fastcall shimfwd_1116(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1116])(self, a0, a1); }
 // ?setReplayInfo@CvGame@@QAEXPAVCvReplayInfo@@@Z
 static void __fastcall shimfwd_1117(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(672)); ((void (__cdecl*)(void*, int))g_coreFn[1117])(self, a0); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(670)); ((void (__cdecl*)(void*, int))g_coreFn[1117])(self, a0); }
 // ?setRouteFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 static void __fastcall shimfwd_1118(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(673)); ((void (__cdecl*)(void*, int))g_coreFn[1118])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(671)); ((void (__cdecl*)(void*, int))g_coreFn[1118])(self, a0); }
 // ?setSeaLevel@CvInitCore@@QAEXABVCvWString@@@Z
 static void __fastcall shimfwd_1119(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[1119])(self, p0, n0); }
 // ?setSetupData@CvGlobals@@QAEXPAVCvSetupData@@@Z
 static void __fastcall shimfwd_1120(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(674)); ((void (__cdecl*)(void*, int))g_coreFn[1120])(self, a0); }
-// ?setShown@CvTalkingHeadMessage@@QAEX_N@Z
-static void __fastcall shimfwd_1121(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1121])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(672)); ((void (__cdecl*)(void*, int))g_coreFn[1120])(self, a0); }
 // ?setSlotClaim@CvInitCore@@QAEXW4PlayerTypes@@W4SlotClaim@@@Z
 static void __fastcall shimfwd_1122(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1122])(self, a0, a1); }
@@ -3284,19 +3347,16 @@ static void __fastcall shimfwd_1124(void* self, int /*edx*/, int a0, int a1)
 { const void* p1; int n1; shimStrIn(1, (const void*)a1, &p1, &n1); ((void (__cdecl*)(void*, int, const void*, int))g_coreFn[1124])(self, a0, p1, n1); }
 // ?setStartTime@CvPlayer@@QAEXI@Z
 static void __fastcall shimfwd_1125(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(675)); ((void (__cdecl*)(void*, int))g_coreFn[1125])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(673)); ((void (__cdecl*)(void*, int))g_coreFn[1125])(self, a0); }
 // ?setStatsReport@CvGlobals@@QAEXPAVCvStatsReporter@@@Z
 static void __fastcall shimfwd_1126(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(676)); ((void (__cdecl*)(void*, int))g_coreFn[1126])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(674)); ((void (__cdecl*)(void*, int))g_coreFn[1126])(self, a0); }
 // ?setStepFinder@CvGlobals@@QAEXPAVFAStar@@@Z
 static void __fastcall shimfwd_1127(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(677)); ((void (__cdecl*)(void*, int))g_coreFn[1127])(self, a0); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(675)); ((void (__cdecl*)(void*, int))g_coreFn[1127])(self, a0); }
 // ?setSyncRandSeed@CvInitCore@@QAEXI@Z
 static void __fastcall shimfwd_1128(void* self, int /*edx*/, int a0)
 { ((void (__cdecl*)(void*, int))g_coreFn[1128])(self, a0); }
-// ?setTarget@CvTalkingHeadMessage@@QAEXW4ChatTargetTypes@@@Z
-static void __fastcall shimfwd_1129(void* self, int /*edx*/, int a0)
-{ ((void (__cdecl*)(void*, int))g_coreFn[1129])(self, a0); }
 // ?setTeam@CvInitCore@@QAEXW4PlayerTypes@@W4TeamTypes@@@Z
 static void __fastcall shimfwd_1130(void* self, int /*edx*/, int a0, int a1)
 { ((void (__cdecl*)(void*, int, int))g_coreFn[1130])(self, a0, a1); }
@@ -3317,10 +3377,10 @@ static void __cdecl shimfwd_1135(int a0, int a1, int a2)
 { ((void (__cdecl*)(int, int, int))g_coreFn[1135])(a0, a1, a2); }
 // ?setTurnActive@CvPlayer@@QAEX_N0@Z
 static void __fastcall shimfwd_1136(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(678)); ((void (__cdecl*)(void*, int, int))g_coreFn[1136])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(676)); ((void (__cdecl*)(void*, int, int))g_coreFn[1136])(self, a0, a1); }
 // ?setTurnActiveForPbem@CvPlayer@@QAEX_N@Z
 static void __fastcall shimfwd_1137(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(679)); ((void (__cdecl*)(void*, int))g_coreFn[1137])(self, a0); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(677)); ((void (__cdecl*)(void*, int))g_coreFn[1137])(self, a0); }
 // ?setType@CvInitCore@@QAEXABVCvWString@@@Z
 static void __fastcall shimfwd_1138(void* self, int /*edx*/, int a0)
 { const void* p0; int n0; shimStrIn(0, (const void*)a0, &p0, &n0); ((void (__cdecl*)(void*, const void*, int))g_coreFn[1138])(self, p0, n0); }
@@ -3350,127 +3410,129 @@ static void __fastcall shimfwd_1146(void* self, int /*edx*/, int a0, int a1)
 { const void* p1; int n1; shimStrIn(1, (const void*)a1, &p1, &n1); ((void (__cdecl*)(void*, int, const void*, int))g_coreFn[1146])(self, a0, p1, n1); }
 // ?setupActionCache@CvGame@@QBEXXZ
 static void __fastcall shimfwd_1147(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(680)); ((void (__cdecl*)(void*))g_coreFn[1147])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(678)); ((void (__cdecl*)(void*))g_coreFn[1147])(self); }
 // ?setupGraphical@CvMap@@QAEXXZ
 static void __fastcall shimfwd_1148(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(681)); ((void (__cdecl*)(void*))g_coreFn[1148])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(679)); ((void (__cdecl*)(void*))g_coreFn[1148])(self); }
 // ?setupGraphical@CvPlayer@@QAEXXZ
 static void __fastcall shimfwd_1149(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(682)); ((void (__cdecl*)(void*))g_coreFn[1149])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(680)); ((void (__cdecl*)(void*))g_coreFn[1149])(self); }
 // ?shouldCenterMinimap@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1150(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(683)); return ((int (__cdecl*)(void*))g_coreFn[1150])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(681)); return ((int (__cdecl*)(void*))g_coreFn[1150])(self); }
 // ?shouldDisplayBridge@CvPlot@@QBE_NPAV1@W4PlayerTypes@@@Z
 static int __fastcall shimfwd_1151(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(684)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(685)); return ((int (__cdecl*)(void*, int, int))g_coreFn[1151])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(682)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(683)); return ((int (__cdecl*)(void*, int, int))g_coreFn[1151])(self, a0, a1); }
 // ?shouldDisplayEndTurn@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1152(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(686)); return ((int (__cdecl*)(void*))g_coreFn[1152])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(684)); return ((int (__cdecl*)(void*))g_coreFn[1152])(self); }
 // ?shouldDisplayEndTurnButton@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1153(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(687)); return ((int (__cdecl*)(void*))g_coreFn[1153])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(685)); return ((int (__cdecl*)(void*))g_coreFn[1153])(self); }
 // ?shouldDisplayFlag@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1154(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(688)); return ((int (__cdecl*)(void*))g_coreFn[1154])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(686)); return ((int (__cdecl*)(void*))g_coreFn[1154])(self); }
 // ?shouldDisplayReturn@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1155(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(689)); return ((int (__cdecl*)(void*))g_coreFn[1155])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(687)); return ((int (__cdecl*)(void*))g_coreFn[1155])(self); }
 // ?shouldDisplayUnitModel@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1156(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(690)); return ((int (__cdecl*)(void*))g_coreFn[1156])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(688)); return ((int (__cdecl*)(void*))g_coreFn[1156])(self); }
 // ?shouldDisplayWaitingOthers@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1157(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(691)); return ((int (__cdecl*)(void*))g_coreFn[1157])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(689)); return ((int (__cdecl*)(void*))g_coreFn[1157])(self); }
 // ?shouldDisplayWaitingYou@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1158(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(692)); return ((int (__cdecl*)(void*))g_coreFn[1158])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(690)); return ((int (__cdecl*)(void*))g_coreFn[1158])(self); }
 // ?shouldShowEnemyGlow@CvUnit@@QBE_NW4TeamTypes@@@Z
 static int __fastcall shimfwd_1159(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(693)); return ((int (__cdecl*)(void*, int))g_coreFn[1159])(self, a0); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(691)); return ((int (__cdecl*)(void*, int))g_coreFn[1159])(self, a0); }
 // ?shouldShowFoundBorders@CvUnit@@QBE_NXZ
 static int __fastcall shimfwd_1160(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(694)); return ((int (__cdecl*)(void*))g_coreFn[1160])(self); }
+{ self = shimToCore(SHIMFAM_Unit, self, SHIM_SITE_FWD(692)); return ((int (__cdecl*)(void*))g_coreFn[1160])(self); }
 // ?shouldShowResearchButtons@CvGame@@QBE_NXZ
 static int __fastcall shimfwd_1161(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(695)); return ((int (__cdecl*)(void*))g_coreFn[1161])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(693)); return ((int (__cdecl*)(void*))g_coreFn[1161])(self); }
 // ?showSpaceShip@CvPlayer@@QAEXXZ
 static void __fastcall shimfwd_1162(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(696)); ((void (__cdecl*)(void*))g_coreFn[1162])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(694)); ((void (__cdecl*)(void*))g_coreFn[1162])(self); }
 // ?shuffle@@YAPAHHAAVCvRandom@@@Z
 static int __cdecl shimfwd_1163(int a0, int a1)
 { return ((int (__cdecl*)(int, int))g_coreFn[1163])(a0, a1); }
+extern "C" void* shimSerPut_1164_1(const void*, const void**, int*);
+extern "C" void __cdecl shimSerGet_1164_1(void*, const void*, int);
 // ?startFlyoutMenu@CvGame@@QBEXPBVCvPlot@@AAV?$vector@UCvFlyoutMenuData@@V?$allocator@UCvFlyoutMenuData@@@std@@@std@@@Z
 static void __fastcall shimfwd_1164(void* self, int /*edx*/, int a0, int a1)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(697)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(698)); ((void (__cdecl*)(void*, int, int))g_coreFn[1164])(self, a0, a1); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(695)); a0 = (int)shimToCore(SHIMFAM_Plot, (void*)a0, SHIM_SITE_FWD(696)); const void* p1; int n1; void* h1 = shimSerPut_1164_1((const void*)a1, &p1, &n1); ShimStrSink s1 = { &shimSerGet_1164_1, (void*)a1 }; ((void (__cdecl*)(void*, int, const void*, int, ShimStrSink))g_coreFn[1164])(self, a0, p1, n1, s1); shimSerFree(h1);  }
 // ?testExtendedGame@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1165(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(699)); ((void (__cdecl*)(void*))g_coreFn[1165])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(697)); ((void (__cdecl*)(void*))g_coreFn[1165])(self); }
 // ?toggleDebugMode@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1166(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(700)); ((void (__cdecl*)(void*))g_coreFn[1166])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(698)); ((void (__cdecl*)(void*))g_coreFn[1166])(self); }
 // ?unInit@CvEventReporter@@QAEXXZ
 static void __fastcall shimfwd_1167(void* self, int /*edx*/)
 { ((void (__cdecl*)(void*))g_coreFn[1167])(self); }
 // ?uninit@CvGlobals@@QAEXXZ
 static void __fastcall shimfwd_1168(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(701)); ((void (__cdecl*)(void*))g_coreFn[1168])(self); }
+{ self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(699)); ((void (__cdecl*)(void*))g_coreFn[1168])(self); }
 // ?uninit@CvSelectionGroup@@QAEXXZ
 static void __fastcall shimfwd_1169(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(702)); ((void (__cdecl*)(void*))g_coreFn[1169])(self); }
+{ self = shimToCore(SHIMFAM_Group, self, SHIM_SITE_FWD(700)); ((void (__cdecl*)(void*))g_coreFn[1169])(self); }
 // ?unitSelected@CvEventReporter@@QAEXPAVCvUnit@@@Z
 static void __fastcall shimfwd_1170(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(703)); ((void (__cdecl*)(void*, int))g_coreFn[1170])(self, a0); }
+{ a0 = (int)shimToCore(SHIMFAM_Unit, (void*)a0, SHIM_SITE_FWD(701)); ((void (__cdecl*)(void*, int))g_coreFn[1170])(self, a0); }
 // ?update@CvEventReporter@@QAEXM@Z
 static void __fastcall shimfwd_1171(void* self, int /*edx*/, float a0)
 { ((void (__cdecl*)(void*, float))g_coreFn[1171])(self, a0); }
 // ?update@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1172(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(704)); ((void (__cdecl*)(void*))g_coreFn[1172])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(702)); ((void (__cdecl*)(void*))g_coreFn[1172])(self); }
 // ?updateBlockadedPlots@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1173(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(705)); ((void (__cdecl*)(void*))g_coreFn[1173])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(703)); ((void (__cdecl*)(void*))g_coreFn[1173])(self); }
 // ?updateCenterUnit@CvMap@@QAEXXZ
 static void __fastcall shimfwd_1174(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(706)); ((void (__cdecl*)(void*))g_coreFn[1174])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(704)); ((void (__cdecl*)(void*))g_coreFn[1174])(self); }
 // ?updateColoredPlots@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1175(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(707)); ((void (__cdecl*)(void*))g_coreFn[1175])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(705)); ((void (__cdecl*)(void*))g_coreFn[1175])(self); }
 // ?updateDebugModeCache@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1176(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(708)); ((void (__cdecl*)(void*))g_coreFn[1176])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(706)); ((void (__cdecl*)(void*))g_coreFn[1176])(self); }
 // ?updateFlagSymbol@CvPlot@@QAEXXZ
 static void __fastcall shimfwd_1177(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(709)); ((void (__cdecl*)(void*))g_coreFn[1177])(self); }
+{ self = shimToCore(SHIMFAM_Plot, self, SHIM_SITE_FWD(707)); ((void (__cdecl*)(void*))g_coreFn[1177])(self); }
 // ?updateFlagSymbols@CvMap@@QAEXXZ
 static void __fastcall shimfwd_1178(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(710)); ((void (__cdecl*)(void*))g_coreFn[1178])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(708)); ((void (__cdecl*)(void*))g_coreFn[1178])(self); }
 // ?updateFog@CvMap@@QAEXXZ
 static void __fastcall shimfwd_1179(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(711)); ((void (__cdecl*)(void*))g_coreFn[1179])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(709)); ((void (__cdecl*)(void*))g_coreFn[1179])(self); }
 // ?updateHuman@CvPlayer@@QAEXXZ
 static void __fastcall shimfwd_1180(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(712)); ((void (__cdecl*)(void*))g_coreFn[1180])(self); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(710)); ((void (__cdecl*)(void*))g_coreFn[1180])(self); }
 // ?updateMinimapColor@CvMap@@QAEXXZ
 static void __fastcall shimfwd_1181(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(713)); ((void (__cdecl*)(void*))g_coreFn[1181])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(711)); ((void (__cdecl*)(void*))g_coreFn[1181])(self); }
 // ?updateSelectedCity@CvCity@@QAEX_N@Z
 static void __fastcall shimfwd_1182(void* self, int /*edx*/, int a0)
-{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(714)); ((void (__cdecl*)(void*, int))g_coreFn[1182])(self, a0); }
+{ self = shimToCore(SHIMFAM_City, self, SHIM_SITE_FWD(712)); ((void (__cdecl*)(void*, int))g_coreFn[1182])(self, a0); }
 // ?updateSelectionList@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1183(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(715)); ((void (__cdecl*)(void*))g_coreFn[1183])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(713)); ((void (__cdecl*)(void*))g_coreFn[1183])(self); }
 // ?updateSymbolVisibility@CvMap@@QAEXXZ
 static void __fastcall shimfwd_1184(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(716)); ((void (__cdecl*)(void*))g_coreFn[1184])(self); }
+{ self = shimToCore(SHIMFAM_Map, self, SHIM_SITE_FWD(714)); ((void (__cdecl*)(void*))g_coreFn[1184])(self); }
 // ?updateTestEndTurn@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1185(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(717)); ((void (__cdecl*)(void*))g_coreFn[1185])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(715)); ((void (__cdecl*)(void*))g_coreFn[1185])(self); }
 // ?updateTradeList@CvPlayer@@QBEXW4PlayerTypes@@AAV?$CLinkList@UTradeData@@@@ABV3@2@Z
 static void __fastcall shimfwd_1186(void* self, int /*edx*/, int a0, int a1, int a2, int a3)
-{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(718)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1186])(self, a0, a1, a2, a3); }
+{ self = shimToCore(SHIMFAM_Player, self, SHIM_SITE_FWD(716)); ((void (__cdecl*)(void*, int, int, int, int))g_coreFn[1186])(self, a0, a1, a2, a3); }
 // ?updateUnitEnemyGlow@CvGame@@QAEXXZ
 static void __fastcall shimfwd_1187(void* self, int /*edx*/)
-{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(719)); ((void (__cdecl*)(void*))g_coreFn[1187])(self); }
+{ self = shimToCore(SHIMFAM_Game, self, SHIM_SITE_FWD(717)); ((void (__cdecl*)(void*))g_coreFn[1187])(self); }
 // ?useAlphaShader@CvArtInfoTerrain@@QAE_NXZ
 static int __fastcall shimfwd_1188(void* self, int /*edx*/)
 { return ((int (__cdecl*)(void*))g_coreFn[1188])(self); }
@@ -3488,46 +3550,46 @@ static void __fastcall shimfwd_1192(void* self, int /*edx*/, int a0)
 { a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[1192])(self, a0); }
 // ?writeBonusInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1193(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(720)); ((void (__cdecl*)(void*, int))g_coreFn[1193])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(718)); ((void (__cdecl*)(void*, int))g_coreFn[1193])(self, a0); }
 // ?writeBuildingInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1194(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(721)); ((void (__cdecl*)(void*, int))g_coreFn[1194])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(719)); ((void (__cdecl*)(void*, int))g_coreFn[1194])(self, a0); }
 // ?writeCivicInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1195(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(722)); ((void (__cdecl*)(void*, int))g_coreFn[1195])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(720)); ((void (__cdecl*)(void*, int))g_coreFn[1195])(self, a0); }
 // ?writeCivilizationInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1196(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(723)); ((void (__cdecl*)(void*, int))g_coreFn[1196])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(721)); ((void (__cdecl*)(void*, int))g_coreFn[1196])(self, a0); }
 // ?writeDiplomacyInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1197(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(724)); ((void (__cdecl*)(void*, int))g_coreFn[1197])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(722)); ((void (__cdecl*)(void*, int))g_coreFn[1197])(self, a0); }
 // ?writeEventInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1198(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(725)); ((void (__cdecl*)(void*, int))g_coreFn[1198])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(723)); ((void (__cdecl*)(void*, int))g_coreFn[1198])(self, a0); }
 // ?writeEventTriggerInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1199(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(726)); ((void (__cdecl*)(void*, int))g_coreFn[1199])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(724)); ((void (__cdecl*)(void*, int))g_coreFn[1199])(self, a0); }
 // ?writeHandicapInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1200(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(727)); ((void (__cdecl*)(void*, int))g_coreFn[1200])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(725)); ((void (__cdecl*)(void*, int))g_coreFn[1200])(self, a0); }
 // ?writeImprovementInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1201(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(728)); ((void (__cdecl*)(void*, int))g_coreFn[1201])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(726)); ((void (__cdecl*)(void*, int))g_coreFn[1201])(self, a0); }
 // ?writeLeaderHeadInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1202(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(729)); ((void (__cdecl*)(void*, int))g_coreFn[1202])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(727)); ((void (__cdecl*)(void*, int))g_coreFn[1202])(self, a0); }
 // ?writePromotionInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1203(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(730)); ((void (__cdecl*)(void*, int))g_coreFn[1203])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(728)); ((void (__cdecl*)(void*, int))g_coreFn[1203])(self, a0); }
 // ?writeStatistics@CvEventReporter@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1204(void* self, int /*edx*/, int a0)
 { a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); ((void (__cdecl*)(void*, int))g_coreFn[1204])(self, a0); }
 // ?writeTechInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1205(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(731)); ((void (__cdecl*)(void*, int))g_coreFn[1205])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(729)); ((void (__cdecl*)(void*, int))g_coreFn[1205])(self, a0); }
 // ?writeUnitInfoArray@CvGlobals@@QAEXPAVFDataStreamBase@@@Z
 static void __fastcall shimfwd_1206(void* self, int /*edx*/, int a0)
-{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(732)); ((void (__cdecl*)(void*, int))g_coreFn[1206])(self, a0); }
+{ a0 = (int)shimWrapIFace_FDataStreamBase((void*)a0); self = shimToCore(SHIMFAM_Globals, self, SHIM_SITE_FWD(730)); ((void (__cdecl*)(void*, int))g_coreFn[1206])(self, a0); }
 struct ShimBlob8 { int a[2]; };
 // ?canTradeItem@CvPlayer@@QBE_NW4PlayerTypes@@UTradeData@@_N@Z
 // thunk: translate this (ecx), tail-jump to the core export
@@ -3535,7 +3597,7 @@ static __declspec(naked) void shimfwd_109()
 {
 	__asm
 	{
-		push 733
+		push 731
 		push ecx
 		push 7
 		call shimToCore
@@ -3547,14 +3609,14 @@ static __declspec(naked) void shimfwd_109()
 // ?getCity@@YAPAVCvCity@@UIDInfo@@@Z
 // return forwarder: call the core export, translate the result
 static int __cdecl shimfwd_227(ShimBlob8 a0)
-{ return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[227])(a0), SHIM_SITE_FWD(734)); }
+{ return (int)shimToExe(SHIMFAM_City, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[227])(a0), SHIM_SITE_FWD(732)); }
 // ?getTradeDenial@CvPlayer@@QBE?AW4DenialTypes@@W4PlayerTypes@@UTradeData@@@Z
 // thunk: translate this (ecx), tail-jump to the core export
 static __declspec(naked) void shimfwd_731()
 {
 	__asm
 	{
-		push 735
+		push 733
 		push ecx
 		push 7
 		call shimToCore
@@ -3566,13 +3628,40 @@ static __declspec(naked) void shimfwd_731()
 // ?getUnit@@YAPAVCvUnit@@UIDInfo@@@Z
 // return forwarder: call the core export, translate the result
 static int __cdecl shimfwd_754(ShimBlob8 a0)
-{ return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[754])(a0), SHIM_SITE_FWD(736)); }
+{ return (int)shimToExe(SHIMFAM_Unit, (void*)((int (__cdecl*)(ShimBlob8))g_coreFn[754])(a0), SHIM_SITE_FWD(734)); }
+extern "C" void __fastcall shimNat_GLD_copy(void* self, int edx, int s0);   // ??0CvGlobeLayerData@@QAE@ABU0@@Z
+extern "C" void __fastcall shimNat_GLD_ctor(void* self, int edx, int s0);   // ??0CvGlobeLayerData@@QAE@W4GlobeLayerTypes@@@Z
+extern "C" void __fastcall shimNat_PID_copy(void* self, int edx, int s0);   // ??0CvPlotIndicatorData@@QAE@ABU0@@Z
+extern "C" void __fastcall shimNat_PID_ctor(void* self, int edx);   // ??0CvPlotIndicatorData@@QAE@XZ
 extern "C" void __fastcall shimGroupCtor(void* self, int edx);   // ??0CvSelectionGroupAI@@QAE@XZ
+extern "C" void __fastcall shimNat_THM_ctor(void* self, int edx, int s0, int s1, int s2, int s3, int s4, int s5, int s6, int s7, int s8, int s9, int s10);   // ??0CvTalkingHeadMessage@@QAE@HHPBGPBDW4InterfaceMessageTypes@@1W4ColorTypes@@HH_N4@Z
+extern "C" void __fastcall shimNat_FMD_dtor(void* self, int edx);   // ??1CvFlyoutMenuData@@QAE@XZ
+extern "C" void __fastcall shimNat_GLD_dtor(void* self, int edx);   // ??1CvGlobeLayerData@@QAE@XZ
+extern "C" void __fastcall shimNat_PID_dtor(void* self, int edx);   // ??1CvPlotIndicatorData@@QAE@XZ
 extern "C" void __fastcall shimGroupDtor(void* self, int edx);   // ??1CvSelectionGroupAI@@UAE@XZ
+extern "C" void __fastcall shimNat_THM_dtor(void* self, int edx);   // ??1CvTalkingHeadMessage@@UAE@XZ
+extern "C" void __fastcall shimNat_WBD_dtor(void* self, int edx);   // ??1CvWBData@@QAE@XZ
 extern "C" void __cdecl shimPublishToPython();   // ?DLLPublishToPython@@YAXXZ
+extern "C" void __fastcall shimNat_THM_getDescription(void* self, int edx);   // ?getDescription@CvTalkingHeadMessage@@QBEPBGXZ
+extern "C" void __fastcall shimNat_THM_getFlashColor(void* self, int edx);   // ?getFlashColor@CvTalkingHeadMessage@@QBE?AW4ColorTypes@@XZ
+extern "C" void __fastcall shimNat_THM_getFromPlayer(void* self, int edx);   // ?getFromPlayer@CvTalkingHeadMessage@@QBE?AW4PlayerTypes@@XZ
+extern "C" void __fastcall shimNat_THM_getIcon(void* self, int edx);   // ?getIcon@CvTalkingHeadMessage@@QBEABVCvString@@XZ
+extern "C" void __fastcall shimNat_THM_getLength(void* self, int edx);   // ?getLength@CvTalkingHeadMessage@@QBEHXZ
+extern "C" void __fastcall shimNat_THM_getMessageType(void* self, int edx);   // ?getMessageType@CvTalkingHeadMessage@@QBE?AW4InterfaceMessageTypes@@XZ
+extern "C" void __fastcall shimNat_THM_getOffScreenArrows(void* self, int edx);   // ?getOffScreenArrows@CvTalkingHeadMessage@@QBE_NXZ
+extern "C" void __fastcall shimNat_THM_getOnScreenArrows(void* self, int edx);   // ?getOnScreenArrows@CvTalkingHeadMessage@@QBE_NXZ
+extern "C" void __fastcall shimNat_THM_getSound(void* self, int edx);   // ?getSound@CvTalkingHeadMessage@@QBEABVCvString@@XZ
+extern "C" void __fastcall shimNat_THM_getTarget(void* self, int edx);   // ?getTarget@CvTalkingHeadMessage@@QBE?AW4ChatTargetTypes@@XZ
+extern "C" void __fastcall shimNat_THM_getTurn(void* self, int edx);   // ?getTurn@CvTalkingHeadMessage@@QBEHXZ
+extern "C" void __fastcall shimNat_THM_getX(void* self, int edx);   // ?getX@CvTalkingHeadMessage@@QBEHXZ
+extern "C" void __fastcall shimNat_THM_getY(void* self, int edx);   // ?getY@CvTalkingHeadMessage@@QBEHXZ
+extern "C" void __fastcall shimNat_THM_setFromPlayer(void* self, int edx, int s0);   // ?setFromPlayer@CvTalkingHeadMessage@@QAEXW4PlayerTypes@@@Z
+extern "C" void __fastcall shimNat_THM_setLength(void* self, int edx, int s0);   // ?setLength@CvTalkingHeadMessage@@QAEXH@Z
+extern "C" void __fastcall shimNat_THM_setShown(void* self, int edx, int s0);   // ?setShown@CvTalkingHeadMessage@@QAEX_N@Z
+extern "C" void __fastcall shimNat_THM_setTarget(void* self, int edx, int s0);   // ?setTarget@CvTalkingHeadMessage@@QAEXW4ChatTargetTypes@@@Z
 
 // Fingerprint of every core entry signature above; MoMCore.dll must report the same (momcore_apiSig).
-extern "C" unsigned shimApiSig() { return 0x4A8CFF48u; }
+extern "C" unsigned shimApiSig() { return 0x7A5714FEu; }
 
 extern "C" void* const g_shimFwd[1207] = {
 	0,
@@ -3580,30 +3669,30 @@ extern "C" void* const g_shimFwd[1207] = {
 	0,
 	0,
 	0,
-	0,
-	0,
-	0,
-	0,
+	(void*)&shimNat_GLD_copy,
+	(void*)&shimNat_GLD_ctor,
+	(void*)&shimNat_PID_copy,
+	(void*)&shimNat_PID_ctor,
 	0,
 	0,
 	0,
 	(void*)&shimGroupCtor,
-	0,
+	(void*)&shimNat_THM_ctor,
 	0,
 	0,
 	(void*)&shimfwd_16,
 	(void*)&shimfwd_17,
 	(void*)&shimfwd_18,
 	0,
+	(void*)&shimNat_FMD_dtor,
+	(void*)&shimNat_GLD_dtor,
 	0,
-	0,
-	0,
-	0,
+	(void*)&shimNat_PID_dtor,
 	0,
 	0,
 	(void*)&shimGroupDtor,
-	0,
-	0,
+	(void*)&shimNat_THM_dtor,
+	(void*)&shimNat_WBD_dtor,
 	0,
 	0,
 	0,
@@ -3862,7 +3951,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_284,
 	(void*)&shimfwd_285,
 	(void*)&shimfwd_286,
-	(void*)&shimfwd_287,
+	(void*)&shimNat_THM_getDescription,
 	(void*)&shimfwd_288,
 	(void*)&shimfwd_289,
 	(void*)&shimfwd_290,
@@ -3899,7 +3988,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_321,
 	(void*)&shimfwd_322,
 	(void*)&shimfwd_323,
-	(void*)&shimfwd_324,
+	(void*)&shimNat_THM_getFlashColor,
 	(void*)&shimfwd_325,
 	(void*)&shimfwd_326,
 	(void*)&shimfwd_327,
@@ -3908,7 +3997,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_330,
 	(void*)&shimfwd_331,
 	(void*)&shimfwd_332,
-	(void*)&shimfwd_333,
+	(void*)&shimNat_THM_getFromPlayer,
 	(void*)&shimfwd_334,
 	(void*)&shimfwd_335,
 	(void*)&shimfwd_336,
@@ -3964,7 +4053,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_386,
 	(void*)&shimfwd_387,
 	(void*)&shimfwd_388,
-	(void*)&shimfwd_389,
+	(void*)&shimNat_THM_getIcon,
 	(void*)&shimfwd_390,
 	(void*)&shimfwd_391,
 	(void*)&shimfwd_392,
@@ -4000,7 +4089,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_422,
 	(void*)&shimfwd_423,
 	(void*)&shimfwd_424,
-	(void*)&shimfwd_425,
+	(void*)&shimNat_THM_getLength,
 	(void*)&shimfwd_426,
 	(void*)&shimfwd_427,
 	(void*)&shimfwd_428,
@@ -4025,7 +4114,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_447,
 	(void*)&shimfwd_448,
 	(void*)&shimfwd_449,
-	(void*)&shimfwd_450,
+	(void*)&shimNat_THM_getMessageType,
 	(void*)&shimfwd_451,
 	(void*)&shimfwd_452,
 	(void*)&shimfwd_453,
@@ -4135,10 +4224,10 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_557,
 	(void*)&shimfwd_558,
 	(void*)&shimfwd_559,
-	(void*)&shimfwd_560,
+	(void*)&shimNat_THM_getOffScreenArrows,
 	(void*)&shimfwd_561,
 	(void*)&shimfwd_562,
-	(void*)&shimfwd_563,
+	(void*)&shimNat_THM_getOnScreenArrows,
 	(void*)&shimfwd_564,
 	(void*)&shimfwd_565,
 	(void*)&shimfwd_566,
@@ -4255,7 +4344,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_677,
 	(void*)&shimfwd_678,
 	(void*)&shimfwd_679,
-	(void*)&shimfwd_680,
+	(void*)&shimNat_THM_getSound,
 	(void*)&shimfwd_681,
 	(void*)&shimfwd_682,
 	(void*)&shimfwd_683,
@@ -4272,7 +4361,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_694,
 	(void*)&shimfwd_695,
 	(void*)&shimfwd_696,
-	(void*)&shimfwd_697,
+	(void*)&shimNat_THM_getTarget,
 	(void*)&shimfwd_698,
 	(void*)&shimfwd_699,
 	(void*)&shimfwd_700,
@@ -4318,7 +4407,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_740,
 	(void*)&shimfwd_741,
 	(void*)&shimfwd_742,
-	(void*)&shimfwd_743,
+	(void*)&shimNat_THM_getTurn,
 	(void*)&shimfwd_744,
 	(void*)&shimfwd_745,
 	(void*)&shimfwd_746,
@@ -4370,13 +4459,13 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_792,
 	(void*)&shimfwd_793,
 	(void*)&shimfwd_794,
-	(void*)&shimfwd_795,
+	(void*)&shimNat_THM_getX,
 	(void*)&shimfwd_796,
 	(void*)&shimfwd_797,
 	(void*)&shimfwd_798,
 	(void*)&shimfwd_799,
 	(void*)&shimfwd_800,
-	(void*)&shimfwd_801,
+	(void*)&shimNat_THM_getY,
 	(void*)&shimfwd_802,
 	(void*)&shimfwd_803,
 	(void*)&shimfwd_804,
@@ -4632,7 +4721,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_1054,
 	(void*)&shimfwd_1055,
 	(void*)&shimfwd_1056,
-	(void*)&shimfwd_1057,
+	(void*)&shimNat_THM_setFromPlayer,
 	(void*)&shimfwd_1058,
 	(void*)&shimfwd_1059,
 	(void*)&shimfwd_1060,
@@ -4652,7 +4741,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_1074,
 	(void*)&shimfwd_1075,
 	(void*)&shimfwd_1076,
-	(void*)&shimfwd_1077,
+	(void*)&shimNat_THM_setLength,
 	(void*)&shimfwd_1078,
 	(void*)&shimfwd_1079,
 	(void*)&shimfwd_1080,
@@ -4696,7 +4785,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_1118,
 	(void*)&shimfwd_1119,
 	(void*)&shimfwd_1120,
-	(void*)&shimfwd_1121,
+	(void*)&shimNat_THM_setShown,
 	(void*)&shimfwd_1122,
 	(void*)&shimfwd_1123,
 	(void*)&shimfwd_1124,
@@ -4704,7 +4793,7 @@ extern "C" void* const g_shimFwd[1207] = {
 	(void*)&shimfwd_1126,
 	(void*)&shimfwd_1127,
 	(void*)&shimfwd_1128,
-	(void*)&shimfwd_1129,
+	(void*)&shimNat_THM_setTarget,
 	(void*)&shimfwd_1130,
 	(void*)&shimfwd_1131,
 	(void*)&shimfwd_1132,
@@ -5007,7 +5096,6 @@ extern "C" const char* const g_xlateSitesFwd[737] = {
 	"export CvUnit::getID this",
 	"export CvCity::getIDInfo this",
 	"export CvUnit::getIDInfo this",
-	"export CvTalkingHeadMessage::getIcon return string",
 	"export CvGlobals::getImprovementInfo this",
 	"export CvPlot::getImprovementType this",
 	"export CvGame::getIndexAfterLastDeal this",
@@ -5184,7 +5272,6 @@ extern "C" const char* const g_xlateSitesFwd[737] = {
 	"export CvGlobals::getSlideShowRandomInfo this",
 	"export CvInitCore::getSmtpHost return string",
 	"export CvPlayer::getSmtpHost this",
-	"export CvTalkingHeadMessage::getSound return string",
 	"export CvPlot::getSoundScriptId this",
 	"export CvCity::getSoundscapeScriptId this",
 	"export CvGame::getSoundtrackSpace this",
@@ -5524,4 +5611,6 @@ extern "C" const char* const g_xlateSitesFwd[737] = {
 	"export getCity return",
 	"export CvPlayer::getTradeDenial this",
 	"export getUnit return",
+	"serialize CvPlotIndicatorData::m_pUnit (exe -> core)",
+	"serialize CvPlotIndicatorData::m_pUnit (core -> exe)",
 };

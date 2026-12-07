@@ -26,6 +26,9 @@
 #include "CyPlot.h"
 #include "CyUnit.h"
 #include "CvDLLEntity.h"
+#include "CvTalkingHeadMessage.h"
+#include "CvInfos.h"
+#include "../ShimSer.h"   // part 1b: containers/records as images
 
 #pragma warning(disable: 4100)
 
@@ -165,8 +168,8 @@ extern "C" void __cdecl momcore_73(CvMapGenerator* self)
 extern "C" void __cdecl momcore_74(CvMapGenerator* self)
 { self->CvMapGenerator::addGoodies(); }
 // ?addMessage@CvPlayer@@QAEXABVCvTalkingHeadMessage@@@Z
-extern "C" void __cdecl momcore_75(CvPlayer* self, const CvTalkingHeadMessage & a0)
-{ self->CvPlayer::addMessage(a0); }
+extern "C" void __cdecl momcore_75(CvPlayer* self, const void* a0p, int a0n)
+{ CvTalkingHeadMessage a0v(ShimSerT< CvTalkingHeadMessage >::make()); shimSerDecode(a0p, a0n, a0v); self->CvPlayer::addMessage(a0v); }
 // ?addPopup@CvPlayer@@QAEXPAVCvPopupInfo@@_N@Z
 extern "C" void __cdecl momcore_76(CvPlayer* self, CvPopupInfo * a0, bool a1)
 { self->CvPlayer::addPopup(a0, a1); }
@@ -189,8 +192,8 @@ extern "C" float __cdecl momcore_81(const CvUnit* self, const CvUnit * a0)
 extern "C" float __cdecl momcore_82(const CvUnit* self, const CvUnit * a0)
 { return self->CvUnit::airMaxCombatStrFloat(a0); }
 // ?applyFlyoutMenu@CvGame@@QAEXABUCvFlyoutMenuData@@@Z
-extern "C" void __cdecl momcore_83(CvGame* self, const CvFlyoutMenuData & a0)
-{ self->CvGame::applyFlyoutMenu(a0); }
+extern "C" void __cdecl momcore_83(CvGame* self, const void* a0p, int a0n)
+{ CvFlyoutMenuData a0v(ShimSerT< CvFlyoutMenuData >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGame::applyFlyoutMenu(a0v); }
 // ?areStaticsInitialized@CvPlayerAI@@SA_NXZ
 extern "C" bool __cdecl momcore_84(void)
 { return CvPlayerAI::areStaticsInitialized(); }
@@ -519,11 +522,11 @@ extern "C" const CvBattleRound & __cdecl momcore_192(const CvBattleDefinition* s
 extern "C" CvUnit * __cdecl momcore_193(const CvPlot* self, PlayerTypes a0, PlayerTypes a1, const CvUnit * a2, bool a3, bool a4, bool a5)
 { return self->CvPlot::getBestDefender(a0, a1, a2, a3, a4, a5); }
 // ?getBlendList@CvArtInfoTerrain@@QAEAAV?$vector@U?$pair@HH@std@@V?$allocator@U?$pair@HH@std@@@2@@std@@H@Z
-extern "C" std::vector<std::pair<int, int> > & __cdecl momcore_194(CvArtInfoTerrain* self, int a0)
-{ return self->CvArtInfoTerrain::getBlendList(a0); }
+extern "C" void __cdecl momcore_194(CvArtInfoTerrain* self, int a0, ShimStrSink rs)
+{ const std::vector<std::pair<int, int> >* r = &self->CvArtInfoTerrain::getBlendList(a0); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getBonusDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_195(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getBonusDataForWB(a0); }
+extern "C" void __cdecl momcore_195(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getBonusDataForWB(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getBonusInfo@CvGlobals@@QAEAAVCvBonusInfo@@W4BonusTypes@@@Z
 extern "C" CvBonusInfo & __cdecl momcore_196(CvGlobals* self, BonusTypes a0)
 { return self->CvGlobals::getBonusInfo(a0); }
@@ -540,8 +543,8 @@ extern "C" FAStar & __cdecl momcore_199(CvGlobals* self)
 extern "C" CvBuildInfo & __cdecl momcore_200(CvGlobals* self, BuildTypes a0)
 { return self->CvGlobals::getBuildInfo(a0); }
 // ?getBuildQueue@CvCity@@QBEXAAV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z
-extern "C" void __cdecl momcore_201(const CvCity* self, std::vector<std::basic_string<char> > & a0)
-{ self->CvCity::getBuildQueue(a0); }
+extern "C" void __cdecl momcore_201(const CvCity* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<std::basic_string<char> > a0v(ShimSerT< std::vector<std::basic_string<char> > >::make()); shimSerDecode(a0p, a0n, a0v); self->CvCity::getBuildQueue(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getBuildType@CvUnit@@QBE?AW4BuildTypes@@XZ
 extern "C" BuildTypes __cdecl momcore_202(const CvUnit* self)
 { return self->CvUnit::getBuildType(); }
@@ -552,8 +555,8 @@ extern "C" const CvArtInfoBuilding * __cdecl momcore_203(const CvCity* self, Bui
 extern "C" const CvArtInfoBuilding * __cdecl momcore_204(const CvGame* self, BuildingTypes a0)
 { return self->CvGame::getBuildingArtInfo(a0); }
 // ?getBuildingDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_205(CvGameTextMgr* self, bool a0, std::vector<CvWBData> & a1)
-{ self->CvGameTextMgr::getBuildingDataForWB(a0, a1); }
+extern "C" void __cdecl momcore_205(CvGameTextMgr* self, bool a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<CvWBData> a1v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGameTextMgr::getBuildingDataForWB(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getBuildingVisibilityPriority@CvCity@@QBEMW4BuildingTypes@@@Z
 extern "C" float __cdecl momcore_206(const CvCity* self, BuildingTypes a0)
 { return self->CvCity::getBuildingVisibilityPriority(a0); }
@@ -621,20 +624,20 @@ extern "C" const unsigned short * __cdecl momcore_226(const CvDiploParameters* s
 extern "C" CvCity * __cdecl momcore_228(const CvPlayer* self, int a0)
 { return self->CvPlayer::getCity(a0); }
 // ?getCityBillboardFoodbarColors@CvGameTextMgr@@QAEXPAVCvCity@@AAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_229(CvGameTextMgr* self, CvCity * a0, std::vector<NiColorA> & a1)
-{ self->CvGameTextMgr::getCityBillboardFoodbarColors(a0, a1); }
+extern "C" void __cdecl momcore_229(CvGameTextMgr* self, CvCity * a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<NiColorA> a1v(ShimSerT< std::vector<NiColorA> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGameTextMgr::getCityBillboardFoodbarColors(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getCityBillboardProductionIcon@CvCity@@QBEPBDXZ
 extern "C" const char * __cdecl momcore_230(const CvCity* self)
 { return self->CvCity::getCityBillboardProductionIcon(); }
 // ?getCityBillboardProductionbarColors@CvGameTextMgr@@QAEXPAVCvCity@@AAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_231(CvGameTextMgr* self, CvCity * a0, std::vector<NiColorA> & a1)
-{ self->CvGameTextMgr::getCityBillboardProductionbarColors(a0, a1); }
+extern "C" void __cdecl momcore_231(CvGameTextMgr* self, CvCity * a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<NiColorA> a1v(ShimSerT< std::vector<NiColorA> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGameTextMgr::getCityBillboardProductionbarColors(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getCityBillboardSizeIconColors@CvCity@@QBEXAAVNiColorA@@0@Z
 extern "C" void __cdecl momcore_232(const CvCity* self, NiColorA & a0, NiColorA & a1)
 { self->CvCity::getCityBillboardSizeIconColors(a0, a1); }
 // ?getCityDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@00@Z
-extern "C" void __cdecl momcore_233(CvGameTextMgr* self, std::vector<CvWBData> & a0, std::vector<CvWBData> & a1, std::vector<CvWBData> & a2)
-{ self->CvGameTextMgr::getCityDataForAS(a0, a1, a2); }
+extern "C" void __cdecl momcore_233(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, const void* a1p, int a1n, ShimStrSink a1s, const void* a2p, int a2n, ShimStrSink a2s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); std::vector<CvWBData> a1v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a1p, a1n, a1v); std::vector<CvWBData> a2v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a2p, a2n, a2v); self->CvGameTextMgr::getCityDataForAS(a0v, a1v, a2v); shimSerSend(a0v, a0s); shimSerRelease(a0v); shimSerSend(a1v, a1s); shimSerRelease(a1v); shimSerSend(a2v, a2s); shimSerRelease(a2v); }
 // ?getCiv@CvInitCore@@QBE?AW4CivilizationTypes@@W4PlayerTypes@@@Z
 extern "C" CivilizationTypes __cdecl momcore_234(const CvInitCore* self, PlayerTypes a0)
 { return self->CvInitCore::getCiv(a0); }
@@ -705,8 +708,8 @@ extern "C" int __cdecl momcore_255(const CvUnit* self)
 extern "C" CvUnit * __cdecl momcore_256(const CvUnit* self)
 { return self->CvUnit::getCombatUnit(); }
 // ?getCompletedSpaceshipProjects@CvTeam@@QBEXAAV?$map@W4ProjectTypes@@HU?$less@W4ProjectTypes@@@std@@V?$allocator@U?$pair@$$CBW4ProjectTypes@@H@std@@@3@@std@@@Z
-extern "C" void __cdecl momcore_257(const CvTeam* self, std::map<ProjectTypes, int> & a0)
-{ self->CvTeam::getCompletedSpaceshipProjects(a0); }
+extern "C" void __cdecl momcore_257(const CvTeam* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::map<ProjectTypes, int> a0v(ShimSerT< std::map<ProjectTypes, int> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvTeam::getCompletedSpaceshipProjects(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getConnectString@CvRiverModelInfo@@QBEPBDXZ
 extern "C" const char * __cdecl momcore_258(const CvRiverModelInfo* self)
 { return self->CvRiverModelInfo::getConnectString(); }
@@ -714,8 +717,8 @@ extern "C" const char * __cdecl momcore_258(const CvRiverModelInfo* self)
 extern "C" const char * __cdecl momcore_259(const CvRouteModelInfo* self)
 { return self->CvRouteModelInfo::getConnectString(); }
 // ?getCorporationDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_260(CvGameTextMgr* self, bool a0, std::vector<CvWBData> & a1)
-{ self->CvGameTextMgr::getCorporationDataForWB(a0, a1); }
+extern "C" void __cdecl momcore_260(CvGameTextMgr* self, bool a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<CvWBData> a1v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGameTextMgr::getCorporationDataForWB(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getCurrentEra@CvPlayer@@QBE?AW4EraTypes@@XZ
 extern "C" EraTypes __cdecl momcore_261(const CvPlayer* self)
 { return self->CvPlayer::getCurrentEra(); }
@@ -794,9 +797,6 @@ extern "C" const char * __cdecl momcore_285(const CvRiverModelInfo* self)
 // ?getDescription@CvInfoBase@@QBEPBGI@Z
 extern "C" const unsigned short * __cdecl momcore_286(const CvInfoBase* self, unsigned int a0)
 { return self->CvInfoBase::getDescription(a0); }
-// ?getDescription@CvTalkingHeadMessage@@QBEPBGXZ
-extern "C" const unsigned short * __cdecl momcore_287(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getDescription(); }
 // ?getDetailTexture@CvArtInfoTerrain@@QAEPBDXZ
 extern "C" const char * __cdecl momcore_288(CvArtInfoTerrain* self)
 { return self->CvArtInfoTerrain::getDetailTexture(); }
@@ -804,8 +804,8 @@ extern "C" const char * __cdecl momcore_288(CvArtInfoTerrain* self)
 extern "C" DiploCommentTypes __cdecl momcore_289(const CvDiploParameters* self)
 { return self->CvDiploParameters::getDiploComment(); }
 // ?getDiplomacy@CvPlayer@@QBEABV?$list@PAVCvDiploParameters@@V?$allocator@PAVCvDiploParameters@@@std@@@std@@XZ
-extern "C" const std::list<CvDiploParameters *> & __cdecl momcore_290(const CvPlayer* self)
-{ return self->CvPlayer::getDiplomacy(); }
+extern "C" void __cdecl momcore_290(const CvPlayer* self, ShimStrSink rs)
+{ const std::list<CvDiploParameters *>* r = &self->CvPlayer::getDiplomacy(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getDiplomacyScreen@CvGlobals@@QAEPAVCvDiplomacyScreen@@XZ
 extern "C" CvDiplomacyScreen * __cdecl momcore_291(CvGlobals* self)
 { return self->CvGlobals::getDiplomacyScreen(); }
@@ -855,8 +855,8 @@ extern "C" const char * __cdecl momcore_305(CvThroneRoomInfo* self)
 extern "C" int __cdecl momcore_306(CvSpaceShipInfo* self)
 { return self->CvSpaceShipInfo::getEventCode(); }
 // ?getEventTypes@CvUnitFormationInfo@@QBEABV?$vector@W4EntityEventTypes@@V?$allocator@W4EntityEventTypes@@@std@@@std@@XZ
-extern "C" const std::vector<EntityEventTypes> & __cdecl momcore_307(const CvUnitFormationInfo* self)
-{ return self->CvUnitFormationInfo::getEventTypes(); }
+extern "C" void __cdecl momcore_307(const CvUnitFormationInfo* self, ShimStrSink rs)
+{ const std::vector<EntityEventTypes>* r = &self->CvUnitFormationInfo::getEventTypes(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getExchangeAngle@CvArtInfoUnit@@QBEMXZ
 extern "C" float __cdecl momcore_308(const CvArtInfoUnit* self)
 { return self->CvArtInfoUnit::getExchangeAngle(); }
@@ -905,9 +905,6 @@ extern "C" const char * __cdecl momcore_322(const CvCivilizationInfo* self)
 // ?getFlags@CvPopupInfo@@QBEHXZ
 extern "C" int __cdecl momcore_323(const CvPopupInfo* self)
 { return self->CvPopupInfo::getFlags(); }
-// ?getFlashColor@CvTalkingHeadMessage@@QBE?AW4ColorTypes@@XZ
-extern "C" ColorTypes __cdecl momcore_324(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getFlashColor(); }
 // ?getFloat@CvRandom@@QAEMXZ
 extern "C" float __cdecl momcore_325(CvRandom* self)
 { return self->CvRandom::getFloat(); }
@@ -915,11 +912,11 @@ extern "C" float __cdecl momcore_325(CvRandom* self)
 extern "C" FogTypes __cdecl momcore_326(const CvTerrainPlaneInfo* self)
 { return self->CvTerrainPlaneInfo::getFogType(); }
 // ?getFontSymbols@CvGameTextMgr@@QAEXAAV?$vector@V?$vector@GV?$allocator@G@std@@@std@@V?$allocator@V?$vector@GV?$allocator@G@std@@@std@@@2@@std@@AAV?$vector@HV?$allocator@H@std@@@3@@Z
-extern "C" void __cdecl momcore_327(CvGameTextMgr* self, std::vector<std::vector<unsigned short> > & a0, std::vector<int> & a1)
-{ self->CvGameTextMgr::getFontSymbols(a0, a1); }
+extern "C" void __cdecl momcore_327(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<std::vector<unsigned short> > a0v(ShimSerT< std::vector<std::vector<unsigned short> > >::make()); shimSerDecode(a0p, a0n, a0v); std::vector<int> a1v(ShimSerT< std::vector<int> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGameTextMgr::getFontSymbols(a0v, a1v); shimSerSend(a0v, a0s); shimSerRelease(a0v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getFoodBarPercentages@CvCity@@QBE_NAAV?$vector@MV?$allocator@M@std@@@std@@@Z
-extern "C" bool __cdecl momcore_328(const CvCity* self, std::vector<float> & a0)
-{ return self->CvCity::getFoodBarPercentages(a0); }
+extern "C" bool __cdecl momcore_328(const CvCity* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<float> a0v(ShimSerT< std::vector<float> >::make()); shimSerDecode(a0p, a0n, a0v); bool r_ = self->CvCity::getFoodBarPercentages(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); return r_; }
 // ?getFootstepAudioTags@CvGlobals@@QAEAAVCvString@@H@Z
 extern "C" void __cdecl momcore_329(CvGlobals* self, int a0, ShimStrSink rs)
 { const CvString& r = self->CvGlobals::getFootstepAudioTags(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
@@ -932,9 +929,6 @@ extern "C" const char * __cdecl momcore_331(const CvUnit* self)
 // ?getFormationType@CvUnitFormationInfo@@QBEPBDXZ
 extern "C" const char * __cdecl momcore_332(const CvUnitFormationInfo* self)
 { return self->CvUnitFormationInfo::getFormationType(); }
-// ?getFromPlayer@CvTalkingHeadMessage@@QBE?AW4PlayerTypes@@XZ
-extern "C" PlayerTypes __cdecl momcore_333(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getFromPlayer(); }
 // ?getFromState@CvThroneRoomInfo@@QAEHXZ
 extern "C" int __cdecl momcore_334(CvThroneRoomInfo* self)
 { return self->CvThroneRoomInfo::getFromState(); }
@@ -942,8 +936,8 @@ extern "C" int __cdecl momcore_334(CvThroneRoomInfo* self)
 extern "C" CvGameAI & __cdecl momcore_335(CvGlobals* self)
 { return self->CvGlobals::getGame(); }
 // ?getGameMessages@CvPlayer@@QBEABV?$list@VCvTalkingHeadMessage@@V?$allocator@VCvTalkingHeadMessage@@@std@@@std@@XZ
-extern "C" const std::list<CvTalkingHeadMessage> & __cdecl momcore_336(const CvPlayer* self)
-{ return self->CvPlayer::getGameMessages(); }
+extern "C" void __cdecl momcore_336(const CvPlayer* self, ShimStrSink rs)
+{ const std::list<CvTalkingHeadMessage>* r = &self->CvPlayer::getGameMessages(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getGameMultiplayer@CvInitCore@@QBE_NXZ
 extern "C" bool __cdecl momcore_337(const CvInitCore* self)
 { return self->CvInitCore::getGameMultiplayer(); }
@@ -963,20 +957,20 @@ extern "C" void __cdecl momcore_341(const CvInitCore* self, const void* a0p, int
 extern "C" GameStateTypes __cdecl momcore_342(const CvGame* self)
 { return self->CvGame::getGameState(); }
 // ?getGameStatistics@CvEventReporter@@QAEXAAV?$vector@PAUCvStatBase@@V?$allocator@PAUCvStatBase@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_343(CvEventReporter* self, std::vector<CvStatBase *> & a0)
-{ self->CvEventReporter::getGameStatistics(a0); }
+extern "C" void __cdecl momcore_343(CvEventReporter* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvStatBase *> a0v(ShimSerT< std::vector<CvStatBase *> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvEventReporter::getGameStatistics(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getGameTurn@CvGame@@QAEHXZ
 extern "C" int __cdecl momcore_344(CvGame* self)
 { return self->CvGame::getGameTurn(); }
 // ?getGlobeLayerColors@CvPlayer@@QBEXW4GlobeLayerTypes@@HAAV?$vector@VNiColorA@@V?$allocator@VNiColorA@@@std@@@std@@AAV?$vector@UCvPlotIndicatorData@@V?$allocator@UCvPlotIndicatorData@@@std@@@4@@Z
-extern "C" void __cdecl momcore_345(const CvPlayer* self, GlobeLayerTypes a0, int a1, std::vector<NiColorA> & a2, std::vector<CvPlotIndicatorData> & a3)
-{ self->CvPlayer::getGlobeLayerColors(a0, a1, a2, a3); }
+extern "C" void __cdecl momcore_345(const CvPlayer* self, GlobeLayerTypes a0, int a1, const void* a2p, int a2n, ShimStrSink a2s, const void* a3p, int a3n, ShimStrSink a3s)
+{ std::vector<NiColorA> a2v(ShimSerT< std::vector<NiColorA> >::make()); shimSerDecode(a2p, a2n, a2v); std::vector<CvPlotIndicatorData> a3v(ShimSerT< std::vector<CvPlotIndicatorData> >::make()); shimSerDecode(a3p, a3n, a3v); self->CvPlayer::getGlobeLayerColors(a0, a1, a2v, a3v); shimSerSend(a2v, a2s); shimSerRelease(a2v); shimSerSend(a3v, a3s); shimSerRelease(a3v); }
 // ?getGlobeLayerName@CvGameTextMgr@@QAEXW4GlobeLayerTypes@@HAAVCvWString@@@Z
 extern "C" void __cdecl momcore_346(CvGameTextMgr* self, GlobeLayerTypes a0, int a1, const void* a2p, int a2n, ShimStrSink a2s)
 { CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); self->CvGameTextMgr::getGlobeLayerName(a0, a1, a2v); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); }
 // ?getGlobeLayers@CvGame@@QBEXAAV?$vector@UCvGlobeLayerData@@V?$allocator@UCvGlobeLayerData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_347(const CvGame* self, std::vector<CvGlobeLayerData> & a0)
-{ self->CvGame::getGlobeLayers(a0); }
+extern "C" void __cdecl momcore_347(const CvGame* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvGlobeLayerData> a0v(ShimSerT< std::vector<CvGlobeLayerData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGame::getGlobeLayers(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getGlobeviewConfigurationParameters@CvGame@@QAEXW4TeamTypes@@AA_N1@Z
 extern "C" void __cdecl momcore_348(CvGame* self, TeamTypes a0, bool & a1, bool & a2)
 { self->CvGame::getGlobeviewConfigurationParameters(a0, a1, a2); }
@@ -1100,15 +1094,12 @@ extern "C" void __cdecl momcore_387(const CvCity* self, IDInfo* r)
 // ?getIDInfo@CvUnit@@QBE?AUIDInfo@@XZ
 extern "C" void __cdecl momcore_388(const CvUnit* self, IDInfo* r)
 { *r = self->CvUnit::getIDInfo(); }
-// ?getIcon@CvTalkingHeadMessage@@QBEABVCvString@@XZ
-extern "C" void __cdecl momcore_389(const CvTalkingHeadMessage* self, ShimStrSink rs)
-{ const CvString& r = self->CvTalkingHeadMessage::getIcon(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getImprovementDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@0@Z
-extern "C" void __cdecl momcore_390(CvGameTextMgr* self, std::vector<CvWBData> & a0, std::vector<CvWBData> & a1)
-{ self->CvGameTextMgr::getImprovementDataForAS(a0, a1); }
+extern "C" void __cdecl momcore_390(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); std::vector<CvWBData> a1v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGameTextMgr::getImprovementDataForAS(a0v, a1v); shimSerSend(a0v, a0s); shimSerRelease(a0v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getImprovementDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_391(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getImprovementDataForWB(a0); }
+extern "C" void __cdecl momcore_391(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getImprovementDataForWB(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getImprovementInfo@CvGlobals@@QAEAAVCvImprovementInfo@@W4ImprovementTypes@@@Z
 extern "C" CvImprovementInfo & __cdecl momcore_392(CvGlobals* self, ImprovementTypes a0)
 { return self->CvGlobals::getImprovementInfo(a0); }
@@ -1152,8 +1143,8 @@ extern "C" CvArtInfoInterface * __cdecl momcore_404(const CvArtFileMgr* self, co
 extern "C" void __cdecl momcore_405(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
 { CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::getInterfaceCenterText(a0v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?getInterfaceModeInfo@CvGlobals@@QAEAAV?$vector@PAVCvInterfaceModeInfo@@V?$allocator@PAVCvInterfaceModeInfo@@@std@@@std@@XZ
-extern "C" std::vector<CvInterfaceModeInfo *> & __cdecl momcore_406(CvGlobals* self)
-{ return self->CvGlobals::getInterfaceModeInfo(); }
+extern "C" void __cdecl momcore_406(CvGlobals* self, ShimStrSink rs)
+{ const std::vector<CvInterfaceModeInfo *>* r = &self->CvGlobals::getInterfaceModeInfo(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getInterfaceModeInfo@CvGlobals@@QAEAAVCvInterfaceModeInfo@@W4InterfaceModeTypes@@@Z
 extern "C" CvInterfaceModeInfo & __cdecl momcore_407(CvGlobals* self, InterfaceModeTypes a0)
 { return self->CvGlobals::getInterfaceModeInfo(a0); }
@@ -1185,8 +1176,8 @@ extern "C" CvLandscapeInfo & __cdecl momcore_415(CvGlobals* self, int a0)
 extern "C" const char * __cdecl momcore_416(const CvRouteModelInfo* self)
 { return self->CvRouteModelInfo::getLateModelFile(); }
 // ?getLayerAnimationPaths@CvUnit@@QBEXAAV?$vector@W4AnimationPathTypes@@V?$allocator@W4AnimationPathTypes@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_417(const CvUnit* self, std::vector<AnimationPathTypes> & a0)
-{ self->CvUnit::getLayerAnimationPaths(a0); }
+extern "C" void __cdecl momcore_417(const CvUnit* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<AnimationPathTypes> a0v(ShimSerT< std::vector<AnimationPathTypes> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvUnit::getLayerAnimationPaths(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getLayerOrder@CvArtInfoTerrain@@QAEHXZ
 extern "C" int __cdecl momcore_418(CvArtInfoTerrain* self)
 { return self->CvArtInfoTerrain::getLayerOrder(); }
@@ -1208,9 +1199,6 @@ extern "C" LeaderHeadTypes __cdecl momcore_423(const CvPlayer* self)
 // ?getLeaderUnitType@CvUnit@@QBE?BW4UnitTypes@@XZ
 extern "C" const UnitTypes __cdecl momcore_424(const CvUnit* self)
 { return self->CvUnit::getLeaderUnitType(); }
-// ?getLength@CvTalkingHeadMessage@@QBEHXZ
-extern "C" int __cdecl momcore_425(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getLength(); }
 // ?getLightType@CvArtInfoFeature@@QBE?AW4LightTypes@@XZ
 extern "C" LightTypes __cdecl momcore_426(const CvArtInfoFeature* self)
 { return self->CvArtInfoFeature::getLightType(); }
@@ -1283,9 +1271,6 @@ extern "C" CMessageControl & __cdecl momcore_448(CvGlobals* self)
 // ?getMessageQueue@CvGlobals@@QAEAAVCMessageQueue@@XZ
 extern "C" CMessageQueue & __cdecl momcore_449(CvGlobals* self)
 { return self->CvGlobals::getMessageQueue(); }
-// ?getMessageType@CvTalkingHeadMessage@@QBE?AW4InterfaceMessageTypes@@XZ
-extern "C" InterfaceMessageTypes __cdecl momcore_450(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getMessageType(); }
 // ?getMinimapPixels@CvReplayInfo@@QBEPBEXZ
 extern "C" const unsigned char * __cdecl momcore_451(const CvReplayInfo* self)
 { return self->CvReplayInfo::getMinimapPixels(); }
@@ -1613,18 +1598,12 @@ extern "C" int __cdecl momcore_558(CvGlobals* self)
 // ?getNumWorldPickerInfos@CvGlobals@@QAEHXZ
 extern "C" int __cdecl momcore_559(CvGlobals* self)
 { return self->CvGlobals::getNumWorldPickerInfos(); }
-// ?getOffScreenArrows@CvTalkingHeadMessage@@QBE_NXZ
-extern "C" bool __cdecl momcore_560(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getOffScreenArrows(); }
 // ?getOnClickedPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ
 extern "C" void __cdecl momcore_561(const CvPopupInfo* self, ShimStrSink rs)
 { const CvString& r = self->CvPopupInfo::getOnClickedPythonCallback(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getOnFocusPythonCallback@CvPopupInfo@@QBEABVCvString@@XZ
 extern "C" void __cdecl momcore_562(const CvPopupInfo* self, ShimStrSink rs)
 { const CvString& r = self->CvPopupInfo::getOnFocusPythonCallback(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
-// ?getOnScreenArrows@CvTalkingHeadMessage@@QBE_NXZ
-extern "C" bool __cdecl momcore_563(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getOnScreenArrows(); }
 // ?getOption1@CvPopupInfo@@QBE_NXZ
 extern "C" bool __cdecl momcore_564(const CvPopupInfo* self)
 { return self->CvPopupInfo::getOption1(); }
@@ -1659,8 +1638,8 @@ extern "C" float __cdecl momcore_573(CvGlobals* self)
 extern "C" int __cdecl momcore_574(CvSpaceShipInfo* self)
 { return self->CvSpaceShipInfo::getPartNumber(); }
 // ?getPath@CvAnimationPathInfo@@QAEPAV?$vector@U?$pair@HM@std@@V?$allocator@U?$pair@HM@std@@@2@@std@@XZ
-extern "C" std::vector<std::pair<int, float> > * __cdecl momcore_575(CvAnimationPathInfo* self)
-{ return self->CvAnimationPathInfo::getPath(); }
+extern "C" void __cdecl momcore_575(CvAnimationPathInfo* self, ShimStrSink rs)
+{ const std::vector<std::pair<int, float> >* r = self->CvAnimationPathInfo::getPath(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getPath@CvAssetInfoBase@@QBEPBDXZ
 extern "C" const char * __cdecl momcore_576(const CvAssetInfoBase* self)
 { return self->CvAssetInfoBase::getPath(); }
@@ -1734,8 +1713,8 @@ extern "C" CvPlayerOptionInfo & __cdecl momcore_598(CvGlobals* self, PlayerOptio
 extern "C" CvPlayerRecord * __cdecl momcore_599(CvStatistics* self, int a0)
 { return self->CvStatistics::getPlayerRecord(a0); }
 // ?getPlayerStatistics@CvEventReporter@@QAEXW4PlayerTypes@@AAV?$vector@PAUCvStatBase@@V?$allocator@PAUCvStatBase@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_600(CvEventReporter* self, PlayerTypes a0, std::vector<CvStatBase *> & a1)
-{ self->CvEventReporter::getPlayerStatistics(a0, a1); }
+extern "C" void __cdecl momcore_600(CvEventReporter* self, PlayerTypes a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<CvStatBase *> a1v(ShimSerT< std::vector<CvStatBase *> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvEventReporter::getPlayerStatistics(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getPlayerTextColorB@CvPlayer@@QBEHXZ
 extern "C" int __cdecl momcore_601(const CvPlayer* self)
 { return self->CvPlayer::getPlayerTextColorB(); }
@@ -1776,8 +1755,8 @@ extern "C" ColorTypes __cdecl momcore_612(const CvGame* self, CvPlot * a0)
 extern "C" CvUnit * __cdecl momcore_613(const CvGame* self, const CvPlot * a0, int a1)
 { return self->CvGame::getPlotUnit(a0, a1); }
 // ?getPlotUnits@CvGame@@QBEXPBVCvPlot@@AAV?$vector@PAVCvUnit@@V?$allocator@PAVCvUnit@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_614(const CvGame* self, const CvPlot * a0, std::vector<CvUnit *> & a1)
-{ self->CvGame::getPlotUnits(a0, a1); }
+extern "C" void __cdecl momcore_614(const CvGame* self, const CvPlot * a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<CvUnit *> a1v(ShimSerT< std::vector<CvUnit *> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGame::getPlotUnits(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getPlotsPerCellX@CvLandscapeInfo@@QBEHXZ
 extern "C" int __cdecl momcore_615(const CvLandscapeInfo* self)
 { return self->CvLandscapeInfo::getPlotsPerCellX(); }
@@ -1797,14 +1776,14 @@ extern "C" float __cdecl momcore_619(const CvPlot* self)
 extern "C" float __cdecl momcore_620(const CvPlot* self)
 { return self->CvPlot::getPointY(); }
 // ?getPopups@CvPlayer@@QBEABV?$list@PAVCvPopupInfo@@V?$allocator@PAVCvPopupInfo@@@std@@@std@@XZ
-extern "C" const std::list<CvPopupInfo *> & __cdecl momcore_621(const CvPlayer* self)
-{ return self->CvPlayer::getPopups(); }
+extern "C" void __cdecl momcore_621(const CvPlayer* self, ShimStrSink rs)
+{ const std::list<CvPopupInfo *>* r = &self->CvPlayer::getPopups(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getPortal@CvGlobals@@QAEAAVCvPortal@@XZ
 extern "C" CvPortal & __cdecl momcore_622(CvGlobals* self)
 { return self->CvGlobals::getPortal(); }
 // ?getProductionBarPercentages@CvCity@@QBE_NAAV?$vector@MV?$allocator@M@std@@@std@@@Z
-extern "C" bool __cdecl momcore_623(const CvCity* self, std::vector<float> & a0)
-{ return self->CvCity::getProductionBarPercentages(a0); }
+extern "C" bool __cdecl momcore_623(const CvCity* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<float> a0v(ShimSerT< std::vector<float> >::make()); shimSerDecode(a0p, a0n, a0v); bool r_ = self->CvCity::getProductionBarPercentages(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); return r_; }
 // ?getProjectArtType@CvTeam@@QBEHW4ProjectTypes@@H@Z
 extern "C" int __cdecl momcore_624(const CvTeam* self, ProjectTypes a0, int a1)
 { return self->CvTeam::getProjectArtType(a0, a1); }
@@ -1821,8 +1800,8 @@ extern "C" int __cdecl momcore_627(const CvTeam* self, ProjectTypes a0, bool a1)
 extern "C" ProjectTypes __cdecl momcore_628(CvSpaceShipInfo* self)
 { return self->CvSpaceShipInfo::getProjectType(); }
 // ?getPromotionDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_629(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getPromotionDataForWB(a0); }
+extern "C" void __cdecl momcore_629(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getPromotionDataForWB(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getPythonButtonArt@CvPopupInfo@@QBEABVCvString@@H@Z
 extern "C" void __cdecl momcore_630(const CvPopupInfo* self, int a0, ShimStrSink rs)
 { const CvString& r = self->CvPopupInfo::getPythonButtonArt(a0); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
@@ -1845,8 +1824,8 @@ extern "C" float __cdecl momcore_635(const CvArtInfoUnit* self)
 extern "C" bool __cdecl momcore_636(const CvInitCore* self, PlayerTypes a0)
 { return self->CvInitCore::getReady(a0); }
 // ?getReligionDataForWB@CvGameTextMgr@@QAEX_NAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_637(CvGameTextMgr* self, bool a0, std::vector<CvWBData> & a1)
-{ self->CvGameTextMgr::getReligionDataForWB(a0, a1); }
+extern "C" void __cdecl momcore_637(CvGameTextMgr* self, bool a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<CvWBData> a1v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGameTextMgr::getReligionDataForWB(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getReligionFounded@CvPlayerRecord@@QBE_NW4ReligionTypes@@@Z
 extern "C" bool __cdecl momcore_638(const CvPlayerRecord* self, ReligionTypes a0)
 { return self->CvPlayerRecord::getReligionFounded(a0); }
@@ -1973,9 +1952,6 @@ extern "C" void __cdecl momcore_678(const CvInitCore* self, PlayerTypes a0, Shim
 // ?getSmtpHost@CvPlayer@@QBE?BVCvString@@XZ
 extern "C" void __cdecl momcore_679(const CvPlayer* self, ShimStrSink rs)
 { CvString r = self->CvPlayer::getSmtpHost(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
-// ?getSound@CvTalkingHeadMessage@@QBEABVCvString@@XZ
-extern "C" void __cdecl momcore_680(const CvTalkingHeadMessage* self, ShimStrSink rs)
-{ const CvString& r = self->CvTalkingHeadMessage::getSound(); rs.fn(rs.ctx, r.c_str(), (int)r.size()); }
 // ?getSoundScriptId@CvPlot@@QBEHXZ
 extern "C" int __cdecl momcore_681(const CvPlot* self)
 { return self->CvPlot::getSoundScriptId(); }
@@ -2024,9 +2000,6 @@ extern "C" unsigned int __cdecl momcore_695(const CvInitCore* self)
 // ?getSynchLogging@CvGlobals@@QAEAA_NXZ
 extern "C" bool & __cdecl momcore_696(CvGlobals* self)
 { return self->CvGlobals::getSynchLogging(); }
-// ?getTarget@CvTalkingHeadMessage@@QBE?AW4ChatTargetTypes@@XZ
-extern "C" ChatTargetTypes __cdecl momcore_697(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getTarget(); }
 // ?getTeam@CvCity@@QBE?AW4TeamTypes@@XZ
 extern "C" TeamTypes __cdecl momcore_698(const CvCity* self)
 { return self->CvCity::getTeam(); }
@@ -2046,17 +2019,17 @@ extern "C" CvTeamAI & __cdecl momcore_702(TeamTypes a0)
 extern "C" int __cdecl momcore_703(const CvGame* self, TeamTypes a0)
 { return self->CvGame::getTeamScore(a0); }
 // ?getTechDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_704(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getTechDataForAS(a0); }
+extern "C" void __cdecl momcore_704(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getTechDataForAS(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getTechDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_705(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getTechDataForWB(a0); }
+extern "C" void __cdecl momcore_705(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getTechDataForWB(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getTerrainArtInfo@CvArtFileMgr@@QBEPAVCvArtInfoTerrain@@PBD@Z
 extern "C" CvArtInfoTerrain * __cdecl momcore_706(const CvArtFileMgr* self, const char * a0)
 { return self->CvArtFileMgr::getTerrainArtInfo(a0); }
 // ?getTerrainDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@000@Z
-extern "C" void __cdecl momcore_707(CvGameTextMgr* self, std::vector<CvWBData> & a0, std::vector<CvWBData> & a1, std::vector<CvWBData> & a2, std::vector<CvWBData> & a3)
-{ self->CvGameTextMgr::getTerrainDataForWB(a0, a1, a2, a3); }
+extern "C" void __cdecl momcore_707(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, const void* a1p, int a1n, ShimStrSink a1s, const void* a2p, int a2n, ShimStrSink a2s, const void* a3p, int a3n, ShimStrSink a3s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); std::vector<CvWBData> a1v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a1p, a1n, a1v); std::vector<CvWBData> a2v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a2p, a2n, a2v); std::vector<CvWBData> a3v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a3p, a3n, a3v); self->CvGameTextMgr::getTerrainDataForWB(a0v, a1v, a2v, a3v); shimSerSend(a0v, a0s); shimSerRelease(a0v); shimSerSend(a1v, a1s); shimSerRelease(a1v); shimSerSend(a2v, a2s); shimSerRelease(a2v); shimSerSend(a3v, a3s); shimSerRelease(a3v); }
 // ?getTerrainInfo@CvGlobals@@QAEAAVCvTerrainInfo@@W4TerrainTypes@@@Z
 extern "C" CvTerrainInfo & __cdecl momcore_708(CvGlobals* self, TerrainTypes a0)
 { return self->CvGlobals::getTerrainInfo(a0); }
@@ -2067,8 +2040,8 @@ extern "C" CvTerrainPlaneInfo & __cdecl momcore_709(CvGlobals* self, int a0)
 extern "C" TerrainTypes __cdecl momcore_710(const CvPlot* self)
 { return self->CvPlot::getTerrainType(); }
 // ?getTerritoryDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_711(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getTerritoryDataForWB(a0); }
+extern "C" void __cdecl momcore_711(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getTerritoryDataForWB(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getText@CvInfoBase@@QBEPBGXZ
 extern "C" const unsigned short * __cdecl momcore_712(const CvInfoBase* self)
 { return self->CvInfoBase::getText(); }
@@ -2130,8 +2103,8 @@ extern "C" int __cdecl momcore_730(CvThroneRoomInfo* self)
 extern "C" void __cdecl momcore_732(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, PlayerTypes a1, PlayerTypes a2, bool a3)
 { CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvGameTextMgr::getTradeScreenHeader(a0v, a1, a2, a3); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
 // ?getTradeScreenIcons@CvGameTextMgr@@QAEXAAV?$vector@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@V?$allocator@U?$pair@VCvString@@UCvWidgetDataStruct@@@std@@@2@@std@@W4PlayerTypes@@@Z
-extern "C" void __cdecl momcore_733(CvGameTextMgr* self, std::vector<std::pair<CvString, CvWidgetDataStruct> > & a0, PlayerTypes a1)
-{ self->CvGameTextMgr::getTradeScreenIcons(a0, a1); }
+extern "C" void __cdecl momcore_733(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, PlayerTypes a1)
+{ std::vector<std::pair<CvString, CvWidgetDataStruct> > a0v(ShimSerT< std::vector<std::pair<CvString, CvWidgetDataStruct> > >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getTradeScreenIcons(a0v, a1); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getTradeScreenTitleIcon@CvGameTextMgr@@QAEXAAVCvString@@AAUCvWidgetDataStruct@@W4PlayerTypes@@@Z
 extern "C" void __cdecl momcore_734(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s, CvWidgetDataStruct & a1, PlayerTypes a2)
 { CvString a0v; if (a0n > 0) a0v.assign((const char*)a0p, a0n); self->CvGameTextMgr::getTradeScreenTitleIcon(a0v, a1, a2); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); }
@@ -2159,9 +2132,6 @@ extern "C" const char * __cdecl momcore_741(const CvWaterPlaneInfo* self)
 // ?getTransitionType@CvSlideShowInfo@@QAEPBDXZ
 extern "C" const char * __cdecl momcore_742(CvSlideShowInfo* self)
 { return self->CvSlideShowInfo::getTransitionType(); }
-// ?getTurn@CvTalkingHeadMessage@@QBEHXZ
-extern "C" int __cdecl momcore_743(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getTurn(); }
 // ?getTurnSlice@CvGame@@QBEHXZ
 extern "C" int __cdecl momcore_744(const CvGame* self)
 { return self->CvGame::getTurnSlice(); }
@@ -2202,11 +2172,11 @@ extern "C" CvArtInfoUnit * __cdecl momcore_756(const CvArtFileMgr* self, const c
 extern "C" const CvArtInfoUnit * __cdecl momcore_757(const CvPlayer* self, UnitTypes a0, int a1)
 { return self->CvPlayer::getUnitArtInfo(a0, a1); }
 // ?getUnitDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_758(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getUnitDataForAS(a0); }
+extern "C" void __cdecl momcore_758(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getUnitDataForAS(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getUnitDataForWB@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_759(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getUnitDataForWB(a0); }
+extern "C" void __cdecl momcore_759(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getUnitDataForWB(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getUnitDomain@CvGame@@QBE?AW4DomainTypes@@W4UnitTypes@@@Z
 extern "C" DomainTypes __cdecl momcore_760(const CvGame* self, UnitTypes a0)
 { return self->CvGame::getUnitDomain(a0); }
@@ -2241,8 +2211,8 @@ extern "C" bool __cdecl momcore_769(const CvInitCore* self, VictoryTypes a0)
 extern "C" CvVictoryInfo & __cdecl momcore_770(CvGlobals* self, VictoryTypes a0)
 { return self->CvGlobals::getVictoryInfo(a0); }
 // ?getVisibilityDataForAS@CvGameTextMgr@@QAEXAAV?$vector@UCvWBData@@V?$allocator@UCvWBData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_771(CvGameTextMgr* self, std::vector<CvWBData> & a0)
-{ self->CvGameTextMgr::getVisibilityDataForAS(a0); }
+extern "C" void __cdecl momcore_771(CvGameTextMgr* self, const void* a0p, int a0n, ShimStrSink a0s)
+{ std::vector<CvWBData> a0v(ShimSerT< std::vector<CvWBData> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvGameTextMgr::getVisibilityDataForAS(a0v); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getVisible@CvGameOptionInfo@@QBE_NXZ
 extern "C" bool __cdecl momcore_772(const CvGameOptionInfo* self)
 { return self->CvGameOptionInfo::getVisible(); }
@@ -2250,11 +2220,11 @@ extern "C" bool __cdecl momcore_772(const CvGameOptionInfo* self)
 extern "C" void __cdecl momcore_773(CvPlot* self, BonusTypes & a0, bool & a1, bool & a2)
 { self->CvPlot::getVisibleBonusState(a0, a1, a2); }
 // ?getVisibleBuildings@CvCity@@QAEXAAV?$list@W4BuildingTypes@@V?$allocator@W4BuildingTypes@@@std@@@std@@AAH@Z
-extern "C" void __cdecl momcore_774(CvCity* self, std::list<BuildingTypes> & a0, int & a1)
-{ self->CvCity::getVisibleBuildings(a0, a1); }
+extern "C" void __cdecl momcore_774(CvCity* self, const void* a0p, int a0n, ShimStrSink a0s, int & a1)
+{ std::list<BuildingTypes> a0v(ShimSerT< std::list<BuildingTypes> >::make()); shimSerDecode(a0p, a0n, a0v); self->CvCity::getVisibleBuildings(a0v, a1); shimSerSend(a0v, a0s); shimSerRelease(a0v); }
 // ?getVisibleEffects@CvCity@@QAEXW4ZoomLevelTypes@@AAV?$vector@PBDV?$allocator@PBD@std@@@std@@@Z
-extern "C" void __cdecl momcore_775(CvCity* self, ZoomLevelTypes a0, std::vector<const char *> & a1)
-{ self->CvCity::getVisibleEffects(a0, a1); }
+extern "C" void __cdecl momcore_775(CvCity* self, ZoomLevelTypes a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<const char *> a1v(ShimSerT< std::vector<const char *> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvCity::getVisibleEffects(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?getVisibleImprovementState@CvPlot@@QAEXAAW4ImprovementTypes@@AA_N@Z
 extern "C" void __cdecl momcore_776(CvPlot* self, ImprovementTypes & a0, bool & a1)
 { self->CvPlot::getVisibleImprovementState(a0, a1); }
@@ -2265,8 +2235,8 @@ extern "C" PlayerTypes __cdecl momcore_777(const CvUnit* self, TeamTypes a0)
 extern "C" bool __cdecl momcore_778(const CvInitCore* self)
 { return self->CvInitCore::getWBMapScript(); }
 // ?getWallOverridePoints@CvCity@@QBEABV?$vector@U?$pair@MM@std@@V?$allocator@U?$pair@MM@std@@@2@@std@@XZ
-extern "C" const std::vector<std::pair<float, float> > & __cdecl momcore_779(const CvCity* self)
-{ return self->CvCity::getWallOverridePoints(); }
+extern "C" void __cdecl momcore_779(const CvCity* self, ShimStrSink rs)
+{ const std::vector<std::pair<float, float> >* r = &self->CvCity::getWallOverridePoints(); if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }
 // ?getWaterHeight@CvLandscapeInfo@@QBEHXZ
 extern "C" int __cdecl momcore_780(const CvLandscapeInfo* self)
 { return self->CvLandscapeInfo::getWaterHeight(); }
@@ -2312,9 +2282,6 @@ extern "C" int __cdecl momcore_793(const CvCity* self)
 // ?getX@CvPlot@@QBEHXZ
 extern "C" int __cdecl momcore_794(const CvPlot* self)
 { return self->CvPlot::getX(); }
-// ?getX@CvTalkingHeadMessage@@QBEHXZ
-extern "C" int __cdecl momcore_795(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getX(); }
 // ?getX@CvUnit@@QBEHXZ
 extern "C" int __cdecl momcore_796(const CvUnit* self)
 { return self->CvUnit::getX(); }
@@ -2330,9 +2297,6 @@ extern "C" int __cdecl momcore_799(const CvCity* self)
 // ?getY@CvPlot@@QBEHXZ
 extern "C" int __cdecl momcore_800(const CvPlot* self)
 { return self->CvPlot::getY(); }
-// ?getY@CvTalkingHeadMessage@@QBEHXZ
-extern "C" int __cdecl momcore_801(const CvTalkingHeadMessage* self)
-{ return self->CvTalkingHeadMessage::getY(); }
 // ?getY@CvUnit@@QBEHXZ
 extern "C" int __cdecl momcore_802(const CvUnit* self)
 { return self->CvUnit::getY(); }
@@ -2454,8 +2418,8 @@ extern "C" void __cdecl momcore_840(CvGame* self)
 extern "C" void __cdecl momcore_841(const CvGame* self)
 { self->CvGame::initSelection(); }
 // ?initializeTags@CvDllTranslator@@SAXAAVCvWString@@000000AAV?$map@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@U?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCvWString@@@std@@@2@@std@@1@Z
-extern "C" void __cdecl momcore_842(const void* a0p, int a0n, ShimStrSink a0s, const void* a1p, int a1n, ShimStrSink a1s, const void* a2p, int a2n, ShimStrSink a2s, const void* a3p, int a3n, ShimStrSink a3s, const void* a4p, int a4n, ShimStrSink a4s, const void* a5p, int a5n, ShimStrSink a5s, const void* a6p, int a6n, ShimStrSink a6s, std::map<std::basic_string<unsigned short>, CvWString> & a7, std::map<std::basic_string<unsigned short>, CvWString> & a8)
-{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); CvWString a3v; if (a3n > 0) a3v.assign((const unsigned short*)a3p, a3n); CvWString a4v; if (a4n > 0) a4v.assign((const unsigned short*)a4p, a4n); CvWString a5v; if (a5n > 0) a5v.assign((const unsigned short*)a5p, a5n); CvWString a6v; if (a6n > 0) a6v.assign((const unsigned short*)a6p, a6n); CvDllTranslator::initializeTags(a0v, a1v, a2v, a3v, a4v, a5v, a6v, a7, a8); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); if (a1n >= 0) a1s.fn(a1s.ctx, a1v.c_str(), (int)a1v.size()); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); if (a3n >= 0) a3s.fn(a3s.ctx, a3v.c_str(), (int)a3v.size()); if (a4n >= 0) a4s.fn(a4s.ctx, a4v.c_str(), (int)a4v.size()); if (a5n >= 0) a5s.fn(a5s.ctx, a5v.c_str(), (int)a5v.size()); if (a6n >= 0) a6s.fn(a6s.ctx, a6v.c_str(), (int)a6v.size()); }
+extern "C" void __cdecl momcore_842(const void* a0p, int a0n, ShimStrSink a0s, const void* a1p, int a1n, ShimStrSink a1s, const void* a2p, int a2n, ShimStrSink a2s, const void* a3p, int a3n, ShimStrSink a3s, const void* a4p, int a4n, ShimStrSink a4s, const void* a5p, int a5n, ShimStrSink a5s, const void* a6p, int a6n, ShimStrSink a6s, const void* a7p, int a7n, ShimStrSink a7s, const void* a8p, int a8n, ShimStrSink a8s)
+{ CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); CvWString a2v; if (a2n > 0) a2v.assign((const unsigned short*)a2p, a2n); CvWString a3v; if (a3n > 0) a3v.assign((const unsigned short*)a3p, a3n); CvWString a4v; if (a4n > 0) a4v.assign((const unsigned short*)a4p, a4n); CvWString a5v; if (a5n > 0) a5v.assign((const unsigned short*)a5p, a5n); CvWString a6v; if (a6n > 0) a6v.assign((const unsigned short*)a6p, a6n); std::map<std::basic_string<unsigned short>, CvWString> a7v(ShimSerT< std::map<std::basic_string<unsigned short>, CvWString> >::make()); shimSerDecode(a7p, a7n, a7v); std::map<std::basic_string<unsigned short>, CvWString> a8v(ShimSerT< std::map<std::basic_string<unsigned short>, CvWString> >::make()); shimSerDecode(a8p, a8n, a8v); CvDllTranslator::initializeTags(a0v, a1v, a2v, a3v, a4v, a5v, a6v, a7v, a8v); if (a0n >= 0) a0s.fn(a0s.ctx, a0v.c_str(), (int)a0v.size()); if (a1n >= 0) a1s.fn(a1s.ctx, a1v.c_str(), (int)a1v.size()); if (a2n >= 0) a2s.fn(a2s.ctx, a2v.c_str(), (int)a2v.size()); if (a3n >= 0) a3s.fn(a3s.ctx, a3v.c_str(), (int)a3v.size()); if (a4n >= 0) a4s.fn(a4s.ctx, a4v.c_str(), (int)a4v.size()); if (a5n >= 0) a5s.fn(a5s.ctx, a5v.c_str(), (int)a5v.size()); if (a6n >= 0) a6s.fn(a6s.ctx, a6v.c_str(), (int)a6v.size()); shimSerSend(a7v, a7s); shimSerRelease(a7v); shimSerSend(a8v, a8s); shimSerRelease(a8v); }
 // ?isAIPlayable@CvCivilizationInfo@@QBE_NXZ
 extern "C" bool __cdecl momcore_843(const CvCivilizationInfo* self)
 { return self->CvCivilizationInfo::isAIPlayable(); }
@@ -3098,9 +3062,6 @@ extern "C" void __cdecl momcore_1055(CvPopupInfo* self, int a0)
 // ?setForceControl@CvInitCore@@QAEXW4ForceControlTypes@@_N@Z
 extern "C" void __cdecl momcore_1056(CvInitCore* self, ForceControlTypes a0, bool a1)
 { self->CvInitCore::setForceControl(a0, a1); }
-// ?setFromPlayer@CvTalkingHeadMessage@@QAEXW4PlayerTypes@@@Z
-extern "C" void __cdecl momcore_1057(CvTalkingHeadMessage* self, PlayerTypes a0)
-{ self->CvTalkingHeadMessage::setFromPlayer(a0); }
 // ?setGameName@CvInitCore@@QAEXABVCvWString@@@Z
 extern "C" void __cdecl momcore_1058(CvInitCore* self, const void* a0p, int a0n)
 { CvWString a0v; if (a0n > 0) a0v.assign((const unsigned short*)a0p, a0n); self->CvInitCore::setGameName(a0v); }
@@ -3158,9 +3119,6 @@ extern "C" void __cdecl momcore_1075(CvInitCore* self, PlayerTypes a0, LeaderHea
 // ?setLeaderName@CvInitCore@@QAEXW4PlayerTypes@@ABVCvWString@@@Z
 extern "C" void __cdecl momcore_1076(CvInitCore* self, PlayerTypes a0, const void* a1p, int a1n)
 { CvWString a1v; if (a1n > 0) a1v.assign((const unsigned short*)a1p, a1n); self->CvInitCore::setLeaderName(a0, a1v); }
-// ?setLength@CvTalkingHeadMessage@@QAEXH@Z
-extern "C" void __cdecl momcore_1077(CvTalkingHeadMessage* self, int a0)
-{ self->CvTalkingHeadMessage::setLength(a0); }
 // ?setMPDiplomacyScreen@CvGlobals@@QAEXPAVCMPDiplomacyScreen@@@Z
 extern "C" void __cdecl momcore_1078(CvGlobals* self, CMPDiplomacyScreen * a0)
 { self->CvGlobals::setMPDiplomacyScreen(a0); }
@@ -3290,9 +3248,6 @@ extern "C" void __cdecl momcore_1119(CvInitCore* self, const void* a0p, int a0n)
 // ?setSetupData@CvGlobals@@QAEXPAVCvSetupData@@@Z
 extern "C" void __cdecl momcore_1120(CvGlobals* self, CvSetupData * a0)
 { self->CvGlobals::setSetupData(a0); }
-// ?setShown@CvTalkingHeadMessage@@QAEX_N@Z
-extern "C" void __cdecl momcore_1121(CvTalkingHeadMessage* self, bool a0)
-{ self->CvTalkingHeadMessage::setShown(a0); }
 // ?setSlotClaim@CvInitCore@@QAEXW4PlayerTypes@@W4SlotClaim@@@Z
 extern "C" void __cdecl momcore_1122(CvInitCore* self, PlayerTypes a0, SlotClaim a1)
 { self->CvInitCore::setSlotClaim(a0, a1); }
@@ -3314,9 +3269,6 @@ extern "C" void __cdecl momcore_1127(CvGlobals* self, FAStar * a0)
 // ?setSyncRandSeed@CvInitCore@@QAEXI@Z
 extern "C" void __cdecl momcore_1128(CvInitCore* self, unsigned int a0)
 { self->CvInitCore::setSyncRandSeed(a0); }
-// ?setTarget@CvTalkingHeadMessage@@QAEXW4ChatTargetTypes@@@Z
-extern "C" void __cdecl momcore_1129(CvTalkingHeadMessage* self, ChatTargetTypes a0)
-{ self->CvTalkingHeadMessage::setTarget(a0); }
 // ?setTeam@CvInitCore@@QAEXW4PlayerTypes@@W4TeamTypes@@@Z
 extern "C" void __cdecl momcore_1130(CvInitCore* self, PlayerTypes a0, TeamTypes a1)
 { self->CvInitCore::setTeam(a0, a1); }
@@ -3420,8 +3372,8 @@ extern "C" void __cdecl momcore_1162(CvPlayer* self)
 extern "C" int * __cdecl momcore_1163(int a0, CvRandom & a1)
 { return ::shuffle(a0, a1); }
 // ?startFlyoutMenu@CvGame@@QBEXPBVCvPlot@@AAV?$vector@UCvFlyoutMenuData@@V?$allocator@UCvFlyoutMenuData@@@std@@@std@@@Z
-extern "C" void __cdecl momcore_1164(const CvGame* self, const CvPlot * a0, std::vector<CvFlyoutMenuData> & a1)
-{ self->CvGame::startFlyoutMenu(a0, a1); }
+extern "C" void __cdecl momcore_1164(const CvGame* self, const CvPlot * a0, const void* a1p, int a1n, ShimStrSink a1s)
+{ std::vector<CvFlyoutMenuData> a1v(ShimSerT< std::vector<CvFlyoutMenuData> >::make()); shimSerDecode(a1p, a1n, a1v); self->CvGame::startFlyoutMenu(a0, a1v); shimSerSend(a1v, a1s); shimSerRelease(a1v); }
 // ?testExtendedGame@CvGame@@QAEXXZ
 extern "C" void __cdecl momcore_1165(CvGame* self)
 { self->CvGame::testExtendedGame(); }
@@ -3550,4 +3502,4 @@ extern "C" void __cdecl momcore_1206(CvGlobals* self, FDataStreamBase * a0)
 { self->CvGlobals::writeUnitInfoArray(a0); }
 
 // Fingerprint of the entry signatures (the shim checks it at attach).
-extern "C" unsigned __cdecl momcore_apiSig() { return 0x4A8CFF48u; }
+extern "C" unsigned __cdecl momcore_apiSig() { return 0x7A5714FEu; }

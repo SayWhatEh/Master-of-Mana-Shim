@@ -1,0 +1,1175 @@
+# shim audit: run start (3b.3a identity translation + provenance check)
+UNKNOWN Group 064316C0 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers
+Area                0          0        0        0
+City           401406    4822783        0      132
+Deal                0          0        0        0
+Game           401476     401465        0        1
+Globals      12910411   12910407        0        1
+Group            4840     231272        1        3
+Map           5344190    5344179        0        1
+Player        3343465    4347267        0       58
+Plot          3432632    6028886        0     2992
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           994859    3050577        0     1911
+site export CvSelectionGroup::uninit this: 1 unknown
+# run end
+# shim audit: run start (3b.3a identity translation + provenance check)
+UNKNOWN Group 063F2080 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers
+Area                0          0        0        0
+City           522054    5014172        0      132
+Deal                0          0        0        0
+Game           573070     573059        0        1
+Globals      13839025   13839011        0        1
+Group            5279     296894        1        3
+Map           5378301    5378290        0        1
+Player        3467566    5265171        0       58
+Plot          4260789    8371575        0     2992
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1783849    4919727        0     1909
+site export CvSelectionGroup::uninit this: 1 unknown
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+UNKNOWN Group 063910E0 at export CvSelectionGroup::uninit this
+NOTPROXY Plot 5F45BE14 at export CvGame::getPlotUnits param 0
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           428466    4878089        0      132
+Deal                0          0        0        0
+Game           439807     439796        0        1
+Globals      13136496   13136495        0        1
+Group            4854     246194        1        3
+Map           5351221    5351210        0        1
+Player        3371219    4550581        0       58
+Plot          3617727    6590434        1        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1169528    3468200        0     1907
+stand-ins Plot: created 2992, destroyed 2992
+site export CvGame::getPlotUnits param 0: 1 unexpected
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+UNKNOWN Group 06414058 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City                0          0        0        0
+Deal                0          0        0        0
+Game                1          1        0        1
+Globals          1663       1662        0        1
+Group               0          2        1        1
+Map                 0          0        0        0
+Player              0          0        0        0
+Plot                0          0        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team                0          0        0        0
+Unit                0          0        0        0
+stand-ins Plot: created 0, destroyed 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+UNKNOWN Group 061FECC8 at export CvSelectionGroup::uninit this
+NOTPROXY Plot 5F3EAE14 at export CvGame::getPlotUnits param 0
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           388998    4814327        0      132
+Deal                0          0        0        0
+Game           382789     382778        0        1
+Globals      12730626   12730622        0        1
+Group            4747     224365        1        3
+Map           5340755    5340744        0        1
+Player        3330652    4251901        0       58
+Plot          3347131    5827645        1        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           912932    2852470        0     1909
+stand-ins Plot: created 2992, destroyed 2992
+site export CvGame::getPlotUnits param 0: 1 unexpected
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 06242E58 at export CvSelectionGroup::uninit this
+NOTPROXY Unit 7E3602F8 at export CvGame::getPlotUnits param 1 elements
+NOTPROXY Unit 8182CDF8 at export CvGame::getPlotUnits param 1 elements
+NOTPROXY Unit 9E29C860 at export CvGame::getPlotUnits param 1 elements
+NOTPROXY Unit 8B3D6CC8 at export CvGame::getPlotUnits param 1 elements
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           240352    3873069        0      132
+Deal                0          0        0        0
+Game           232838     232831        0        1
+Globals      11085958   11085953        0        1
+Group               0     144829        1        1
+Map           5140016    5140009        0        1
+Player        2745530    3244667        0       58
+Plot          2814205    4519896        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              357          0        0       51
+Unit           500692    1663271        4     1842  (stand-ins)
+stand-ins Plot: created 2992, destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1927, destroyed 85, core objects passed back 0, entity fixes 0
+site export CvGame::getPlotUnits param 1 elements: 4 unexpected
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 06177EC0 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           104066    2930274        0      132
+Deal                0          0        0        0
+Game           133979     133977        0        1
+Globals       6524931    6524932        0        1
+Group               0      70591        1        1
+Map           2631741    2631739        0        1
+Player        2191105    2589960        0       58
+Plot          1865716    3463531        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              102          0        0       51
+Unit           399659    1134213        0     1830  (stand-ins)
+stand-ins Plot: created 2992, destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1847, destroyed 17, core objects passed back 0, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 06462F38 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           306965    4366762        0      132
+Deal                0          0        0        0
+Game           302380     302371        0        1
+Globals      12296189   12296192        0        1
+Group               0     178908        1        1
+Map           5236969    5236960        0        1
+Player        3057220    3751886        0       58
+Plot          3066142    5153922        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              459          0        0       51
+Unit           695533    2219073        0     1855  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1957, core object destroyed 102, core objects passed back 0, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 0634D0F8 at export CvSelectionGroup::uninit this
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           363065    4454996        0      132
+Deal                0          0        0        0
+Game           382803     382794        0        1
+Globals      12262377   12262378        0        1
+Group               0     210473        1        1
+Map           5254219    5254210        0        1
+Player        3114202    4171307        0       58
+Plot          3443901    6232872        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              459          0        0       51
+Unit          1055971    3080078        0     1855  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1957, core object destroyed 102, core objects passed back 0, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 0641CD58 at export CvSelectionGroup::uninit this
+# FAULT ---------------------------------------------------------------
+FAULT code C0000005 at MoMCore.dll+0x1A9EF8 (thread 26636)
+FAULT read of 000000C4 (unmapped)
+FAULT bytes 8B 47 04 85 C0 74 20 8B 4F 08 2B C8 B8 93 24 49
+FAULT eax 001AF914 001AF914 (data)
+FAULT ebx 00000000 NULL
+FAULT ecx 00000000 NULL
+FAULT edx 001AF970 001AF970 (data)
+FAULT esi 7E559360 7E559360 (Unit stand-in)
+FAULT edi 000000C0 000000C0 (unmapped)
+FAULT ebp 00000000 NULL
+FAULT esp 001AF8B0 001AF8B0 (data)
+FAULT stack[2] CvGameCoreDLL.dll+0xFB30
+FAULT stack[3] CvGameCoreDLL.dll+0x11610
+FAULT stack[12] MoMCore.dll+0x4FD331
+FAULT stack[14] MoMCore.dll+0x2968FE
+FAULT stack[16] CvGameCoreDLL.dll+0xF9A0
+FAULT stack[20] ntdll.dll+0x80D40
+FAULT stack[26] MoMCore.dll+0x501761
+FAULT stack[28] Civ4BeyondSword.exe+0x20D82B
+FAULT stack[32] CvGameCoreDLL.dll+0xF9A0
+FAULT stack[33] CvGameCoreDLL.dll+0x11610
+FAULT stack[40] MSVCR71.dll+0x16DB
+FAULT stack[42] ntdll.dll+0x3D1FA
+FAULT stack[44] KERNEL32.DLL+0x2364B
+FAULT stack[47] CvGameCoreDLL.dll+0xF9A0
+FAULT stack[48] CvGameCoreDLL.dll+0xFB30
+FAULT stack[50] CvGameCoreDLL.dll+0x2C21
+FAULT stack[56] Civ4BeyondSword.exe+0x5D99DB
+FAULT stack[58] Civ4BeyondSword.exe+0x20D7A9
+FAULT stack[64] CvGameCoreDLL.dll+0x122D0
+FAULT stack[68] Civ4BeyondSword.exe+0x5E162A
+FAULT stack[70] Civ4BeyondSword.exe+0x20C96B
+FAULT stack[73] CvGameCoreDLL.dll+0xF930
+FAULT stack[77] MSVCP71.dll+0x1E96
+FAULT stack[80] MoMCore.dll+0x1EA397
+FAULT stack[87] CvGameCoreDLL.dll+0x2C21
+FAULT stack[89] MoMCore.dll+0x4E75BE
+FAULT stack[91] CvGameCoreDLL.dll+0x5169
+FAULT stack[93] Civ4BeyondSword.exe+0x5E9AE3
+FAULT stack[95] Civ4BeyondSword.exe+0x20C880
+FAULT stack[104] MoMCore.dll+0x25A56F
+FAULT stack[110] MoMCore.dll+0x1F3D90
+FAULT stack[115] MoMCore.dll+0x1EA397
+FAULT stack[119] MoMCore.dll+0x295499
+FAULT stack[121] MoMCore.dll+0x29D60F
+FAULT stack[123] Civ4BeyondSword.exe+0x60406E
+FAULT stack[125] Civ4BeyondSword.exe+0xD822E
+FAULT stack[127] MoMCore.dll+0x2B4388
+FAULT stack[133] MoMCore.dll+0x2723E5
+FAULT stack[135] MoMCore.dll+0x2723F6
+FAULT stack[142] MoMCore.dll+0x27604B
+FAULT stack[151] MoMCore.dll+0x29E1D6
+FAULT stack[153] MoMCore.dll+0x29E1E4
+FAULT stack[155] MoMCore.dll+0x272FDE
+FAULT stack[156] MoMCore.dll+0x276F61
+FAULT stack[164] MoMCore.dll+0x29E1D6
+FAULT stack[166] MoMCore.dll+0x29E1E4
+FAULT stack[168] MoMCore.dll+0x272FDE
+FAULT stack[170] MoMCore.dll+0x272B25
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::shouldShowEnemyGlow this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationPadTime this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationMaxSpeed this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFormationType this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getBuildType this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getFormationType this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationMaxSpeed this
+FAULT recent C Unit   7E55F940 -> 7E5A9CA0 export CvUnit::getAnimationMaxSpeed this
+FAULT recent X Plot   68A6AFD4 -> 7D439548 iface CvDLLEntityIFaceBase::SetPosition param 1
+FAULT recent C Plot   7D439548 -> 68A6AFD4 export CvPlot::getPointY this
+FAULT recent C Plot   7D439548 -> 68A6AFD4 export CvPlot::getPointX this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D439548 -> 68A6AFD4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::shouldShowEnemyGlow this
+FAULT recent X Plot   68A657E4 -> 7D438828 iface CvDLLEntityIFaceBase::SetPosition param 1
+FAULT recent C Plot   7D438828 -> 68A657E4 export CvPlot::getPointY this
+FAULT recent C Plot   7D438828 -> 68A657E4 export CvPlot::getPointX this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D438828 -> 68A657E4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::shouldShowEnemyGlow this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 iface CvDLLEntityIFaceBase::SetPosition param 1
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPointY this
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPointX this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::shouldShowEnemyGlow this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getAnimationPadTime this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getAnimationMaxSpeed this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvSelectionGroup::getUnitIndex param 0
+FAULT recent C Plot   7D437898 -> 68A5FFF4 export CvPlot::getPoint this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getBuildType this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFacingDirection this
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::plot this
+FAULT recent X Plot   68A5FFF4 -> 7D437898 export CvUnit::plot return
+FAULT recent C Unit   7E559360 -> 7E2E8B28 export CvUnit::getFormationType this
+# FAULT end (the fault continues to the game's own handling)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           281357    4328332        0      132
+Deal                0          0        0        0
+Game           267422     267413        0        1
+Globals      11679903   11679908        0        1
+Group               0     164440        1        1
+Map           5229156    5229147        0        1
+Player        3031356    3560554        0       58
+Plot          2895254    4661556        0     2992  (stand-ins)
+PlotGroup           0          0        0        0
+Team              459          0        0       51
+Unit           530984    1832115        0     1855  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 0, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1957, core object destroyed 102, core objects passed back 0, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 064952B8 at export CvSelectionGroup::uninit this
+CORE Unit 779FB1D0 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 779FB1D0 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 779FB1D0 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 68671E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           413022    4854056        0      132
+Deal                0          0        0        0
+Game           417710     417699        0        1
+Globals      12906660   12906655        0        1
+Group            5018     237525        1        3
+Map           5347724    5347713        0        1
+Player        3355694    4438009        0       58
+Plot          3515222    6294043        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1087517    3243975        0        0  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 064720A8 at export CvSelectionGroup::uninit this
+CORE Unit 78891B80 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 78891B80 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 78891B80 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 6DF92E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           393618    4823279        0      132
+Deal                0          0        0        0
+Game           390972     390961        0        1
+Globals      12766655   12766649        0        1
+Group            4844     227294        1        3
+Map           5342522    5342511        0        1
+Player        3335524    4286856        0       58
+Plot          3379988    5916712        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           957127    2938637        0        0  (stand-ins)
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 0640FB78 at export CvSelectionGroup::uninit this
+CORE Unit 78884258 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 78884258 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 78884258 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 60363E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           401934    4838112        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           404429     404418        0        1
+Globals      12830192   12830192        0        1
+Group            4924     231811        1        3
+Map           5343922    5343911        0        1
+Player        3344185    4351793        0       58
+Plot          3438172    6075636        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1013205    3074448        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 0651C388 at export CvSelectionGroup::uninit this
+CORE Unit 7888D618 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 7888D618 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 7888D618 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 65FE3E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           398634    4833015        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           399228     399217        0        1
+Globals      12822269   12822266        0        1
+Group            4825     229597        1        3
+Map           5342684    5342673        0        1
+Player        3340823    4326875        0       58
+Plot          3416044    6012725        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           991579    3023531        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 0643D2E0 at export CvSelectionGroup::uninit this
+CORE Unit 58567030 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 58567030 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 58567030 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 603DEE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           395730    4828325        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           394528     394517        0        1
+Globals      12781981   12781975        0        1
+Group            4941     228269        1        3
+Map           5343363    5343352        0        0  (stand-ins)
+Player        3337868    4306059        0       58
+Plot          3396254    5955461        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           973963    2979894        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+UNKNOWN Group 064AF5C0 at export CvSelectionGroup::uninit this
+CORE Unit 585683A0 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 585683A0 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 585683A0 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 693ABE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           388470    4813485        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           382542     382531        0        1
+Globals      12724376   12724372        0        1
+Group            4757     224483        1        3
+Map           5340466    5340455        0        0  (stand-ins)
+Player        3329963    4246364        0       58
+Plot          3341815    5815388        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           922227    2850651        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+site export CvSelectionGroup::uninit this: 1 unexpected
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# exe selection group 063D05C0 constructed, core group 05F54310
+CORE Unit 78893870 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 78893870 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 78893870 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 695A7E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           397182    4828532        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           396077     396066        0        1
+Globals      12790371   12790367        0        1
+Group            4878     228846        0        2
+Map           5342982    5342971        0        0  (stand-ins)
+Player        3339195    4315806        0       58
+Plot          3404308    5987389        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           982216    2990947        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# exe selection group 0639B2E0 constructed, core group 05F44490
+CORE Unit 58562380 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 58562380 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 58562380 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 66001E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           439158    4895920        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           456474     456463        0        1
+Globals      13090810   13090813        0        1
+Group            5394     252540        0        2
+Map           5354819    5354808        0        0  (stand-ins)
+Player        3382518    4637456        0       58
+Plot          3693620    6801525        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1259809    3645676        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# exe selection group 063BFA28 constructed, core group 05F54D90
+CORE Unit 78887428 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 78887428 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 78887428 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 6041CE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           447210    4912702        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           477349     477338        0        1
+Globals      13199132   13199129        0        1
+Group           11268     271980        0        3
+Map           5357389    5357378        0        0  (stand-ins)
+Player        3390898    4700404        0       58
+Plot          3751584    6956201        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1323487    3793455        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 2, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 6, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# exe selection group 06397408 constructed, core group 05F44F10
+CORE Unit 7C971CF0 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 7C971CF0 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 7C971CF0 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 695BFE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           477438    4964600        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           525961     525950        0        1
+Globals      13414539   13414539        0        1
+Group           11192     287123        0        3
+Map           5367014    5367003        0        0  (stand-ins)
+Player        3422304    4933432        0       58
+Plot          3964117    7544872        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1523548    4279078        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 2, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 6, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 061D0E00 constructed, core group 05F769A8
+CORE Unit 716F3278 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 716F3278 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 716F3278 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 5CE86E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City          1054410    5862614        0        0  (stand-ins)
+Deal                0          0        0        0
+Game          1311876    1311865        0        1
+Globals      17371626   17371621        0        1
+Group            8155     588519        0        2
+Map           5521132    5521121        0        0  (stand-ins)
+Player        4012846    9327034        0       58
+Plot          7919462   18720407        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          5300164   13192664        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 0640AF48 constructed, core group 05F860A8
+CORE Unit 78DB04F8 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 78DB04F8 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 78DB04F8 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 65A21E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           426882    4875579        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           437651     437640        0        1
+Globals      12996122   12996123        0        1
+Group            4988     245823        0        2
+Map           5351782    5351771        0        0  (stand-ins)
+Player        3369574    4538903        0       58
+Plot          3606512    6558727        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1174090    3452913        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 064090F0 constructed, core group 05F86928
+CORE Unit 79C0C8B8 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 79C0C8B8 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 79C0C8B8 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 606CCE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           812982    5490074        0        0  (stand-ins)
+Deal                0          0        0        0
+Game          1007123    1007112        0        1
+Globals      15838315   15838315        0        1
+Group            5064     465868        0        2
+Map           5465000    5464989        0        0  (stand-ins)
+Player        3768143    7384912        0       58
+Plot          6280853   14175591        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          3617961    9428435        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 06489280 constructed, core group 060560A8
+CORE Unit 779B65A8 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 779B65A8 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 779B65A8 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 600C2E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           401802    4834304        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           401259     401248        0        1
+Globals      12833371   12833371        0        1
+Group            4700     231880        0        2
+Map           5344414    5344403        0        0  (stand-ins)
+Player        3343418    4345332        0       58
+Plot          3431140    6071355        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1007167    3054108        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 063E62C8 constructed, core group 05F667A8
+CORE Unit 7B0DDE00 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 7B0DDE00 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 7B0DDE00 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 602E7E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           415926    4857058        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           420877     420866        0        1
+Globals      12918806   12918804        0        1
+Group            4881     238957        0        2
+Map           5348274    5348263        0        0  (stand-ins)
+Player        3358452    4457874        0       58
+Plot          3532758    6350563        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          1104358    3281091        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 06384110 constructed, core group 05F068A8
+CORE Unit 79C32F98 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 79C32F98 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 79C32F98 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 602F0E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           399294    4832080        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           398296     398285        0        1
+Globals      12800464   12800460        0        1
+Group            4843     230089        0        2
+Map           5343539    5343528        0        0  (stand-ins)
+Player        3341231    4331673        0       58
+Plot          3417623    6022565        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit           995881    3026477        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 06451100 constructed, core group 05FD6928
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           976009    4203495        0        0  (stand-ins)
+Deal                0          0        0        0
+Game          1893314    1893313        0        1
+Globals      13718644   13718640        0        1
+Group               0     569023        0        0
+Map           2871222    2871221        0        0  (stand-ins)
+Player        2823152    9135271        0       53
+Plot          8548462   24622985        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team               51          0        0       51
+Unit          6278947   15045166        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 0, entity fixes 0
+stand-ins Unit: created 1818, core object destroyed 1818, core objects passed back 0, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373859
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 06355138 constructed, core group 05F267A8
+CORE Plot 659F9E14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+CORE Unit 7B0D8BF0 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 7B0D8BF0 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 7B0D8BF0 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           666528    5276194        0        0  (stand-ins)
+Deal                0          0        0        0
+Game           784622     784611        0        1
+Globals      14767181   14767184        0        1
+Group            4883     356869        0        2
+Map           5446528    5446517        0        0  (stand-ins)
+Player        3603714    6300834        0       58
+Plot          4839966   10693650        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          2662868    6595739        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 2, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end
+# shim audit: run start (3b.3b stand-ins for proxied families, identity + provenance check for the rest)
+# proxied: City (stand-in pointer at core offset 964)
+# proxied: Map (stand-in pointer at core offset 108)
+# proxied: Plot (stand-in pointer at core offset 332)
+# proxied: Unit (stand-in pointer at core offset 760)
+# Python: 4396 core entries (signature 23CEC119) + 12 hand-written; bindings registered by the shim
+# exe selection group 06403FA0 constructed, core group 05F86228
+CORE Unit 79BFC9E8 at export CvUnit::getOwner this (core object from an inline getter; accepted)
+CORE Unit 79BFC9E8 at export CvUnit::getArtInfo this (core object from an inline getter; accepted)
+CORE Unit 79BFC9E8 at export CvUnit::getDomainType this (core object from an inline getter; accepted)
+CORE Plot 5E20DE14 at export CvGame::getPlotUnits param 0 (core object from an inline getter; accepted)
+# summary: family to_exe to_core unknown known_pointers(identity)|live_stand-ins(proxied)
+Area                0          0        0        0
+City           985770    5756421        0        0  (stand-ins)
+Deal                0          0        0        0
+Game          1213079    1213068        0        1
+Globals      16975703   16975702        0        1
+Group           10151     553276        0        2
+Map           5511525    5511514        0        0  (stand-ins)
+Player        3947895    8834328        0       58
+Plot          7475283   17417375        0        0  (stand-ins)
+PlotGroup           0          0        0        0
+Team              561          0        0       51
+Unit          4878737   12191431        0        0  (stand-ins)
+stand-ins City: created 132, core object destroyed 132, core objects passed back 0, entity fixes 0
+stand-ins Map: created 1, core object destroyed 1, core objects passed back 0, entity fixes 0
+stand-ins Plot: created 2992, core object destroyed 2992, core objects passed back 1, entity fixes 0
+stand-ins Unit: created 1984, core object destroyed 1984, core objects passed back 3, entity fixes 0
+exe selection groups: constructed 1, destroyed 1
+exe called Map vtable slot 1 (read): 1 times
+exe called Map vtable slot 2 (write): 10 times
+stream WriteString(const unsigned short *)                          1
+stream WriteString(const char *)                                    29920
+stream WriteString(const std::basic_string<char> &)                 10
+stream ReadString(unsigned short *)                                 1
+stream ReadString(std::basic_string<char> &)                        1
+stream ReadString()                                                 2992
+stream Read(char *)                                                 53856
+stream Read(int, char[])                                            8382
+stream Read(int, unsigned char[])                                   1818
+stream Read(bool *)                                                 41997
+stream Read(int, bool[])                                            3293
+stream Read(short *)                                                53856
+stream Read(int, short[])                                           19480
+stream Read(int *)                                                  373872
+stream Read(unsigned int *)                                         3120
+stream Read(int, int[])                                             14404
+stream Write(char)                                                  538560
+stream Write(int, const char[])                                     83887
+stream Write(int, const unsigned char[])                            18429
+stream Write(bool)                                                  419970
+stream Write(int, const bool[])                                     32930
+stream Write(short)                                                 538560
+stream Write(int, const short[])                                    194898
+stream Write(int)                                                   3739117
+stream Write(unsigned int)                                          31208
+stream Write(int, const int[])                                      144052
+# run end

@@ -117,6 +117,42 @@ MANUAL = {"??0CvSelectionGroupAI@@QAE@XZ": "shimGroupCtor", "??1CvSelectionGroup
           "?DLLPublishToPython@@YAXXZ": "shimPublishToPython"}
 MANUAL_DECL = {"shimPublishToPython": 'extern "C" void __cdecl shimPublishToPython();'}
 
+# Phase 4.2 part 1b: shim-native value classes (shim/ShimValues.cpp). The exe builds, keeps and destroys these
+# itself, so their VC7.1 layout is the shim's business. mangled -> (function, stack argument bytes).
+NATIVES = {
+    "??0CvTalkingHeadMessage@@QAE@HHPBGPBDW4InterfaceMessageTypes@@1W4ColorTypes@@HH_N4@Z": ("shimNat_THM_ctor", 44),
+    "??1CvTalkingHeadMessage@@UAE@XZ": ("shimNat_THM_dtor", 0),
+    "?getDescription@CvTalkingHeadMessage@@QBEPBGXZ": ("shimNat_THM_getDescription", 0),
+    "?getSound@CvTalkingHeadMessage@@QBEABVCvString@@XZ": ("shimNat_THM_getSound", 0),
+    "?getIcon@CvTalkingHeadMessage@@QBEABVCvString@@XZ": ("shimNat_THM_getIcon", 0),
+    "?getLength@CvTalkingHeadMessage@@QBEHXZ": ("shimNat_THM_getLength", 0),
+    "?getFlashColor@CvTalkingHeadMessage@@QBE?AW4ColorTypes@@XZ": ("shimNat_THM_getFlashColor", 0),
+    "?getX@CvTalkingHeadMessage@@QBEHXZ": ("shimNat_THM_getX", 0),
+    "?getY@CvTalkingHeadMessage@@QBEHXZ": ("shimNat_THM_getY", 0),
+    "?getOffScreenArrows@CvTalkingHeadMessage@@QBE_NXZ": ("shimNat_THM_getOffScreenArrows", 0),
+    "?getOnScreenArrows@CvTalkingHeadMessage@@QBE_NXZ": ("shimNat_THM_getOnScreenArrows", 0),
+    "?getTurn@CvTalkingHeadMessage@@QBEHXZ": ("shimNat_THM_getTurn", 0),
+    "?getMessageType@CvTalkingHeadMessage@@QBE?AW4InterfaceMessageTypes@@XZ": ("shimNat_THM_getMessageType", 0),
+    "?getFromPlayer@CvTalkingHeadMessage@@QBE?AW4PlayerTypes@@XZ": ("shimNat_THM_getFromPlayer", 0),
+    "?getTarget@CvTalkingHeadMessage@@QBE?AW4ChatTargetTypes@@XZ": ("shimNat_THM_getTarget", 0),
+    "?setLength@CvTalkingHeadMessage@@QAEXH@Z": ("shimNat_THM_setLength", 4),
+    "?setShown@CvTalkingHeadMessage@@QAEX_N@Z": ("shimNat_THM_setShown", 4),
+    "?setTarget@CvTalkingHeadMessage@@QAEXW4ChatTargetTypes@@@Z": ("shimNat_THM_setTarget", 4),
+    "?setFromPlayer@CvTalkingHeadMessage@@QAEXW4PlayerTypes@@@Z": ("shimNat_THM_setFromPlayer", 4),
+    "??0CvGlobeLayerData@@QAE@W4GlobeLayerTypes@@@Z": ("shimNat_GLD_ctor", 4),
+    "??0CvGlobeLayerData@@QAE@ABU0@@Z": ("shimNat_GLD_copy", 4),
+    "??1CvGlobeLayerData@@QAE@XZ": ("shimNat_GLD_dtor", 0),
+    "??0CvPlotIndicatorData@@QAE@XZ": ("shimNat_PID_ctor", 0),
+    "??0CvPlotIndicatorData@@QAE@ABU0@@Z": ("shimNat_PID_copy", 4),
+    "??1CvPlotIndicatorData@@QAE@XZ": ("shimNat_PID_dtor", 0),
+    "??1CvFlyoutMenuData@@QAE@XZ": ("shimNat_FMD_dtor", 0),
+    "??1CvWBData@@QAE@XZ": ("shimNat_WBD_dtor", 0),
+}
+for _m, (_fn, _n) in NATIVES.items():
+    MANUAL[_m] = _fn
+    MANUAL_DECL[_fn] = (f'extern "C" void __fastcall {_fn}(void* self, int edx'
+                        + "".join(f", int s{k}" for k in range(_n // 4)) + ");")
+
 SHIM_CTYPE = {"i4": "int", "f4": "float", "f8": "double", "i8": "__int64", "void": "void"}
 
 
@@ -153,6 +189,69 @@ def string_kind(t):
     return None
 
 
+# Phase 4.2 part 1b: std containers and value records cross as serialized images (shim/ShimSer.h).
+SER_CONTAINERS = ("vector", "list", "map")
+SER_RECORDS = ("CvTalkingHeadMessage", "CvFlyoutMenuData", "CvWBData", "CvGlobeLayerData", "CvPlotIndicatorData")
+
+
+SER_BITWISE_RECORDS = ("NiColorA", "NiColor", "NiPoint2", "CvWidgetDataStruct")   # scalars only
+SER_STRINGS = ("CvString", "CvWString")
+
+
+def ser_leaf_check(t, where):
+    """Every type inside a serialized container must have a codec in ShimSer.h, not fall through to the bitwise
+    default (a std::wstring key copied bitwise broke CvDllTranslator::initializeTags' tag map)."""
+    ct = t.get_canonical()
+    k = ct.kind.name
+    if k in ("POINTER", "ENUM") or k in ("INT", "UINT", "SHORT", "USHORT", "CHAR_S", "SCHAR", "UCHAR",
+                                           "BOOL", "FLOAT", "DOUBLE", "LONG", "ULONG", "WCHAR"):
+        return
+    if k != "RECORD":
+        sys.exit(f"ser: no codec for {t.spelling} ({k}) in {where}")
+    d = ct.get_declaration()
+    n = d.spelling
+    if n in SER_RECORDS or n in SER_BITWISE_RECORDS or n in SER_STRINGS or n == "CvStatBase":
+        return
+    if d.semantic_parent.spelling == "std":
+        if n == "basic_string":
+            return
+        if n in ("vector", "list"):
+            return ser_leaf_check(ct.get_template_argument_type(0), where)
+        if n in ("map", "pair"):
+            ser_leaf_check(ct.get_template_argument_type(0), where)
+            return ser_leaf_check(ct.get_template_argument_type(1), where)
+    sys.exit(f"ser: no codec for {t.spelling} in {where}")
+
+
+def ser_kind(t):
+    """(form, type spelling) for a container/record passed by reference or pointer: form 'cref', 'ref', 'ptr'."""
+    ct = t.get_canonical()
+    if ct.kind.name == "LVALUEREFERENCE":
+        r = ct.get_pointee()
+        form = "cref" if r.get_canonical().is_const_qualified() else "ref"
+    elif ct.kind.name == "POINTER":
+        r = ct.get_pointee()
+        form = "ptr"
+    else:
+        return None
+    rc = r.get_canonical()
+    if rc.kind.name != "RECORD":
+        return None
+    d = rc.get_declaration()
+    if d.spelling in SER_CONTAINERS and d.semantic_parent.spelling == "std":
+        pass
+    elif d.spelling in SER_RECORDS and form == "cref":
+        pass
+    else:
+        return None
+    ser_leaf_check(rc, cxx03_spelling(t))
+    sp = cxx03_spelling(t)
+    sp = sp.rstrip("&* ").strip()
+    if sp.startswith("const "):
+        sp = sp[6:].strip()
+    return (form, sp)
+
+
 def parse_params(c):
     params = []
     for a in c.get_arguments():
@@ -175,7 +274,7 @@ def parse_params(c):
                 vec_out = not r.is_const_qualified()
         params.append({"cls": k, "type": cxx03_spelling(a.type), "pointee": pointee,
                        "family": shimtypes.family_ptr(a.type), "vec_family": vec_family, "vec_out": vec_out,
-                       "str": sk})
+                       "str": sk, "ser": ser_kind(a.type)})
     return params, None
 
 
@@ -266,6 +365,7 @@ def analyze(manifest, src):
             "ret": ret, "ret_type": cxx03_spelling(c.result_type),
             "ret_family": shimtypes.family_ptr(c.result_type) if form == "plain" else None,
             "ret_str": rsk,
+            "ret_ser": ser_kind(c.result_type) if form == "plain" else None,
             "this_family": shimtypes.family_of_decl(c.semantic_parent) if is_member else None,
             "entity_this": is_member and c.semantic_parent.spelling == "CvDLLEntity",
             "where": (c.semantic_parent.spelling + "::" if c.kind == K.CXX_METHOD else "") + c.spelling,
@@ -279,6 +379,7 @@ def analyze(manifest, src):
     #           pointer (::getUnit(IDInfo), ::getCity(IDInfo)): call the core export, translate the result.
     for e in out:
         if e["mangled"] in MANUAL:
+            e["mode"] = "RAW"
             e["manual"] = MANUAL[e["mangled"]]
             e["why"] = "shim-owned (" + MANUAL[e["mangled"]] + ")"
             continue
@@ -360,6 +461,7 @@ def emit(entries, outdir, manifest):
         if ifaces:
             f.write('#include "ifaces_wrap.h"\n')
         f.write('#include <string>\n#include <new>\n#include "../ShimStr.h"\n')
+        f.write('extern "C" void shimSerFree(void*);   // generated/sercalls.cpp\n')
         f.write('\n#pragma warning(disable: 4100)\n\n')
         sites = []
         def site(name):
@@ -367,6 +469,7 @@ def emit(entries, outdir, manifest):
             return f"SHIM_SITE_FWD({len(sites) - 1})"
         api_sig = []   # per forwarder: what crosses to the core (fingerprinted, checked at attach)
         STRK = {"W": 0, "A": 1, "B": 2}
+        ser_types, sercalls = {}, []   # part 1b: what generated/sercalls.cpp must provide
         STRT = {"W": "std::basic_string<unsigned short>", "A": "std::string"}
         for e in FWD:
             i = e["index"]
@@ -375,8 +478,28 @@ def emit(entries, outdir, manifest):
             fargs = ", ".join(f"{t} a{j}" for j, t in enumerate(ps))
             cargs = ", ".join(f"a{j}" for j in range(len(ps)))
             # Strings (part 1a): replace each string argument by (chars, length[, sink]) for the core.
-            spre, sargs, stypes = "", [], []
+            spre, sargs, stypes, spost = "", [], [], ""
             for j, p in enumerate(e["params"]):
+                sr = p.get("ser")
+                if sr:
+                    # Containers/records (part 1b): a serialized image in, a sink for the result.
+                    nm = f"{i}_{j}"
+                    ser_types[sr[1]] = 1
+                    sercalls.append(("param", nm, sr[1]))
+                    if p.get("vec_family") or "CvPlotIndicatorData" in sr[1]:
+                        # elements are game-object pointers the core overwrites anyway (it clears first):
+                        # don't translate whatever stale pointers the exe left in it
+                        spre += f"const void* p{j} = 0; int n{j} = 0; "
+                    else:
+                        spre += f"const void* p{j}; int n{j}; void* h{j} = shimSerPut_{nm}((const void*)a{j}, &p{j}, &n{j}); "
+                        spost += f"shimSerFree(h{j}); "
+                    sargs += [f"p{j}", f"n{j}"]
+                    stypes += ["const void*", "int"]
+                    if sr[0] == "ref":
+                        spre += f"ShimStrSink s{j} = {{ &shimSerGet_{nm}, (void*)a{j} }}; "
+                        sargs.append(f"s{j}")
+                        stypes.append("ShimStrSink")
+                    continue
                 sk = p.get("str")
                 if not sk:
                     sargs.append(f"a{j}")
@@ -391,6 +514,16 @@ def emit(entries, outdir, manifest):
                     spre += f"ShimStrSink s{j} = {{ shimStrSinkFn({k}), (void*)a{j} }}; "
                     sargs.append(f"s{j}")
                     stypes.append("ShimStrSink")
+            rser = e.get("ret_ser")
+            if rser:
+                # a container returned by reference/pointer: a shim-owned mirror per (object, index argument)
+                ser_types[rser[1]] = 1
+                sercalls.append(("ret", str(i), rser[1]))
+                key = next((f"a{j}" for j, p in enumerate(e["params"]) if p["cls"] == "i4"), "0")
+                spre += (f"void* rr = shimSerSlot_{i}((void*)self, (int){key}); "
+                         f"ShimStrSink rs = {{ &shimSerRetSink_{i}, rr }}; ")
+                sargs.append("rs")
+                stypes.append("ShimStrSink")
             rsk = e.get("ret_str")
             if rsk and e.get("form", "plain") == "plain":
                 # a string returned by reference: a shim-owned copy from a per-site ring
@@ -399,6 +532,14 @@ def emit(entries, outdir, manifest):
                          f"ShimStrSink rs = {{ shimStrSinkFn({STRK[rsk[0]]}), rr }}; ")
                 sargs.append("rs")
                 stypes.append("ShimStrSink")
+            for kind_, nm_, _t in [x for x in sercalls if x[1] == str(i) or x[1].startswith(f"{i}_")]:
+                if kind_ == "param":
+                    f.write(f'extern "C" void* shimSerPut_{nm_}(const void*, const void**, int*);\n'
+                            f'extern "C" void __cdecl shimSerGet_{nm_}(void*, const void*, int);\n')
+                else:
+                    f.write(f'extern "C" void* shimSerSlot_{nm_}(void*, int);\n'
+                            f'extern "C" void __cdecl shimSerRetSink_{nm_}(void*, const void*, int);\n'
+                            f'extern "C" void* shimSerRetObj_{nm_}(void*);\n')
             f.write(f"// {e['mangled']}\n")
             form = e.get("form", "plain")
             if form == "retstr":
@@ -434,7 +575,7 @@ def emit(entries, outdir, manifest):
                 else:
                     f.write("{ " + wraps + call + "; return r; }\n")
                 continue
-            cret = "void" if (rsk and form == "plain") else ret
+            cret = "void" if ((rsk or rser) and form == "plain") else ret
             if e["member"]:
                 ftype = f"{cret} (__cdecl*)(void*" + "".join(", " + t for t in stypes) + ")"
                 call = f"(({ftype})g_coreFn[{i}])(self" + "".join(", " + a for a in sargs) + ")"
@@ -452,7 +593,7 @@ def emit(entries, outdir, manifest):
                           f"{site('export ' + e['where'] + ' this')}); ")
             if e.get("entity_this"):
                 wraps += f"self = shimEntityToCore(self, {site('export ' + e['where'] + ' this')}); "
-            post = ""
+            post = spost
             for j, p in enumerate(e["params"]):
                 if p.get("family"):
                     wraps += (f"a{j} = (int)shimToCore(SHIMFAM_{p['family']}, (void*)a{j}, "
@@ -469,7 +610,9 @@ def emit(entries, outdir, manifest):
                 call = (f"(int)shimToExe(SHIMFAM_{e['ret_family']}, (void*){call}, "
                         f"{site('export ' + e['where'] + ' return')})")
             api_sig.append(f"{i}:{form}:{cret}:{stypes}")
-            if rsk and form == "plain":
+            if rser:
+                f.write("{ " + wraps + spre + call + "; " + post + f"return (int)shimSerRetObj_{i}(rr); }}\n")
+            elif rsk and form == "plain":
                 f.write("{ " + wraps + spre + call + "; " + post + "return (int)rr; }\n")
             elif post:
                 body = (call + "; " + post) if ret == "void" else f"{ret} r_ = {call}; {post}return r_;"
@@ -506,6 +649,38 @@ def emit(entries, outdir, manifest):
             if e.get("manual"):
                 decl = MANUAL_DECL.get(e["manual"], f"extern \"C\" void __fastcall {e['manual']}(void* self, int edx);")
                 f.write(f"{decl}   // {e['mangled']}\n")
+        # Part 1b: per-site (de)serializers on the shim side, compiled with the game headers (VC7.1 layouts).
+        u_core = site("serialize CvPlotIndicatorData::m_pUnit (exe -> core)")
+        u_exe = site("serialize CvPlotIndicatorData::m_pUnit (core -> exe)")
+        with open(os.path.join(outdir, "sercalls.cpp"), "w") as g:
+            g.write(f"// {hdr}\n// Shim side of containers/records crossing as images (shim/ShimSer.h).\n")
+            g.write('#include "CvGameCoreDLL.h"\n#include "CvTalkingHeadMessage.h"\n#include "CvGameTextMgr.h"\n'
+                    '#include "CvEventReporter.h"\n#include "CvDiploParameters.h"\n#include "CvPopupInfo.h"\n'
+                    '#include "CvInfos.h"\n#include <map>\n#include "../ShimXlate.h"\n')
+            g.write(f"#define SHIM_SER_UNIT_TO_CORE(p) shimToCore(SHIMFAM_Unit, (void*)(p), {u_core})\n"
+                    f"#define SHIM_SER_UNIT_TO_EXE(p) shimToExe(SHIMFAM_Unit, (void*)(p), {u_exe})\n"
+                    "#define SHIM_SER_THM_LINK   // defined in ShimValues.cpp\n#include \"../ShimSer.h\"\n\n"
+                    'extern "C" void shimSerFree(void* h) { delete (ShimSerW*)h; }\n\n')
+            for kind_, nm_, t in sercalls:
+                if kind_ == "param":
+                    g.write(f'extern "C" void* shimSerPut_{nm_}(const void* o, const void** pp, int* pn)\n'
+                            f'{{ ShimSerW* w = new ShimSerW; ShimSerT< {t} >::put(*w, *(const {t}*)o); '
+                            f'*pp = w->b.empty() ? (const void*)"" : (const void*)&w->b[0]; *pn = (int)w->b.size(); return w; }}\n'
+                            f'extern "C" void __cdecl shimSerGet_{nm_}(void* c, const void* p, int n) '
+                            f'{{ shimSerDecode(p, n, *({t}*)c); }}\n')
+                else:
+                    g.write(f'struct ShimSerSlot_{nm_} {{ {t} c; std::vector<char> last; bool bNull, bInit; '
+                            f'ShimSerSlot_{nm_}() : bNull(false), bInit(false) {{}} }};\n'
+                            f'extern "C" void* shimSerSlot_{nm_}(void* self, int key)\n'
+                            f'{{ static std::map<std::pair<void*, int>, ShimSerSlot_{nm_}*> s_m; '
+                            f'ShimSerSlot_{nm_}*& s = s_m[std::make_pair(self, key)]; if (s == 0) s = new ShimSerSlot_{nm_}; return s; }}\n'
+                            f'extern "C" void __cdecl shimSerRetSink_{nm_}(void* ctx, const void* p, int n)\n'
+                            f'{{ ShimSerSlot_{nm_}* s = (ShimSerSlot_{nm_}*)ctx; s->bNull = n < 0; if (n < 0) return;\n'
+                            f'  // unchanged since the last call: keep the mirror (and the addresses the exe may hold into it)\n'
+                            f'  if (s->bInit && (int)s->last.size() == n && (n == 0 || memcmp(&s->last[0], p, n) == 0)) return;\n'
+                            f'  s->bInit = true; s->last.assign((const char*)p, (const char*)p + n); shimSerDecode(p, n, s->c); }}\n'
+                            f'extern "C" void* shimSerRetObj_{nm_}(void* ctx) '
+                            f'{{ ShimSerSlot_{nm_}* s = (ShimSerSlot_{nm_}*)ctx; return s->bNull ? 0 : (void*)&s->c; }}\n')
         sig_val = int(hashlib.sha1("\n".join(api_sig).encode()).hexdigest()[:8], 16) & 0x7fffffff
         emit.api_sig = sig_val
         f.write(f"\n// Fingerprint of every core entry signature above; MoMCore.dll must report the same (momcore_apiSig).\n"
@@ -529,6 +704,7 @@ def emit(entries, outdir, manifest):
         f.write('#include "CvGameCoreDLL.h"\n#include <new>\n#include "ShimHooks.h"   // ShimStrSink (strings cross as characters)\n')
         for h in CORE_HEADERS:
             f.write(f'#include "{h}"\n')
+        f.write('#include "CvTalkingHeadMessage.h"\n#include "CvInfos.h"\n#include "../ShimSer.h"   // part 1b: containers/records as images\n')
         f.write("\n#pragma warning(disable: 4100)\n\n")
         for e in FWD:
             i = e["index"]
@@ -551,6 +727,16 @@ def emit(entries, outdir, manifest):
             # Strings (part 1a): (chars, length[, sink]) in place of each string parameter.
             cpar, cargl, cpre, cpost = [], [], "", ""
             for j, p in enumerate(e["params"]):
+                sr = p.get("ser")
+                if sr:
+                    t = sr[1]
+                    cpar += [f"const void* a{j}p", f"int a{j}n"]
+                    cpre += f"{t} a{j}v(ShimSerT< {t} >::make()); shimSerDecode(a{j}p, a{j}n, a{j}v); "
+                    cargl.append(f"a{j}v")
+                    if sr[0] == "ref":
+                        cpar.append(f"ShimStrSink a{j}s")
+                        cpost += f"shimSerSend(a{j}v, a{j}s); shimSerRelease(a{j}v); "
+                    continue
                 sk = p.get("str")
                 if not sk:
                     cpar.append(f"{ps[j]} a{j}")
@@ -575,6 +761,18 @@ def emit(entries, outdir, manifest):
             cargs = ", ".join(cargl)
             fargs = ", ".join(cpar)
             rsk = e.get("ret_str")
+            rser = e.get("ret_ser")
+            if rser:
+                selft = ("const " if e["const"] else "") + e["cls"] + "*"
+                head = f"{selft} self" if e["member"] else ""
+                sig = ", ".join(x for x in [head] + cpar + ["ShimStrSink rs"] if x)
+                tgt = (f"self->{e['cls']}::{e['name']}" if e["member"] else
+                       (f"{e['cls']}::{e['name']}" if e["static"] else f"::{e['name']}"))
+                get = f"{tgt}({cargs})" if rser[0] == "ptr" else f"&{tgt}({cargs})"
+                f.write(f"// {e['mangled']}\nextern \"C\" void __cdecl momcore_{i}({sig})\n")
+                f.write("{ " + cpre + f"const {rser[1]}* r = {get}; " + cpost
+                        + "if (r == NULL) rs.fn(rs.ctx, NULL, -1); else shimSerSend(*r, rs); }\n")
+                continue
             if form == "retstr" or (rsk and form == "plain"):
                 fargs = ", ".join(cpar + ["ShimStrSink rs"])
             if form == "retstr" or (rsk and form == "plain"):

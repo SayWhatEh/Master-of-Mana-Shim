@@ -60,6 +60,29 @@ grep -q 'shim: not exported' "$HDR/CvGameCoreDLL.h" || { echo "failed to neutral
   /DNDEBUG /DFINAL_RELEASE /I"$(w "$ROOT/sdk/Boost-1.32.0/include")" /I"$(w "$ROOT/sdk/Python24/include")" \
   /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")" /I"$(w "$HDR")" /I. \
   /c /Fo"$(w "$OUT/obj/ShimStr.obj")" ShimStr.cpp > "$OUT/obj/ShimStr.log" 2>&1 || { cat "$OUT/obj/ShimStr.log"; exit 1; }
+# Part 1b: shim-native value classes and the shim side of serialized containers. CvTalkingHeadMessage's own
+# implementation is compiled here too (minus getExpireTurn, which needs the game; the exe never calls it).
+python3 -I - "$ROOT/Dev Source/CvTalkingHeadMessage.cpp" "$OUT/obj/ShimTHM.cpp" <<'PYEOF'
+import re, sys
+s = open(sys.argv[1]).read()
+m = re.search(r"\nint CvTalkingHeadMessage::getExpireTurn\(\)\s*\{", s)
+assert m, "getExpireTurn not found"
+i, depth = m.end(), 1
+while depth:
+    depth += {"{": 1, "}": -1}.get(s[i], 0); i += 1
+open(sys.argv[2], "w").write(s[:m.start()] + "\n// getExpireTurn: core only (tools/build_shim.sh)\n" + s[i:])
+PYEOF
+# Renamed in these files: the shim's copies must not take the exported names (the stubs own those).
+NATIVE_RENAMES=(); for c in CvTalkingHeadMessage CvWBData CvGlobeLayerData CvPlotIndicatorData CvFlyoutMenuData; do
+  NATIVE_RENAMES+=(/D$c=ShimN_$c); done
+for src in ShimValues.cpp generated/sercalls.cpp "$OUT/obj/ShimTHM.cpp"; do
+  obj="$OUT/obj/$(basename "${src%.cpp}").obj"
+  case "$src" in /*) src="$(w "$src")";; esac
+  "$WINE" "$VC71/bin/cl.exe" /nologo /MD /O2 /W3 /GR /Gy /EHsc /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS \
+    /DNDEBUG /DFINAL_RELEASE /I"$(w "$ROOT/sdk/Boost-1.32.0/include")" /I"$(w "$ROOT/sdk/Python24/include")" \
+    /I"$(w "$VC71/include")" /I"$(w "$PSDK/Include")" /I"$(w "$HDR")" /I. "${NATIVE_RENAMES[@]}" \
+    /c /Fo"$(w "$obj")" "$src" > "$obj.log" 2>&1 || { cat "$obj.log"; exit 1; }
+done
 # Python stand-ins (Phase 3b.4): the core's original binding files compiled against generated stand-ins, by
 # tools/build_pybind.sh (from the committed shim/pybind/generated; PYGEN=1 regenerates first, which needs a
 # core rebuild too). SKIP_PYBIND=1 reuses its objects.
@@ -78,7 +101,7 @@ ${CLANG:-clang-18} --target=i686-pc-windows-msvc -c -o "$OUT/obj/stubs.obj" gene
   /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" /LIBPATH:"$(w "$ROOT/sdk/Python24/libs")" \
   /LIBPATH:"$(w "$ROOT/sdk/Boost-1.32.0/libs")" \
   "$(w "$OUT/obj/ShimMain.obj")" "$(w "$OUT/obj/ShimXlate.obj")" "$(w "$OUT/obj/forwarders.obj")" "$(w "$OUT/obj/ifaces.obj")" \
-  "$(w "$OUT/obj/stubs.obj")" "$(w "$OUT/obj/ShimStr.obj")" "${PYOBJS[@]}" boost_python-vc71-mt-1_32.lib python24.lib kernel32.lib user32.lib \
+  "$(w "$OUT/obj/stubs.obj")" "$(w "$OUT/obj/ShimStr.obj")" "$(w "$OUT/obj/ShimValues.obj")" "$(w "$OUT/obj/sercalls.obj")" "$(w "$OUT/obj/ShimTHM.obj")" "${PYOBJS[@]}" boost_python-vc71-mt-1_32.lib python24.lib kernel32.lib user32.lib \
   > "$OUT/shim_link.log" 2>&1 || { cat "$OUT/shim_link.log"; exit 1; }
 grep -iE 'warning|error' "$OUT/shim_link.log" | grep -v LNK4197 | head -20 || true
 ls -la "$OUT/CvGameCoreDLL.dll" "$OUT/MoMCore.dll"

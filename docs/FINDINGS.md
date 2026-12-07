@@ -257,6 +257,48 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Phase 4.2 part 1b: containers and value records cross as images (2026-12-07)
+
+No export passes a `std::vector`/`std::list`/`std::map` or a value record between shim and core any more.
+Shared codecs in `shim/ShimSer.h` are compiled into both DLLs. Each side writes its own objects into a byte
+image and builds its own objects from one, so neither side touches the other's containers, strings or heap.
+
+- **Parameters** (44, found by the generator, `ser_kind`): the image of the exe's container goes in and the
+  core decodes it into its own container of the declared type. For a non-const reference, the result comes
+  back through a sink and the shim rebuilds the exe's container. The input is sent too, because several
+  callees append or `resize()` instead of clearing first (getFontSymbols, the WB/AS data, bar colours).
+  Exception: `getPlotUnits` and `getGlobeLayerColors`' indicators, whose elements are game-object pointers.
+  The core clears those first, so the exe's stale pointers are never sent.
+- **Returns by reference/pointer** (8: getGameMessages, getPopups, getDiplomacy, getBlendList, getEventTypes,
+  getInterfaceModeInfo, getPath, getWallOverridePoints): a shim-owned mirror per (object, index argument).
+  It is rebuilt only when the image changed, so references and element addresses the exe holds stay valid.
+  Writes by the exe into a mirror stay in the mirror. No such write is known, except the message setters below.
+- **Value classes the exe builds and destroys itself are shim-native** (`shim/ShimValues.cpp`):
+  CvTalkingHeadMessage (ctor, dtor, 13 getters, 4 setters; its own .cpp is compiled into the shim minus
+  `getExpireTurn`), and the ctors/dtors of CvGlobeLayerData, CvPlotIndicatorData, CvFlyoutMenuData and
+  CvWBData. In the shim's compile they are renamed `ShimN_*` (like the Python stand-ins), so the export
+  stubs keep their names. Exports that take one by const reference (`CvPlayer::addMessage`,
+  `CvGame::applyFlyoutMenu`) send an image.
+- **Message mirror write-back:** each message in the image carries its source address. The exe's
+  `setShown`/`setLength`/`setTarget`/`setFromPlayer` on a mirror element are passed on to the core message,
+  because the core saves `m_bShown`.
+- `CvStatBase*` vectors: the core's objects are encoded by dynamic type, then deleted by the core. The shim
+  creates its own `CvStatInt`/`Float`/`String` objects, which the exe owns and deletes as before.
+- `CvPlotIndicatorData::m_pUnit` is translated to the unit's stand-in while decoding on the shim side.
+- MANUAL exports are now always RAW, so their core function is the core's own export.
+  `shimCoreFnByName` finds it.
+
+**Bug found by the maintainer before the oracle runs:** colour tags such as `[COLOR_POSITIVE_TEXT]` showed up
+as text. `CvDllTranslator::initializeTags` fills a `std::map<std::wstring, CvWString>`. Its key type had no
+codec, so it fell through to the bitwise default, which copies the string object and its pointer into the
+core heap. The fix is a generic `std::basic_string` codec. In addition, `ser_leaf_check` in `tools/gen_shim.py`
+stops the build for any type in a serialized container without a codec. On its first run it found
+`CvWidgetDataStruct` (getTradeScreenIcons), which is scalars only and so is allowed bitwise. Lesson: the oracle
+can't see UI-only paths. A quick look at the interface after each boundary change is worth it.
+
+Result: maintainer confirmed the text and icons look right. Oracle runs 37–38 identical to each other and to the
+baseline (32↔37, 33↔38) over all 11 turns; audit clean. Logs: `docs/oracle-runs/2026-12-07-shim-42-1b-containers*.log`.
+
 ## Phase 4.2 part 1a: strings cross as characters (2026-12-07)
 
 No export entry passes a `std::string`/`std::wstring` object (CvString, CvWString, CvWStringBuffer) between

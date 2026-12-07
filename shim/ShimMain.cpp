@@ -15,6 +15,7 @@
 
 #include <windows.h>
 #include <stdio.h>
+#include <string.h>
 #include "ShimTable.h"
 #include "ShimXlate.h"
 #include "generated/symbols.inc"
@@ -23,6 +24,19 @@ extern "C" void* g_shimTable[SHIM_NUM_SYMBOLS] = { 0 };
 extern "C" void* g_coreFn[SHIM_NUM_SYMBOLS] = { 0 };
 
 static HMODULE g_hCore = NULL;
+
+// The core's function for an export, by its mangled name (shim-native classes reaching the core: ShimValues.cpp).
+extern "C" void* shimCoreFnByName(const char* szMangled)
+{
+	for (int i = 0; i < SHIM_NUM_SYMBOLS; ++i)
+	{
+		if (strcmp(g_shimSymbols[i], szMangled) == 0)
+		{
+			return g_coreFn[i];
+		}
+	}
+	return NULL;
+}
 
 static void shimLog(const char* szDir, const char* szMsg)
 {
