@@ -94,7 +94,17 @@ void CyMessageControl::sendUpdateCivics(boost::python::list& p0)
 // CvPythonExtensions. It now runs the core's original CvDLLPython.cpp, compiled in the shim against the
 // stand-ins (renamed shimPyPublish by tools/build_pybind.sh), so the classes Python sees are the shim's.
 void shimPyPublish();
+extern "C" void shimPyRegisterExeTypes();   // exetypes.cpp
 extern "C" void __cdecl shimPublishToPython()
 {
 	shimPyPublish();
+	shimPyRegisterExeTypes();
+}
+
+// The core CvRandom behind a Python CyRandom object (the shim's stand-in; CvRandom is ShimPy_CvRandom here), for the
+// exe's own bindings that take a CvRandom& (exetypes.cpp). NULL if it isn't one (Boost then reports a type error).
+extern "C" void* shimPyCoreRandom(PyObject* p)
+{
+	void* v = boost::python::converter::get_lvalue_from_python(p, boost::python::converter::registered<CvRandom>::converters);
+	return v ? ((CvRandom*)v)->m_shim_CvRandom : 0;
 }

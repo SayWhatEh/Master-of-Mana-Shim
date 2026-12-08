@@ -269,6 +269,16 @@ void stopProfilingDLL();
 //
 // Boost Python
 //
+// Phase 4.3: Boost.Python lives in the shim since 3b.4. The core uses it only when built by VC7.1 (CORE_BOOST),
+// for its original binding files; a newer compiler builds the core without Boost.
+#ifndef CORE_BOOST
+#if defined(_MSC_VER) && _MSC_VER > 1310
+#define CORE_BOOST 0
+#else
+#define CORE_BOOST 1
+#endif
+#endif
+#if CORE_BOOST
 # include <boost/python/list.hpp>
 # include <boost/python/tuple.hpp>
 # include <boost/python/class.hpp>
@@ -278,17 +288,28 @@ void stopProfilingDLL();
 # include <boost/python/def.hpp>
 
 namespace python = boost::python;
+#else
+#include <Python.h>
+#include <algorithm>   // VC7.1 had these through the Boost headers
+#include <typeinfo>
+#endif
 
 #include "FAssert.h"
 #include "CvGameCoreDLLDefNew.h"
 #include "FDataStreamBase.h"
+// Phase 4.3: a stream the exe passes in directly (through a vtable: CvInitCore::read, network messages, ...) is the
+// exe's own object; the core may only use it through its adapter (shim/generated/core_ifaces.cpp). Idempotent.
+void* coreWrapIFace_FDataStreamBase(void* p);
+inline FDataStreamBase* coreStream(FDataStreamBase* p) { return (FDataStreamBase*)coreWrapIFace_FDataStreamBase(p); }
 #include "FFreeListArrayBase.h"
 #include "FFreeListTrashArray.h"
 #include "FFreeListArray.h"
 //#include "FVariableSystem.h"
 #include "CvString.h"
+#include "ExeLayout.h"   // exe-visible fields keep the VC7.1 layout (Phase 4.2 part 2)
 #include "CvEnums.h"
 #include "CvStructs.h"
+#include "DetMath.h"   // deterministic pow/sqrt/atan2 for game rules (Phase 4.1)
 #include "ShimPy.h"
 
 #ifdef FINAL_RELEASE

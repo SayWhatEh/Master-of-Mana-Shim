@@ -25,7 +25,7 @@ cl() { "$WINE" "$VC71/bin/cl.exe" "$@"; }
 [ "${SKIP_GEN:-0}" = 1 ] || python3 -I "$ROOT/tools/gen_pybind.py"
 
 rm -rf "$OUT/src"; mkdir -p "$OUT/src" "$OUT/obj"
-cp "$GEN"/hdr/*.h "$GEN/ShimPy.h" "$GEN/pybind.cpp" "$ROOT/shim/pybind/manual.cpp" "$ROOT/shim/pybind/ShimPyManual.h" "$OUT/src/"
+cp "$GEN"/hdr/*.h "$GEN/ShimPy.h" "$GEN/pybind.cpp" "$ROOT/shim/pybind/manual.cpp" "$ROOT/shim/pybind/exetypes.cpp" "$ROOT/shim/pybind/ShimPyManual.h" "$OUT/src/"
 cp "$SRC"/Cy*Interface*.cpp "$OUT/src/"
 # DLLPublishToPython is an export of the shim already (a stub); the shim's copy is called from it later.
 sed -e 's/^DllExport void DLLPublishToPython()/void shimPyPublish()/' "$SRC/CvDLLPython.cpp" > "$OUT/src/CvDLLPython.cpp"
@@ -47,7 +47,7 @@ echo "== shim side: $(ls "$OUT"/obj/*.obj 2>/dev/null | grep -v core_py | wc -l)
 # Link check: every stand-in method the bindings reference must be defined (no unresolved externals).
 if [ $fail = 0 ]; then
   objs=(); for o in "$OUT"/obj/*.obj; do [ "$(basename "$o")" = core_py.obj ] || objs+=("$(w "$o")"); done
-  if "$WINE" "$VC71/bin/link.exe" /nologo /DLL /NOENTRY /out:"$(w "$OUT/linkcheck.dll")" \
+  "$WINE" "$VC71/bin/link.exe" /nologo /DLL /NOENTRY /out:"$(w "$OUT/linkcheck.dll")" \
        /LIBPATH:"$(w "$VC71/lib")" /LIBPATH:"$(w "$PSDK/Lib")" /LIBPATH:"$(w "$ROOT/sdk/Python24/libs")" \
        /LIBPATH:"$(w "$ROOT/sdk/Boost-1.32.0/libs")" boost_python-vc71-mt-1_32.lib user32.lib kernel32.lib \
        /FORCE:UNRESOLVED "${objs[@]}" > "$OUT/linkcheck.log" 2>&1 || true

@@ -1,4 +1,5 @@
 #include "CvGameCoreDLL.h"
+#include "ShimHooks.h"
 #include "CvGameCoreUtils.h"
 #include <algorithm>
 #include "CvUnit.h"
@@ -1314,7 +1315,7 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 	pToPlot = GC.getMapINLINE().plotSorenINLINE(iToX, iToY);
 	FAssert(pToPlot != NULL);
 
-	pSelectionGroup = ((CvSelectionGroup *)pointer);
+	pSelectionGroup = coreGroupOf(pointer);   // shim: may be the exe's group block
 
 	if (pSelectionGroup->atPlot(pToPlot))
 	{
@@ -1435,7 +1436,7 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 	pToPlot = GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY);
 	FAssert(pToPlot != NULL);
 
-	pSelectionGroup = ((CvSelectionGroup *)pointer);
+	pSelectionGroup = coreGroupOf(pointer);   // shim: may be the exe's group block
 
 	iWorstCost = MAX_INT;
 	iWorstMovesLeft = MAX_INT;
@@ -1588,7 +1589,7 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 	pToPlot = GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY);
 	FAssert(pToPlot != NULL);
 
-	pSelectionGroup = ((CvSelectionGroup *)pointer);
+	pSelectionGroup = coreGroupOf(pointer);   // shim: may be the exe's group block
 
 	// XXX might want to take this out...
 	if (pSelectionGroup->getDomainType() == DOMAIN_SEA)
@@ -1679,7 +1680,7 @@ int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer,
 {
 	PROFILE_FUNC();
 
-	CvSelectionGroup* pSelectionGroup = ((CvSelectionGroup *)pointer);
+	CvSelectionGroup* pSelectionGroup = coreGroupOf(pointer);   // shim: may be the exe's group block
 	FAssert(pSelectionGroup->getNumUnits() > 0);
 
 	int iTurns = 1;

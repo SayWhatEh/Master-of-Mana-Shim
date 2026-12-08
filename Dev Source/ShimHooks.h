@@ -25,4 +25,8 @@ inline void shimDestroyProxy(int iFamily, void* pProxy)
 	}
 }
 
+// The core group for a path callback's data pointer, which may be the exe's own group block (ShimHooks.cpp).
+class CvSelectionGroup;
+CvSelectionGroup* coreGroupOf(const void* p);
+
 #endif

@@ -24,14 +24,57 @@ static void __cdecl shimEntitySetup(int iFamily, void* pCore)
 }
 
 // The exe's interface selection group, made in the core (ShimCoreAbi.h).
+// The core groups made for the exe's blocks, so the path callbacks can recognise a block (coreGroupOf).
+#define SHIM_MAX_EXE_GROUPS 16
+static CvSelectionGroupAI* s_apExeGroups[SHIM_MAX_EXE_GROUPS];
+
 static void* __cdecl shimNewSelectionGroup()
 {
-	return new CvSelectionGroupAI;
+	CvSelectionGroupAI* p = new CvSelectionGroupAI;
+	for (int i = 0; i < SHIM_MAX_EXE_GROUPS; i++)
+	{
+		if (s_apExeGroups[i] == NULL)
+		{
+			s_apExeGroups[i] = p;
+			break;
+		}
+	}
+	return p;
 }
 
 static void __cdecl shimDeleteSelectionGroup(void* pCore)
 {
+	for (int i = 0; i < SHIM_MAX_EXE_GROUPS; i++)
+	{
+		if (s_apExeGroups[i] == pCore)
+		{
+			s_apExeGroups[i] = NULL;
+		}
+	}
 	delete (CvSelectionGroupAI*)pCore;
+}
+
+// The exe runs its interface pathfinder (the path shown while right-click dragging) itself and passes its
+// own selection group as the path data, so the path callbacks (pathDestValid, pathCost, pathValid, pathAdd)
+// get the shim's 116-byte block {vtable, core group, 'SGRP'} instead of a core group. Map it to the core
+// group made for it; anything else is returned unchanged. Without the shim nothing is ever registered.
+CvSelectionGroup* coreGroupOf(const void* p)
+{
+	if (p != NULL && g_pShimHooks != NULL)
+	{
+		const unsigned* pu = (const unsigned*)p;
+		if (pu[2] == 0x53475250u)   // SHIM_GROUP_MAGIC (shim/ShimXlate.cpp)
+		{
+			for (int i = 0; i < SHIM_MAX_EXE_GROUPS; i++)
+			{
+				if (s_apExeGroups[i] != NULL && (void*)pu[1] == (void*)s_apExeGroups[i])
+				{
+					return s_apExeGroups[i];
+				}
+			}
+		}
+	}
+	return (CvSelectionGroup*)p;
 }
 
 // Map stand-in vtable slots 1-2 (ShimCoreAbi.h).

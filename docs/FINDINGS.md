@@ -257,6 +257,36 @@ Consequences for the proxies:
   core object's exe-readable prefix (entity @4, X/Y) must stay in place in the core class as well, not
   only in the stand-in.
 
+## Map scripts: the exe's own bindings need `CvRandom` (2026-12-07)
+
+Found by the maintainer: a new MoM_WildErebus map had almost no hills or water. Map scripts call
+`CyFractal().fracInit(..., self.mapRand, ...)`. `CyFractal` is bound by the **exe**, and its `fracInit` takes a
+`CvRandom&`. Boost.Python looks converters up by type name (the registry is shared). Since 3b.4 the shim publishes
+the DLL's classes as renamed stand-ins (`ShimPy_CvRandom`), so nothing was registered under `class CvRandom`, the
+call raised a type error, and the script's fractals fell back. Broken since 3b.4 step C; the oracle can't see it
+because AutoPlay from a save never generates a map.
+
+The exe's RTTI names (`.?AV...@@` in its unencrypted read-only data) list every type its bindings can name.
+The only DLL game type among them is `CvRandom` (the `Cy*` ones keep their names in the shim, and
+`CvTalkingHeadMessage` is shim-native). Fix: `shim/pybind/exetypes.cpp`, a separate unit with a name-only
+`class CvRandom`, registers an lvalue converter for that type_id that returns the core `CvRandom*` behind the
+Python object (`shimPyCoreRandom` in manual.cpp). Registered right after the bindings are published.
+
+Also found: `tools/build_pybind.sh` had a stray `if` (no `then`) in its link-check step since 3b.4 step C;
+every build since reused the objects (`SKIP_PYBIND=1`), so it never ran. Fixed. Regenerating the stand-ins picked
+up the header changes since then (`hdr/CvGameCoreDLL.h`, `CombatDetails::sUnitName` as ExeWString); the binding
+table and its signature are unchanged, so the core needed no rebuild.
+
+## Right-click move: the exe's pathfinder hands the core its group block (2026-12-07)
+
+Found by the maintainer in a manual game: right-clicking to move a unit crashed in `CvUnit::movesLeft` on NULL,
+called from `pathAdd`. The exe runs the interface pathfinder itself (the path preview) through FAStar with its own
+selection group as the path data, so the core's path callbacks got the shim's 116-byte block
+`{vtable, core group, 'SGRP'}` (3b.3b-5) and read it as a `CvSelectionGroup`. Present since 3b.3b-5; AutoPlay
+never runs the interface pathfinder, so the oracle can't see it. Fix: `coreGroupOf()` (Dev Source/ShimHooks.cpp)
+maps the block to its core group (magic plus a match against the groups the core made for the exe) in
+`pathDestValid`, `pathCost`, `pathValid` and `pathAdd`, the only callbacks that cast their data to a group.
+
 ## Phase 4.3: the core builds with MSVC 2022 (2026-12-07)
 
 `tools/build_msvc2022.sh` (MSVC 14.44, /MT /O2 /arch:SSE2 /fp:precise /Zc:wchar_t- /Zc:forScope- /permissive
