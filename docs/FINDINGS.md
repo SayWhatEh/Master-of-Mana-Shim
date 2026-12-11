@@ -332,6 +332,13 @@ calls, almost all answered from the cache); searches per turn 18,285 → 12,272.
 4.56 s (−43%). Now: unit paths 1.27 s (10,123 searches), `AI_unitUpdate` 1.54 s, city AI 0.51 s,
 `AI_doTurnPre` 0.46 s, autosave 0.44 s, `AI_doTurnPost` 0.25 s, `AI_getPlotDanger` 0.23 s, Python 0.25 s.
 
+Unit-move timers (run 92, identical to 90–91; `docs/oracle-runs/2026-12-11-profile-moves.log`): nothing hides in
+`updateMoves`. Its 3.37 s are the unit AI (1.55 s) plus the next players' turns, which start inside
+`setAutoMoves(false)` → `setTurnActive` (1.8 s: `CvPlayer::doTurn` 1.48 s and `AI_doTurnUnitsPost` 0.2 s). Carrying
+out moves is cheap: `continueMission` 77 ms, `groupMove` 18 ms, `setXY` 15 ms. DLL time per turn is about 4.3 s:
+unit paths 1.27 s (10,123 searches), city AI 0.50 s, autosave 0.44 s, `AI_doTurnPre` 0.39 s exclusive,
+`AI_doTurnPost` 0.25 s, `AI_getPlotDanger` 0.23 s, `AI_doTurnUnitsPost` 0.20 s, `CvUnit::doTurn` 0.12 s.
+
 ## Phase 5, fix 3: path costs (territory and danger) (2026-12-11)
 
 `pathCost` (CvGameCoreUtils.cpp) ranks paths by moves (`PATH_MOVEMENT_WEIGHT` 1000 per move unit, 60 units a

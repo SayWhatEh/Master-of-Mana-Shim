@@ -4509,6 +4509,7 @@ void CvPlayer::doTurnUnits()
 
 void CvPlayer::verifyCivics()
 {
+	CORE_PROF("CvPlayer::verifyCivics");   // Phase 5 profiler (oracle builds)
 	int iI, iJ;
 
 	if (!isAnarchy())
@@ -4819,6 +4820,7 @@ void CvPlayer::updatePlunder(int iChange, bool bUpdatePlotGroups)
 
 void CvPlayer::updateTimers()
 {
+	CORE_PROF("CvPlayer::updateTimers");   // Phase 5 profiler (oracle builds)
 	CvSelectionGroup* pLoopSelectionGroup;
 	int iLoop;
 
@@ -4842,6 +4844,7 @@ void CvPlayer::updateTimers()
 
 bool CvPlayer::hasReadyUnit(bool bAny) const
 {
+	CORE_PROF("CvPlayer::hasReadyUnit");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvSelectionGroup* pLoopSelectionGroup;
@@ -4885,6 +4888,7 @@ bool CvPlayer::hasAutoUnit() const
 
 bool CvPlayer::hasBusyUnit() const
 {
+	CORE_PROF("CvPlayer::hasBusyUnit");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvSelectionGroup* pLoopSelectionGroup;
@@ -12940,6 +12944,7 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 
 void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 {
+	CORE_PROF("CvPlayer::setTurnActive");   // Phase 5 profiler (oracle builds)
 	int iI;
 
 /*************************************************************************************************/
@@ -13311,6 +13316,7 @@ bool CvPlayer::isAutoMoves() const
 
 void CvPlayer::setAutoMoves(bool bNewValue)
 {
+	CORE_PROF("CvPlayer::setAutoMoves");   // Phase 5 profiler (oracle builds)
 	if (isAutoMoves() != bNewValue)
 	{
 		m_bAutoMoves = bNewValue;

@@ -1,6 +1,7 @@
 // unit.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "ShimHooks.h"
 #include "CvUnit.h"
 #include "CvArea.h"
@@ -1119,6 +1120,7 @@ void CvUnit::convert(CvUnit* pUnit)
 
 void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 {
+	CORE_PROF("CvUnit::kill");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CLLNode<IDInfo>* pUnitNode;
@@ -1581,6 +1583,7 @@ void CvUnit::NotifyEntity(MissionTypes eMission)
 
 void CvUnit::doTurn()
 {
+	CORE_PROF("CvUnit::doTurn");   // Phase 5 profiler (oracle builds)
 /*************************************************************************************************/
 /**	TIME MEASURE																	Sephi		**/
 /*************************************************************************************************/
@@ -3242,6 +3245,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 
 void CvUnit::updateCombat(bool bQuick)
 {
+	CORE_PROF("CvUnit::updateCombat");   // Phase 5 profiler (oracle builds)
 	CvWString szBuffer;
 
 	bool bFinish = false;
@@ -5419,6 +5423,7 @@ bool CvUnit::canMoveThrough(const CvPlot* pPlot) const
 
 void CvUnit::attack(CvPlot* pPlot, bool bQuick)
 {
+	CORE_PROF("CvUnit::attack");   // Phase 5 profiler (oracle builds)
 	FAssert(canMoveInto(pPlot, true));
 	FAssert(getCombatTimer() == 0);
 
@@ -5565,6 +5570,7 @@ void CvUnit::attackForDamage(CvUnit *pDefender, int attackerDamageChange, int de
 
 void CvUnit::move(CvPlot* pPlot, bool bShow)
 {
+	CORE_PROF("CvUnit::move");   // Phase 5 profiler (oracle builds)
 	FAssert(canMoveOrAttackInto(pPlot) || isMadeAttack());
 
 	CvPlot* pOldPlot = plot();
@@ -14032,6 +14038,7 @@ int CvUnit::getY() const
 
 void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool bCheckPlotVisible)
 {
+	CORE_PROF("CvUnit::setXY");   // Phase 5 profiler (oracle builds)
 	CLLNode<IDInfo>* pUnitNode;
 	CvCity* pOldCity;
 	CvCity* pNewCity;

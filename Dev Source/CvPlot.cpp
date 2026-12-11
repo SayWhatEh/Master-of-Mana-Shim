@@ -1241,6 +1241,7 @@ void CvPlot::updateFog()
 
 void CvPlot::updateVisibility()
 {
+	CORE_PROF("CvPlot::updateVisibility");   // Phase 5 profiler (oracle builds)
 	PROFILE("CvPlot::updateVisibility");
 
 /*************************************************************************************************/
@@ -9146,6 +9147,7 @@ int CvPlot::getVisibilityCount(TeamTypes eTeam) const
 
 void CvPlot::changeVisibilityCount(TeamTypes eTeam, int iChange, InvisibleTypes eSeeInvisible, bool bUpdatePlotGroups)
 {
+	CORE_PROF("CvPlot::changeVisibilityCount");   // Phase 5 profiler (oracle builds)
 	CvCity* pCity;
 	CvPlot* pAdjacentPlot;
 	bool bOldVisible;

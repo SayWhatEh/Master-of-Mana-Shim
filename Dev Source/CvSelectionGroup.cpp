@@ -475,6 +475,7 @@ void CvSelectionGroup::playActionSound()
 
 void CvSelectionGroup::pushMission(MissionTypes eMission, int iData1, int iData2, int iFlags, bool bAppend, bool bManual, MissionAITypes eMissionAI, CvPlot* pMissionAIPlot, CvUnit* pMissionAIUnit)
 {
+	CORE_PROF("CvSelectionGroup::pushMission");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	MissionData mission;
@@ -542,6 +543,7 @@ void CvSelectionGroup::popMission()
 
 void CvSelectionGroup::autoMission()
 {
+	CORE_PROF("CvSelectionGroup::autoMission");   // Phase 5 profiler (oracle builds)
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 
 	if (getNumUnits() > 0)
@@ -1068,6 +1070,7 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 
 void CvSelectionGroup::startMission()
 {
+	CORE_PROF("CvSelectionGroup::startMission");   // Phase 5 profiler (oracle builds)
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
 	bool bDelete;
@@ -1612,6 +1615,7 @@ void CvSelectionGroup::startMission()
 
 void CvSelectionGroup::continueMission(int iSteps)
 {
+	CORE_PROF("CvSelectionGroup::continueMission");   // Phase 5 profiler (oracle builds)
 	CvUnit* pTargetUnit;
 	bool bDone;
 	bool bAction;
@@ -3337,6 +3341,7 @@ bool CvSelectionGroup::groupDeclareWar(CvPlot* pPlot, bool bForce)
 // Returns true if attack was made...
 bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlreadyFighting, bool bPortal)
 {
+	CORE_PROF("CvSelectionGroup::groupAttack");   // Phase 5 profiler (oracle builds)
 	CvPlot* pDestPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 
 	if(!bPortal) {
@@ -3653,6 +3658,7 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 
 void CvSelectionGroup::groupMove(CvPlot* pPlot, bool bCombat, CvUnit* pCombatUnit, bool bEndMove)
 {
+	CORE_PROF("CvSelectionGroup::groupMove");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
@@ -3726,6 +3732,7 @@ void CvSelectionGroup::groupMove(CvPlot* pPlot, bool bCombat, CvUnit* pCombatUni
 // Returns true if move was made...
 bool CvSelectionGroup::groupPathTo(int iX, int iY, int iFlags)
 {
+	CORE_PROF("CvSelectionGroup::groupPathTo");   // Phase 5 profiler (oracle builds)
 	CvPlot* pDestPlot;
 	CvPlot* pPathPlot;
 
