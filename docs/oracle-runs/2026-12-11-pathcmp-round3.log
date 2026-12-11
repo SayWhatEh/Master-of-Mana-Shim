@@ -1,0 +1,904 @@
+T 980
+  A same=3988/8900 found=0/0 data=2/80 cost=0/376 route=37/150
+  B same=3939/8893 found=0/0 data=1/80 cost=0/375 route=87/158
+  C same=3988/8901 found=0/0 data=2/80 cost=0/376 route=37/149
+  D same=4008/9008 found=0/0 data=0/13 cost=0/368 route=19/117
+  A route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  B route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  C route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  A route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  B route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  C route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  A route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  B route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  C route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  A route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  C route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  D route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  A route turn=979 group=51593241 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  C route turn=979 group=51593241 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  D route turn=979 group=51593241 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  A route turn=979 group=51609939 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  C route turn=979 group=51609939 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  D route turn=979 group=51609939 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  B route turn=979 group=50241571 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  B route turn=979 group=52158927 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  B route turn=979 group=52175082 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  B route turn=979 group=53190888 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  A route turn=979 group=20521191 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  B route turn=979 group=20521191 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  C route turn=979 group=20521191 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  D route turn=979 group=20521191 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 65,10 66,11 67,12 67,13
+  A route turn=979 group=24578 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  B route turn=979 group=24578 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  C route turn=979 group=24578 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  D route turn=979 group=24578 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  A route turn=979 group=655395 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  B route turn=979 group=655395 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  C route turn=979 group=655395 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  D route turn=979 group=655395 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  A route turn=979 group=12263600 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  B route turn=979 group=12263600 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  C route turn=979 group=12263600 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  D route turn=979 group=12263600 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  A route turn=979 group=12263600 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  B route turn=979 group=12263600 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  C route turn=979 group=12263600 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  D route turn=979 group=12263600 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 65,10 66,11 67,12 67,13
+  A route turn=979 group=12263600 owner=4 units=1 from=59,4 to=54,18 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 58,6 57,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+    core: found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 59,6 58,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+  B route turn=979 group=12263600 owner=4 units=1 from=59,4 to=54,18 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 58,6 57,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+    core: found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 59,6 58,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+  C route turn=979 group=12263600 owner=4 units=1 from=59,4 to=54,18 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 58,6 57,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+    core: found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 59,6 58,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+  D route turn=979 group=12263600 owner=4 units=1 from=59,4 to=54,18 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 58,6 57,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+    core: found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 59,6 58,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+  A route turn=979 group=3579920 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  B route turn=979 group=3579920 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  C route turn=979 group=3579920 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  D route turn=979 group=3579920 owner=4 units=1 from=59,4 to=58,10 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 58,6 57,7 57,8 57,9 58,10
+    core: found=1 moves=0 turns=1 cost=120015 route=59,4 59,5 59,6 58,7 57,8 57,9 58,10
+  A route turn=979 group=3579920 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  B route turn=979 group=3579920 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  C route turn=979 group=3579920 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 66,10 66,11 67,12 67,13
+  D route turn=979 group=3579920 owner=4 units=1 from=59,4 to=67,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,5 62,6 63,7 64,8 65,9 65,10 66,11 67,12 67,13
+    core: found=1 moves=40 turns=2 cost=200027 route=59,4 60,5 61,6 62,7 63,8 64,8 65,9 65,10 66,11 67,12 67,13
+  A route turn=979 group=3579920 owner=4 units=1 from=59,4 to=54,18 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 58,6 57,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+    core: found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 59,6 58,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+  C route turn=979 group=3579920 owner=4 units=1 from=59,4 to=54,18 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 58,6 57,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+    core: found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 59,6 58,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+  D route turn=979 group=3579920 owner=4 units=1 from=59,4 to=54,18 flags=0x2 reuse=1
+    exe:  found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 58,6 57,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+    core: found=1 moves=0 turns=4 cost=480033 route=59,4 59,5 59,6 58,7 57,8 57,9 57,10 57,11 57,12 57,13 56,14 55,15 55,16 55,17 54,18
+T 981
+  A same=3905/7626 found=0/0 data=0/77 cost=2/374 route=18/170
+  B same=3879/7625 found=0/0 data=0/77 cost=2/373 route=44/172
+  C same=3905/7626 found=0/0 data=0/77 cost=2/374 route=18/170
+  D same=3912/7715 found=0/0 data=0/12 cost=0/363 route=13/157
+T 982
+  A same=3568/7146 found=0/0 data=0/97 cost=0/368 route=15/147
+  B same=3538/7149 found=0/0 data=0/98 cost=0/368 route=45/143
+  C same=3568/7145 found=0/0 data=0/97 cost=0/368 route=15/148
+  D same=3570/7239 found=0/0 data=0/12 cost=0/359 route=13/148
+T 983
+  A same=3451/7503 found=0/0 data=25/97 cost=0/429 route=26/122
+  B same=3445/7527 found=0/0 data=0/72 cost=0/429 route=57/123
+  C same=3451/7503 found=0/0 data=25/97 cost=0/429 route=26/122
+  D same=3489/7603 found=0/0 data=0/13 cost=0/424 route=13/111
+T 984
+  A same=3413/6448 found=0/0 data=0/43 cost=9/408 route=24/64
+  B same=3383/6452 found=0/0 data=0/43 cost=9/408 route=54/60
+  C same=3413/6448 found=0/0 data=0/43 cost=9/408 route=24/64
+  D same=3427/6481 found=0/0 data=0/12 cost=0/407 route=19/63
+T 980
+  D0 same=4008/8985 found=0/495 data=0/1 cost=0/2 route=19/23
+  D1 same=4008/8985 found=0/495 data=0/1 cost=0/2 route=19/23
+  D2 same=3970/8975 found=0/495 data=0/1 cost=0/2 route=57/33
+  D3 same=3970/8975 found=0/495 data=0/1 cost=0/2 route=57/33
+  D4 same=3957/8967 found=0/495 data=0/1 cost=0/2 route=70/41
+  D5 same=3960/8972 found=0/495 data=0/1 cost=0/2 route=67/36
+  D6 same=3239/8561 found=0/495 data=0/1 cost=0/2 route=788/447
+  D0 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=60 turns=1 cost=60008 route=47,17 48,16 49,16 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D1 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=60 turns=1 cost=60008 route=47,17 48,16 49,16 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D2 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=60 turns=1 cost=60008 route=47,17 48,16 49,16 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D3 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=60 turns=1 cost=60008 route=47,17 48,16 49,16 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D4 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=60 turns=1 cost=60008 route=47,17 48,16 49,16 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D5 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=60 turns=1 cost=60008 route=47,17 48,16 49,16 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D6 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=60 turns=1 cost=60008 route=47,17 48,16 49,16 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D0 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=47,17 48,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D1 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=47,17 48,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D2 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=47,17 48,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D3 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=47,17 48,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D4 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=47,17 48,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D5 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=47,17 48,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D6 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=47,17 48,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D0 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=47,17 flags=0x2 reuse=1
+    exe:  found=1 moves=120 turns=1 cost=0 route=47,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D1 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=47,17 flags=0x2 reuse=1
+    exe:  found=1 moves=120 turns=1 cost=0 route=47,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D2 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=47,17 flags=0x2 reuse=1
+    exe:  found=1 moves=120 turns=1 cost=0 route=47,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D3 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=47,17 flags=0x2 reuse=1
+    exe:  found=1 moves=120 turns=1 cost=0 route=47,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D4 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=47,17 flags=0x2 reuse=1
+    exe:  found=1 moves=120 turns=1 cost=0 route=47,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D5 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=47,17 flags=0x2 reuse=1
+    exe:  found=1 moves=120 turns=1 cost=0 route=47,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D6 found turn=979 group=1990671 owner=1 units=1 from=47,17 to=47,17 flags=0x2 reuse=1
+    exe:  found=1 moves=120 turns=1 cost=0 route=47,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D0 found turn=979 group=2228260 owner=1 units=1 from=52,22 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=1 cost=100012 route=52,22 52,21 52,20 52,19 51,18 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D1 found turn=979 group=2228260 owner=1 units=1 from=52,22 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=1 cost=100012 route=52,22 52,21 52,20 52,19 51,18 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D2 found turn=979 group=2228260 owner=1 units=1 from=52,22 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=1 cost=100012 route=52,22 52,21 52,20 52,19 51,18 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D3 found turn=979 group=2228260 owner=1 units=1 from=52,22 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=1 cost=100012 route=52,22 52,21 52,20 52,19 51,18 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D4 found turn=979 group=2228260 owner=1 units=1 from=52,22 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=1 cost=100012 route=52,22 52,21 52,20 52,19 51,18 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D5 found turn=979 group=2228260 owner=1 units=1 from=52,22 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=1 cost=100012 route=52,22 52,21 52,20 52,19 51,18 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D6 found turn=979 group=2228260 owner=1 units=1 from=52,22 to=50,17 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=1 cost=100012 route=52,22 52,21 52,20 52,19 51,18 50,17
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D6 route turn=979 group=2220089 owner=1 units=1 from=50,17 to=53,15 flags=0x2 reuse=0
+    exe:  found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 52,16 53,15
+    core: found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 53,16 53,15
+  D6 route turn=979 group=2220089 owner=1 units=1 from=51,18 to=53,15 flags=0x2 reuse=0
+    exe:  found=1 moves=40 turns=1 cost=60008 route=51,18 52,17 52,16 53,15
+    core: found=1 moves=40 turns=1 cost=60008 route=51,18 52,17 53,16 53,15
+  D6 route turn=979 group=2220089 owner=1 units=1 from=52,17 to=53,15 flags=0x2 reuse=0
+    exe:  found=1 moves=40 turns=1 cost=40005 route=52,17 52,16 53,15
+    core: found=1 moves=40 turns=1 cost=40005 route=52,17 53,16 53,15
+  D6 route turn=979 group=2220089 owner=1 units=1 from=53,15 to=52,22 flags=0x2 reuse=0
+    exe:  found=1 moves=20 turns=2 cost=140015 route=53,15 53,16 53,17 52,18 52,19 52,20 52,21 52,22
+    core: found=1 moves=20 turns=2 cost=140015 route=53,15 52,16 52,17 52,18 52,19 52,20 52,21 52,22
+  D0 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D1 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D4 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D5 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D0 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D1 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D4 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D5 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D0 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D1 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D4 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D5 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D0 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  D1 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  D4 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  D2 route turn=979 group=50241571 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D3 route turn=979 group=50241571 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D5 route turn=979 group=50241571 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D2 route turn=979 group=52158927 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D3 route turn=979 group=52158927 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D2 route turn=979 group=52175082 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D3 route turn=979 group=52175082 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D2 route turn=979 group=53190888 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D3 route turn=979 group=53190888 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D0 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  D1 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  D2 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  D3 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  D4 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  D5 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  D6 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,35 18,35 19,35 20,35 21,35 22,35 23,35 24,35 25,36 26,37 27,38 28,38 29,37 30,36 31,36
+  D0 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  D1 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  D2 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  D3 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  D4 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  D5 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  D6 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 24,26 25,25 25,24 25,23 25,22 24,21 24,20 23,19 23,18 23,17 23,16 22,15 21,14 21,13 21,12 22,11 22,10 22,9 21,8 20,7 20,6 19,5 18,6 17,6
+  D0 data turn=979 group=25952521 owner=11 units=1 from=11,31 to=11,33 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=40004 route=11,31 11,32 11,33
+    core: found=1 moves=80 turns=1 cost=40004 route=11,31 11,32 11,33
+  D1 data turn=979 group=25952521 owner=11 units=1 from=11,31 to=11,33 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=40004 route=11,31 11,32 11,33
+    core: found=1 moves=80 turns=1 cost=40004 route=11,31 11,32 11,33
+  D2 data turn=979 group=25952521 owner=11 units=1 from=11,31 to=11,33 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=40004 route=11,31 11,32 11,33
+    core: found=1 moves=80 turns=1 cost=40004 route=11,31 11,32 11,33
+  D3 data turn=979 group=25952521 owner=11 units=1 from=11,31 to=11,33 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=40004 route=11,31 11,32 11,33
+    core: found=1 moves=80 turns=1 cost=40004 route=11,31 11,32 11,33
+  D4 data turn=979 group=25952521 owner=11 units=1 from=11,31 to=11,33 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=40004 route=11,31 11,32 11,33
+    core: found=1 moves=80 turns=1 cost=40004 route=11,31 11,32 11,33
+  D5 data turn=979 group=25952521 owner=11 units=1 from=11,31 to=11,33 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=40004 route=11,31 11,32 11,33
+    core: found=1 moves=80 turns=1 cost=40004 route=11,31 11,32 11,33
+  D6 data turn=979 group=25952521 owner=11 units=1 from=11,31 to=11,33 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=40004 route=11,31 11,32 11,33
+    core: found=1 moves=80 turns=1 cost=40004 route=11,31 11,32 11,33
+T 981
+  D0 same=3912/7882 found=0/334 data=0/3 cost=0/9 route=13/19
+  D1 same=3912/7882 found=0/334 data=0/3 cost=0/9 route=13/19
+  D2 same=3889/7881 found=0/334 data=0/3 cost=0/9 route=36/20
+  D3 same=3889/7881 found=0/334 data=0/3 cost=0/9 route=36/20
+  D4 same=3876/7873 found=0/334 data=0/3 cost=0/9 route=49/28
+  D5 same=3885/7877 found=0/334 data=0/3 cost=0/9 route=40/24
+  D6 same=3201/7321 found=0/334 data=0/3 cost=0/9 route=724/580
+  D0 data turn=980 group=28664227 owner=4 units=1 from=46,10 to=66,5 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=5 cost=520051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,6 63,5 64,4 65,4 66,5
+    core: found=1 moves=20 turns=5 cost=580051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,5 63,4 64,4 65,4 66,5
+  D1 data turn=980 group=28664227 owner=4 units=1 from=46,10 to=66,5 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=5 cost=520051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,6 63,5 64,4 65,4 66,5
+    core: found=1 moves=20 turns=5 cost=580051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,5 63,4 64,4 65,4 66,5
+  D2 data turn=980 group=28664227 owner=4 units=1 from=46,10 to=66,5 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=5 cost=520051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,6 63,5 64,4 65,4 66,5
+    core: found=1 moves=20 turns=5 cost=580051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,5 63,4 64,4 65,4 66,5
+  D3 data turn=980 group=28664227 owner=4 units=1 from=46,10 to=66,5 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=5 cost=520051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,6 63,5 64,4 65,4 66,5
+    core: found=1 moves=20 turns=5 cost=580051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,5 63,4 64,4 65,4 66,5
+  D4 data turn=980 group=28664227 owner=4 units=1 from=46,10 to=66,5 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=5 cost=520051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,6 63,5 64,4 65,4 66,5
+    core: found=1 moves=20 turns=5 cost=580051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,5 63,4 64,4 65,4 66,5
+  D5 data turn=980 group=28664227 owner=4 units=1 from=46,10 to=66,5 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=5 cost=520051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,6 63,5 64,4 65,4 66,5
+    core: found=1 moves=20 turns=5 cost=580051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,5 63,4 64,4 65,4 66,5
+  D6 data turn=980 group=28664227 owner=4 units=1 from=46,10 to=66,5 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=5 cost=520051 route=46,10 47,10 48,10 49,9 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,6 59,6 60,6 61,6 62,6 63,5 64,4 65,4 66,5
+    core: found=1 moves=20 turns=5 cost=580051 route=46,10 47,10 48,10 49,11 50,10 51,11 52,10 53,9 54,8 55,7 56,7 57,7 58,7 59,6 60,5 61,5 62,5 63,4 64,4 65,4 66,5
+  D0 data turn=980 group=19537981 owner=8 units=1 from=2,41 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=160022 route=2,41 3,40 4,39 5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=1 moves=60 turns=2 cost=180023 route=2,41 3,40 4,40 5,40 6,40 7,41 8,40 9,39 9,38 10,37
+  D1 data turn=980 group=19537981 owner=8 units=1 from=2,41 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=160022 route=2,41 3,40 4,39 5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=1 moves=60 turns=2 cost=180023 route=2,41 3,40 4,40 5,40 6,40 7,41 8,40 9,39 9,38 10,37
+  D2 data turn=980 group=19537981 owner=8 units=1 from=2,41 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=160022 route=2,41 3,40 4,39 5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=1 moves=60 turns=2 cost=180023 route=2,41 3,40 4,40 5,40 6,40 7,41 8,40 9,39 9,38 10,37
+  D3 data turn=980 group=19537981 owner=8 units=1 from=2,41 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=160022 route=2,41 3,40 4,39 5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=1 moves=60 turns=2 cost=180023 route=2,41 3,40 4,40 5,40 6,40 7,41 8,40 9,39 9,38 10,37
+  D4 data turn=980 group=19537981 owner=8 units=1 from=2,41 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=160022 route=2,41 3,40 4,39 5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=1 moves=60 turns=2 cost=180023 route=2,41 3,40 4,40 5,40 6,40 7,41 8,40 9,39 9,38 10,37
+  D5 data turn=980 group=19537981 owner=8 units=1 from=2,41 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=160022 route=2,41 3,40 4,39 5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=1 moves=60 turns=2 cost=180023 route=2,41 3,40 4,40 5,40 6,40 7,41 8,40 9,39 9,38 10,37
+  D6 data turn=980 group=19537981 owner=8 units=1 from=2,41 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=160022 route=2,41 3,40 4,39 5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=1 moves=60 turns=2 cost=180023 route=2,41 3,41 4,41 5,40 6,40 7,41 8,40 9,39 10,38 10,37
+  D0 data turn=980 group=21520596 owner=8 units=1 from=2,37 to=13,36 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=2 cost=220025 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,36 10,37 11,36 12,36 13,36
+    core: found=1 moves=100 turns=3 cost=260027 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,37 10,38 11,37 12,36 13,36
+  D1 data turn=980 group=21520596 owner=8 units=1 from=2,37 to=13,36 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=2 cost=220025 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,36 10,37 11,36 12,36 13,36
+    core: found=1 moves=100 turns=3 cost=260027 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,37 10,38 11,37 12,36 13,36
+  D2 data turn=980 group=21520596 owner=8 units=1 from=2,37 to=13,36 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=2 cost=220025 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,36 10,37 11,36 12,36 13,36
+    core: found=1 moves=100 turns=3 cost=260027 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,37 10,38 11,37 12,36 13,36
+  D3 data turn=980 group=21520596 owner=8 units=1 from=2,37 to=13,36 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=2 cost=220025 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,36 10,37 11,36 12,36 13,36
+    core: found=1 moves=100 turns=3 cost=260027 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,37 10,38 11,37 12,36 13,36
+  D4 data turn=980 group=21520596 owner=8 units=1 from=2,37 to=13,36 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=2 cost=220025 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,36 10,37 11,36 12,36 13,36
+    core: found=1 moves=100 turns=3 cost=260027 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,37 10,38 11,37 12,36 13,36
+  D5 data turn=980 group=21520596 owner=8 units=1 from=2,37 to=13,36 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=2 cost=220025 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,36 10,37 11,36 12,36 13,36
+    core: found=1 moves=100 turns=3 cost=260027 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,37 10,38 11,37 12,36 13,36
+  D6 data turn=980 group=21520596 owner=8 units=1 from=2,37 to=13,36 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=2 cost=220025 route=2,37 3,37 4,37 5,37 6,37 7,36 8,36 9,36 10,37 11,36 12,36 13,36
+    core: found=1 moves=100 turns=3 cost=260027 route=2,37 3,37 4,37 5,36 6,36 7,36 8,37 9,38 10,38 11,37 12,36 13,36
+  D0 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D1 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D2 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D3 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D4 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D5 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D6 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,31 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,38 15,37 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D0 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  D1 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  D2 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  D3 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  D4 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  D5 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  D6 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,31 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,38 15,37 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+T 982
+  D0 same=3570/7468 found=0/257 data=0/1 cost=0/12 route=13/20
+  D1 same=3570/7468 found=0/257 data=0/1 cost=0/12 route=13/20
+  D2 same=3540/7471 found=0/257 data=0/1 cost=0/12 route=43/17
+  D3 same=3540/7471 found=0/257 data=0/1 cost=0/12 route=43/17
+  D4 same=3527/7466 found=0/257 data=0/1 cost=0/12 route=56/22
+  D5 same=3540/7471 found=0/257 data=0/1 cost=0/12 route=43/17
+  D6 same=3022/6991 found=0/257 data=0/1 cost=0/12 route=561/497
+T 983
+  D0 same=3489/7897 found=0/237 data=0/1 cost=0/0 route=13/16
+  D1 same=3489/7900 found=0/237 data=0/1 cost=0/0 route=13/13
+  D2 same=3462/7897 found=0/237 data=0/1 cost=0/0 route=40/16
+  D3 same=3462/7894 found=0/237 data=0/1 cost=0/0 route=40/19
+  D4 same=3449/7890 found=0/237 data=0/1 cost=0/0 route=53/23
+  D5 same=3459/7893 found=0/237 data=0/1 cost=0/0 route=43/20
+  D6 same=2952/7400 found=0/237 data=0/1 cost=0/0 route=550/513
+T 984
+  D0 same=3427/6774 found=0/175 data=0/0 cost=0/0 route=19/14
+  D1 same=3427/6774 found=0/175 data=0/0 cost=0/0 route=19/14
+  D2 same=3406/6778 found=0/175 data=0/0 cost=0/0 route=40/10
+  D3 same=3406/6778 found=0/175 data=0/0 cost=0/0 route=40/10
+  D4 same=3387/6765 found=0/175 data=0/0 cost=0/0 route=59/23
+  D5 same=3397/6775 found=0/175 data=0/0 cost=0/0 route=49/13
+  D6 same=2691/6381 found=0/175 data=0/0 cost=0/0 route=755/407
+T 980
+  D0 same=4008/9430 found=0/16 data=0/13 cost=0/2 route=19/45
+  H1 same=4008/9430 found=0/16 data=0/13 cost=0/2 route=19/45
+  H2 same=3960/9417 found=0/16 data=0/13 cost=0/2 route=67/58
+  H3 same=4008/9430 found=0/16 data=0/13 cost=0/2 route=19/45
+  H4 same=4008/9430 found=0/16 data=0/13 cost=0/2 route=19/45
+  H5 same=3960/9417 found=0/16 data=0/13 cost=0/2 route=67/58
+  D0 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80010 route=50,17 49,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H1 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80010 route=50,17 49,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H2 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80010 route=50,17 49,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H3 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80010 route=50,17 49,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H4 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80010 route=50,17 49,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H5 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=50,13 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80010 route=50,17 49,16 49,15 50,14 50,13
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D0 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=53,15 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 52,16 53,15
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H1 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=53,15 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 52,16 53,15
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H2 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=53,15 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 52,16 53,15
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H3 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=53,15 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 52,16 53,15
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H4 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=53,15 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 52,16 53,15
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H5 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=53,15 flags=0x2 reuse=1
+    exe:  found=1 moves=40 turns=1 cost=80011 route=50,17 51,18 52,17 52,16 53,15
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D0 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=52,22 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100012 route=50,17 51,18 52,19 52,20 52,21 52,22
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H1 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=52,22 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100012 route=50,17 51,18 52,19 52,20 52,21 52,22
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H2 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=52,22 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100012 route=50,17 51,18 52,19 52,20 52,21 52,22
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H3 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=52,22 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100012 route=50,17 51,18 52,19 52,20 52,21 52,22
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H4 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=52,22 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100012 route=50,17 51,18 52,19 52,20 52,21 52,22
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H5 found turn=979 group=2220089 owner=1 units=1 from=50,17 to=52,22 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100012 route=50,17 51,18 52,19 52,20 52,21 52,22
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D0 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H1 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H2 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H3 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H4 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H5 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D0 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H1 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H2 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H3 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H4 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H5 route turn=979 group=51593241 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D0 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H1 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H2 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H3 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H4 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  H5 route turn=979 group=51609939 owner=50 units=1 from=56,22 to=53,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193508 route=56,22 55,23 54,23 53,22
+    core: found=1 moves=0 turns=3 cost=193508 route=56,22 55,21 54,21 53,22
+  D0 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  H1 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  H3 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  H4 route turn=979 group=51585189 owner=50 units=1 from=56,22 to=54,22 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=2 cost=129006 route=56,22 55,21 54,22
+    core: found=1 moves=0 turns=2 cost=129006 route=56,22 55,23 54,22
+  H2 route turn=979 group=50241571 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  H5 route turn=979 group=50241571 owner=50 units=1 from=49,24 to=50,21 flags=0x41 reuse=0
+    exe:  found=1 moves=0 turns=3 cost=193359 route=49,24 50,23 49,22 50,21
+    core: found=1 moves=0 turns=3 cost=193359 route=49,24 48,23 49,22 50,21
+  D0 found turn=979 group=17776822 owner=8 units=1 from=5,38 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100013 route=5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H1 found turn=979 group=17776822 owner=8 units=1 from=5,38 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100013 route=5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H2 found turn=979 group=17776822 owner=8 units=1 from=5,38 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100013 route=5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H3 found turn=979 group=17776822 owner=8 units=1 from=5,38 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100013 route=5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H4 found turn=979 group=17776822 owner=8 units=1 from=5,38 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100013 route=5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  H5 found turn=979 group=17776822 owner=8 units=1 from=5,38 to=10,37 flags=0x2 reuse=1
+    exe:  found=1 moves=20 turns=1 cost=100013 route=5,38 6,37 7,36 8,36 9,36 10,37
+    core: found=0 moves=-1 turns=-1 cost=-1 route=
+  D0 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  H1 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  H2 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  H3 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  H4 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  H5 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=31,36 flags=0x0 reuse=1
+    exe:  found=1 moves=40 turns=2 cost=302032 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,35 24,35 25,35 26,35 27,35 28,36 29,36 30,36 31,36
+    core: found=1 moves=40 turns=2 cost=302036 route=16,36 17,36 18,36 19,35 20,35 21,35 22,35 23,36 24,36 25,36 26,37 27,37 28,38 29,37 30,36 31,36
+  D0 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  H1 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  H2 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  H3 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  H4 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  H5 cost turn=979 group=737280 owner=11 units=1 from=16,36 to=17,6 flags=0x0 reuse=1
+    exe:  found=1 moves=20 turns=4 cost=688083 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 23,13 23,12 23,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+    core: found=1 moves=20 turns=4 cost=688085 route=16,36 17,35 18,34 19,33 20,32 21,32 22,31 23,30 23,29 23,28 23,27 23,26 23,25 23,24 24,23 25,22 25,21 24,20 24,19 24,18 23,17 23,16 23,15 23,14 22,13 21,12 21,11 22,10 21,9 20,8 20,7 20,6 19,5 18,6 17,6
+  D0 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=100 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=3 cost=326033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H1 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=100 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=3 cost=326033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H2 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=100 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=3 cost=326033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H3 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=100 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=3 cost=326033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H4 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=100 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=3 cost=326033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H5 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=100 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=3 cost=326033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  D0 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=20 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H1 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=20 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H2 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=20 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H3 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=20 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H4 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=20 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H5 data turn=979 group=25821285 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=20 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  D0 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=160 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=2 cost=323033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H1 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=160 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=2 cost=323033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H2 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=160 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=2 cost=323033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H3 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=160 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=2 cost=323033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H4 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=160 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=2 cost=323033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  H5 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=11,31 flags=0x0 reuse=1
+    exe:  found=1 moves=160 turns=3 cost=326533 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+    core: found=1 moves=40 turns=2 cost=323033 route=4,31 3,32 2,33 3,34 4,35 5,36 6,36 7,35 8,35 9,34 10,33 11,32 11,31
+  D0 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=140 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H1 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=140 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H2 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=140 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H3 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=140 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H4 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=140 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+  H5 data turn=979 group=25845931 owner=11 units=1 from=4,31 to=7,34 flags=0x0 reuse=1
+    exe:  found=1 moves=80 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+    core: found=1 moves=140 turns=2 cost=223021 route=4,31 3,32 2,33 3,34 4,35 5,36 6,35 7,34
+T 981
+  D0 same=3912/8202 found=0/1 data=0/15 cost=0/9 route=13/20
+  H1 same=3912/8202 found=0/1 data=0/15 cost=0/9 route=13/20
+  H2 same=3885/8197 found=0/1 data=0/15 cost=0/9 route=40/25
+  H3 same=3912/8202 found=0/1 data=0/15 cost=0/9 route=13/20
+  H4 same=3912/8202 found=0/1 data=0/15 cost=0/9 route=13/20
+  H5 same=3885/8197 found=0/1 data=0/15 cost=0/9 route=40/25
+  D0 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  H1 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  H2 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  H3 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  H4 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  H5 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,36 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668618 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,37 28,36
+    core: found=1 moves=60 turns=6 cost=670268 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,37 28,36
+  D0 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  H1 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  H2 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  H3 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  H4 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+  H5 cost turn=980 group=19931328 owner=11 units=1 from=6,30 to=28,39 flags=0x0 reuse=1
+    exe:  found=1 moves=60 turns=6 cost=668617 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,38 12,38 13,39 14,39 15,38 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,38 26,38 27,38 28,39
+    core: found=1 moves=60 turns=6 cost=670267 route=6,30 7,30 8,31 9,32 8,33 7,34 8,35 9,36 10,37 11,36 12,36 13,36 14,35 15,36 16,37 17,38 18,39 19,39 20,39 21,39 22,39 23,39 24,39 25,39 26,38 27,38 28,39
+T 982
+  D0 same=3570/7688 found=0/0 data=0/38 cost=0/12 route=13/20
+  H1 same=3570/7688 found=0/0 data=0/38 cost=0/12 route=13/20
+  H2 same=3540/7691 found=0/0 data=0/38 cost=0/12 route=43/17
+  H3 same=3570/7688 found=0/0 data=0/38 cost=0/12 route=13/20
+  H4 same=3570/7688 found=0/0 data=0/38 cost=0/12 route=13/20
+  H5 same=3540/7691 found=0/0 data=0/38 cost=0/12 route=43/17
+T 983
+  D0 same=3489/8122 found=0/0 data=0/13 cost=0/0 route=13/16
+  H1 same=3489/8122 found=0/0 data=0/13 cost=0/0 route=13/16
+  H2 same=3459/8116 found=0/0 data=0/13 cost=0/0 route=43/22
+  H3 same=3489/8122 found=0/0 data=0/13 cost=0/0 route=13/16
+  H4 same=3489/8125 found=0/0 data=0/13 cost=0/0 route=13/13
+  H5 same=3459/8119 found=0/0 data=0/13 cost=0/0 route=43/19
+T 984
+  D0 same=3427/6932 found=0/4 data=0/12 cost=0/1 route=19/14
+  H1 same=3427/6932 found=0/4 data=0/12 cost=0/1 route=19/14
+  H2 same=3397/6933 found=0/4 data=0/12 cost=0/1 route=49/13
+  H3 same=3427/6932 found=0/4 data=0/12 cost=0/1 route=19/14
+  H4 same=3427/6932 found=0/4 data=0/12 cost=0/1 route=19/14
+  H5 same=3397/6933 found=0/4 data=0/12 cost=0/1 route=49/13

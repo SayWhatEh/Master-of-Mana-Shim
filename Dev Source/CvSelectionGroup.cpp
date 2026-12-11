@@ -4416,6 +4416,11 @@ bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToP
 	gDLL->getFAStarIFace()->SetData(&GC.getPathFinder(), this);
 
 	bSuccess = gDLL->getFAStarIFace()->GeneratePath(&GC.getPathFinder(), pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), pToPlot->getX_INLINE(), pToPlot->getY_INLINE(), false, iFlags, bReuse);
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	// Phase 5 step 2 test: run the core path finder on the same request and compare (CorePathCompare.cpp).
+	extern void corePathCompare(const CvSelectionGroup* pGroup, const CvPlot* pFrom, const CvPlot* pTo, int iFlags, bool bReuse, bool bExeFound, const FAStarNode* pExeLast);
+	corePathCompare(this, pFromPlot, pToPlot, iFlags, bReuse, bSuccess, getPathLastNode());
+#endif
 
 	/*if( getID() == 426008)
 	{
@@ -4458,6 +4463,10 @@ bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToP
 void CvSelectionGroup::resetPath()
 {
 	gDLL->getFAStarIFace()->ForceReset(&GC.getPathFinder());
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	extern void corePathCompareReset();
+	corePathCompareReset();   // Phase 5 step 2 test: the variants start over too
+#endif
 }
 
 

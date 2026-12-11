@@ -277,6 +277,55 @@ every build since reused the objects (`SKIP_PYBIND=1`), so it never ran. Fixed. 
 up the header changes since then (`hdr/CvGameCoreDLL.h`, `CombatDetails::sUnitName` as ExeWString); the binding
 table and its signature are unchanged, so the core needed no rebuild.
 
+## Phase 5, step 2: a path finder in the core (2026-12-11)
+
+`Dev Source/CorePathFinder.h/.cpp`: A* over `FAStarNode` records driving the existing callbacks (pathDestValid,
+pathHeuristic, pathCost, pathValid, pathAdd) directly, after "A* Explorer" (J. Matthews), which Firaxis' FAStar
+header names as its base, with Civ4's notify codes. The FAStar adapters answer `GetInfo`, `IsPathDest`,
+`IsPathStart`, `GetStart*`, `GetDest*` for it (`corePathOwns`). Test harness `Dev Source/CorePathCompare.cpp`
+(oracle builds): after every exe search in `CvSelectionGroup::generatePath`, variants solve the same request and
+are compared on found, moves/turns at the end (`m_iData1/2`), cost (`m_iKnownCost`) and route; the game keeps the
+exe's answer (oracle unchanged). Per turn in `Oracle\pathcmp.log`.
+
+Round 1 (run 93, turns 980–984, `docs/oracle-runs/2026-12-11-pathcmp-round1.log`): ~56,000 searches, two thirds
+with `bReuse`. All four variants agree with the exe on found/not found every time. Best: re-sorting an open node
+when its cost improves (D). Fresh searches: 0 data and 0 cost mismatches, 77 routes differ out of ~18,500 (equal
+cost, opposite side of a tie: child order). Reused searches: ~5% differ in cost (the exe continues its previous
+tree; the variants searched fresh). Round 2: D with six child orders, ties oldest-first and equal-cost
+replacement, and each variant continuing its own previous tree on `bReuse`.
+
+Round 2 (run 94, identical to 93; `docs/oracle-runs/2026-12-11-pathcmp-round2.log`): continuing the variant's own
+tree on `bReuse` cuts reused cost mismatches 1,921 → 23, but 1,498 reused searches found nothing where the exe found
+a path: a fresh search that failed `pathDestValid` left its (empty) tree marked reusable. Fixed. Child order: dx or
+dy outer ascending tie (77 fresh route differences each); the other orders, oldest-first ties and equal-cost
+replacement are worse. Round 3: equal-f ties broken by the heuristic (smaller or larger h first).
+
+Round 3 (run 95, identical to 94; `docs/oracle-runs/2026-12-11-pathcmp-round3.log`): the reuse fix brings reused
+found/not-found mismatches 1,498 → 21. Heuristic tie-breaks change nothing. D0 now agrees fully on ~99.6% of fresh
+and ~99.4% of reused searches; fresh mismatches are only the 77 equal-cost route choices, and they don't follow a
+fixed order (two tiles west the exe goes north, three tiles west from the same start it goes south). Round 4 logs
+per-node cost/moves/turns along both routes, and the core's own node at each plot of the exe's route.
+
+Round 4 (run 96, identical to 95; `docs/oracle-runs/2026-12-11-pathcmp-round4.log`): in every logged route
+mismatch the core reaches each plot of the exe's route with the same cost, moves and turns; only which of two equal
+nodes is expanded first differs (e.g. heading west from (56,22) the exe expands the north-west neighbour first, the
+core the south-west one). So it is the child order after all, but none of the six tried. Round 5: the four mixed
+orders (one axis ascending, the other descending).
+
+Round 5 (run 97, identical to 96; `docs/oracle-runs/2026-12-11-pathcmp-round5.log`): dx outer ascending with dy
+descending (M6) cuts fresh route mismatches 77 → 9 (reused 115 → 79). The 9 left head east, where the exe prefers
+the y+1 neighbour, while heading west it prefers y−1: consistent with an order that goes around the plot
+(counter-clockwise on the map grid). Round 6: the 8 starting points of that circle.
+
+Round 6 (run 98, 3 turns, identical to 97 except its last turn; `docs/oracle-runs/2026-12-11-pathcmp-round6.log`):
+no starting point of the circle beats M6 (best R0/R7: 6). M6 leaves 4 fresh route mismatches in ~11,500 (2 distinct
+cases: heading east the exe prefers y+1, which every fixed order that gets the west-bound cases right gets wrong), so
+something besides a fixed child order decides those ties. Reused searches: ~170 of ~25,700 differ (17 found,
+66 moves/turns, 23 cost, 64 route). Status with M6 (A* Explorer, dx outer ascending / dy descending, re-sorting
+improved open nodes, newest first among equal f, continuing its own tree on `bReuse`): fresh 99.97% identical,
+reused ~99.4%. The comparison now needs `PATH_COMPARE=1` (it multiplies path finding time); oracle builds no longer
+run it by default.
+
 ## Phase 5: profiler (2026-12-11)
 
 `Dev Source/CoreProfile.h/.cpp` (oracle builds only): `CORE_PROF("name")` scopes record calls, inclusive and

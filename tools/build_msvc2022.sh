@@ -44,6 +44,8 @@ CFLAGS=(/MT /O2 /Oy /Oi /DNDEBUG /DFINAL_RELEASE)
 if [ "$ORACLE" = 1 ]; then
   TAG=${ORACLE_TAG:-msvc2022-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)}
   CFLAGS+=(/DORACLE_LOG "/DORACLE_BUILD_TAG_RAW=${TAG//[^A-Za-z0-9_]/_}")
+  # PATH_COMPARE=1: also run the core path finder next to every exe unit path search (Oracle\pathcmp.log; slow)
+  [ "${PATH_COMPARE:-0}" = 1 ] && CFLAGS+=(/DPATH_COMPARE)
 fi
 INCS=(/I"$(w "$SDK/Boost-1.32.0/include")" /I"$(w "$SDK/Python24/include")")
 PCH=$(w "$OUT/CvGameCoreDLL.pch")

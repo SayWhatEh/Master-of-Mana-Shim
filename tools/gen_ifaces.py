@@ -416,7 +416,16 @@ def main():
                          "g_pCoreSearchFinder = a0; g_iCoreSearchInfo = a6; " + cbody.replace("return r;", "")
                          + " g_pCoreSearchFinder = pPrevFinder; g_iCoreSearchInfo = iPrevInfo; return r;")
             elif cn == "CvDLLFAStarIFaceBase" and m.spelling == "GetInfo":
-                cbody = "if (a0 == g_pCoreSearchFinder) return g_iCoreSearchInfo; " + cbody
+                cbody = ("if (corePathOwns(a0)) return g_pCorePathActive->getInfo(); "
+                         "if (a0 == g_pCoreSearchFinder) return g_iCoreSearchInfo; " + cbody)
+            # Phase 5 step 2: the core's own path finder (CorePathFinder.h) answers the search questions the path
+            # callbacks ask about it; it is never an exe object.
+            if cn == "CvDLLFAStarIFaceBase" and m.spelling in ("IsPathDest", "IsPathStart", "GetStartX", "GetStartY", "GetDestX", "GetDestY"):
+                own = {"IsPathDest": "(a1 == g_pCorePathActive->getDestX() && a2 == g_pCorePathActive->getDestY())",
+                       "IsPathStart": "(a1 == g_pCorePathActive->getStartX() && a2 == g_pCorePathActive->getStartY())",
+                       "GetStartX": "g_pCorePathActive->getStartX()", "GetStartY": "g_pCorePathActive->getStartY()",
+                       "GetDestX": "g_pCorePathActive->getDestX()", "GetDestY": "g_pCorePathActive->getDestY()"}[m.spelling]
+                cbody = f"if (corePathOwns(a0)) return {own}; " + cbody
             core_cls.append(f"\tvirtual {rts} {m.spelling}({mdecl}){const} {{ {cbody} }}\n")
             shim_fns.append(f"// {cn}::{m.spelling}\nextern \"C\" {cret} __cdecl shimif_{K}("
                             + ", ".join(["void* self"] + sparams) + ")\n"
@@ -464,7 +473,7 @@ def main():
     for h in headers:
         co.append(f'#include "{h}"\n')
     co.append('#include "CvTalkingHeadMessage.h"\n#include "CvReplayInfo.h"\n#include "CvPopupInfo.h"\n'
-              '#include <stdarg.h>\n#include "ShimHooks.h"\n#include "../ShimSer.h"\n#include "core_ifaces.h"\n#include "CoreProfile.h"\n\n'
+              '#include <stdarg.h>\n#include "ShimHooks.h"\n#include "../ShimSer.h"\n#include "core_ifaces.h"\n#include "CoreProfile.h"\n#include "CorePathFinder.h"\n\n'
               '// The search the core is running (FAStar GeneratePath) and its info, for GetInfo (Phase 5).\n'
               'static FAStar* g_pCoreSearchFinder = 0;\nstatic int g_iCoreSearchInfo = 0;\n\n'
               "#pragma warning(disable: 4100 4702)\n\n"

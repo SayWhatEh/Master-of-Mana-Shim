@@ -299,6 +299,10 @@ void oracleLogTurn()
 
 	strandedLogTurn();
 	coreProfWriteTurn(kGame.getGameTurn());
+#ifdef PATH_COMPARE
+	extern void corePathCompareWriteTurn(int iTurn);
+	corePathCompareWriteTurn(kGame.getGameTurn());
+#endif
 }
 
 #endif // ORACLE_LOG

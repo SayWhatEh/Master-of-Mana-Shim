@@ -24,6 +24,7 @@
 #include "../ShimSer.h"
 #include "core_ifaces.h"
 #include "CoreProfile.h"
+#include "CorePathFinder.h"
 
 // The search the core is running (FAStar GeneratePath) and its info, for GetInfo (Phase 5).
 static FAStar* g_pCoreSearchFinder = 0;
@@ -532,13 +533,13 @@ public:
 	virtual void Initialize(FAStar * a0, int a1, int a2, bool a3, bool a4, int (*a5)(int, int, const void *, FAStar *), int (*a6)(int, int, int, int), int (*a7)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a8)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a9)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a10)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void * a11) { CORE_PROF("iface CvDLLFAStarIFaceBase::Initialize"); ((void (__cdecl*)(void*, FAStar *, int, int, bool, bool, int (*)(int, int, const void *, FAStar *), int (*)(int, int, int, int), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void *))coreIfFn(414))(m_p, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);  }
 	virtual void SetData(FAStar * a0, const void * a1) { CORE_PROF("iface CvDLLFAStarIFaceBase::SetData"); ((void (__cdecl*)(void*, FAStar *, const void *))coreIfFn(415))(m_p, a0, a1);  }
 	virtual FAStarNode * GetLastNode(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetLastNode"); FAStarNode * r = ((FAStarNode * (__cdecl*)(void*, FAStar *))coreIfFn(416))(m_p, a0); return r; }
-	virtual bool IsPathStart(FAStar * a0, int a1, int a2) { CORE_PROF("iface CvDLLFAStarIFaceBase::IsPathStart"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(417))(m_p, a0, a1, a2); return r; }
-	virtual bool IsPathDest(FAStar * a0, int a1, int a2) { CORE_PROF("iface CvDLLFAStarIFaceBase::IsPathDest"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(418))(m_p, a0, a1, a2); return r; }
-	virtual int GetStartX(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetStartX"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(419))(m_p, a0); return r; }
-	virtual int GetStartY(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetStartY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(420))(m_p, a0); return r; }
-	virtual int GetDestX(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestX"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(421))(m_p, a0); return r; }
-	virtual int GetDestY(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(422))(m_p, a0); return r; }
-	virtual int GetInfo(FAStar * a0) { if (a0 == g_pCoreSearchFinder) return g_iCoreSearchInfo; CORE_PROF("iface CvDLLFAStarIFaceBase::GetInfo"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(423))(m_p, a0); return r; }
+	virtual bool IsPathStart(FAStar * a0, int a1, int a2) { if (corePathOwns(a0)) return (a1 == g_pCorePathActive->getStartX() && a2 == g_pCorePathActive->getStartY()); CORE_PROF("iface CvDLLFAStarIFaceBase::IsPathStart"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(417))(m_p, a0, a1, a2); return r; }
+	virtual bool IsPathDest(FAStar * a0, int a1, int a2) { if (corePathOwns(a0)) return (a1 == g_pCorePathActive->getDestX() && a2 == g_pCorePathActive->getDestY()); CORE_PROF("iface CvDLLFAStarIFaceBase::IsPathDest"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(418))(m_p, a0, a1, a2); return r; }
+	virtual int GetStartX(FAStar * a0) { if (corePathOwns(a0)) return g_pCorePathActive->getStartX(); CORE_PROF("iface CvDLLFAStarIFaceBase::GetStartX"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(419))(m_p, a0); return r; }
+	virtual int GetStartY(FAStar * a0) { if (corePathOwns(a0)) return g_pCorePathActive->getStartY(); CORE_PROF("iface CvDLLFAStarIFaceBase::GetStartY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(420))(m_p, a0); return r; }
+	virtual int GetDestX(FAStar * a0) { if (corePathOwns(a0)) return g_pCorePathActive->getDestX(); CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestX"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(421))(m_p, a0); return r; }
+	virtual int GetDestY(FAStar * a0) { if (corePathOwns(a0)) return g_pCorePathActive->getDestY(); CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(422))(m_p, a0); return r; }
+	virtual int GetInfo(FAStar * a0) { if (corePathOwns(a0)) return g_pCorePathActive->getInfo(); if (a0 == g_pCoreSearchFinder) return g_iCoreSearchInfo; CORE_PROF("iface CvDLLFAStarIFaceBase::GetInfo"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(423))(m_p, a0); return r; }
 	virtual void ForceReset(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::ForceReset"); ((void (__cdecl*)(void*, FAStar *))coreIfFn(424))(m_p, a0);  }
 };
 
