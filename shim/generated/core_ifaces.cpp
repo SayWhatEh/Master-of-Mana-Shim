@@ -23,6 +23,7 @@
 #include "ShimHooks.h"
 #include "../ShimSer.h"
 #include "core_ifaces.h"
+#include "CoreProfile.h"
 
 #pragma warning(disable: 4100 4702)
 
@@ -59,74 +60,74 @@ class CoreW_FDataStreamBase : public FDataStreamBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_FDataStreamBase() : m_p(0) {}
-	virtual void Rewind() { ((void (__cdecl*)(void*))coreIfFn(0))(m_p);  }
-	virtual bool AtEnd() { bool r = ((bool (__cdecl*)(void*))coreIfFn(1))(m_p); return r; }
-	virtual void FastFwd() { ((void (__cdecl*)(void*))coreIfFn(2))(m_p);  }
-	virtual unsigned int GetPosition() const { unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(3))(m_p); return r; }
-	virtual void SetPosition(unsigned int a0) { ((void (__cdecl*)(void*, unsigned int))coreIfFn(4))(m_p, a0);  }
-	virtual void Truncate() { ((void (__cdecl*)(void*))coreIfFn(5))(m_p);  }
-	virtual void Flush() { ((void (__cdecl*)(void*))coreIfFn(6))(m_p);  }
-	virtual unsigned int GetEOF() const { unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(7))(m_p); return r; }
-	virtual unsigned int GetSizeLeft() const { unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(8))(m_p); return r; }
+	virtual void Rewind() { CORE_PROF("iface FDataStreamBase::Rewind"); ((void (__cdecl*)(void*))coreIfFn(0))(m_p);  }
+	virtual bool AtEnd() { CORE_PROF("iface FDataStreamBase::AtEnd"); bool r = ((bool (__cdecl*)(void*))coreIfFn(1))(m_p); return r; }
+	virtual void FastFwd() { CORE_PROF("iface FDataStreamBase::FastFwd"); ((void (__cdecl*)(void*))coreIfFn(2))(m_p);  }
+	virtual unsigned int GetPosition() const { CORE_PROF("iface FDataStreamBase::GetPosition"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(3))(m_p); return r; }
+	virtual void SetPosition(unsigned int a0) { CORE_PROF("iface FDataStreamBase::SetPosition"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(4))(m_p, a0);  }
+	virtual void Truncate() { CORE_PROF("iface FDataStreamBase::Truncate"); ((void (__cdecl*)(void*))coreIfFn(5))(m_p);  }
+	virtual void Flush() { CORE_PROF("iface FDataStreamBase::Flush"); ((void (__cdecl*)(void*))coreIfFn(6))(m_p);  }
+	virtual unsigned int GetEOF() const { CORE_PROF("iface FDataStreamBase::GetEOF"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(7))(m_p); return r; }
+	virtual unsigned int GetSizeLeft() const { CORE_PROF("iface FDataStreamBase::GetSizeLeft"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(8))(m_p); return r; }
 	virtual void CopyToMem(void * a0) { ((void (__cdecl*)(void*, void *))coreIfFn(9))(m_p, a0);  }
-	virtual unsigned int WriteString(const unsigned short * a0) { unsigned int r = ((unsigned int (__cdecl*)(void*, const unsigned short *))coreIfFn(10))(m_p, a0); return r; }
-	virtual unsigned int WriteString(const char * a0) { unsigned int r = ((unsigned int (__cdecl*)(void*, const char *))coreIfFn(11))(m_p, a0); return r; }
-	virtual unsigned int WriteString(const std::basic_string<char> & a0) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(12))(m_p, p0, n0); return r; }
-	virtual unsigned int WriteString(const std::basic_string<unsigned short> & a0) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(13))(m_p, p0, n0); return r; }
-	virtual unsigned int WriteString(int a0, std::basic_string<char> a1[]) { ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(14))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual unsigned int WriteString(int a0, std::basic_string<unsigned short> a1[]) { ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(15))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual unsigned int ReadString(char * a0) { unsigned int r = ((unsigned int (__cdecl*)(void*, char *))coreIfFn(16))(m_p, a0); return r; }
-	virtual unsigned int ReadString(unsigned short * a0) { unsigned int r = ((unsigned int (__cdecl*)(void*, unsigned short *))coreIfFn(17))(m_p, a0); return r; }
-	virtual unsigned int ReadString(std::basic_string<char> & a0) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkA, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(18))(m_p, p0, n0, s0); return r; }
-	virtual unsigned int ReadString(std::basic_string<unsigned short> & a0) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkW, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(19))(m_p, p0, n0, s0); return r; }
-	virtual unsigned int ReadString(int a0, std::basic_string<char> a1[]) { ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(20))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual unsigned int ReadString(int a0, std::basic_string<unsigned short> a1[]) { ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(21))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual char * ReadString() { char * r = ((char * (__cdecl*)(void*))coreIfFn(22))(m_p); return r; }
-	virtual unsigned short * ReadWideString() { unsigned short * r = ((unsigned short * (__cdecl*)(void*))coreIfFn(23))(m_p); return r; }
-	virtual void Read(char * a0) { ((void (__cdecl*)(void*, char *))coreIfFn(24))(m_p, a0);  }
-	virtual void Read(unsigned char * a0) { ((void (__cdecl*)(void*, unsigned char *))coreIfFn(25))(m_p, a0);  }
-	virtual void Read(int a0, char a1[]) { ((void (__cdecl*)(void*, int, char*))coreIfFn(26))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned char a1[]) { ((void (__cdecl*)(void*, int, byte*))coreIfFn(27))(m_p, a0, a1);  }
-	virtual void Read(bool * a0) { ((void (__cdecl*)(void*, bool *))coreIfFn(28))(m_p, a0);  }
-	virtual void Read(int a0, bool a1[]) { ((void (__cdecl*)(void*, int, bool*))coreIfFn(29))(m_p, a0, a1);  }
-	virtual void Read(short * a0) { ((void (__cdecl*)(void*, short *))coreIfFn(30))(m_p, a0);  }
-	virtual void Read(unsigned short * a0) { ((void (__cdecl*)(void*, unsigned short *))coreIfFn(31))(m_p, a0);  }
-	virtual void Read(int a0, short a1[]) { ((void (__cdecl*)(void*, int, short*))coreIfFn(32))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned short a1[]) { ((void (__cdecl*)(void*, int, unsigned short*))coreIfFn(33))(m_p, a0, a1);  }
-	virtual void Read(int * a0) { ((void (__cdecl*)(void*, int *))coreIfFn(34))(m_p, a0);  }
-	virtual void Read(unsigned int * a0) { ((void (__cdecl*)(void*, unsigned int *))coreIfFn(35))(m_p, a0);  }
-	virtual void Read(int a0, int a1[]) { ((void (__cdecl*)(void*, int, int*))coreIfFn(36))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned int a1[]) { ((void (__cdecl*)(void*, int, unsigned int*))coreIfFn(37))(m_p, a0, a1);  }
-	virtual void Read(long * a0) { ((void (__cdecl*)(void*, long *))coreIfFn(38))(m_p, a0);  }
-	virtual void Read(unsigned long * a0) { ((void (__cdecl*)(void*, unsigned long *))coreIfFn(39))(m_p, a0);  }
-	virtual void Read(int a0, long a1[]) { ((void (__cdecl*)(void*, int, long*))coreIfFn(40))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned long a1[]) { ((void (__cdecl*)(void*, int, unsigned long*))coreIfFn(41))(m_p, a0, a1);  }
-	virtual void Read(float * a0) { ((void (__cdecl*)(void*, float *))coreIfFn(42))(m_p, a0);  }
-	virtual void Read(int a0, float a1[]) { ((void (__cdecl*)(void*, int, float*))coreIfFn(43))(m_p, a0, a1);  }
-	virtual void Read(double * a0) { ((void (__cdecl*)(void*, double *))coreIfFn(44))(m_p, a0);  }
-	virtual void Read(int a0, double a1[]) { ((void (__cdecl*)(void*, int, double*))coreIfFn(45))(m_p, a0, a1);  }
-	virtual void Write(char a0) { ((void (__cdecl*)(void*, char))coreIfFn(46))(m_p, a0);  }
-	virtual void Write(unsigned char a0) { ((void (__cdecl*)(void*, unsigned char))coreIfFn(47))(m_p, a0);  }
-	virtual void Write(int a0, const char a1[]) { ((void (__cdecl*)(void*, int, const char*))coreIfFn(48))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned char a1[]) { ((void (__cdecl*)(void*, int, const byte*))coreIfFn(49))(m_p, a0, a1);  }
-	virtual void Write(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(50))(m_p, a0);  }
-	virtual void Write(int a0, const bool a1[]) { ((void (__cdecl*)(void*, int, const bool*))coreIfFn(51))(m_p, a0, a1);  }
-	virtual void Write(short a0) { ((void (__cdecl*)(void*, short))coreIfFn(52))(m_p, a0);  }
-	virtual void Write(unsigned short a0) { ((void (__cdecl*)(void*, unsigned short))coreIfFn(53))(m_p, a0);  }
-	virtual void Write(int a0, const short a1[]) { ((void (__cdecl*)(void*, int, const short*))coreIfFn(54))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned short a1[]) { ((void (__cdecl*)(void*, int, const unsigned short*))coreIfFn(55))(m_p, a0, a1);  }
-	virtual void Write(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(56))(m_p, a0);  }
-	virtual void Write(unsigned int a0) { ((void (__cdecl*)(void*, unsigned int))coreIfFn(57))(m_p, a0);  }
-	virtual void Write(int a0, const int a1[]) { ((void (__cdecl*)(void*, int, const int*))coreIfFn(58))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned int a1[]) { ((void (__cdecl*)(void*, int, const unsigned int*))coreIfFn(59))(m_p, a0, a1);  }
-	virtual void Write(long a0) { ((void (__cdecl*)(void*, long))coreIfFn(60))(m_p, a0);  }
-	virtual void Write(unsigned long a0) { ((void (__cdecl*)(void*, unsigned long))coreIfFn(61))(m_p, a0);  }
-	virtual void Write(int a0, const long a1[]) { ((void (__cdecl*)(void*, int, const long*))coreIfFn(62))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned long a1[]) { ((void (__cdecl*)(void*, int, const unsigned long*))coreIfFn(63))(m_p, a0, a1);  }
-	virtual void Write(float a0) { ((void (__cdecl*)(void*, float))coreIfFn(64))(m_p, a0);  }
-	virtual void Write(int a0, const float a1[]) { ((void (__cdecl*)(void*, int, const float*))coreIfFn(65))(m_p, a0, a1);  }
-	virtual void Write(double a0) { ((void (__cdecl*)(void*, double))coreIfFn(66))(m_p, a0);  }
-	virtual void Write(int a0, const double a1[]) { ((void (__cdecl*)(void*, int, const double*))coreIfFn(67))(m_p, a0, a1);  }
+	virtual unsigned int WriteString(const unsigned short * a0) { CORE_PROF("iface FDataStreamBase::WriteString"); unsigned int r = ((unsigned int (__cdecl*)(void*, const unsigned short *))coreIfFn(10))(m_p, a0); return r; }
+	virtual unsigned int WriteString(const char * a0) { CORE_PROF("iface FDataStreamBase::WriteString"); unsigned int r = ((unsigned int (__cdecl*)(void*, const char *))coreIfFn(11))(m_p, a0); return r; }
+	virtual unsigned int WriteString(const std::basic_string<char> & a0) { CORE_PROF("iface FDataStreamBase::WriteString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(12))(m_p, p0, n0); return r; }
+	virtual unsigned int WriteString(const std::basic_string<unsigned short> & a0) { CORE_PROF("iface FDataStreamBase::WriteString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(13))(m_p, p0, n0); return r; }
+	virtual unsigned int WriteString(int a0, std::basic_string<char> a1[]) { CORE_PROF("iface FDataStreamBase::WriteString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(14))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual unsigned int WriteString(int a0, std::basic_string<unsigned short> a1[]) { CORE_PROF("iface FDataStreamBase::WriteString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(15))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual unsigned int ReadString(char * a0) { CORE_PROF("iface FDataStreamBase::ReadString"); unsigned int r = ((unsigned int (__cdecl*)(void*, char *))coreIfFn(16))(m_p, a0); return r; }
+	virtual unsigned int ReadString(unsigned short * a0) { CORE_PROF("iface FDataStreamBase::ReadString"); unsigned int r = ((unsigned int (__cdecl*)(void*, unsigned short *))coreIfFn(17))(m_p, a0); return r; }
+	virtual unsigned int ReadString(std::basic_string<char> & a0) { CORE_PROF("iface FDataStreamBase::ReadString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkA, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(18))(m_p, p0, n0, s0); return r; }
+	virtual unsigned int ReadString(std::basic_string<unsigned short> & a0) { CORE_PROF("iface FDataStreamBase::ReadString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkW, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(19))(m_p, p0, n0, s0); return r; }
+	virtual unsigned int ReadString(int a0, std::basic_string<char> a1[]) { CORE_PROF("iface FDataStreamBase::ReadString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(20))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual unsigned int ReadString(int a0, std::basic_string<unsigned short> a1[]) { CORE_PROF("iface FDataStreamBase::ReadString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(21))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual char * ReadString() { CORE_PROF("iface FDataStreamBase::ReadString"); char * r = ((char * (__cdecl*)(void*))coreIfFn(22))(m_p); return r; }
+	virtual unsigned short * ReadWideString() { CORE_PROF("iface FDataStreamBase::ReadWideString"); unsigned short * r = ((unsigned short * (__cdecl*)(void*))coreIfFn(23))(m_p); return r; }
+	virtual void Read(char * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, char *))coreIfFn(24))(m_p, a0);  }
+	virtual void Read(unsigned char * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned char *))coreIfFn(25))(m_p, a0);  }
+	virtual void Read(int a0, char a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, char*))coreIfFn(26))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned char a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, byte*))coreIfFn(27))(m_p, a0, a1);  }
+	virtual void Read(bool * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, bool *))coreIfFn(28))(m_p, a0);  }
+	virtual void Read(int a0, bool a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, bool*))coreIfFn(29))(m_p, a0, a1);  }
+	virtual void Read(short * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, short *))coreIfFn(30))(m_p, a0);  }
+	virtual void Read(unsigned short * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned short *))coreIfFn(31))(m_p, a0);  }
+	virtual void Read(int a0, short a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, short*))coreIfFn(32))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned short a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned short*))coreIfFn(33))(m_p, a0, a1);  }
+	virtual void Read(int * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int *))coreIfFn(34))(m_p, a0);  }
+	virtual void Read(unsigned int * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned int *))coreIfFn(35))(m_p, a0);  }
+	virtual void Read(int a0, int a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, int*))coreIfFn(36))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned int a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned int*))coreIfFn(37))(m_p, a0, a1);  }
+	virtual void Read(long * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, long *))coreIfFn(38))(m_p, a0);  }
+	virtual void Read(unsigned long * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned long *))coreIfFn(39))(m_p, a0);  }
+	virtual void Read(int a0, long a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, long*))coreIfFn(40))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned long a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned long*))coreIfFn(41))(m_p, a0, a1);  }
+	virtual void Read(float * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, float *))coreIfFn(42))(m_p, a0);  }
+	virtual void Read(int a0, float a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, float*))coreIfFn(43))(m_p, a0, a1);  }
+	virtual void Read(double * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, double *))coreIfFn(44))(m_p, a0);  }
+	virtual void Read(int a0, double a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, double*))coreIfFn(45))(m_p, a0, a1);  }
+	virtual void Write(char a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, char))coreIfFn(46))(m_p, a0);  }
+	virtual void Write(unsigned char a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned char))coreIfFn(47))(m_p, a0);  }
+	virtual void Write(int a0, const char a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const char*))coreIfFn(48))(m_p, a0, a1);  }
+	virtual void Write(int a0, const unsigned char a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const byte*))coreIfFn(49))(m_p, a0, a1);  }
+	virtual void Write(bool a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, bool))coreIfFn(50))(m_p, a0);  }
+	virtual void Write(int a0, const bool a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const bool*))coreIfFn(51))(m_p, a0, a1);  }
+	virtual void Write(short a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, short))coreIfFn(52))(m_p, a0);  }
+	virtual void Write(unsigned short a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned short))coreIfFn(53))(m_p, a0);  }
+	virtual void Write(int a0, const short a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const short*))coreIfFn(54))(m_p, a0, a1);  }
+	virtual void Write(int a0, const unsigned short a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned short*))coreIfFn(55))(m_p, a0, a1);  }
+	virtual void Write(int a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int))coreIfFn(56))(m_p, a0);  }
+	virtual void Write(unsigned int a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(57))(m_p, a0);  }
+	virtual void Write(int a0, const int a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const int*))coreIfFn(58))(m_p, a0, a1);  }
+	virtual void Write(int a0, const unsigned int a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned int*))coreIfFn(59))(m_p, a0, a1);  }
+	virtual void Write(long a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, long))coreIfFn(60))(m_p, a0);  }
+	virtual void Write(unsigned long a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned long))coreIfFn(61))(m_p, a0);  }
+	virtual void Write(int a0, const long a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const long*))coreIfFn(62))(m_p, a0, a1);  }
+	virtual void Write(int a0, const unsigned long a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned long*))coreIfFn(63))(m_p, a0, a1);  }
+	virtual void Write(float a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, float))coreIfFn(64))(m_p, a0);  }
+	virtual void Write(int a0, const float a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const float*))coreIfFn(65))(m_p, a0, a1);  }
+	virtual void Write(double a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, double))coreIfFn(66))(m_p, a0);  }
+	virtual void Write(int a0, const double a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const double*))coreIfFn(67))(m_p, a0, a1);  }
 };
 
 class CoreW_CvDLLUtilityIFaceBase : public CvDLLUtilityIFaceBase
@@ -134,19 +135,19 @@ class CoreW_CvDLLUtilityIFaceBase : public CvDLLUtilityIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLUtilityIFaceBase() : m_p(0) {}
-	virtual CvDLLEntityIFaceBase * getEntityIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(68))(m_p); return (CvDLLEntityIFaceBase *)coreWrapIFace_CvDLLEntityIFaceBase(r); }
-	virtual CvDLLInterfaceIFaceBase * getInterfaceIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(69))(m_p); return (CvDLLInterfaceIFaceBase *)coreWrapIFace_CvDLLInterfaceIFaceBase(r); }
-	virtual CvDLLEngineIFaceBase * getEngineIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(70))(m_p); return (CvDLLEngineIFaceBase *)coreWrapIFace_CvDLLEngineIFaceBase(r); }
-	virtual CvDLLIniParserIFaceBase * getIniParserIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(71))(m_p); return (CvDLLIniParserIFaceBase *)coreWrapIFace_CvDLLIniParserIFaceBase(r); }
-	virtual CvDLLSymbolIFaceBase * getSymbolIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(72))(m_p); return (CvDLLSymbolIFaceBase *)coreWrapIFace_CvDLLSymbolIFaceBase(r); }
-	virtual CvDLLFeatureIFaceBase * getFeatureIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(73))(m_p); return (CvDLLFeatureIFaceBase *)coreWrapIFace_CvDLLFeatureIFaceBase(r); }
-	virtual CvDLLRouteIFaceBase * getRouteIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(74))(m_p); return (CvDLLRouteIFaceBase *)coreWrapIFace_CvDLLRouteIFaceBase(r); }
-	virtual CvDLLPlotBuilderIFaceBase * getPlotBuilderIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(75))(m_p); return (CvDLLPlotBuilderIFaceBase *)coreWrapIFace_CvDLLPlotBuilderIFaceBase(r); }
-	virtual CvDLLRiverIFaceBase * getRiverIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(76))(m_p); return (CvDLLRiverIFaceBase *)coreWrapIFace_CvDLLRiverIFaceBase(r); }
-	virtual CvDLLFAStarIFaceBase * getFAStarIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(77))(m_p); return (CvDLLFAStarIFaceBase *)coreWrapIFace_CvDLLFAStarIFaceBase(r); }
-	virtual CvDLLXmlIFaceBase * getXMLIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(78))(m_p); return (CvDLLXmlIFaceBase *)coreWrapIFace_CvDLLXmlIFaceBase(r); }
-	virtual CvDLLFlagEntityIFaceBase * getFlagEntityIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(79))(m_p); return (CvDLLFlagEntityIFaceBase *)coreWrapIFace_CvDLLFlagEntityIFaceBase(r); }
-	virtual CvDLLPythonIFaceBase * getPythonIFace() { void* r = ((void* (__cdecl*)(void*))coreIfFn(80))(m_p); return (CvDLLPythonIFaceBase *)coreWrapIFace_CvDLLPythonIFaceBase(r); }
+	virtual CvDLLEntityIFaceBase * getEntityIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getEntityIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(68))(m_p); return (CvDLLEntityIFaceBase *)coreWrapIFace_CvDLLEntityIFaceBase(r); }
+	virtual CvDLLInterfaceIFaceBase * getInterfaceIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getInterfaceIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(69))(m_p); return (CvDLLInterfaceIFaceBase *)coreWrapIFace_CvDLLInterfaceIFaceBase(r); }
+	virtual CvDLLEngineIFaceBase * getEngineIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getEngineIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(70))(m_p); return (CvDLLEngineIFaceBase *)coreWrapIFace_CvDLLEngineIFaceBase(r); }
+	virtual CvDLLIniParserIFaceBase * getIniParserIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getIniParserIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(71))(m_p); return (CvDLLIniParserIFaceBase *)coreWrapIFace_CvDLLIniParserIFaceBase(r); }
+	virtual CvDLLSymbolIFaceBase * getSymbolIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getSymbolIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(72))(m_p); return (CvDLLSymbolIFaceBase *)coreWrapIFace_CvDLLSymbolIFaceBase(r); }
+	virtual CvDLLFeatureIFaceBase * getFeatureIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getFeatureIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(73))(m_p); return (CvDLLFeatureIFaceBase *)coreWrapIFace_CvDLLFeatureIFaceBase(r); }
+	virtual CvDLLRouteIFaceBase * getRouteIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getRouteIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(74))(m_p); return (CvDLLRouteIFaceBase *)coreWrapIFace_CvDLLRouteIFaceBase(r); }
+	virtual CvDLLPlotBuilderIFaceBase * getPlotBuilderIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getPlotBuilderIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(75))(m_p); return (CvDLLPlotBuilderIFaceBase *)coreWrapIFace_CvDLLPlotBuilderIFaceBase(r); }
+	virtual CvDLLRiverIFaceBase * getRiverIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getRiverIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(76))(m_p); return (CvDLLRiverIFaceBase *)coreWrapIFace_CvDLLRiverIFaceBase(r); }
+	virtual CvDLLFAStarIFaceBase * getFAStarIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getFAStarIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(77))(m_p); return (CvDLLFAStarIFaceBase *)coreWrapIFace_CvDLLFAStarIFaceBase(r); }
+	virtual CvDLLXmlIFaceBase * getXMLIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getXMLIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(78))(m_p); return (CvDLLXmlIFaceBase *)coreWrapIFace_CvDLLXmlIFaceBase(r); }
+	virtual CvDLLFlagEntityIFaceBase * getFlagEntityIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getFlagEntityIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(79))(m_p); return (CvDLLFlagEntityIFaceBase *)coreWrapIFace_CvDLLFlagEntityIFaceBase(r); }
+	virtual CvDLLPythonIFaceBase * getPythonIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getPythonIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(80))(m_p); return (CvDLLPythonIFaceBase *)coreWrapIFace_CvDLLPythonIFaceBase(r); }
 	virtual void delMem(void * a0) { ((void (__cdecl*)(void*, void *))coreIfFn(81))(m_p, a0);  }
 	virtual void * newMem(unsigned int a0) { void * r = ((void * (__cdecl*)(void*, unsigned int))coreIfFn(82))(m_p, a0); return r; }
 	virtual void delMem(void * a0, const char * a1, int a2) { ((void (__cdecl*)(void*, void *, const char *, int))coreIfFn(83))(m_p, a0, a1, a2);  }
@@ -154,114 +155,114 @@ public:
 	virtual void delMemArray(void * a0, const char * a1, int a2) { ((void (__cdecl*)(void*, void *, const char *, int))coreIfFn(85))(m_p, a0, a1, a2);  }
 	virtual void * newMemArray(unsigned int a0, const char * a1, int a2) { void * r = ((void * (__cdecl*)(void*, unsigned int, const char *, int))coreIfFn(86))(m_p, a0, a1, a2); return r; }
 	virtual void * reallocMem(void * a0, unsigned int a1, const char * a2, int a3) { void * r = ((void * (__cdecl*)(void*, void *, unsigned int, const char *, int))coreIfFn(87))(m_p, a0, a1, a2, a3); return r; }
-	virtual unsigned int memSize(void * a0) { unsigned int r = ((unsigned int (__cdecl*)(void*, void *))coreIfFn(88))(m_p, a0); return r; }
-	virtual void clearVector(std::vector<int> & a0) { ShimSerW w0; ShimSerT< std::vector<int> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<int> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(89))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
-	virtual void clearVector(std::vector<unsigned char> & a0) { ShimSerW w0; ShimSerT< std::vector<unsigned char> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<unsigned char> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(90))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
-	virtual void clearVector(std::vector<float> & a0) { ShimSerW w0; ShimSerT< std::vector<float> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<float> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(91))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
-	virtual int getAssignedNetworkID(int a0) { int r = ((int (__cdecl*)(void*, int))coreIfFn(92))(m_p, a0); return r; }
-	virtual bool isConnected(int a0) { bool r = ((bool (__cdecl*)(void*, int))coreIfFn(93))(m_p, a0); return r; }
-	virtual bool isGameActive() { bool r = ((bool (__cdecl*)(void*))coreIfFn(94))(m_p); return r; }
-	virtual int GetLocalNetworkID() { int r = ((int (__cdecl*)(void*))coreIfFn(95))(m_p); return r; }
-	virtual int GetSyncOOS(int a0) { int r = ((int (__cdecl*)(void*, int))coreIfFn(96))(m_p, a0); return r; }
-	virtual int GetOptionsOOS(int a0) { int r = ((int (__cdecl*)(void*, int))coreIfFn(97))(m_p, a0); return r; }
-	virtual int GetLastPing(int a0) { int r = ((int (__cdecl*)(void*, int))coreIfFn(98))(m_p, a0); return r; }
-	virtual bool IsModem() { bool r = ((bool (__cdecl*)(void*))coreIfFn(99))(m_p); return r; }
-	virtual void SetModem(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(100))(m_p, a0);  }
-	virtual void AcceptBuddy(const char * a0, int a1) { ((void (__cdecl*)(void*, const char *, int))coreIfFn(101))(m_p, a0, a1);  }
-	virtual void RejectBuddy(const char * a0, int a1) { ((void (__cdecl*)(void*, const char *, int))coreIfFn(102))(m_p, a0, a1);  }
-	virtual void messageControlLog(char * a0) { ((void (__cdecl*)(void*, char *))coreIfFn(103))(m_p, a0);  }
-	virtual int getChtLvl() { int r = ((int (__cdecl*)(void*))coreIfFn(104))(m_p); return r; }
-	virtual void setChtLvl(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(105))(m_p, a0);  }
-	virtual bool GetWorldBuilderMode() { bool r = ((bool (__cdecl*)(void*))coreIfFn(106))(m_p); return r; }
-	virtual int getCurrentLanguage() const { int r = ((int (__cdecl*)(void*))coreIfFn(107))(m_p); return r; }
-	virtual void setCurrentLanguage(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(108))(m_p, a0);  }
-	virtual bool isModularXMLLoading() const { bool r = ((bool (__cdecl*)(void*))coreIfFn(109))(m_p); return r; }
-	virtual bool IsPitbossHost() const { bool r = ((bool (__cdecl*)(void*))coreIfFn(110))(m_p); return r; }
-	virtual CvString GetPitbossSmtpHost() const { CvString r; ShimStrSink rs = { &coreStrSinkA, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(111))(m_p, rs); return r; }
-	virtual CvWString GetPitbossSmtpLogin() const { CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(112))(m_p, rs); return r; }
-	virtual CvWString GetPitbossSmtpPassword() const { CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(113))(m_p, rs); return r; }
-	virtual CvString GetPitbossEmail() const { CvString r; ShimStrSink rs = { &coreStrSinkA, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(114))(m_p, rs); return r; }
-	virtual void sendMessageData(CvMessageData * a0) { ((void (__cdecl*)(void*, CvMessageData *))coreIfFn(115))(m_p, a0);  }
-	virtual void sendPlayerInfo(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(116))(m_p, a0);  }
-	virtual void sendGameInfo(const CvWString & a0, const CvWString & a1) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, const void*, int, const void*, int))coreIfFn(117))(m_p, p0, n0, p1, n1);  }
-	virtual void sendPlayerOption(PlayerOptionTypes a0, bool a1) { ((void (__cdecl*)(void*, PlayerOptionTypes, bool))coreIfFn(118))(m_p, a0, a1);  }
-	virtual void sendChat(const CvWString & a0, ChatTargetTypes a1) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ((void (__cdecl*)(void*, const void*, int, ChatTargetTypes))coreIfFn(119))(m_p, p0, n0, a1);  }
-	virtual void sendPause(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(120))(m_p, a0);  }
-	virtual void sendMPRetire() { ((void (__cdecl*)(void*))coreIfFn(121))(m_p);  }
-	virtual void sendToggleTradeMessage(PlayerTypes a0, TradeableItems a1, int a2, int a3, bool a4, bool a5) { ((void (__cdecl*)(void*, PlayerTypes, TradeableItems, int, int, bool, bool))coreIfFn(122))(m_p, a0, a1, a2, a3, a4, a5);  }
-	virtual void sendClearTableMessage(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(123))(m_p, a0);  }
-	virtual void sendImplementDealMessage(PlayerTypes a0, CLinkList<TradeData> * a1, CLinkList<TradeData> * a2) { ((void (__cdecl*)(void*, PlayerTypes, CLinkList<TradeData> *, CLinkList<TradeData> *))coreIfFn(124))(m_p, a0, a1, a2);  }
-	virtual void sendContactCiv(NetContactTypes a0, PlayerTypes a1) { ((void (__cdecl*)(void*, NetContactTypes, PlayerTypes))coreIfFn(125))(m_p, a0, a1);  }
-	virtual void sendOffer() { ((void (__cdecl*)(void*))coreIfFn(126))(m_p);  }
-	virtual void sendDiploEvent(PlayerTypes a0, DiploEventTypes a1, int a2, int a3) { ((void (__cdecl*)(void*, PlayerTypes, DiploEventTypes, int, int))coreIfFn(127))(m_p, a0, a1, a2, a3);  }
-	virtual void sendRenegotiate(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(128))(m_p, a0);  }
-	virtual void sendRenegotiateThisItem(PlayerTypes a0, TradeableItems a1, int a2) { ((void (__cdecl*)(void*, PlayerTypes, TradeableItems, int))coreIfFn(129))(m_p, a0, a1, a2);  }
-	virtual void sendExitTrade() { ((void (__cdecl*)(void*))coreIfFn(130))(m_p);  }
-	virtual void sendKillDeal(int a0, bool a1) { ((void (__cdecl*)(void*, int, bool))coreIfFn(131))(m_p, a0, a1);  }
-	virtual void sendDiplomacy(PlayerTypes a0, CvDiploParameters * a1) { ((void (__cdecl*)(void*, PlayerTypes, CvDiploParameters *))coreIfFn(132))(m_p, a0, a1);  }
-	virtual void sendPopup(PlayerTypes a0, CvPopupInfo * a1) { ((void (__cdecl*)(void*, PlayerTypes, CvPopupInfo *))coreIfFn(133))(m_p, a0, a1);  }
-	virtual int getMillisecsPerTurn() { int r = ((int (__cdecl*)(void*))coreIfFn(134))(m_p); return r; }
-	virtual float getSecsPerTurn() { float r = ((float (__cdecl*)(void*))coreIfFn(135))(m_p); return r; }
-	virtual int getTurnsPerSecond() { int r = ((int (__cdecl*)(void*))coreIfFn(136))(m_p); return r; }
-	virtual int getTurnsPerMinute() { int r = ((int (__cdecl*)(void*))coreIfFn(137))(m_p); return r; }
-	virtual void openSlot(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(138))(m_p, a0);  }
-	virtual void closeSlot(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(139))(m_p, a0);  }
-	virtual CvWString getMapScriptName() { CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(140))(m_p, rs); return r; }
-	virtual bool getTransferredMap() { bool r = ((bool (__cdecl*)(void*))coreIfFn(141))(m_p); return r; }
-	virtual bool isDescFileName(const char * a0) { bool r = ((bool (__cdecl*)(void*, const char *))coreIfFn(142))(m_p, a0); return r; }
-	virtual bool isWBMapScript() { bool r = ((bool (__cdecl*)(void*))coreIfFn(143))(m_p); return r; }
-	virtual bool isWBMapNoPlayers() { bool r = ((bool (__cdecl*)(void*))coreIfFn(144))(m_p); return r; }
-	virtual bool pythonMapExists(const char * a0) { bool r = ((bool (__cdecl*)(void*, const char *))coreIfFn(145))(m_p, a0); return r; }
-	virtual void stripSpecialCharacters(CvWString & a0) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkW, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(146))(m_p, p0, n0, s0);  }
-	virtual void initGlobals() { ((void (__cdecl*)(void*))coreIfFn(147))(m_p);  }
-	virtual void uninitGlobals() { ((void (__cdecl*)(void*))coreIfFn(148))(m_p);  }
-	virtual void callUpdater() { ((void (__cdecl*)(void*))coreIfFn(149))(m_p);  }
-	virtual bool Uncompress(unsigned char ** a0, unsigned long * a1, unsigned long a2, int a3) { bool r = ((bool (__cdecl*)(void*, unsigned char **, unsigned long *, unsigned long, int))coreIfFn(150))(m_p, a0, a1, a2, a3); return r; }
-	virtual bool Compress(unsigned char ** a0, unsigned long * a1, int a2) { bool r = ((bool (__cdecl*)(void*, unsigned char **, unsigned long *, int))coreIfFn(151))(m_p, a0, a1, a2); return r; }
-	virtual void NiTextOut(const char * a0) { ((void (__cdecl*)(void*, const char *))coreIfFn(152))(m_p, a0);  }
-	virtual void MessageBoxA(const char * a0, const char * a1) { ((void (__cdecl*)(void*, const char *, const char *))coreIfFn(153))(m_p, a0, a1);  }
-	virtual void SetDone(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(154))(m_p, a0);  }
-	virtual bool GetDone() { bool r = ((bool (__cdecl*)(void*))coreIfFn(155))(m_p); return r; }
-	virtual bool GetAutorun() { bool r = ((bool (__cdecl*)(void*))coreIfFn(156))(m_p); return r; }
-	virtual void beginDiplomacy(CvDiploParameters * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvDiploParameters *, PlayerTypes))coreIfFn(157))(m_p, a0, a1);  }
-	virtual void endDiplomacy() { ((void (__cdecl*)(void*))coreIfFn(158))(m_p);  }
-	virtual bool isDiplomacy() { bool r = ((bool (__cdecl*)(void*))coreIfFn(159))(m_p); return r; }
-	virtual int getDiplomacyPlayer() { int r = ((int (__cdecl*)(void*))coreIfFn(160))(m_p); return r; }
-	virtual void updateDiplomacyAttitude(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(161))(m_p, a0);  }
-	virtual bool isMPDiplomacy() { bool r = ((bool (__cdecl*)(void*))coreIfFn(162))(m_p); return r; }
-	virtual bool isMPDiplomacyScreenUp() { bool r = ((bool (__cdecl*)(void*))coreIfFn(163))(m_p); return r; }
-	virtual int getMPDiplomacyPlayer() { int r = ((int (__cdecl*)(void*))coreIfFn(164))(m_p); return r; }
-	virtual void beginMPDiplomacy(PlayerTypes a0, bool a1, bool a2) { ((void (__cdecl*)(void*, PlayerTypes, bool, bool))coreIfFn(165))(m_p, a0, a1, a2);  }
-	virtual void endMPDiplomacy() { ((void (__cdecl*)(void*))coreIfFn(166))(m_p);  }
-	virtual bool getAudioDisabled() { bool r = ((bool (__cdecl*)(void*))coreIfFn(167))(m_p); return r; }
-	virtual int getAudioTagIndex(const char * a0, int a1) { int r = ((int (__cdecl*)(void*, const char *, int))coreIfFn(168))(m_p, a0, a1); return r; }
-	virtual void DoSound(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(169))(m_p, a0);  }
-	virtual void Do3DSound(int a0, NiPoint3 a1) { ((void (__cdecl*)(void*, int, const NiPoint3*))coreIfFn(170))(m_p, a0, &a1);  }
-	virtual FDataStreamBase * createFileStream() { void* r = ((void* (__cdecl*)(void*))coreIfFn(171))(m_p); return (FDataStreamBase *)coreWrapIFace_FDataStreamBase(r); }
-	virtual void destroyDataStream(FDataStreamBase *& a0) { FDataStreamBase* x0 = (FDataStreamBase*)coreUnwrapIFace_FDataStreamBase(a0); ((void (__cdecl*)(void*, FDataStreamBase**))coreIfFn(172))(m_p, &x0); a0 = x0 ? (FDataStreamBase*)coreWrapIFace_FDataStreamBase(x0) : 0;  }
-	virtual CvCacheObject * createGlobalTextCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(173))(m_p, a0); return r; }
-	virtual CvCacheObject * createGlobalDefinesCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(174))(m_p, a0); return r; }
-	virtual CvCacheObject * createTechInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(175))(m_p, a0); return r; }
-	virtual CvCacheObject * createBuildingInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(176))(m_p, a0); return r; }
-	virtual CvCacheObject * createUnitInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(177))(m_p, a0); return r; }
-	virtual CvCacheObject * createLeaderHeadInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(178))(m_p, a0); return r; }
-	virtual CvCacheObject * createCivilizationInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(179))(m_p, a0); return r; }
-	virtual CvCacheObject * createPromotionInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(180))(m_p, a0); return r; }
-	virtual CvCacheObject * createDiplomacyInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(181))(m_p, a0); return r; }
-	virtual CvCacheObject * createEventInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(182))(m_p, a0); return r; }
-	virtual CvCacheObject * createEventTriggerInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(183))(m_p, a0); return r; }
-	virtual CvCacheObject * createCivicInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(184))(m_p, a0); return r; }
-	virtual CvCacheObject * createHandicapInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(185))(m_p, a0); return r; }
-	virtual CvCacheObject * createBonusInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(186))(m_p, a0); return r; }
-	virtual CvCacheObject * createImprovementInfoCacheObject(const char * a0) { CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(187))(m_p, a0); return r; }
-	virtual bool cacheRead(CvCacheObject * a0, const char * a1) { bool r = ((bool (__cdecl*)(void*, CvCacheObject *, const char *))coreIfFn(188))(m_p, a0, a1); return r; }
-	virtual bool cacheWrite(CvCacheObject * a0) { bool r = ((bool (__cdecl*)(void*, CvCacheObject *))coreIfFn(189))(m_p, a0); return r; }
-	virtual void destroyCache(CvCacheObject *& a0) { ((void (__cdecl*)(void*, CvCacheObject **))coreIfFn(190))(m_p, &a0);  }
-	virtual bool fileManagerEnabled() { bool r = ((bool (__cdecl*)(void*))coreIfFn(191))(m_p); return r; }
-	virtual void logMsg(const char * a0, const char * a1, bool a2, bool a3) { ((void (__cdecl*)(void*, const char *, const char *, bool, bool))coreIfFn(192))(m_p, a0, a1, a2, a3);  }
+	virtual unsigned int memSize(void * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::memSize"); unsigned int r = ((unsigned int (__cdecl*)(void*, void *))coreIfFn(88))(m_p, a0); return r; }
+	virtual void clearVector(std::vector<int> & a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::clearVector"); ShimSerW w0; ShimSerT< std::vector<int> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<int> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(89))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
+	virtual void clearVector(std::vector<unsigned char> & a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::clearVector"); ShimSerW w0; ShimSerT< std::vector<unsigned char> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<unsigned char> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(90))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
+	virtual void clearVector(std::vector<float> & a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::clearVector"); ShimSerW w0; ShimSerT< std::vector<float> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<float> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(91))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
+	virtual int getAssignedNetworkID(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::getAssignedNetworkID"); int r = ((int (__cdecl*)(void*, int))coreIfFn(92))(m_p, a0); return r; }
+	virtual bool isConnected(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::isConnected"); bool r = ((bool (__cdecl*)(void*, int))coreIfFn(93))(m_p, a0); return r; }
+	virtual bool isGameActive() { CORE_PROF("iface CvDLLUtilityIFaceBase::isGameActive"); bool r = ((bool (__cdecl*)(void*))coreIfFn(94))(m_p); return r; }
+	virtual int GetLocalNetworkID() { CORE_PROF("iface CvDLLUtilityIFaceBase::GetLocalNetworkID"); int r = ((int (__cdecl*)(void*))coreIfFn(95))(m_p); return r; }
+	virtual int GetSyncOOS(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::GetSyncOOS"); int r = ((int (__cdecl*)(void*, int))coreIfFn(96))(m_p, a0); return r; }
+	virtual int GetOptionsOOS(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::GetOptionsOOS"); int r = ((int (__cdecl*)(void*, int))coreIfFn(97))(m_p, a0); return r; }
+	virtual int GetLastPing(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::GetLastPing"); int r = ((int (__cdecl*)(void*, int))coreIfFn(98))(m_p, a0); return r; }
+	virtual bool IsModem() { CORE_PROF("iface CvDLLUtilityIFaceBase::IsModem"); bool r = ((bool (__cdecl*)(void*))coreIfFn(99))(m_p); return r; }
+	virtual void SetModem(bool a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::SetModem"); ((void (__cdecl*)(void*, bool))coreIfFn(100))(m_p, a0);  }
+	virtual void AcceptBuddy(const char * a0, int a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::AcceptBuddy"); ((void (__cdecl*)(void*, const char *, int))coreIfFn(101))(m_p, a0, a1);  }
+	virtual void RejectBuddy(const char * a0, int a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::RejectBuddy"); ((void (__cdecl*)(void*, const char *, int))coreIfFn(102))(m_p, a0, a1);  }
+	virtual void messageControlLog(char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::messageControlLog"); ((void (__cdecl*)(void*, char *))coreIfFn(103))(m_p, a0);  }
+	virtual int getChtLvl() { CORE_PROF("iface CvDLLUtilityIFaceBase::getChtLvl"); int r = ((int (__cdecl*)(void*))coreIfFn(104))(m_p); return r; }
+	virtual void setChtLvl(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::setChtLvl"); ((void (__cdecl*)(void*, int))coreIfFn(105))(m_p, a0);  }
+	virtual bool GetWorldBuilderMode() { CORE_PROF("iface CvDLLUtilityIFaceBase::GetWorldBuilderMode"); bool r = ((bool (__cdecl*)(void*))coreIfFn(106))(m_p); return r; }
+	virtual int getCurrentLanguage() const { CORE_PROF("iface CvDLLUtilityIFaceBase::getCurrentLanguage"); int r = ((int (__cdecl*)(void*))coreIfFn(107))(m_p); return r; }
+	virtual void setCurrentLanguage(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::setCurrentLanguage"); ((void (__cdecl*)(void*, int))coreIfFn(108))(m_p, a0);  }
+	virtual bool isModularXMLLoading() const { CORE_PROF("iface CvDLLUtilityIFaceBase::isModularXMLLoading"); bool r = ((bool (__cdecl*)(void*))coreIfFn(109))(m_p); return r; }
+	virtual bool IsPitbossHost() const { CORE_PROF("iface CvDLLUtilityIFaceBase::IsPitbossHost"); bool r = ((bool (__cdecl*)(void*))coreIfFn(110))(m_p); return r; }
+	virtual CvString GetPitbossSmtpHost() const { CORE_PROF("iface CvDLLUtilityIFaceBase::GetPitbossSmtpHost"); CvString r; ShimStrSink rs = { &coreStrSinkA, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(111))(m_p, rs); return r; }
+	virtual CvWString GetPitbossSmtpLogin() const { CORE_PROF("iface CvDLLUtilityIFaceBase::GetPitbossSmtpLogin"); CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(112))(m_p, rs); return r; }
+	virtual CvWString GetPitbossSmtpPassword() const { CORE_PROF("iface CvDLLUtilityIFaceBase::GetPitbossSmtpPassword"); CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(113))(m_p, rs); return r; }
+	virtual CvString GetPitbossEmail() const { CORE_PROF("iface CvDLLUtilityIFaceBase::GetPitbossEmail"); CvString r; ShimStrSink rs = { &coreStrSinkA, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(114))(m_p, rs); return r; }
+	virtual void sendMessageData(CvMessageData * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendMessageData"); ((void (__cdecl*)(void*, CvMessageData *))coreIfFn(115))(m_p, a0);  }
+	virtual void sendPlayerInfo(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendPlayerInfo"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(116))(m_p, a0);  }
+	virtual void sendGameInfo(const CvWString & a0, const CvWString & a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendGameInfo"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, const void*, int, const void*, int))coreIfFn(117))(m_p, p0, n0, p1, n1);  }
+	virtual void sendPlayerOption(PlayerOptionTypes a0, bool a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendPlayerOption"); ((void (__cdecl*)(void*, PlayerOptionTypes, bool))coreIfFn(118))(m_p, a0, a1);  }
+	virtual void sendChat(const CvWString & a0, ChatTargetTypes a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendChat"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ((void (__cdecl*)(void*, const void*, int, ChatTargetTypes))coreIfFn(119))(m_p, p0, n0, a1);  }
+	virtual void sendPause(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendPause"); ((void (__cdecl*)(void*, int))coreIfFn(120))(m_p, a0);  }
+	virtual void sendMPRetire() { CORE_PROF("iface CvDLLUtilityIFaceBase::sendMPRetire"); ((void (__cdecl*)(void*))coreIfFn(121))(m_p);  }
+	virtual void sendToggleTradeMessage(PlayerTypes a0, TradeableItems a1, int a2, int a3, bool a4, bool a5) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendToggleTradeMessage"); ((void (__cdecl*)(void*, PlayerTypes, TradeableItems, int, int, bool, bool))coreIfFn(122))(m_p, a0, a1, a2, a3, a4, a5);  }
+	virtual void sendClearTableMessage(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendClearTableMessage"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(123))(m_p, a0);  }
+	virtual void sendImplementDealMessage(PlayerTypes a0, CLinkList<TradeData> * a1, CLinkList<TradeData> * a2) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendImplementDealMessage"); ((void (__cdecl*)(void*, PlayerTypes, CLinkList<TradeData> *, CLinkList<TradeData> *))coreIfFn(124))(m_p, a0, a1, a2);  }
+	virtual void sendContactCiv(NetContactTypes a0, PlayerTypes a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendContactCiv"); ((void (__cdecl*)(void*, NetContactTypes, PlayerTypes))coreIfFn(125))(m_p, a0, a1);  }
+	virtual void sendOffer() { CORE_PROF("iface CvDLLUtilityIFaceBase::sendOffer"); ((void (__cdecl*)(void*))coreIfFn(126))(m_p);  }
+	virtual void sendDiploEvent(PlayerTypes a0, DiploEventTypes a1, int a2, int a3) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendDiploEvent"); ((void (__cdecl*)(void*, PlayerTypes, DiploEventTypes, int, int))coreIfFn(127))(m_p, a0, a1, a2, a3);  }
+	virtual void sendRenegotiate(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendRenegotiate"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(128))(m_p, a0);  }
+	virtual void sendRenegotiateThisItem(PlayerTypes a0, TradeableItems a1, int a2) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendRenegotiateThisItem"); ((void (__cdecl*)(void*, PlayerTypes, TradeableItems, int))coreIfFn(129))(m_p, a0, a1, a2);  }
+	virtual void sendExitTrade() { CORE_PROF("iface CvDLLUtilityIFaceBase::sendExitTrade"); ((void (__cdecl*)(void*))coreIfFn(130))(m_p);  }
+	virtual void sendKillDeal(int a0, bool a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendKillDeal"); ((void (__cdecl*)(void*, int, bool))coreIfFn(131))(m_p, a0, a1);  }
+	virtual void sendDiplomacy(PlayerTypes a0, CvDiploParameters * a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendDiplomacy"); ((void (__cdecl*)(void*, PlayerTypes, CvDiploParameters *))coreIfFn(132))(m_p, a0, a1);  }
+	virtual void sendPopup(PlayerTypes a0, CvPopupInfo * a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendPopup"); ((void (__cdecl*)(void*, PlayerTypes, CvPopupInfo *))coreIfFn(133))(m_p, a0, a1);  }
+	virtual int getMillisecsPerTurn() { CORE_PROF("iface CvDLLUtilityIFaceBase::getMillisecsPerTurn"); int r = ((int (__cdecl*)(void*))coreIfFn(134))(m_p); return r; }
+	virtual float getSecsPerTurn() { CORE_PROF("iface CvDLLUtilityIFaceBase::getSecsPerTurn"); float r = ((float (__cdecl*)(void*))coreIfFn(135))(m_p); return r; }
+	virtual int getTurnsPerSecond() { CORE_PROF("iface CvDLLUtilityIFaceBase::getTurnsPerSecond"); int r = ((int (__cdecl*)(void*))coreIfFn(136))(m_p); return r; }
+	virtual int getTurnsPerMinute() { CORE_PROF("iface CvDLLUtilityIFaceBase::getTurnsPerMinute"); int r = ((int (__cdecl*)(void*))coreIfFn(137))(m_p); return r; }
+	virtual void openSlot(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::openSlot"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(138))(m_p, a0);  }
+	virtual void closeSlot(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::closeSlot"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(139))(m_p, a0);  }
+	virtual CvWString getMapScriptName() { CORE_PROF("iface CvDLLUtilityIFaceBase::getMapScriptName"); CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, ShimStrSink))coreIfFn(140))(m_p, rs); return r; }
+	virtual bool getTransferredMap() { CORE_PROF("iface CvDLLUtilityIFaceBase::getTransferredMap"); bool r = ((bool (__cdecl*)(void*))coreIfFn(141))(m_p); return r; }
+	virtual bool isDescFileName(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::isDescFileName"); bool r = ((bool (__cdecl*)(void*, const char *))coreIfFn(142))(m_p, a0); return r; }
+	virtual bool isWBMapScript() { CORE_PROF("iface CvDLLUtilityIFaceBase::isWBMapScript"); bool r = ((bool (__cdecl*)(void*))coreIfFn(143))(m_p); return r; }
+	virtual bool isWBMapNoPlayers() { CORE_PROF("iface CvDLLUtilityIFaceBase::isWBMapNoPlayers"); bool r = ((bool (__cdecl*)(void*))coreIfFn(144))(m_p); return r; }
+	virtual bool pythonMapExists(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::pythonMapExists"); bool r = ((bool (__cdecl*)(void*, const char *))coreIfFn(145))(m_p, a0); return r; }
+	virtual void stripSpecialCharacters(CvWString & a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::stripSpecialCharacters"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkW, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(146))(m_p, p0, n0, s0);  }
+	virtual void initGlobals() { CORE_PROF("iface CvDLLUtilityIFaceBase::initGlobals"); ((void (__cdecl*)(void*))coreIfFn(147))(m_p);  }
+	virtual void uninitGlobals() { CORE_PROF("iface CvDLLUtilityIFaceBase::uninitGlobals"); ((void (__cdecl*)(void*))coreIfFn(148))(m_p);  }
+	virtual void callUpdater() { CORE_PROF("iface CvDLLUtilityIFaceBase::callUpdater"); ((void (__cdecl*)(void*))coreIfFn(149))(m_p);  }
+	virtual bool Uncompress(unsigned char ** a0, unsigned long * a1, unsigned long a2, int a3) { CORE_PROF("iface CvDLLUtilityIFaceBase::Uncompress"); bool r = ((bool (__cdecl*)(void*, unsigned char **, unsigned long *, unsigned long, int))coreIfFn(150))(m_p, a0, a1, a2, a3); return r; }
+	virtual bool Compress(unsigned char ** a0, unsigned long * a1, int a2) { CORE_PROF("iface CvDLLUtilityIFaceBase::Compress"); bool r = ((bool (__cdecl*)(void*, unsigned char **, unsigned long *, int))coreIfFn(151))(m_p, a0, a1, a2); return r; }
+	virtual void NiTextOut(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::NiTextOut"); ((void (__cdecl*)(void*, const char *))coreIfFn(152))(m_p, a0);  }
+	virtual void MessageBoxA(const char * a0, const char * a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::MessageBoxA"); ((void (__cdecl*)(void*, const char *, const char *))coreIfFn(153))(m_p, a0, a1);  }
+	virtual void SetDone(bool a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::SetDone"); ((void (__cdecl*)(void*, bool))coreIfFn(154))(m_p, a0);  }
+	virtual bool GetDone() { CORE_PROF("iface CvDLLUtilityIFaceBase::GetDone"); bool r = ((bool (__cdecl*)(void*))coreIfFn(155))(m_p); return r; }
+	virtual bool GetAutorun() { CORE_PROF("iface CvDLLUtilityIFaceBase::GetAutorun"); bool r = ((bool (__cdecl*)(void*))coreIfFn(156))(m_p); return r; }
+	virtual void beginDiplomacy(CvDiploParameters * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::beginDiplomacy"); ((void (__cdecl*)(void*, CvDiploParameters *, PlayerTypes))coreIfFn(157))(m_p, a0, a1);  }
+	virtual void endDiplomacy() { CORE_PROF("iface CvDLLUtilityIFaceBase::endDiplomacy"); ((void (__cdecl*)(void*))coreIfFn(158))(m_p);  }
+	virtual bool isDiplomacy() { CORE_PROF("iface CvDLLUtilityIFaceBase::isDiplomacy"); bool r = ((bool (__cdecl*)(void*))coreIfFn(159))(m_p); return r; }
+	virtual int getDiplomacyPlayer() { CORE_PROF("iface CvDLLUtilityIFaceBase::getDiplomacyPlayer"); int r = ((int (__cdecl*)(void*))coreIfFn(160))(m_p); return r; }
+	virtual void updateDiplomacyAttitude(bool a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::updateDiplomacyAttitude"); ((void (__cdecl*)(void*, bool))coreIfFn(161))(m_p, a0);  }
+	virtual bool isMPDiplomacy() { CORE_PROF("iface CvDLLUtilityIFaceBase::isMPDiplomacy"); bool r = ((bool (__cdecl*)(void*))coreIfFn(162))(m_p); return r; }
+	virtual bool isMPDiplomacyScreenUp() { CORE_PROF("iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp"); bool r = ((bool (__cdecl*)(void*))coreIfFn(163))(m_p); return r; }
+	virtual int getMPDiplomacyPlayer() { CORE_PROF("iface CvDLLUtilityIFaceBase::getMPDiplomacyPlayer"); int r = ((int (__cdecl*)(void*))coreIfFn(164))(m_p); return r; }
+	virtual void beginMPDiplomacy(PlayerTypes a0, bool a1, bool a2) { CORE_PROF("iface CvDLLUtilityIFaceBase::beginMPDiplomacy"); ((void (__cdecl*)(void*, PlayerTypes, bool, bool))coreIfFn(165))(m_p, a0, a1, a2);  }
+	virtual void endMPDiplomacy() { CORE_PROF("iface CvDLLUtilityIFaceBase::endMPDiplomacy"); ((void (__cdecl*)(void*))coreIfFn(166))(m_p);  }
+	virtual bool getAudioDisabled() { CORE_PROF("iface CvDLLUtilityIFaceBase::getAudioDisabled"); bool r = ((bool (__cdecl*)(void*))coreIfFn(167))(m_p); return r; }
+	virtual int getAudioTagIndex(const char * a0, int a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::getAudioTagIndex"); int r = ((int (__cdecl*)(void*, const char *, int))coreIfFn(168))(m_p, a0, a1); return r; }
+	virtual void DoSound(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::DoSound"); ((void (__cdecl*)(void*, int))coreIfFn(169))(m_p, a0);  }
+	virtual void Do3DSound(int a0, NiPoint3 a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::Do3DSound"); ((void (__cdecl*)(void*, int, const NiPoint3*))coreIfFn(170))(m_p, a0, &a1);  }
+	virtual FDataStreamBase * createFileStream() { CORE_PROF("iface CvDLLUtilityIFaceBase::createFileStream"); void* r = ((void* (__cdecl*)(void*))coreIfFn(171))(m_p); return (FDataStreamBase *)coreWrapIFace_FDataStreamBase(r); }
+	virtual void destroyDataStream(FDataStreamBase *& a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::destroyDataStream"); FDataStreamBase* x0 = (FDataStreamBase*)coreUnwrapIFace_FDataStreamBase(a0); ((void (__cdecl*)(void*, FDataStreamBase**))coreIfFn(172))(m_p, &x0); a0 = x0 ? (FDataStreamBase*)coreWrapIFace_FDataStreamBase(x0) : 0;  }
+	virtual CvCacheObject * createGlobalTextCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createGlobalTextCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(173))(m_p, a0); return r; }
+	virtual CvCacheObject * createGlobalDefinesCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createGlobalDefinesCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(174))(m_p, a0); return r; }
+	virtual CvCacheObject * createTechInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createTechInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(175))(m_p, a0); return r; }
+	virtual CvCacheObject * createBuildingInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createBuildingInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(176))(m_p, a0); return r; }
+	virtual CvCacheObject * createUnitInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createUnitInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(177))(m_p, a0); return r; }
+	virtual CvCacheObject * createLeaderHeadInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createLeaderHeadInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(178))(m_p, a0); return r; }
+	virtual CvCacheObject * createCivilizationInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createCivilizationInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(179))(m_p, a0); return r; }
+	virtual CvCacheObject * createPromotionInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createPromotionInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(180))(m_p, a0); return r; }
+	virtual CvCacheObject * createDiplomacyInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createDiplomacyInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(181))(m_p, a0); return r; }
+	virtual CvCacheObject * createEventInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createEventInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(182))(m_p, a0); return r; }
+	virtual CvCacheObject * createEventTriggerInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createEventTriggerInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(183))(m_p, a0); return r; }
+	virtual CvCacheObject * createCivicInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createCivicInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(184))(m_p, a0); return r; }
+	virtual CvCacheObject * createHandicapInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createHandicapInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(185))(m_p, a0); return r; }
+	virtual CvCacheObject * createBonusInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createBonusInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(186))(m_p, a0); return r; }
+	virtual CvCacheObject * createImprovementInfoCacheObject(const char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::createImprovementInfoCacheObject"); CvCacheObject * r = ((CvCacheObject * (__cdecl*)(void*, const char *))coreIfFn(187))(m_p, a0); return r; }
+	virtual bool cacheRead(CvCacheObject * a0, const char * a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::cacheRead"); bool r = ((bool (__cdecl*)(void*, CvCacheObject *, const char *))coreIfFn(188))(m_p, a0, a1); return r; }
+	virtual bool cacheWrite(CvCacheObject * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::cacheWrite"); bool r = ((bool (__cdecl*)(void*, CvCacheObject *))coreIfFn(189))(m_p, a0); return r; }
+	virtual void destroyCache(CvCacheObject *& a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::destroyCache"); ((void (__cdecl*)(void*, CvCacheObject **))coreIfFn(190))(m_p, &a0);  }
+	virtual bool fileManagerEnabled() { CORE_PROF("iface CvDLLUtilityIFaceBase::fileManagerEnabled"); bool r = ((bool (__cdecl*)(void*))coreIfFn(191))(m_p); return r; }
+	virtual void logMsg(const char * a0, const char * a1, bool a2, bool a3) { CORE_PROF("iface CvDLLUtilityIFaceBase::logMsg"); ((void (__cdecl*)(void*, const char *, const char *, bool, bool))coreIfFn(192))(m_p, a0, a1, a2, a3);  }
 	virtual void logMemState(const char * a0) { ((void (__cdecl*)(void*, const char *))coreIfFn(193))(m_p, a0);  }
-	virtual int getSymbolID(int a0) { int r = ((int (__cdecl*)(void*, int))coreIfFn(194))(m_p, a0); return r; }
-	virtual void setSymbolID(int a0, int a1) { ((void (__cdecl*)(void*, int, int))coreIfFn(195))(m_p, a0, a1);  }
+	virtual int getSymbolID(int a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::getSymbolID"); int r = ((int (__cdecl*)(void*, int))coreIfFn(194))(m_p, a0); return r; }
+	virtual void setSymbolID(int a0, int a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::setSymbolID"); ((void (__cdecl*)(void*, int, int))coreIfFn(195))(m_p, a0, a1);  }
 	virtual CvWString getText(CvWString a0, ...)
 	{
 		va_list v; va_start(v, a0);
@@ -272,44 +273,44 @@ public:
 		((void (__cdecl*)(void*, const void*, int, const unsigned*, ShimStrSink))coreIfFn(196))(m_p, a0.c_str(), (int)a0.size(), d, rs);
 		return r;
 	}
-	virtual CvWString getObjectText(CvWString a0, unsigned int a1, bool a2) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, const void*, int, unsigned int, bool, ShimStrSink))coreIfFn(197))(m_p, p0, n0, a1, a2, rs); return r; }
-	virtual void addText(const char * a0, const unsigned short * a1, const unsigned short * a2, const unsigned short * a3) { ((void (__cdecl*)(void*, const char *, const unsigned short *, const unsigned short *, const unsigned short *))coreIfFn(198))(m_p, a0, a1, a2, a3);  }
-	virtual unsigned int getNumForms(CvWString a0) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(199))(m_p, p0, n0); return r; }
-	virtual WorldSizeTypes getWorldSize() { WorldSizeTypes r = ((WorldSizeTypes (__cdecl*)(void*))coreIfFn(200))(m_p); return r; }
-	virtual unsigned int getFrameCounter() const { unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(201))(m_p); return r; }
-	virtual bool altKey() { bool r = ((bool (__cdecl*)(void*))coreIfFn(202))(m_p); return r; }
-	virtual bool shiftKey() { bool r = ((bool (__cdecl*)(void*))coreIfFn(203))(m_p); return r; }
-	virtual bool ctrlKey() { bool r = ((bool (__cdecl*)(void*))coreIfFn(204))(m_p); return r; }
-	virtual bool scrollLock() { bool r = ((bool (__cdecl*)(void*))coreIfFn(205))(m_p); return r; }
-	virtual bool capsLock() { bool r = ((bool (__cdecl*)(void*))coreIfFn(206))(m_p); return r; }
-	virtual bool numLock() { bool r = ((bool (__cdecl*)(void*))coreIfFn(207))(m_p); return r; }
-	virtual void ProfilerBegin() { ((void (__cdecl*)(void*))coreIfFn(208))(m_p);  }
-	virtual void ProfilerEnd() { ((void (__cdecl*)(void*))coreIfFn(209))(m_p);  }
-	virtual void BeginSample(ProfileSample * a0) { ((void (__cdecl*)(void*, ProfileSample *))coreIfFn(210))(m_p, a0);  }
-	virtual void EndSample(ProfileSample * a0) { ((void (__cdecl*)(void*, ProfileSample *))coreIfFn(211))(m_p, a0);  }
-	virtual bool isGameInitializing() { bool r = ((bool (__cdecl*)(void*))coreIfFn(212))(m_p); return r; }
-	virtual void enumerateFiles(std::vector<CvString> & a0, const char * a1) { ShimSerW w0; ShimSerT< std::vector<CvString> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<CvString> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const char *))coreIfFn(213))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0, a1);  }
-	virtual void enumerateModuleFiles(std::vector<CvString> & a0, const CvString & a1, const CvString & a2, const CvString & a3, bool a4) { ShimSerW w0; ShimSerT< std::vector<CvString> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<CvString> >, (void*)&a0 }; const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); const void* p2 = (const void*)a2.c_str(); int n2 = (int)a2.size(); const void* p3 = (const void*)a3.c_str(); int n3 = (int)a3.size(); ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const void*, int, const void*, int, const void*, int, bool))coreIfFn(214))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0, p1, n1, p2, n2, p3, n3, a4);  }
-	virtual void SaveGame(SaveGameTypes a0) { ((void (__cdecl*)(void*, SaveGameTypes))coreIfFn(215))(m_p, a0);  }
-	virtual void LoadGame() { ((void (__cdecl*)(void*))coreIfFn(216))(m_p);  }
-	virtual int loadReplays(std::vector<CvReplayInfo *> & a0) { ShimSerW w0; ShimSerT< std::vector<CvReplayInfo *> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<CvReplayInfo *> >, (void*)&a0 }; int r = ((int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(217))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0); return r; }
-	virtual void QuickSave() { ((void (__cdecl*)(void*))coreIfFn(218))(m_p);  }
-	virtual void QuickLoad() { ((void (__cdecl*)(void*))coreIfFn(219))(m_p);  }
-	virtual void sendPbemTurn(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(220))(m_p, a0);  }
-	virtual void getPassword(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(221))(m_p, a0);  }
-	virtual bool getGraphicOption(GraphicOptionTypes a0) { bool r = ((bool (__cdecl*)(void*, GraphicOptionTypes))coreIfFn(222))(m_p, a0); return r; }
-	virtual bool getPlayerOption(PlayerOptionTypes a0) { bool r = ((bool (__cdecl*)(void*, PlayerOptionTypes))coreIfFn(223))(m_p, a0); return r; }
-	virtual int getMainMenu() { int r = ((int (__cdecl*)(void*))coreIfFn(224))(m_p); return r; }
-	virtual bool isFMPMgrHost() { bool r = ((bool (__cdecl*)(void*))coreIfFn(225))(m_p); return r; }
-	virtual bool isFMPMgrPublic() { bool r = ((bool (__cdecl*)(void*))coreIfFn(226))(m_p); return r; }
-	virtual void handleRetirement(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(227))(m_p, a0);  }
-	virtual PlayerTypes getFirstBadConnection() { PlayerTypes r = ((PlayerTypes (__cdecl*)(void*))coreIfFn(228))(m_p); return r; }
-	virtual int getConnState(PlayerTypes a0) { int r = ((int (__cdecl*)(void*, PlayerTypes))coreIfFn(229))(m_p, a0); return r; }
-	virtual bool ChangeINIKeyValue(const char * a0, const char * a1, const char * a2) { bool r = ((bool (__cdecl*)(void*, const char *, const char *, const char *))coreIfFn(230))(m_p, a0, a1, a2); return r; }
-	virtual char * md5String(char * a0) { char * r = ((char * (__cdecl*)(void*, char *))coreIfFn(231))(m_p, a0); return r; }
-	virtual const char * getModName(bool a0) const { const char * r = ((const char * (__cdecl*)(void*, bool))coreIfFn(232))(m_p, a0); return r; }
-	virtual bool hasSkippedSaveChecksum() const { bool r = ((bool (__cdecl*)(void*))coreIfFn(233))(m_p); return r; }
-	virtual void reportStatistics() { ((void (__cdecl*)(void*))coreIfFn(234))(m_p);  }
+	virtual CvWString getObjectText(CvWString a0, unsigned int a1, bool a2) { CORE_PROF("iface CvDLLUtilityIFaceBase::getObjectText"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); CvWString r; ShimStrSink rs = { &coreStrSinkW, &r }; ((void (__cdecl*)(void*, const void*, int, unsigned int, bool, ShimStrSink))coreIfFn(197))(m_p, p0, n0, a1, a2, rs); return r; }
+	virtual void addText(const char * a0, const unsigned short * a1, const unsigned short * a2, const unsigned short * a3) { CORE_PROF("iface CvDLLUtilityIFaceBase::addText"); ((void (__cdecl*)(void*, const char *, const unsigned short *, const unsigned short *, const unsigned short *))coreIfFn(198))(m_p, a0, a1, a2, a3);  }
+	virtual unsigned int getNumForms(CvWString a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::getNumForms"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(199))(m_p, p0, n0); return r; }
+	virtual WorldSizeTypes getWorldSize() { CORE_PROF("iface CvDLLUtilityIFaceBase::getWorldSize"); WorldSizeTypes r = ((WorldSizeTypes (__cdecl*)(void*))coreIfFn(200))(m_p); return r; }
+	virtual unsigned int getFrameCounter() const { CORE_PROF("iface CvDLLUtilityIFaceBase::getFrameCounter"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(201))(m_p); return r; }
+	virtual bool altKey() { CORE_PROF("iface CvDLLUtilityIFaceBase::altKey"); bool r = ((bool (__cdecl*)(void*))coreIfFn(202))(m_p); return r; }
+	virtual bool shiftKey() { CORE_PROF("iface CvDLLUtilityIFaceBase::shiftKey"); bool r = ((bool (__cdecl*)(void*))coreIfFn(203))(m_p); return r; }
+	virtual bool ctrlKey() { CORE_PROF("iface CvDLLUtilityIFaceBase::ctrlKey"); bool r = ((bool (__cdecl*)(void*))coreIfFn(204))(m_p); return r; }
+	virtual bool scrollLock() { CORE_PROF("iface CvDLLUtilityIFaceBase::scrollLock"); bool r = ((bool (__cdecl*)(void*))coreIfFn(205))(m_p); return r; }
+	virtual bool capsLock() { CORE_PROF("iface CvDLLUtilityIFaceBase::capsLock"); bool r = ((bool (__cdecl*)(void*))coreIfFn(206))(m_p); return r; }
+	virtual bool numLock() { CORE_PROF("iface CvDLLUtilityIFaceBase::numLock"); bool r = ((bool (__cdecl*)(void*))coreIfFn(207))(m_p); return r; }
+	virtual void ProfilerBegin() { CORE_PROF("iface CvDLLUtilityIFaceBase::ProfilerBegin"); ((void (__cdecl*)(void*))coreIfFn(208))(m_p);  }
+	virtual void ProfilerEnd() { CORE_PROF("iface CvDLLUtilityIFaceBase::ProfilerEnd"); ((void (__cdecl*)(void*))coreIfFn(209))(m_p);  }
+	virtual void BeginSample(ProfileSample * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::BeginSample"); ((void (__cdecl*)(void*, ProfileSample *))coreIfFn(210))(m_p, a0);  }
+	virtual void EndSample(ProfileSample * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::EndSample"); ((void (__cdecl*)(void*, ProfileSample *))coreIfFn(211))(m_p, a0);  }
+	virtual bool isGameInitializing() { CORE_PROF("iface CvDLLUtilityIFaceBase::isGameInitializing"); bool r = ((bool (__cdecl*)(void*))coreIfFn(212))(m_p); return r; }
+	virtual void enumerateFiles(std::vector<CvString> & a0, const char * a1) { CORE_PROF("iface CvDLLUtilityIFaceBase::enumerateFiles"); ShimSerW w0; ShimSerT< std::vector<CvString> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<CvString> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const char *))coreIfFn(213))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0, a1);  }
+	virtual void enumerateModuleFiles(std::vector<CvString> & a0, const CvString & a1, const CvString & a2, const CvString & a3, bool a4) { CORE_PROF("iface CvDLLUtilityIFaceBase::enumerateModuleFiles"); ShimSerW w0; ShimSerT< std::vector<CvString> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<CvString> >, (void*)&a0 }; const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); const void* p2 = (const void*)a2.c_str(); int n2 = (int)a2.size(); const void* p3 = (const void*)a3.c_str(); int n3 = (int)a3.size(); ((void (__cdecl*)(void*, const void*, int, ShimStrSink, const void*, int, const void*, int, const void*, int, bool))coreIfFn(214))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0, p1, n1, p2, n2, p3, n3, a4);  }
+	virtual void SaveGame(SaveGameTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::SaveGame"); ((void (__cdecl*)(void*, SaveGameTypes))coreIfFn(215))(m_p, a0);  }
+	virtual void LoadGame() { CORE_PROF("iface CvDLLUtilityIFaceBase::LoadGame"); ((void (__cdecl*)(void*))coreIfFn(216))(m_p);  }
+	virtual int loadReplays(std::vector<CvReplayInfo *> & a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::loadReplays"); ShimSerW w0; ShimSerT< std::vector<CvReplayInfo *> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<CvReplayInfo *> >, (void*)&a0 }; int r = ((int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(217))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0); return r; }
+	virtual void QuickSave() { CORE_PROF("iface CvDLLUtilityIFaceBase::QuickSave"); ((void (__cdecl*)(void*))coreIfFn(218))(m_p);  }
+	virtual void QuickLoad() { CORE_PROF("iface CvDLLUtilityIFaceBase::QuickLoad"); ((void (__cdecl*)(void*))coreIfFn(219))(m_p);  }
+	virtual void sendPbemTurn(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::sendPbemTurn"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(220))(m_p, a0);  }
+	virtual void getPassword(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::getPassword"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(221))(m_p, a0);  }
+	virtual bool getGraphicOption(GraphicOptionTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::getGraphicOption"); bool r = ((bool (__cdecl*)(void*, GraphicOptionTypes))coreIfFn(222))(m_p, a0); return r; }
+	virtual bool getPlayerOption(PlayerOptionTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::getPlayerOption"); bool r = ((bool (__cdecl*)(void*, PlayerOptionTypes))coreIfFn(223))(m_p, a0); return r; }
+	virtual int getMainMenu() { CORE_PROF("iface CvDLLUtilityIFaceBase::getMainMenu"); int r = ((int (__cdecl*)(void*))coreIfFn(224))(m_p); return r; }
+	virtual bool isFMPMgrHost() { CORE_PROF("iface CvDLLUtilityIFaceBase::isFMPMgrHost"); bool r = ((bool (__cdecl*)(void*))coreIfFn(225))(m_p); return r; }
+	virtual bool isFMPMgrPublic() { CORE_PROF("iface CvDLLUtilityIFaceBase::isFMPMgrPublic"); bool r = ((bool (__cdecl*)(void*))coreIfFn(226))(m_p); return r; }
+	virtual void handleRetirement(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::handleRetirement"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(227))(m_p, a0);  }
+	virtual PlayerTypes getFirstBadConnection() { CORE_PROF("iface CvDLLUtilityIFaceBase::getFirstBadConnection"); PlayerTypes r = ((PlayerTypes (__cdecl*)(void*))coreIfFn(228))(m_p); return r; }
+	virtual int getConnState(PlayerTypes a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::getConnState"); int r = ((int (__cdecl*)(void*, PlayerTypes))coreIfFn(229))(m_p, a0); return r; }
+	virtual bool ChangeINIKeyValue(const char * a0, const char * a1, const char * a2) { CORE_PROF("iface CvDLLUtilityIFaceBase::ChangeINIKeyValue"); bool r = ((bool (__cdecl*)(void*, const char *, const char *, const char *))coreIfFn(230))(m_p, a0, a1, a2); return r; }
+	virtual char * md5String(char * a0) { CORE_PROF("iface CvDLLUtilityIFaceBase::md5String"); char * r = ((char * (__cdecl*)(void*, char *))coreIfFn(231))(m_p, a0); return r; }
+	virtual const char * getModName(bool a0) const { CORE_PROF("iface CvDLLUtilityIFaceBase::getModName"); const char * r = ((const char * (__cdecl*)(void*, bool))coreIfFn(232))(m_p, a0); return r; }
+	virtual bool hasSkippedSaveChecksum() const { CORE_PROF("iface CvDLLUtilityIFaceBase::hasSkippedSaveChecksum"); bool r = ((bool (__cdecl*)(void*))coreIfFn(233))(m_p); return r; }
+	virtual void reportStatistics() { CORE_PROF("iface CvDLLUtilityIFaceBase::reportStatistics"); ((void (__cdecl*)(void*))coreIfFn(234))(m_p);  }
 };
 
 class CoreW_CvDLLEntityIFaceBase : public CvDLLEntityIFaceBase
@@ -317,32 +318,32 @@ class CoreW_CvDLLEntityIFaceBase : public CvDLLEntityIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLEntityIFaceBase() : m_p(0) {}
-	virtual void removeEntity(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(235))(m_p, a0);  }
-	virtual void addEntity(CvEntity * a0, unsigned int a1) { ((void (__cdecl*)(void*, CvEntity *, unsigned int))coreIfFn(236))(m_p, a0, a1);  }
-	virtual void setup(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(237))(m_p, a0);  }
-	virtual void setVisible(CvEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvEntity *, bool))coreIfFn(238))(m_p, a0, a1);  }
-	virtual void createCityEntity(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(239))(m_p, a0);  }
-	virtual void createUnitEntity(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(240))(m_p, a0);  }
-	virtual void destroyEntity(CvEntity *& a0, bool a1) { ((void (__cdecl*)(void*, CvEntity **, bool))coreIfFn(241))(m_p, &a0, a1);  }
-	virtual void updatePosition(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(242))(m_p, a0);  }
-	virtual void setupFloodPlains(CvRiver * a0) { ((void (__cdecl*)(void*, CvRiver *))coreIfFn(243))(m_p, a0);  }
-	virtual bool IsSelected(const CvEntity * a0) const { bool r = ((bool (__cdecl*)(void*, const CvEntity *))coreIfFn(244))(m_p, a0); return r; }
-	virtual void PlayAnimation(CvEntity * a0, AnimationTypes a1, float a2, bool a3, int a4, float a5, float a6) { ((void (__cdecl*)(void*, CvEntity *, AnimationTypes, float, bool, int, float, float))coreIfFn(245))(m_p, a0, a1, a2, a3, a4, a5, a6);  }
-	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { ((void (__cdecl*)(void*, CvEntity *, AnimationTypes))coreIfFn(246))(m_p, a0, a1);  }
-	virtual void StopAnimation(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(247))(m_p, a0);  }
-	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { ((void (__cdecl*)(void*, CvUnitEntity *, MissionTypes))coreIfFn(248))(m_p, a0, a1);  }
-	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(249))(m_p, a0, a1);  }
-	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(250))(m_p, a0, a1);  }
-	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { ((void (__cdecl*)(void*, CvUnitEntity *, float, bool))coreIfFn(251))(m_p, a0, a1, a2);  }
-	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(252))(m_p, a0, a1);  }
-	virtual void AddMission(const CvMissionDefinition * a0) { ((void (__cdecl*)(void*, const CvMissionDefinition *))coreIfFn(253))(m_p, a0);  }
-	virtual void RemoveUnitFromBattle(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(254))(m_p, a0);  }
-	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(255))(m_p, a0, a1);  }
-	virtual void updateEnemyGlow(CvUnitEntity * a0) { ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(256))(m_p, a0);  }
-	virtual void updatePromotionLayers(CvUnitEntity * a0) { ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(257))(m_p, a0);  }
-	virtual void updateGraphicEra(CvUnitEntity * a0, EraTypes a1) { ((void (__cdecl*)(void*, CvUnitEntity *, EraTypes))coreIfFn(258))(m_p, a0, a1);  }
-	virtual void SetSiegeTower(CvUnitEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(259))(m_p, a0, a1);  }
-	virtual bool GetSiegeTower(CvUnitEntity * a0) { bool r = ((bool (__cdecl*)(void*, CvUnitEntity *))coreIfFn(260))(m_p, a0); return r; }
+	virtual void removeEntity(CvEntity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::removeEntity"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(235))(m_p, a0);  }
+	virtual void addEntity(CvEntity * a0, unsigned int a1) { CORE_PROF("iface CvDLLEntityIFaceBase::addEntity"); ((void (__cdecl*)(void*, CvEntity *, unsigned int))coreIfFn(236))(m_p, a0, a1);  }
+	virtual void setup(CvEntity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::setup"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(237))(m_p, a0);  }
+	virtual void setVisible(CvEntity * a0, bool a1) { CORE_PROF("iface CvDLLEntityIFaceBase::setVisible"); ((void (__cdecl*)(void*, CvEntity *, bool))coreIfFn(238))(m_p, a0, a1);  }
+	virtual void createCityEntity(CvCity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::createCityEntity"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(239))(m_p, a0);  }
+	virtual void createUnitEntity(CvUnit * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::createUnitEntity"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(240))(m_p, a0);  }
+	virtual void destroyEntity(CvEntity *& a0, bool a1) { CORE_PROF("iface CvDLLEntityIFaceBase::destroyEntity"); ((void (__cdecl*)(void*, CvEntity **, bool))coreIfFn(241))(m_p, &a0, a1);  }
+	virtual void updatePosition(CvEntity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::updatePosition"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(242))(m_p, a0);  }
+	virtual void setupFloodPlains(CvRiver * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::setupFloodPlains"); ((void (__cdecl*)(void*, CvRiver *))coreIfFn(243))(m_p, a0);  }
+	virtual bool IsSelected(const CvEntity * a0) const { CORE_PROF("iface CvDLLEntityIFaceBase::IsSelected"); bool r = ((bool (__cdecl*)(void*, const CvEntity *))coreIfFn(244))(m_p, a0); return r; }
+	virtual void PlayAnimation(CvEntity * a0, AnimationTypes a1, float a2, bool a3, int a4, float a5, float a6) { CORE_PROF("iface CvDLLEntityIFaceBase::PlayAnimation"); ((void (__cdecl*)(void*, CvEntity *, AnimationTypes, float, bool, int, float, float))coreIfFn(245))(m_p, a0, a1, a2, a3, a4, a5, a6);  }
+	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { CORE_PROF("iface CvDLLEntityIFaceBase::StopAnimation"); ((void (__cdecl*)(void*, CvEntity *, AnimationTypes))coreIfFn(246))(m_p, a0, a1);  }
+	virtual void StopAnimation(CvEntity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::StopAnimation"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(247))(m_p, a0);  }
+	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { CORE_PROF("iface CvDLLEntityIFaceBase::NotifyEntity"); ((void (__cdecl*)(void*, CvUnitEntity *, MissionTypes))coreIfFn(248))(m_p, a0, a1);  }
+	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLEntityIFaceBase::MoveTo"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(249))(m_p, a0, a1);  }
+	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLEntityIFaceBase::QueueMove"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(250))(m_p, a0, a1);  }
+	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { CORE_PROF("iface CvDLLEntityIFaceBase::ExecuteMove"); ((void (__cdecl*)(void*, CvUnitEntity *, float, bool))coreIfFn(251))(m_p, a0, a1, a2);  }
+	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLEntityIFaceBase::SetPosition"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(252))(m_p, a0, a1);  }
+	virtual void AddMission(const CvMissionDefinition * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::AddMission"); ((void (__cdecl*)(void*, const CvMissionDefinition *))coreIfFn(253))(m_p, a0);  }
+	virtual void RemoveUnitFromBattle(CvUnit * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::RemoveUnitFromBattle"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(254))(m_p, a0);  }
+	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { CORE_PROF("iface CvDLLEntityIFaceBase::showPromotionGlow"); ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(255))(m_p, a0, a1);  }
+	virtual void updateEnemyGlow(CvUnitEntity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::updateEnemyGlow"); ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(256))(m_p, a0);  }
+	virtual void updatePromotionLayers(CvUnitEntity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::updatePromotionLayers"); ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(257))(m_p, a0);  }
+	virtual void updateGraphicEra(CvUnitEntity * a0, EraTypes a1) { CORE_PROF("iface CvDLLEntityIFaceBase::updateGraphicEra"); ((void (__cdecl*)(void*, CvUnitEntity *, EraTypes))coreIfFn(258))(m_p, a0, a1);  }
+	virtual void SetSiegeTower(CvUnitEntity * a0, bool a1) { CORE_PROF("iface CvDLLEntityIFaceBase::SetSiegeTower"); ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(259))(m_p, a0, a1);  }
+	virtual bool GetSiegeTower(CvUnitEntity * a0) { CORE_PROF("iface CvDLLEntityIFaceBase::GetSiegeTower"); bool r = ((bool (__cdecl*)(void*, CvUnitEntity *))coreIfFn(260))(m_p, a0); return r; }
 };
 
 class CoreW_CvDLLPythonIFaceBase : public CvDLLPythonIFaceBase
@@ -350,20 +351,20 @@ class CoreW_CvDLLPythonIFaceBase : public CvDLLPythonIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLPythonIFaceBase() : m_p(0) {}
-	virtual bool isInitialized() { bool r = ((bool (__cdecl*)(void*))coreIfFn(261))(m_p); return r; }
-	virtual const char * getMapScriptModule() { const char * r = ((const char * (__cdecl*)(void*))coreIfFn(262))(m_p); return r; }
-	virtual _object * MakeFunctionArgs(void ** a0, int a1) { _object * r = ((_object * (__cdecl*)(void*, void **, int))coreIfFn(263))(m_p, a0, a1); return r; }
-	virtual bool moduleExists(const char * a0, bool a1) { bool r = ((bool (__cdecl*)(void*, const char *, bool))coreIfFn(264))(m_p, a0, a1); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2) { bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *))coreIfFn(265))(m_p, a0, a1, a2); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2, long * a3) { bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, long *))coreIfFn(266))(m_p, a0, a1, a2, a3); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2, CvString * a3) { const void* p3 = a3 ? (const void*)a3->c_str() : 0; int n3 = a3 ? (int)a3->size() : -1; ShimStrSink s3 = { &coreStrSinkA, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(267))(m_p, a0, a1, a2, p3, n3, s3); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2, CvWString * a3) { const void* p3 = a3 ? (const void*)a3->c_str() : 0; int n3 = a3 ? (int)a3->size() : -1; ShimStrSink s3 = { &coreStrSinkW, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(268))(m_p, a0, a1, a2, p3, n3, s3); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2, std::vector<unsigned char> * a3) { ShimSerW w3; if (a3) ShimSerT< std::vector<unsigned char> >::put(w3, *a3); int n3 = a3 ? (int)w3.b.size() : -1; ShimStrSink s3 = { &coreSerSink< std::vector<unsigned char> >, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(269))(m_p, a0, a1, a2, w3.b.empty() ? (const void*)"" : (const void*)&w3.b[0], n3, s3); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2, std::vector<int> * a3) { ShimSerW w3; if (a3) ShimSerT< std::vector<int> >::put(w3, *a3); int n3 = a3 ? (int)w3.b.size() : -1; ShimStrSink s3 = { &coreSerSink< std::vector<int> >, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(270))(m_p, a0, a1, a2, w3.b.empty() ? (const void*)"" : (const void*)&w3.b[0], n3, s3); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2, int * a3, int * a4) { bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, int *, int *))coreIfFn(271))(m_p, a0, a1, a2, a3, a4); return r; }
-	virtual bool callFunction(const char * a0, const char * a1, void * a2, std::vector<float> * a3) { ShimSerW w3; if (a3) ShimSerT< std::vector<float> >::put(w3, *a3); int n3 = a3 ? (int)w3.b.size() : -1; ShimStrSink s3 = { &coreSerSink< std::vector<float> >, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(272))(m_p, a0, a1, a2, w3.b.empty() ? (const void*)"" : (const void*)&w3.b[0], n3, s3); return r; }
-	virtual bool callPythonFunction(const char * a0, const char * a1, int a2, long * a3) { bool r = ((bool (__cdecl*)(void*, const char *, const char *, int, long *))coreIfFn(273))(m_p, a0, a1, a2, a3); return r; }
-	virtual bool pythonUsingDefaultImpl() { bool r = ((bool (__cdecl*)(void*))coreIfFn(274))(m_p); return r; }
+	virtual bool isInitialized() { CORE_PROF("iface CvDLLPythonIFaceBase::isInitialized"); bool r = ((bool (__cdecl*)(void*))coreIfFn(261))(m_p); return r; }
+	virtual const char * getMapScriptModule() { CORE_PROF("iface CvDLLPythonIFaceBase::getMapScriptModule"); const char * r = ((const char * (__cdecl*)(void*))coreIfFn(262))(m_p); return r; }
+	virtual _object * MakeFunctionArgs(void ** a0, int a1) { CORE_PROF("iface CvDLLPythonIFaceBase::MakeFunctionArgs"); _object * r = ((_object * (__cdecl*)(void*, void **, int))coreIfFn(263))(m_p, a0, a1); return r; }
+	virtual bool moduleExists(const char * a0, bool a1) { CORE_PROF("iface CvDLLPythonIFaceBase::moduleExists"); bool r = ((bool (__cdecl*)(void*, const char *, bool))coreIfFn(264))(m_p, a0, a1); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *))coreIfFn(265))(m_p, a0, a1, a2); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2, long * a3) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, long *))coreIfFn(266))(m_p, a0, a1, a2, a3); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2, CvString * a3) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); const void* p3 = a3 ? (const void*)a3->c_str() : 0; int n3 = a3 ? (int)a3->size() : -1; ShimStrSink s3 = { &coreStrSinkA, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(267))(m_p, a0, a1, a2, p3, n3, s3); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2, CvWString * a3) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); const void* p3 = a3 ? (const void*)a3->c_str() : 0; int n3 = a3 ? (int)a3->size() : -1; ShimStrSink s3 = { &coreStrSinkW, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(268))(m_p, a0, a1, a2, p3, n3, s3); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2, std::vector<unsigned char> * a3) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); ShimSerW w3; if (a3) ShimSerT< std::vector<unsigned char> >::put(w3, *a3); int n3 = a3 ? (int)w3.b.size() : -1; ShimStrSink s3 = { &coreSerSink< std::vector<unsigned char> >, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(269))(m_p, a0, a1, a2, w3.b.empty() ? (const void*)"" : (const void*)&w3.b[0], n3, s3); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2, std::vector<int> * a3) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); ShimSerW w3; if (a3) ShimSerT< std::vector<int> >::put(w3, *a3); int n3 = a3 ? (int)w3.b.size() : -1; ShimStrSink s3 = { &coreSerSink< std::vector<int> >, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(270))(m_p, a0, a1, a2, w3.b.empty() ? (const void*)"" : (const void*)&w3.b[0], n3, s3); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2, int * a3, int * a4) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, int *, int *))coreIfFn(271))(m_p, a0, a1, a2, a3, a4); return r; }
+	virtual bool callFunction(const char * a0, const char * a1, void * a2, std::vector<float> * a3) { CORE_PROF("iface CvDLLPythonIFaceBase::callFunction"); CORE_PROF_PY(a0, a1); ShimSerW w3; if (a3) ShimSerT< std::vector<float> >::put(w3, *a3); int n3 = a3 ? (int)w3.b.size() : -1; ShimStrSink s3 = { &coreSerSink< std::vector<float> >, (void*)a3 }; bool r = ((bool (__cdecl*)(void*, const char *, const char *, void *, const void*, int, ShimStrSink))coreIfFn(272))(m_p, a0, a1, a2, w3.b.empty() ? (const void*)"" : (const void*)&w3.b[0], n3, s3); return r; }
+	virtual bool callPythonFunction(const char * a0, const char * a1, int a2, long * a3) { CORE_PROF("iface CvDLLPythonIFaceBase::callPythonFunction"); bool r = ((bool (__cdecl*)(void*, const char *, const char *, int, long *))coreIfFn(273))(m_p, a0, a1, a2, a3); return r; }
+	virtual bool pythonUsingDefaultImpl() { CORE_PROF("iface CvDLLPythonIFaceBase::pythonUsingDefaultImpl"); bool r = ((bool (__cdecl*)(void*))coreIfFn(274))(m_p); return r; }
 };
 
 class CoreW_CvDLLEngineIFaceBase : public CvDLLEngineIFaceBase
@@ -371,77 +372,77 @@ class CoreW_CvDLLEngineIFaceBase : public CvDLLEngineIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLEngineIFaceBase() : m_p(0) {}
-	virtual void cameraLookAt(NiPoint3 a0) { ((void (__cdecl*)(void*, const NiPoint3*))coreIfFn(275))(m_p, &a0);  }
-	virtual bool isCameraLocked() { bool r = ((bool (__cdecl*)(void*))coreIfFn(276))(m_p); return r; }
-	virtual void SetObeyEntityVisibleFlags(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(277))(m_p, a0);  }
-	virtual void AutoSave(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(278))(m_p, a0);  }
-	virtual void SaveReplay(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(279))(m_p, a0);  }
-	virtual void SaveGame(CvString & a0, SaveGameTypes a1) { const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkA, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, SaveGameTypes))coreIfFn(280))(m_p, p0, n0, s0, a1);  }
-	virtual void DoTurn() { ((void (__cdecl*)(void*))coreIfFn(281))(m_p);  }
-	virtual void ClearMinimap() { ((void (__cdecl*)(void*))coreIfFn(282))(m_p);  }
-	virtual unsigned char GetLandscapePlotTerrainData(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3) { unsigned char r = ((unsigned char (__cdecl*)(void*, unsigned int, unsigned int, unsigned int, unsigned int))coreIfFn(283))(m_p, a0, a1, a2, a3); return r; }
-	virtual unsigned char GetLandscapePlotHeightData(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3) { unsigned char r = ((unsigned char (__cdecl*)(void*, unsigned int, unsigned int, unsigned int, unsigned int))coreIfFn(284))(m_p, a0, a1, a2, a3); return r; }
-	virtual LoadType getLoadType() { LoadType r = ((LoadType (__cdecl*)(void*))coreIfFn(285))(m_p); return r; }
-	virtual void ClampToWorldCoords(NiPoint3 * a0, float a1) { ((void (__cdecl*)(void*, NiPoint3 *, float))coreIfFn(286))(m_p, a0, a1);  }
-	virtual void SetCameraZoom(float a0) { ((void (__cdecl*)(void*, float))coreIfFn(287))(m_p, a0);  }
-	virtual float GetUpdateRate() { float r = ((float (__cdecl*)(void*))coreIfFn(288))(m_p); return r; }
-	virtual bool SetUpdateRate(float a0) { bool r = ((bool (__cdecl*)(void*, float))coreIfFn(289))(m_p, a0); return r; }
-	virtual void toggleGlobeview() { ((void (__cdecl*)(void*))coreIfFn(290))(m_p);  }
-	virtual bool isGlobeviewUp() { bool r = ((bool (__cdecl*)(void*))coreIfFn(291))(m_p); return r; }
-	virtual void toggleResourceLayer() { ((void (__cdecl*)(void*))coreIfFn(292))(m_p);  }
-	virtual void toggleUnitLayer() { ((void (__cdecl*)(void*))coreIfFn(293))(m_p);  }
-	virtual void setResourceLayer(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(294))(m_p, a0);  }
-	virtual void MoveBaseTurnRight(float a0) { ((void (__cdecl*)(void*, float))coreIfFn(295))(m_p, a0);  }
-	virtual void MoveBaseTurnLeft(float a0) { ((void (__cdecl*)(void*, float))coreIfFn(296))(m_p, a0);  }
-	virtual void SetFlying(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(297))(m_p, a0);  }
-	virtual void CycleFlyingMode(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(298))(m_p, a0);  }
-	virtual void SetMouseFlying(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(299))(m_p, a0);  }
-	virtual void SetSatelliteMode(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(300))(m_p, a0);  }
-	virtual void SetOrthoCamera(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(301))(m_p, a0);  }
-	virtual bool GetFlying() { bool r = ((bool (__cdecl*)(void*))coreIfFn(302))(m_p); return r; }
-	virtual bool GetMouseFlying() { bool r = ((bool (__cdecl*)(void*))coreIfFn(303))(m_p); return r; }
-	virtual bool GetSatelliteMode() { bool r = ((bool (__cdecl*)(void*))coreIfFn(304))(m_p); return r; }
-	virtual bool GetOrthoCamera() { bool r = ((bool (__cdecl*)(void*))coreIfFn(305))(m_p); return r; }
-	virtual int InitGraphics() { int r = ((int (__cdecl*)(void*))coreIfFn(306))(m_p); return r; }
-	virtual void GetLandscapeDimensions(float & a0, float & a1) { ((void (__cdecl*)(void*, float*, float*))coreIfFn(307))(m_p, &a0, &a1);  }
-	virtual void GetLandscapeGameDimensions(float & a0, float & a1) { ((void (__cdecl*)(void*, float*, float*))coreIfFn(308))(m_p, &a0, &a1);  }
-	virtual unsigned int GetGameCellSizeX() { unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(309))(m_p); return r; }
-	virtual unsigned int GetGameCellSizeY() { unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(310))(m_p); return r; }
-	virtual float GetPointZSpacing() { float r = ((float (__cdecl*)(void*))coreIfFn(311))(m_p); return r; }
-	virtual float GetPointXYSpacing() { float r = ((float (__cdecl*)(void*))coreIfFn(312))(m_p); return r; }
-	virtual float GetPointXSpacing() { float r = ((float (__cdecl*)(void*))coreIfFn(313))(m_p); return r; }
-	virtual float GetPointYSpacing() { float r = ((float (__cdecl*)(void*))coreIfFn(314))(m_p); return r; }
-	virtual float GetHeightmapZ(const NiPoint3 & a0, bool a1) { float r = ((float (__cdecl*)(void*, const NiPoint3*, bool))coreIfFn(315))(m_p, &a0, a1); return r; }
-	virtual void LightenVisibility(unsigned int a0) { ((void (__cdecl*)(void*, unsigned int))coreIfFn(316))(m_p, a0);  }
-	virtual void DarkenVisibility(unsigned int a0) { ((void (__cdecl*)(void*, unsigned int))coreIfFn(317))(m_p, a0);  }
-	virtual void BlackenVisibility(unsigned int a0) { ((void (__cdecl*)(void*, unsigned int))coreIfFn(318))(m_p, a0);  }
-	virtual void RebuildAllPlots() { ((void (__cdecl*)(void*))coreIfFn(319))(m_p);  }
-	virtual void RebuildPlot(int a0, int a1, bool a2, bool a3) { ((void (__cdecl*)(void*, int, int, bool, bool))coreIfFn(320))(m_p, a0, a1, a2, a3);  }
-	virtual void RebuildRiverPlotTile(int a0, int a1, bool a2, bool a3) { ((void (__cdecl*)(void*, int, int, bool, bool))coreIfFn(321))(m_p, a0, a1, a2, a3);  }
-	virtual void RebuildTileArt(int a0, int a1) { ((void (__cdecl*)(void*, int, int))coreIfFn(322))(m_p, a0, a1);  }
-	virtual void ForceTreeOffsets(int a0, int a1) { ((void (__cdecl*)(void*, int, int))coreIfFn(323))(m_p, a0, a1);  }
-	virtual bool GetGridMode() { bool r = ((bool (__cdecl*)(void*))coreIfFn(324))(m_p); return r; }
-	virtual void SetGridMode(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(325))(m_p, a0);  }
-	virtual void addColoredPlot(int a0, int a1, const NiColorA & a2, PlotStyles a3, PlotLandscapeLayers a4) { ((void (__cdecl*)(void*, int, int, const NiColorA*, PlotStyles, PlotLandscapeLayers))coreIfFn(326))(m_p, a0, a1, &a2, a3, a4);  }
-	virtual void clearColoredPlots(PlotLandscapeLayers a0) { ((void (__cdecl*)(void*, PlotLandscapeLayers))coreIfFn(327))(m_p, a0);  }
-	virtual void fillAreaBorderPlot(int a0, int a1, const NiColorA & a2, AreaBorderLayers a3) { ((void (__cdecl*)(void*, int, int, const NiColorA*, AreaBorderLayers))coreIfFn(328))(m_p, a0, a1, &a2, a3);  }
-	virtual void clearAreaBorderPlots(AreaBorderLayers a0) { ((void (__cdecl*)(void*, AreaBorderLayers))coreIfFn(329))(m_p, a0);  }
-	virtual void updateFoundingBorder() { ((void (__cdecl*)(void*))coreIfFn(330))(m_p);  }
-	virtual void addLandmark(CvPlot * a0, const unsigned short * a1) { ((void (__cdecl*)(void*, CvPlot *, const unsigned short *))coreIfFn(331))(m_p, a0, a1);  }
-	virtual void TriggerEffect(int a0, NiPoint3 a1, float a2) { ((void (__cdecl*)(void*, int, const NiPoint3*, float))coreIfFn(332))(m_p, a0, &a1, a2);  }
-	virtual void printProfileText() { ((void (__cdecl*)(void*))coreIfFn(333))(m_p);  }
-	virtual void clearSigns() { ((void (__cdecl*)(void*))coreIfFn(334))(m_p);  }
-	virtual CvPlot * pickPlot(int a0, int a1, NiPoint3 & a2) { CvPlot * r = ((CvPlot * (__cdecl*)(void*, int, int, NiPoint3*))coreIfFn(335))(m_p, a0, a1, &a2); return r; }
-	virtual void SetDirty(EngineDirtyBits a0, bool a1) { ((void (__cdecl*)(void*, EngineDirtyBits, bool))coreIfFn(336))(m_p, a0, a1);  }
-	virtual bool IsDirty(EngineDirtyBits a0) { bool r = ((bool (__cdecl*)(void*, EngineDirtyBits))coreIfFn(337))(m_p, a0); return r; }
-	virtual void PushFogOfWar(FogOfWarModeTypes a0) { ((void (__cdecl*)(void*, FogOfWarModeTypes))coreIfFn(338))(m_p, a0);  }
-	virtual FogOfWarModeTypes PopFogOfWar() { FogOfWarModeTypes r = ((FogOfWarModeTypes (__cdecl*)(void*))coreIfFn(339))(m_p); return r; }
-	virtual void setFogOfWarFromStack() { ((void (__cdecl*)(void*))coreIfFn(340))(m_p);  }
-	virtual void MarkBridgesDirty() { ((void (__cdecl*)(void*))coreIfFn(341))(m_p);  }
-	virtual void AddLaunch(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(342))(m_p, a0);  }
-	virtual void AddGreatWall(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(343))(m_p, a0);  }
-	virtual void RemoveGreatWall(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(344))(m_p, a0);  }
-	virtual void MarkPlotTextureAsDirty(int a0, int a1) { ((void (__cdecl*)(void*, int, int))coreIfFn(345))(m_p, a0, a1);  }
+	virtual void cameraLookAt(NiPoint3 a0) { CORE_PROF("iface CvDLLEngineIFaceBase::cameraLookAt"); ((void (__cdecl*)(void*, const NiPoint3*))coreIfFn(275))(m_p, &a0);  }
+	virtual bool isCameraLocked() { CORE_PROF("iface CvDLLEngineIFaceBase::isCameraLocked"); bool r = ((bool (__cdecl*)(void*))coreIfFn(276))(m_p); return r; }
+	virtual void SetObeyEntityVisibleFlags(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetObeyEntityVisibleFlags"); ((void (__cdecl*)(void*, bool))coreIfFn(277))(m_p, a0);  }
+	virtual void AutoSave(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::AutoSave"); ((void (__cdecl*)(void*, bool))coreIfFn(278))(m_p, a0);  }
+	virtual void SaveReplay(PlayerTypes a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SaveReplay"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(279))(m_p, a0);  }
+	virtual void SaveGame(CvString & a0, SaveGameTypes a1) { CORE_PROF("iface CvDLLEngineIFaceBase::SaveGame"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkA, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink, SaveGameTypes))coreIfFn(280))(m_p, p0, n0, s0, a1);  }
+	virtual void DoTurn() { CORE_PROF("iface CvDLLEngineIFaceBase::DoTurn"); ((void (__cdecl*)(void*))coreIfFn(281))(m_p);  }
+	virtual void ClearMinimap() { CORE_PROF("iface CvDLLEngineIFaceBase::ClearMinimap"); ((void (__cdecl*)(void*))coreIfFn(282))(m_p);  }
+	virtual unsigned char GetLandscapePlotTerrainData(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3) { CORE_PROF("iface CvDLLEngineIFaceBase::GetLandscapePlotTerrainData"); unsigned char r = ((unsigned char (__cdecl*)(void*, unsigned int, unsigned int, unsigned int, unsigned int))coreIfFn(283))(m_p, a0, a1, a2, a3); return r; }
+	virtual unsigned char GetLandscapePlotHeightData(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3) { CORE_PROF("iface CvDLLEngineIFaceBase::GetLandscapePlotHeightData"); unsigned char r = ((unsigned char (__cdecl*)(void*, unsigned int, unsigned int, unsigned int, unsigned int))coreIfFn(284))(m_p, a0, a1, a2, a3); return r; }
+	virtual LoadType getLoadType() { CORE_PROF("iface CvDLLEngineIFaceBase::getLoadType"); LoadType r = ((LoadType (__cdecl*)(void*))coreIfFn(285))(m_p); return r; }
+	virtual void ClampToWorldCoords(NiPoint3 * a0, float a1) { CORE_PROF("iface CvDLLEngineIFaceBase::ClampToWorldCoords"); ((void (__cdecl*)(void*, NiPoint3 *, float))coreIfFn(286))(m_p, a0, a1);  }
+	virtual void SetCameraZoom(float a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetCameraZoom"); ((void (__cdecl*)(void*, float))coreIfFn(287))(m_p, a0);  }
+	virtual float GetUpdateRate() { CORE_PROF("iface CvDLLEngineIFaceBase::GetUpdateRate"); float r = ((float (__cdecl*)(void*))coreIfFn(288))(m_p); return r; }
+	virtual bool SetUpdateRate(float a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetUpdateRate"); bool r = ((bool (__cdecl*)(void*, float))coreIfFn(289))(m_p, a0); return r; }
+	virtual void toggleGlobeview() { CORE_PROF("iface CvDLLEngineIFaceBase::toggleGlobeview"); ((void (__cdecl*)(void*))coreIfFn(290))(m_p);  }
+	virtual bool isGlobeviewUp() { CORE_PROF("iface CvDLLEngineIFaceBase::isGlobeviewUp"); bool r = ((bool (__cdecl*)(void*))coreIfFn(291))(m_p); return r; }
+	virtual void toggleResourceLayer() { CORE_PROF("iface CvDLLEngineIFaceBase::toggleResourceLayer"); ((void (__cdecl*)(void*))coreIfFn(292))(m_p);  }
+	virtual void toggleUnitLayer() { CORE_PROF("iface CvDLLEngineIFaceBase::toggleUnitLayer"); ((void (__cdecl*)(void*))coreIfFn(293))(m_p);  }
+	virtual void setResourceLayer(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::setResourceLayer"); ((void (__cdecl*)(void*, bool))coreIfFn(294))(m_p, a0);  }
+	virtual void MoveBaseTurnRight(float a0) { CORE_PROF("iface CvDLLEngineIFaceBase::MoveBaseTurnRight"); ((void (__cdecl*)(void*, float))coreIfFn(295))(m_p, a0);  }
+	virtual void MoveBaseTurnLeft(float a0) { CORE_PROF("iface CvDLLEngineIFaceBase::MoveBaseTurnLeft"); ((void (__cdecl*)(void*, float))coreIfFn(296))(m_p, a0);  }
+	virtual void SetFlying(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetFlying"); ((void (__cdecl*)(void*, bool))coreIfFn(297))(m_p, a0);  }
+	virtual void CycleFlyingMode(int a0) { CORE_PROF("iface CvDLLEngineIFaceBase::CycleFlyingMode"); ((void (__cdecl*)(void*, int))coreIfFn(298))(m_p, a0);  }
+	virtual void SetMouseFlying(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetMouseFlying"); ((void (__cdecl*)(void*, bool))coreIfFn(299))(m_p, a0);  }
+	virtual void SetSatelliteMode(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetSatelliteMode"); ((void (__cdecl*)(void*, bool))coreIfFn(300))(m_p, a0);  }
+	virtual void SetOrthoCamera(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetOrthoCamera"); ((void (__cdecl*)(void*, bool))coreIfFn(301))(m_p, a0);  }
+	virtual bool GetFlying() { CORE_PROF("iface CvDLLEngineIFaceBase::GetFlying"); bool r = ((bool (__cdecl*)(void*))coreIfFn(302))(m_p); return r; }
+	virtual bool GetMouseFlying() { CORE_PROF("iface CvDLLEngineIFaceBase::GetMouseFlying"); bool r = ((bool (__cdecl*)(void*))coreIfFn(303))(m_p); return r; }
+	virtual bool GetSatelliteMode() { CORE_PROF("iface CvDLLEngineIFaceBase::GetSatelliteMode"); bool r = ((bool (__cdecl*)(void*))coreIfFn(304))(m_p); return r; }
+	virtual bool GetOrthoCamera() { CORE_PROF("iface CvDLLEngineIFaceBase::GetOrthoCamera"); bool r = ((bool (__cdecl*)(void*))coreIfFn(305))(m_p); return r; }
+	virtual int InitGraphics() { CORE_PROF("iface CvDLLEngineIFaceBase::InitGraphics"); int r = ((int (__cdecl*)(void*))coreIfFn(306))(m_p); return r; }
+	virtual void GetLandscapeDimensions(float & a0, float & a1) { CORE_PROF("iface CvDLLEngineIFaceBase::GetLandscapeDimensions"); ((void (__cdecl*)(void*, float*, float*))coreIfFn(307))(m_p, &a0, &a1);  }
+	virtual void GetLandscapeGameDimensions(float & a0, float & a1) { CORE_PROF("iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions"); ((void (__cdecl*)(void*, float*, float*))coreIfFn(308))(m_p, &a0, &a1);  }
+	virtual unsigned int GetGameCellSizeX() { CORE_PROF("iface CvDLLEngineIFaceBase::GetGameCellSizeX"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(309))(m_p); return r; }
+	virtual unsigned int GetGameCellSizeY() { CORE_PROF("iface CvDLLEngineIFaceBase::GetGameCellSizeY"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(310))(m_p); return r; }
+	virtual float GetPointZSpacing() { CORE_PROF("iface CvDLLEngineIFaceBase::GetPointZSpacing"); float r = ((float (__cdecl*)(void*))coreIfFn(311))(m_p); return r; }
+	virtual float GetPointXYSpacing() { CORE_PROF("iface CvDLLEngineIFaceBase::GetPointXYSpacing"); float r = ((float (__cdecl*)(void*))coreIfFn(312))(m_p); return r; }
+	virtual float GetPointXSpacing() { CORE_PROF("iface CvDLLEngineIFaceBase::GetPointXSpacing"); float r = ((float (__cdecl*)(void*))coreIfFn(313))(m_p); return r; }
+	virtual float GetPointYSpacing() { CORE_PROF("iface CvDLLEngineIFaceBase::GetPointYSpacing"); float r = ((float (__cdecl*)(void*))coreIfFn(314))(m_p); return r; }
+	virtual float GetHeightmapZ(const NiPoint3 & a0, bool a1) { CORE_PROF("iface CvDLLEngineIFaceBase::GetHeightmapZ"); float r = ((float (__cdecl*)(void*, const NiPoint3*, bool))coreIfFn(315))(m_p, &a0, a1); return r; }
+	virtual void LightenVisibility(unsigned int a0) { CORE_PROF("iface CvDLLEngineIFaceBase::LightenVisibility"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(316))(m_p, a0);  }
+	virtual void DarkenVisibility(unsigned int a0) { CORE_PROF("iface CvDLLEngineIFaceBase::DarkenVisibility"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(317))(m_p, a0);  }
+	virtual void BlackenVisibility(unsigned int a0) { CORE_PROF("iface CvDLLEngineIFaceBase::BlackenVisibility"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(318))(m_p, a0);  }
+	virtual void RebuildAllPlots() { CORE_PROF("iface CvDLLEngineIFaceBase::RebuildAllPlots"); ((void (__cdecl*)(void*))coreIfFn(319))(m_p);  }
+	virtual void RebuildPlot(int a0, int a1, bool a2, bool a3) { CORE_PROF("iface CvDLLEngineIFaceBase::RebuildPlot"); ((void (__cdecl*)(void*, int, int, bool, bool))coreIfFn(320))(m_p, a0, a1, a2, a3);  }
+	virtual void RebuildRiverPlotTile(int a0, int a1, bool a2, bool a3) { CORE_PROF("iface CvDLLEngineIFaceBase::RebuildRiverPlotTile"); ((void (__cdecl*)(void*, int, int, bool, bool))coreIfFn(321))(m_p, a0, a1, a2, a3);  }
+	virtual void RebuildTileArt(int a0, int a1) { CORE_PROF("iface CvDLLEngineIFaceBase::RebuildTileArt"); ((void (__cdecl*)(void*, int, int))coreIfFn(322))(m_p, a0, a1);  }
+	virtual void ForceTreeOffsets(int a0, int a1) { CORE_PROF("iface CvDLLEngineIFaceBase::ForceTreeOffsets"); ((void (__cdecl*)(void*, int, int))coreIfFn(323))(m_p, a0, a1);  }
+	virtual bool GetGridMode() { CORE_PROF("iface CvDLLEngineIFaceBase::GetGridMode"); bool r = ((bool (__cdecl*)(void*))coreIfFn(324))(m_p); return r; }
+	virtual void SetGridMode(bool a0) { CORE_PROF("iface CvDLLEngineIFaceBase::SetGridMode"); ((void (__cdecl*)(void*, bool))coreIfFn(325))(m_p, a0);  }
+	virtual void addColoredPlot(int a0, int a1, const NiColorA & a2, PlotStyles a3, PlotLandscapeLayers a4) { CORE_PROF("iface CvDLLEngineIFaceBase::addColoredPlot"); ((void (__cdecl*)(void*, int, int, const NiColorA*, PlotStyles, PlotLandscapeLayers))coreIfFn(326))(m_p, a0, a1, &a2, a3, a4);  }
+	virtual void clearColoredPlots(PlotLandscapeLayers a0) { CORE_PROF("iface CvDLLEngineIFaceBase::clearColoredPlots"); ((void (__cdecl*)(void*, PlotLandscapeLayers))coreIfFn(327))(m_p, a0);  }
+	virtual void fillAreaBorderPlot(int a0, int a1, const NiColorA & a2, AreaBorderLayers a3) { CORE_PROF("iface CvDLLEngineIFaceBase::fillAreaBorderPlot"); ((void (__cdecl*)(void*, int, int, const NiColorA*, AreaBorderLayers))coreIfFn(328))(m_p, a0, a1, &a2, a3);  }
+	virtual void clearAreaBorderPlots(AreaBorderLayers a0) { CORE_PROF("iface CvDLLEngineIFaceBase::clearAreaBorderPlots"); ((void (__cdecl*)(void*, AreaBorderLayers))coreIfFn(329))(m_p, a0);  }
+	virtual void updateFoundingBorder() { CORE_PROF("iface CvDLLEngineIFaceBase::updateFoundingBorder"); ((void (__cdecl*)(void*))coreIfFn(330))(m_p);  }
+	virtual void addLandmark(CvPlot * a0, const unsigned short * a1) { CORE_PROF("iface CvDLLEngineIFaceBase::addLandmark"); ((void (__cdecl*)(void*, CvPlot *, const unsigned short *))coreIfFn(331))(m_p, a0, a1);  }
+	virtual void TriggerEffect(int a0, NiPoint3 a1, float a2) { CORE_PROF("iface CvDLLEngineIFaceBase::TriggerEffect"); ((void (__cdecl*)(void*, int, const NiPoint3*, float))coreIfFn(332))(m_p, a0, &a1, a2);  }
+	virtual void printProfileText() { CORE_PROF("iface CvDLLEngineIFaceBase::printProfileText"); ((void (__cdecl*)(void*))coreIfFn(333))(m_p);  }
+	virtual void clearSigns() { CORE_PROF("iface CvDLLEngineIFaceBase::clearSigns"); ((void (__cdecl*)(void*))coreIfFn(334))(m_p);  }
+	virtual CvPlot * pickPlot(int a0, int a1, NiPoint3 & a2) { CORE_PROF("iface CvDLLEngineIFaceBase::pickPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*, int, int, NiPoint3*))coreIfFn(335))(m_p, a0, a1, &a2); return r; }
+	virtual void SetDirty(EngineDirtyBits a0, bool a1) { CORE_PROF("iface CvDLLEngineIFaceBase::SetDirty"); ((void (__cdecl*)(void*, EngineDirtyBits, bool))coreIfFn(336))(m_p, a0, a1);  }
+	virtual bool IsDirty(EngineDirtyBits a0) { CORE_PROF("iface CvDLLEngineIFaceBase::IsDirty"); bool r = ((bool (__cdecl*)(void*, EngineDirtyBits))coreIfFn(337))(m_p, a0); return r; }
+	virtual void PushFogOfWar(FogOfWarModeTypes a0) { CORE_PROF("iface CvDLLEngineIFaceBase::PushFogOfWar"); ((void (__cdecl*)(void*, FogOfWarModeTypes))coreIfFn(338))(m_p, a0);  }
+	virtual FogOfWarModeTypes PopFogOfWar() { CORE_PROF("iface CvDLLEngineIFaceBase::PopFogOfWar"); FogOfWarModeTypes r = ((FogOfWarModeTypes (__cdecl*)(void*))coreIfFn(339))(m_p); return r; }
+	virtual void setFogOfWarFromStack() { CORE_PROF("iface CvDLLEngineIFaceBase::setFogOfWarFromStack"); ((void (__cdecl*)(void*))coreIfFn(340))(m_p);  }
+	virtual void MarkBridgesDirty() { CORE_PROF("iface CvDLLEngineIFaceBase::MarkBridgesDirty"); ((void (__cdecl*)(void*))coreIfFn(341))(m_p);  }
+	virtual void AddLaunch(PlayerTypes a0) { CORE_PROF("iface CvDLLEngineIFaceBase::AddLaunch"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(342))(m_p, a0);  }
+	virtual void AddGreatWall(CvCity * a0) { CORE_PROF("iface CvDLLEngineIFaceBase::AddGreatWall"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(343))(m_p, a0);  }
+	virtual void RemoveGreatWall(CvCity * a0) { CORE_PROF("iface CvDLLEngineIFaceBase::RemoveGreatWall"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(344))(m_p, a0);  }
+	virtual void MarkPlotTextureAsDirty(int a0, int a1) { CORE_PROF("iface CvDLLEngineIFaceBase::MarkPlotTextureAsDirty"); ((void (__cdecl*)(void*, int, int))coreIfFn(345))(m_p, a0, a1);  }
 };
 
 class CoreW_CvDLLEventReporterIFaceBase : public CvDLLEventReporterIFaceBase
@@ -449,71 +450,71 @@ class CoreW_CvDLLEventReporterIFaceBase : public CvDLLEventReporterIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLEventReporterIFaceBase() : m_p(0) {}
-	virtual void genericEvent(const char * a0, void * a1) { ((void (__cdecl*)(void*, const char *, void *))coreIfFn(346))(m_p, a0, a1);  }
-	virtual void mouseEvent(int a0, const tagPOINT & a1) { ((void (__cdecl*)(void*, int, const tagPOINT*))coreIfFn(347))(m_p, a0, &a1);  }
-	virtual void kbdEvent(int a0, int a1) { ((void (__cdecl*)(void*, int, int))coreIfFn(348))(m_p, a0, a1);  }
-	virtual void gameEnd() { ((void (__cdecl*)(void*))coreIfFn(349))(m_p);  }
-	virtual void beginGameTurn(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(350))(m_p, a0);  }
-	virtual void endGameTurn(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(351))(m_p, a0);  }
-	virtual void beginPlayerTurn(int a0, PlayerTypes a1) { ((void (__cdecl*)(void*, int, PlayerTypes))coreIfFn(352))(m_p, a0, a1);  }
-	virtual void endPlayerTurn(int a0, PlayerTypes a1) { ((void (__cdecl*)(void*, int, PlayerTypes))coreIfFn(353))(m_p, a0, a1);  }
-	virtual void firstContact(TeamTypes a0, TeamTypes a1) { ((void (__cdecl*)(void*, TeamTypes, TeamTypes))coreIfFn(354))(m_p, a0, a1);  }
-	virtual void combatResult(CvUnit * a0, CvUnit * a1) { ((void (__cdecl*)(void*, CvUnit *, CvUnit *))coreIfFn(355))(m_p, a0, a1);  }
-	virtual void improvementBuilt(int a0, int a1, int a2, bool a3) { ((void (__cdecl*)(void*, int, int, int, bool))coreIfFn(356))(m_p, a0, a1, a2, a3);  }
-	virtual void improvementDestroyed(int a0, int a1, int a2, int a3) { ((void (__cdecl*)(void*, int, int, int, int))coreIfFn(357))(m_p, a0, a1, a2, a3);  }
-	virtual void routeBuilt(int a0, int a1, int a2) { ((void (__cdecl*)(void*, int, int, int))coreIfFn(358))(m_p, a0, a1, a2);  }
-	virtual void plotRevealed(CvPlot * a0, TeamTypes a1) { ((void (__cdecl*)(void*, CvPlot *, TeamTypes))coreIfFn(359))(m_p, a0, a1);  }
-	virtual void plotFeatureRemoved(CvPlot * a0, FeatureTypes a1, CvCity * a2) { ((void (__cdecl*)(void*, CvPlot *, FeatureTypes, CvCity *))coreIfFn(360))(m_p, a0, a1, a2);  }
-	virtual void plotPicked(CvPlot * a0) { ((void (__cdecl*)(void*, CvPlot *))coreIfFn(361))(m_p, a0);  }
-	virtual void nukeExplosion(CvPlot * a0, CvUnit * a1) { ((void (__cdecl*)(void*, CvPlot *, CvUnit *))coreIfFn(362))(m_p, a0, a1);  }
-	virtual void gotoPlotSet(CvPlot * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvPlot *, PlayerTypes))coreIfFn(363))(m_p, a0, a1);  }
-	virtual void cityBuilt(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(364))(m_p, a0);  }
-	virtual void cityRazed(CvCity * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(365))(m_p, a0, a1);  }
-	virtual void cityAcquired(PlayerTypes a0, PlayerTypes a1, CvCity * a2, bool a3, bool a4) { ((void (__cdecl*)(void*, PlayerTypes, PlayerTypes, CvCity *, bool, bool))coreIfFn(366))(m_p, a0, a1, a2, a3, a4);  }
-	virtual void cityAcquiredAndKept(PlayerTypes a0, CvCity * a1) { ((void (__cdecl*)(void*, PlayerTypes, CvCity *))coreIfFn(367))(m_p, a0, a1);  }
-	virtual void cityLost(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(368))(m_p, a0);  }
-	virtual void cultureExpansion(CvCity * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(369))(m_p, a0, a1);  }
-	virtual void cityGrowth(CvCity * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(370))(m_p, a0, a1);  }
-	virtual void cityDoTurn(CvCity * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(371))(m_p, a0, a1);  }
-	virtual void cityBuildingUnit(CvCity * a0, UnitTypes a1) { ((void (__cdecl*)(void*, CvCity *, UnitTypes))coreIfFn(372))(m_p, a0, a1);  }
-	virtual void cityBuildingBuilding(CvCity * a0, BuildingTypes a1) { ((void (__cdecl*)(void*, CvCity *, BuildingTypes))coreIfFn(373))(m_p, a0, a1);  }
-	virtual void cityRename(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(374))(m_p, a0);  }
-	virtual void cityHurry(CvCity * a0, HurryTypes a1) { ((void (__cdecl*)(void*, CvCity *, HurryTypes))coreIfFn(375))(m_p, a0, a1);  }
-	virtual void selectionGroupPushMission(CvSelectionGroup * a0, MissionTypes a1) { ((void (__cdecl*)(void*, CvSelectionGroup *, MissionTypes))coreIfFn(376))(m_p, a0, a1);  }
-	virtual void unitMove(CvPlot * a0, CvUnit * a1, CvPlot * a2) { ((void (__cdecl*)(void*, CvPlot *, CvUnit *, CvPlot *))coreIfFn(377))(m_p, a0, a1, a2);  }
-	virtual void unitSetXY(CvPlot * a0, CvUnit * a1) { ((void (__cdecl*)(void*, CvPlot *, CvUnit *))coreIfFn(378))(m_p, a0, a1);  }
-	virtual void unitCreated(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(379))(m_p, a0);  }
-	virtual void unitBuilt(CvCity * a0, CvUnit * a1) { ((void (__cdecl*)(void*, CvCity *, CvUnit *))coreIfFn(380))(m_p, a0, a1);  }
-	virtual void unitKilled(CvUnit * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvUnit *, PlayerTypes))coreIfFn(381))(m_p, a0, a1);  }
-	virtual void unitLost(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(382))(m_p, a0);  }
-	virtual void unitPromoted(CvUnit * a0, PromotionTypes a1) { ((void (__cdecl*)(void*, CvUnit *, PromotionTypes))coreIfFn(383))(m_p, a0, a1);  }
-	virtual void unitSelected(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(384))(m_p, a0);  }
-	virtual void unitRename(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(385))(m_p, a0);  }
-	virtual void unitPillage(CvUnit * a0, ImprovementTypes a1, RouteTypes a2, PlayerTypes a3) { ((void (__cdecl*)(void*, CvUnit *, ImprovementTypes, RouteTypes, PlayerTypes))coreIfFn(386))(m_p, a0, a1, a2, a3);  }
-	virtual void unitSpreadReligionAttempt(CvUnit * a0, ReligionTypes a1, bool a2) { ((void (__cdecl*)(void*, CvUnit *, ReligionTypes, bool))coreIfFn(387))(m_p, a0, a1, a2);  }
-	virtual void unitGifted(CvUnit * a0, PlayerTypes a1, CvPlot * a2) { ((void (__cdecl*)(void*, CvUnit *, PlayerTypes, CvPlot *))coreIfFn(388))(m_p, a0, a1, a2);  }
-	virtual void unitBuildImprovement(CvUnit * a0, BuildTypes a1, bool a2) { ((void (__cdecl*)(void*, CvUnit *, BuildTypes, bool))coreIfFn(389))(m_p, a0, a1, a2);  }
-	virtual void goodyReceived(PlayerTypes a0, CvPlot * a1, CvUnit * a2, GoodyTypes a3) { ((void (__cdecl*)(void*, PlayerTypes, CvPlot *, CvUnit *, GoodyTypes))coreIfFn(390))(m_p, a0, a1, a2, a3);  }
-	virtual void greatPersonBorn(CvUnit * a0, PlayerTypes a1, CvCity * a2) { ((void (__cdecl*)(void*, CvUnit *, PlayerTypes, CvCity *))coreIfFn(391))(m_p, a0, a1, a2);  }
-	virtual void buildingBuilt(CvCity * a0, BuildingTypes a1) { ((void (__cdecl*)(void*, CvCity *, BuildingTypes))coreIfFn(392))(m_p, a0, a1);  }
-	virtual void projectBuilt(CvCity * a0, ProjectTypes a1) { ((void (__cdecl*)(void*, CvCity *, ProjectTypes))coreIfFn(393))(m_p, a0, a1);  }
-	virtual void techAcquired(TechTypes a0, TeamTypes a1, PlayerTypes a2, bool a3) { ((void (__cdecl*)(void*, TechTypes, TeamTypes, PlayerTypes, bool))coreIfFn(394))(m_p, a0, a1, a2, a3);  }
-	virtual void techSelected(TechTypes a0, PlayerTypes a1) { ((void (__cdecl*)(void*, TechTypes, PlayerTypes))coreIfFn(395))(m_p, a0, a1);  }
-	virtual void religionFounded(ReligionTypes a0, PlayerTypes a1) { ((void (__cdecl*)(void*, ReligionTypes, PlayerTypes))coreIfFn(396))(m_p, a0, a1);  }
-	virtual void religionSpread(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { ((void (__cdecl*)(void*, ReligionTypes, PlayerTypes, CvCity *))coreIfFn(397))(m_p, a0, a1, a2);  }
-	virtual void religionRemove(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { ((void (__cdecl*)(void*, ReligionTypes, PlayerTypes, CvCity *))coreIfFn(398))(m_p, a0, a1, a2);  }
-	virtual void corporationFounded(CorporationTypes a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CorporationTypes, PlayerTypes))coreIfFn(399))(m_p, a0, a1);  }
-	virtual void corporationSpread(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { ((void (__cdecl*)(void*, CorporationTypes, PlayerTypes, CvCity *))coreIfFn(400))(m_p, a0, a1, a2);  }
-	virtual void corporationRemove(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { ((void (__cdecl*)(void*, CorporationTypes, PlayerTypes, CvCity *))coreIfFn(401))(m_p, a0, a1, a2);  }
-	virtual void goldenAge(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(402))(m_p, a0);  }
-	virtual void endGoldenAge(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(403))(m_p, a0);  }
-	virtual void changeWar(bool a0, TeamTypes a1, TeamTypes a2) { ((void (__cdecl*)(void*, bool, TeamTypes, TeamTypes))coreIfFn(404))(m_p, a0, a1, a2);  }
-	virtual void setPlayerAlive(PlayerTypes a0, bool a1) { ((void (__cdecl*)(void*, PlayerTypes, bool))coreIfFn(405))(m_p, a0, a1);  }
-	virtual void playerChangeStateReligion(PlayerTypes a0, ReligionTypes a1, ReligionTypes a2) { ((void (__cdecl*)(void*, PlayerTypes, ReligionTypes, ReligionTypes))coreIfFn(406))(m_p, a0, a1, a2);  }
-	virtual void playerGoldTrade(PlayerTypes a0, PlayerTypes a1, int a2) { ((void (__cdecl*)(void*, PlayerTypes, PlayerTypes, int))coreIfFn(407))(m_p, a0, a1, a2);  }
-	virtual void chat(char * a0) { ((void (__cdecl*)(void*, char *))coreIfFn(408))(m_p, a0);  }
-	virtual void victory(TeamTypes a0, VictoryTypes a1) { ((void (__cdecl*)(void*, TeamTypes, VictoryTypes))coreIfFn(409))(m_p, a0, a1);  }
-	virtual void vassalState(TeamTypes a0, TeamTypes a1, bool a2) { ((void (__cdecl*)(void*, TeamTypes, TeamTypes, bool))coreIfFn(410))(m_p, a0, a1, a2);  }
+	virtual void genericEvent(const char * a0, void * a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::genericEvent"); ((void (__cdecl*)(void*, const char *, void *))coreIfFn(346))(m_p, a0, a1);  }
+	virtual void mouseEvent(int a0, const tagPOINT & a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::mouseEvent"); ((void (__cdecl*)(void*, int, const tagPOINT*))coreIfFn(347))(m_p, a0, &a1);  }
+	virtual void kbdEvent(int a0, int a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::kbdEvent"); ((void (__cdecl*)(void*, int, int))coreIfFn(348))(m_p, a0, a1);  }
+	virtual void gameEnd() { CORE_PROF("iface CvDLLEventReporterIFaceBase::gameEnd"); ((void (__cdecl*)(void*))coreIfFn(349))(m_p);  }
+	virtual void beginGameTurn(int a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::beginGameTurn"); ((void (__cdecl*)(void*, int))coreIfFn(350))(m_p, a0);  }
+	virtual void endGameTurn(int a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::endGameTurn"); ((void (__cdecl*)(void*, int))coreIfFn(351))(m_p, a0);  }
+	virtual void beginPlayerTurn(int a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::beginPlayerTurn"); ((void (__cdecl*)(void*, int, PlayerTypes))coreIfFn(352))(m_p, a0, a1);  }
+	virtual void endPlayerTurn(int a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::endPlayerTurn"); ((void (__cdecl*)(void*, int, PlayerTypes))coreIfFn(353))(m_p, a0, a1);  }
+	virtual void firstContact(TeamTypes a0, TeamTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::firstContact"); ((void (__cdecl*)(void*, TeamTypes, TeamTypes))coreIfFn(354))(m_p, a0, a1);  }
+	virtual void combatResult(CvUnit * a0, CvUnit * a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::combatResult"); ((void (__cdecl*)(void*, CvUnit *, CvUnit *))coreIfFn(355))(m_p, a0, a1);  }
+	virtual void improvementBuilt(int a0, int a1, int a2, bool a3) { CORE_PROF("iface CvDLLEventReporterIFaceBase::improvementBuilt"); ((void (__cdecl*)(void*, int, int, int, bool))coreIfFn(356))(m_p, a0, a1, a2, a3);  }
+	virtual void improvementDestroyed(int a0, int a1, int a2, int a3) { CORE_PROF("iface CvDLLEventReporterIFaceBase::improvementDestroyed"); ((void (__cdecl*)(void*, int, int, int, int))coreIfFn(357))(m_p, a0, a1, a2, a3);  }
+	virtual void routeBuilt(int a0, int a1, int a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::routeBuilt"); ((void (__cdecl*)(void*, int, int, int))coreIfFn(358))(m_p, a0, a1, a2);  }
+	virtual void plotRevealed(CvPlot * a0, TeamTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::plotRevealed"); ((void (__cdecl*)(void*, CvPlot *, TeamTypes))coreIfFn(359))(m_p, a0, a1);  }
+	virtual void plotFeatureRemoved(CvPlot * a0, FeatureTypes a1, CvCity * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::plotFeatureRemoved"); ((void (__cdecl*)(void*, CvPlot *, FeatureTypes, CvCity *))coreIfFn(360))(m_p, a0, a1, a2);  }
+	virtual void plotPicked(CvPlot * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::plotPicked"); ((void (__cdecl*)(void*, CvPlot *))coreIfFn(361))(m_p, a0);  }
+	virtual void nukeExplosion(CvPlot * a0, CvUnit * a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::nukeExplosion"); ((void (__cdecl*)(void*, CvPlot *, CvUnit *))coreIfFn(362))(m_p, a0, a1);  }
+	virtual void gotoPlotSet(CvPlot * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::gotoPlotSet"); ((void (__cdecl*)(void*, CvPlot *, PlayerTypes))coreIfFn(363))(m_p, a0, a1);  }
+	virtual void cityBuilt(CvCity * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityBuilt"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(364))(m_p, a0);  }
+	virtual void cityRazed(CvCity * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityRazed"); ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(365))(m_p, a0, a1);  }
+	virtual void cityAcquired(PlayerTypes a0, PlayerTypes a1, CvCity * a2, bool a3, bool a4) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityAcquired"); ((void (__cdecl*)(void*, PlayerTypes, PlayerTypes, CvCity *, bool, bool))coreIfFn(366))(m_p, a0, a1, a2, a3, a4);  }
+	virtual void cityAcquiredAndKept(PlayerTypes a0, CvCity * a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityAcquiredAndKept"); ((void (__cdecl*)(void*, PlayerTypes, CvCity *))coreIfFn(367))(m_p, a0, a1);  }
+	virtual void cityLost(CvCity * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityLost"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(368))(m_p, a0);  }
+	virtual void cultureExpansion(CvCity * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cultureExpansion"); ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(369))(m_p, a0, a1);  }
+	virtual void cityGrowth(CvCity * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityGrowth"); ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(370))(m_p, a0, a1);  }
+	virtual void cityDoTurn(CvCity * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityDoTurn"); ((void (__cdecl*)(void*, CvCity *, PlayerTypes))coreIfFn(371))(m_p, a0, a1);  }
+	virtual void cityBuildingUnit(CvCity * a0, UnitTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityBuildingUnit"); ((void (__cdecl*)(void*, CvCity *, UnitTypes))coreIfFn(372))(m_p, a0, a1);  }
+	virtual void cityBuildingBuilding(CvCity * a0, BuildingTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityBuildingBuilding"); ((void (__cdecl*)(void*, CvCity *, BuildingTypes))coreIfFn(373))(m_p, a0, a1);  }
+	virtual void cityRename(CvCity * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityRename"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(374))(m_p, a0);  }
+	virtual void cityHurry(CvCity * a0, HurryTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::cityHurry"); ((void (__cdecl*)(void*, CvCity *, HurryTypes))coreIfFn(375))(m_p, a0, a1);  }
+	virtual void selectionGroupPushMission(CvSelectionGroup * a0, MissionTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::selectionGroupPushMission"); ((void (__cdecl*)(void*, CvSelectionGroup *, MissionTypes))coreIfFn(376))(m_p, a0, a1);  }
+	virtual void unitMove(CvPlot * a0, CvUnit * a1, CvPlot * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitMove"); ((void (__cdecl*)(void*, CvPlot *, CvUnit *, CvPlot *))coreIfFn(377))(m_p, a0, a1, a2);  }
+	virtual void unitSetXY(CvPlot * a0, CvUnit * a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitSetXY"); ((void (__cdecl*)(void*, CvPlot *, CvUnit *))coreIfFn(378))(m_p, a0, a1);  }
+	virtual void unitCreated(CvUnit * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitCreated"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(379))(m_p, a0);  }
+	virtual void unitBuilt(CvCity * a0, CvUnit * a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitBuilt"); ((void (__cdecl*)(void*, CvCity *, CvUnit *))coreIfFn(380))(m_p, a0, a1);  }
+	virtual void unitKilled(CvUnit * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitKilled"); ((void (__cdecl*)(void*, CvUnit *, PlayerTypes))coreIfFn(381))(m_p, a0, a1);  }
+	virtual void unitLost(CvUnit * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitLost"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(382))(m_p, a0);  }
+	virtual void unitPromoted(CvUnit * a0, PromotionTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitPromoted"); ((void (__cdecl*)(void*, CvUnit *, PromotionTypes))coreIfFn(383))(m_p, a0, a1);  }
+	virtual void unitSelected(CvUnit * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitSelected"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(384))(m_p, a0);  }
+	virtual void unitRename(CvUnit * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitRename"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(385))(m_p, a0);  }
+	virtual void unitPillage(CvUnit * a0, ImprovementTypes a1, RouteTypes a2, PlayerTypes a3) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitPillage"); ((void (__cdecl*)(void*, CvUnit *, ImprovementTypes, RouteTypes, PlayerTypes))coreIfFn(386))(m_p, a0, a1, a2, a3);  }
+	virtual void unitSpreadReligionAttempt(CvUnit * a0, ReligionTypes a1, bool a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitSpreadReligionAttempt"); ((void (__cdecl*)(void*, CvUnit *, ReligionTypes, bool))coreIfFn(387))(m_p, a0, a1, a2);  }
+	virtual void unitGifted(CvUnit * a0, PlayerTypes a1, CvPlot * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitGifted"); ((void (__cdecl*)(void*, CvUnit *, PlayerTypes, CvPlot *))coreIfFn(388))(m_p, a0, a1, a2);  }
+	virtual void unitBuildImprovement(CvUnit * a0, BuildTypes a1, bool a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::unitBuildImprovement"); ((void (__cdecl*)(void*, CvUnit *, BuildTypes, bool))coreIfFn(389))(m_p, a0, a1, a2);  }
+	virtual void goodyReceived(PlayerTypes a0, CvPlot * a1, CvUnit * a2, GoodyTypes a3) { CORE_PROF("iface CvDLLEventReporterIFaceBase::goodyReceived"); ((void (__cdecl*)(void*, PlayerTypes, CvPlot *, CvUnit *, GoodyTypes))coreIfFn(390))(m_p, a0, a1, a2, a3);  }
+	virtual void greatPersonBorn(CvUnit * a0, PlayerTypes a1, CvCity * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::greatPersonBorn"); ((void (__cdecl*)(void*, CvUnit *, PlayerTypes, CvCity *))coreIfFn(391))(m_p, a0, a1, a2);  }
+	virtual void buildingBuilt(CvCity * a0, BuildingTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::buildingBuilt"); ((void (__cdecl*)(void*, CvCity *, BuildingTypes))coreIfFn(392))(m_p, a0, a1);  }
+	virtual void projectBuilt(CvCity * a0, ProjectTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::projectBuilt"); ((void (__cdecl*)(void*, CvCity *, ProjectTypes))coreIfFn(393))(m_p, a0, a1);  }
+	virtual void techAcquired(TechTypes a0, TeamTypes a1, PlayerTypes a2, bool a3) { CORE_PROF("iface CvDLLEventReporterIFaceBase::techAcquired"); ((void (__cdecl*)(void*, TechTypes, TeamTypes, PlayerTypes, bool))coreIfFn(394))(m_p, a0, a1, a2, a3);  }
+	virtual void techSelected(TechTypes a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::techSelected"); ((void (__cdecl*)(void*, TechTypes, PlayerTypes))coreIfFn(395))(m_p, a0, a1);  }
+	virtual void religionFounded(ReligionTypes a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::religionFounded"); ((void (__cdecl*)(void*, ReligionTypes, PlayerTypes))coreIfFn(396))(m_p, a0, a1);  }
+	virtual void religionSpread(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::religionSpread"); ((void (__cdecl*)(void*, ReligionTypes, PlayerTypes, CvCity *))coreIfFn(397))(m_p, a0, a1, a2);  }
+	virtual void religionRemove(ReligionTypes a0, PlayerTypes a1, CvCity * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::religionRemove"); ((void (__cdecl*)(void*, ReligionTypes, PlayerTypes, CvCity *))coreIfFn(398))(m_p, a0, a1, a2);  }
+	virtual void corporationFounded(CorporationTypes a0, PlayerTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::corporationFounded"); ((void (__cdecl*)(void*, CorporationTypes, PlayerTypes))coreIfFn(399))(m_p, a0, a1);  }
+	virtual void corporationSpread(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::corporationSpread"); ((void (__cdecl*)(void*, CorporationTypes, PlayerTypes, CvCity *))coreIfFn(400))(m_p, a0, a1, a2);  }
+	virtual void corporationRemove(CorporationTypes a0, PlayerTypes a1, CvCity * a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::corporationRemove"); ((void (__cdecl*)(void*, CorporationTypes, PlayerTypes, CvCity *))coreIfFn(401))(m_p, a0, a1, a2);  }
+	virtual void goldenAge(PlayerTypes a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::goldenAge"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(402))(m_p, a0);  }
+	virtual void endGoldenAge(PlayerTypes a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::endGoldenAge"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(403))(m_p, a0);  }
+	virtual void changeWar(bool a0, TeamTypes a1, TeamTypes a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::changeWar"); ((void (__cdecl*)(void*, bool, TeamTypes, TeamTypes))coreIfFn(404))(m_p, a0, a1, a2);  }
+	virtual void setPlayerAlive(PlayerTypes a0, bool a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::setPlayerAlive"); ((void (__cdecl*)(void*, PlayerTypes, bool))coreIfFn(405))(m_p, a0, a1);  }
+	virtual void playerChangeStateReligion(PlayerTypes a0, ReligionTypes a1, ReligionTypes a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::playerChangeStateReligion"); ((void (__cdecl*)(void*, PlayerTypes, ReligionTypes, ReligionTypes))coreIfFn(406))(m_p, a0, a1, a2);  }
+	virtual void playerGoldTrade(PlayerTypes a0, PlayerTypes a1, int a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::playerGoldTrade"); ((void (__cdecl*)(void*, PlayerTypes, PlayerTypes, int))coreIfFn(407))(m_p, a0, a1, a2);  }
+	virtual void chat(char * a0) { CORE_PROF("iface CvDLLEventReporterIFaceBase::chat"); ((void (__cdecl*)(void*, char *))coreIfFn(408))(m_p, a0);  }
+	virtual void victory(TeamTypes a0, VictoryTypes a1) { CORE_PROF("iface CvDLLEventReporterIFaceBase::victory"); ((void (__cdecl*)(void*, TeamTypes, VictoryTypes))coreIfFn(409))(m_p, a0, a1);  }
+	virtual void vassalState(TeamTypes a0, TeamTypes a1, bool a2) { CORE_PROF("iface CvDLLEventReporterIFaceBase::vassalState"); ((void (__cdecl*)(void*, TeamTypes, TeamTypes, bool))coreIfFn(410))(m_p, a0, a1, a2);  }
 };
 
 class CoreW_CvDLLFAStarIFaceBase : public CvDLLFAStarIFaceBase
@@ -521,20 +522,20 @@ class CoreW_CvDLLFAStarIFaceBase : public CvDLLFAStarIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLFAStarIFaceBase() : m_p(0) {}
-	virtual FAStar * create() { FAStar * r = ((FAStar * (__cdecl*)(void*))coreIfFn(411))(m_p); return r; }
-	virtual void destroy(FAStar *& a0, bool a1) { ((void (__cdecl*)(void*, FAStar **, bool))coreIfFn(412))(m_p, &a0, a1);  }
-	virtual bool GeneratePath(FAStar * a0, int a1, int a2, int a3, int a4, bool a5, int a6, bool a7) { bool r = ((bool (__cdecl*)(void*, FAStar *, int, int, int, int, bool, int, bool))coreIfFn(413))(m_p, a0, a1, a2, a3, a4, a5, a6, a7); return r; }
-	virtual void Initialize(FAStar * a0, int a1, int a2, bool a3, bool a4, int (*a5)(int, int, const void *, FAStar *), int (*a6)(int, int, int, int), int (*a7)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a8)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a9)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a10)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void * a11) { ((void (__cdecl*)(void*, FAStar *, int, int, bool, bool, int (*)(int, int, const void *, FAStar *), int (*)(int, int, int, int), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void *))coreIfFn(414))(m_p, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);  }
-	virtual void SetData(FAStar * a0, const void * a1) { ((void (__cdecl*)(void*, FAStar *, const void *))coreIfFn(415))(m_p, a0, a1);  }
-	virtual FAStarNode * GetLastNode(FAStar * a0) { FAStarNode * r = ((FAStarNode * (__cdecl*)(void*, FAStar *))coreIfFn(416))(m_p, a0); return r; }
-	virtual bool IsPathStart(FAStar * a0, int a1, int a2) { bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(417))(m_p, a0, a1, a2); return r; }
-	virtual bool IsPathDest(FAStar * a0, int a1, int a2) { bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(418))(m_p, a0, a1, a2); return r; }
-	virtual int GetStartX(FAStar * a0) { int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(419))(m_p, a0); return r; }
-	virtual int GetStartY(FAStar * a0) { int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(420))(m_p, a0); return r; }
-	virtual int GetDestX(FAStar * a0) { int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(421))(m_p, a0); return r; }
-	virtual int GetDestY(FAStar * a0) { int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(422))(m_p, a0); return r; }
-	virtual int GetInfo(FAStar * a0) { int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(423))(m_p, a0); return r; }
-	virtual void ForceReset(FAStar * a0) { ((void (__cdecl*)(void*, FAStar *))coreIfFn(424))(m_p, a0);  }
+	virtual FAStar * create() { CORE_PROF("iface CvDLLFAStarIFaceBase::create"); FAStar * r = ((FAStar * (__cdecl*)(void*))coreIfFn(411))(m_p); return r; }
+	virtual void destroy(FAStar *& a0, bool a1) { CORE_PROF("iface CvDLLFAStarIFaceBase::destroy"); ((void (__cdecl*)(void*, FAStar **, bool))coreIfFn(412))(m_p, &a0, a1);  }
+	virtual bool GeneratePath(FAStar * a0, int a1, int a2, int a3, int a4, bool a5, int a6, bool a7) { CORE_PROF("iface CvDLLFAStarIFaceBase::GeneratePath"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int, int, int, bool, int, bool))coreIfFn(413))(m_p, a0, a1, a2, a3, a4, a5, a6, a7); return r; }
+	virtual void Initialize(FAStar * a0, int a1, int a2, bool a3, bool a4, int (*a5)(int, int, const void *, FAStar *), int (*a6)(int, int, int, int), int (*a7)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a8)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a9)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a10)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void * a11) { CORE_PROF("iface CvDLLFAStarIFaceBase::Initialize"); ((void (__cdecl*)(void*, FAStar *, int, int, bool, bool, int (*)(int, int, const void *, FAStar *), int (*)(int, int, int, int), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void *))coreIfFn(414))(m_p, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);  }
+	virtual void SetData(FAStar * a0, const void * a1) { CORE_PROF("iface CvDLLFAStarIFaceBase::SetData"); ((void (__cdecl*)(void*, FAStar *, const void *))coreIfFn(415))(m_p, a0, a1);  }
+	virtual FAStarNode * GetLastNode(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetLastNode"); FAStarNode * r = ((FAStarNode * (__cdecl*)(void*, FAStar *))coreIfFn(416))(m_p, a0); return r; }
+	virtual bool IsPathStart(FAStar * a0, int a1, int a2) { CORE_PROF("iface CvDLLFAStarIFaceBase::IsPathStart"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(417))(m_p, a0, a1, a2); return r; }
+	virtual bool IsPathDest(FAStar * a0, int a1, int a2) { CORE_PROF("iface CvDLLFAStarIFaceBase::IsPathDest"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int))coreIfFn(418))(m_p, a0, a1, a2); return r; }
+	virtual int GetStartX(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetStartX"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(419))(m_p, a0); return r; }
+	virtual int GetStartY(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetStartY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(420))(m_p, a0); return r; }
+	virtual int GetDestX(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestX"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(421))(m_p, a0); return r; }
+	virtual int GetDestY(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(422))(m_p, a0); return r; }
+	virtual int GetInfo(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetInfo"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(423))(m_p, a0); return r; }
+	virtual void ForceReset(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::ForceReset"); ((void (__cdecl*)(void*, FAStar *))coreIfFn(424))(m_p, a0);  }
 };
 
 class CoreW_CvDLLFlagEntityIFaceBase : public CvDLLFlagEntityIFaceBase
@@ -542,40 +543,40 @@ class CoreW_CvDLLFlagEntityIFaceBase : public CvDLLFlagEntityIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLFlagEntityIFaceBase() : m_p(0) {}
-	virtual CvFlagEntity * create(PlayerTypes a0) { CvFlagEntity * r = ((CvFlagEntity * (__cdecl*)(void*, PlayerTypes))coreIfFn(425))(m_p, a0); return r; }
-	virtual PlayerTypes getPlayer(CvFlagEntity * a0) const { PlayerTypes r = ((PlayerTypes (__cdecl*)(void*, CvFlagEntity *))coreIfFn(426))(m_p, a0); return r; }
-	virtual CvPlot * getPlot(CvFlagEntity * a0) const { CvPlot * r = ((CvPlot * (__cdecl*)(void*, CvFlagEntity *))coreIfFn(427))(m_p, a0); return r; }
-	virtual void setPlot(CvFlagEntity * a0, CvPlot * a1, bool a2) { ((void (__cdecl*)(void*, CvFlagEntity *, CvPlot *, bool))coreIfFn(428))(m_p, a0, a1, a2);  }
-	virtual void updateUnitInfo(CvFlagEntity * a0, const CvPlot * a1, bool a2) { ((void (__cdecl*)(void*, CvFlagEntity *, const CvPlot *, bool))coreIfFn(429))(m_p, a0, a1, a2);  }
-	virtual void updateGraphicEra(CvFlagEntity * a0) { ((void (__cdecl*)(void*, CvFlagEntity *))coreIfFn(430))(m_p, a0);  }
-	virtual void setVisible(CvFlagEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvFlagEntity *, bool))coreIfFn(431))(m_p, a0, a1);  }
-	virtual void destroy(CvFlagEntity *& a0, bool a1) { ((void (__cdecl*)(void*, CvFlagEntity **, bool))coreIfFn(432))(m_p, &a0, a1);  }
-	virtual void removeEntity(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(433))(m_p, a0);  }
-	virtual void addEntity(CvEntity * a0, unsigned int a1) { ((void (__cdecl*)(void*, CvEntity *, unsigned int))coreIfFn(434))(m_p, a0, a1);  }
-	virtual void setup(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(435))(m_p, a0);  }
-	virtual void setVisible(CvEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvEntity *, bool))coreIfFn(436))(m_p, a0, a1);  }
-	virtual void createCityEntity(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(437))(m_p, a0);  }
-	virtual void createUnitEntity(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(438))(m_p, a0);  }
-	virtual void destroyEntity(CvEntity *& a0, bool a1) { ((void (__cdecl*)(void*, CvEntity **, bool))coreIfFn(439))(m_p, &a0, a1);  }
-	virtual void updatePosition(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(440))(m_p, a0);  }
-	virtual void setupFloodPlains(CvRiver * a0) { ((void (__cdecl*)(void*, CvRiver *))coreIfFn(441))(m_p, a0);  }
-	virtual bool IsSelected(const CvEntity * a0) const { bool r = ((bool (__cdecl*)(void*, const CvEntity *))coreIfFn(442))(m_p, a0); return r; }
-	virtual void PlayAnimation(CvEntity * a0, AnimationTypes a1, float a2, bool a3, int a4, float a5, float a6) { ((void (__cdecl*)(void*, CvEntity *, AnimationTypes, float, bool, int, float, float))coreIfFn(443))(m_p, a0, a1, a2, a3, a4, a5, a6);  }
-	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { ((void (__cdecl*)(void*, CvEntity *, AnimationTypes))coreIfFn(444))(m_p, a0, a1);  }
-	virtual void StopAnimation(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(445))(m_p, a0);  }
-	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { ((void (__cdecl*)(void*, CvUnitEntity *, MissionTypes))coreIfFn(446))(m_p, a0, a1);  }
-	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(447))(m_p, a0, a1);  }
-	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(448))(m_p, a0, a1);  }
-	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { ((void (__cdecl*)(void*, CvUnitEntity *, float, bool))coreIfFn(449))(m_p, a0, a1, a2);  }
-	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(450))(m_p, a0, a1);  }
-	virtual void AddMission(const CvMissionDefinition * a0) { ((void (__cdecl*)(void*, const CvMissionDefinition *))coreIfFn(451))(m_p, a0);  }
-	virtual void RemoveUnitFromBattle(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(452))(m_p, a0);  }
-	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(453))(m_p, a0, a1);  }
-	virtual void updateEnemyGlow(CvUnitEntity * a0) { ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(454))(m_p, a0);  }
-	virtual void updatePromotionLayers(CvUnitEntity * a0) { ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(455))(m_p, a0);  }
-	virtual void updateGraphicEra(CvUnitEntity * a0, EraTypes a1) { ((void (__cdecl*)(void*, CvUnitEntity *, EraTypes))coreIfFn(456))(m_p, a0, a1);  }
-	virtual void SetSiegeTower(CvUnitEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(457))(m_p, a0, a1);  }
-	virtual bool GetSiegeTower(CvUnitEntity * a0) { bool r = ((bool (__cdecl*)(void*, CvUnitEntity *))coreIfFn(458))(m_p, a0); return r; }
+	virtual CvFlagEntity * create(PlayerTypes a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::create"); CvFlagEntity * r = ((CvFlagEntity * (__cdecl*)(void*, PlayerTypes))coreIfFn(425))(m_p, a0); return r; }
+	virtual PlayerTypes getPlayer(CvFlagEntity * a0) const { CORE_PROF("iface CvDLLFlagEntityIFaceBase::getPlayer"); PlayerTypes r = ((PlayerTypes (__cdecl*)(void*, CvFlagEntity *))coreIfFn(426))(m_p, a0); return r; }
+	virtual CvPlot * getPlot(CvFlagEntity * a0) const { CORE_PROF("iface CvDLLFlagEntityIFaceBase::getPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*, CvFlagEntity *))coreIfFn(427))(m_p, a0); return r; }
+	virtual void setPlot(CvFlagEntity * a0, CvPlot * a1, bool a2) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::setPlot"); ((void (__cdecl*)(void*, CvFlagEntity *, CvPlot *, bool))coreIfFn(428))(m_p, a0, a1, a2);  }
+	virtual void updateUnitInfo(CvFlagEntity * a0, const CvPlot * a1, bool a2) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::updateUnitInfo"); ((void (__cdecl*)(void*, CvFlagEntity *, const CvPlot *, bool))coreIfFn(429))(m_p, a0, a1, a2);  }
+	virtual void updateGraphicEra(CvFlagEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::updateGraphicEra"); ((void (__cdecl*)(void*, CvFlagEntity *))coreIfFn(430))(m_p, a0);  }
+	virtual void setVisible(CvFlagEntity * a0, bool a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::setVisible"); ((void (__cdecl*)(void*, CvFlagEntity *, bool))coreIfFn(431))(m_p, a0, a1);  }
+	virtual void destroy(CvFlagEntity *& a0, bool a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::destroy"); ((void (__cdecl*)(void*, CvFlagEntity **, bool))coreIfFn(432))(m_p, &a0, a1);  }
+	virtual void removeEntity(CvEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::removeEntity"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(433))(m_p, a0);  }
+	virtual void addEntity(CvEntity * a0, unsigned int a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::addEntity"); ((void (__cdecl*)(void*, CvEntity *, unsigned int))coreIfFn(434))(m_p, a0, a1);  }
+	virtual void setup(CvEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::setup"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(435))(m_p, a0);  }
+	virtual void setVisible(CvEntity * a0, bool a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::setVisible"); ((void (__cdecl*)(void*, CvEntity *, bool))coreIfFn(436))(m_p, a0, a1);  }
+	virtual void createCityEntity(CvCity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::createCityEntity"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(437))(m_p, a0);  }
+	virtual void createUnitEntity(CvUnit * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::createUnitEntity"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(438))(m_p, a0);  }
+	virtual void destroyEntity(CvEntity *& a0, bool a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::destroyEntity"); ((void (__cdecl*)(void*, CvEntity **, bool))coreIfFn(439))(m_p, &a0, a1);  }
+	virtual void updatePosition(CvEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::updatePosition"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(440))(m_p, a0);  }
+	virtual void setupFloodPlains(CvRiver * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::setupFloodPlains"); ((void (__cdecl*)(void*, CvRiver *))coreIfFn(441))(m_p, a0);  }
+	virtual bool IsSelected(const CvEntity * a0) const { CORE_PROF("iface CvDLLFlagEntityIFaceBase::IsSelected"); bool r = ((bool (__cdecl*)(void*, const CvEntity *))coreIfFn(442))(m_p, a0); return r; }
+	virtual void PlayAnimation(CvEntity * a0, AnimationTypes a1, float a2, bool a3, int a4, float a5, float a6) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::PlayAnimation"); ((void (__cdecl*)(void*, CvEntity *, AnimationTypes, float, bool, int, float, float))coreIfFn(443))(m_p, a0, a1, a2, a3, a4, a5, a6);  }
+	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::StopAnimation"); ((void (__cdecl*)(void*, CvEntity *, AnimationTypes))coreIfFn(444))(m_p, a0, a1);  }
+	virtual void StopAnimation(CvEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::StopAnimation"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(445))(m_p, a0);  }
+	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::NotifyEntity"); ((void (__cdecl*)(void*, CvUnitEntity *, MissionTypes))coreIfFn(446))(m_p, a0, a1);  }
+	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::MoveTo"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(447))(m_p, a0, a1);  }
+	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::QueueMove"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(448))(m_p, a0, a1);  }
+	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::ExecuteMove"); ((void (__cdecl*)(void*, CvUnitEntity *, float, bool))coreIfFn(449))(m_p, a0, a1, a2);  }
+	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::SetPosition"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(450))(m_p, a0, a1);  }
+	virtual void AddMission(const CvMissionDefinition * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::AddMission"); ((void (__cdecl*)(void*, const CvMissionDefinition *))coreIfFn(451))(m_p, a0);  }
+	virtual void RemoveUnitFromBattle(CvUnit * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::RemoveUnitFromBattle"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(452))(m_p, a0);  }
+	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::showPromotionGlow"); ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(453))(m_p, a0, a1);  }
+	virtual void updateEnemyGlow(CvUnitEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::updateEnemyGlow"); ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(454))(m_p, a0);  }
+	virtual void updatePromotionLayers(CvUnitEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::updatePromotionLayers"); ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(455))(m_p, a0);  }
+	virtual void updateGraphicEra(CvUnitEntity * a0, EraTypes a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::updateGraphicEra"); ((void (__cdecl*)(void*, CvUnitEntity *, EraTypes))coreIfFn(456))(m_p, a0, a1);  }
+	virtual void SetSiegeTower(CvUnitEntity * a0, bool a1) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::SetSiegeTower"); ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(457))(m_p, a0, a1);  }
+	virtual bool GetSiegeTower(CvUnitEntity * a0) { CORE_PROF("iface CvDLLFlagEntityIFaceBase::GetSiegeTower"); bool r = ((bool (__cdecl*)(void*, CvUnitEntity *))coreIfFn(458))(m_p, a0); return r; }
 };
 
 class CoreW_CvDLLIniParserIFaceBase : public CvDLLIniParserIFaceBase
@@ -583,14 +584,14 @@ class CoreW_CvDLLIniParserIFaceBase : public CvDLLIniParserIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLIniParserIFaceBase() : m_p(0) {}
-	virtual FIniParser * create(const char * a0) { FIniParser * r = ((FIniParser * (__cdecl*)(void*, const char *))coreIfFn(459))(m_p, a0); return r; }
-	virtual void destroy(FIniParser *& a0, bool a1) { ((void (__cdecl*)(void*, FIniParser **, bool))coreIfFn(460))(m_p, &a0, a1);  }
-	virtual bool SetGroupKey(FIniParser * a0, const char *const a1) { bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const))coreIfFn(461))(m_p, a0, a1); return r; }
-	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, bool * a2) { bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, bool *))coreIfFn(462))(m_p, a0, a1, a2); return r; }
-	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, short * a2) { bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, short *))coreIfFn(463))(m_p, a0, a1, a2); return r; }
-	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, int * a2) { bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, int *))coreIfFn(464))(m_p, a0, a1, a2); return r; }
-	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, float * a2) { bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, float *))coreIfFn(465))(m_p, a0, a1, a2); return r; }
-	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, char * a2) { bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, char *))coreIfFn(466))(m_p, a0, a1, a2); return r; }
+	virtual FIniParser * create(const char * a0) { CORE_PROF("iface CvDLLIniParserIFaceBase::create"); FIniParser * r = ((FIniParser * (__cdecl*)(void*, const char *))coreIfFn(459))(m_p, a0); return r; }
+	virtual void destroy(FIniParser *& a0, bool a1) { CORE_PROF("iface CvDLLIniParserIFaceBase::destroy"); ((void (__cdecl*)(void*, FIniParser **, bool))coreIfFn(460))(m_p, &a0, a1);  }
+	virtual bool SetGroupKey(FIniParser * a0, const char *const a1) { CORE_PROF("iface CvDLLIniParserIFaceBase::SetGroupKey"); bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const))coreIfFn(461))(m_p, a0, a1); return r; }
+	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, bool * a2) { CORE_PROF("iface CvDLLIniParserIFaceBase::GetKeyValue"); bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, bool *))coreIfFn(462))(m_p, a0, a1, a2); return r; }
+	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, short * a2) { CORE_PROF("iface CvDLLIniParserIFaceBase::GetKeyValue"); bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, short *))coreIfFn(463))(m_p, a0, a1, a2); return r; }
+	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, int * a2) { CORE_PROF("iface CvDLLIniParserIFaceBase::GetKeyValue"); bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, int *))coreIfFn(464))(m_p, a0, a1, a2); return r; }
+	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, float * a2) { CORE_PROF("iface CvDLLIniParserIFaceBase::GetKeyValue"); bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, float *))coreIfFn(465))(m_p, a0, a1, a2); return r; }
+	virtual bool GetKeyValue(FIniParser * a0, const char *const a1, char * a2) { CORE_PROF("iface CvDLLIniParserIFaceBase::GetKeyValue"); bool r = ((bool (__cdecl*)(void*, FIniParser *, const char *const, char *))coreIfFn(466))(m_p, a0, a1, a2); return r; }
 };
 
 class CoreW_CvDLLInterfaceIFaceBase : public CvDLLInterfaceIFaceBase
@@ -598,154 +599,154 @@ class CoreW_CvDLLInterfaceIFaceBase : public CvDLLInterfaceIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLInterfaceIFaceBase() : m_p(0) {}
-	virtual void lookAtSelectionPlot(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(467))(m_p, a0);  }
-	virtual bool canHandleAction(int a0, CvPlot * a1, bool a2) { bool r = ((bool (__cdecl*)(void*, int, CvPlot *, bool))coreIfFn(468))(m_p, a0, a1, a2); return r; }
-	virtual bool canDoInterfaceMode(InterfaceModeTypes a0, CvSelectionGroup * a1) { bool r = ((bool (__cdecl*)(void*, InterfaceModeTypes, CvSelectionGroup *))coreIfFn(469))(m_p, a0, a1); return r; }
-	virtual CvPlot * getLookAtPlot() { CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(470))(m_p); return r; }
-	virtual CvPlot * getSelectionPlot() { CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(471))(m_p); return r; }
-	virtual CvUnit * getInterfacePlotUnit(const CvPlot * a0, int a1) { CvUnit * r = ((CvUnit * (__cdecl*)(void*, const CvPlot *, int))coreIfFn(472))(m_p, a0, a1); return r; }
-	virtual CvUnit * getSelectionUnit(int a0) { CvUnit * r = ((CvUnit * (__cdecl*)(void*, int))coreIfFn(473))(m_p, a0); return r; }
-	virtual CvUnit * getHeadSelectedUnit() { CvUnit * r = ((CvUnit * (__cdecl*)(void*))coreIfFn(474))(m_p); return r; }
-	virtual void selectUnit(CvUnit * a0, bool a1, bool a2, bool a3) { ((void (__cdecl*)(void*, CvUnit *, bool, bool, bool))coreIfFn(475))(m_p, a0, a1, a2, a3);  }
-	virtual void selectGroup(CvUnit * a0, bool a1, bool a2, bool a3) { ((void (__cdecl*)(void*, CvUnit *, bool, bool, bool))coreIfFn(476))(m_p, a0, a1, a2, a3);  }
-	virtual void selectAll(CvPlot * a0) { ((void (__cdecl*)(void*, CvPlot *))coreIfFn(477))(m_p, a0);  }
-	virtual bool removeFromSelectionList(CvUnit * a0) { bool r = ((bool (__cdecl*)(void*, CvUnit *))coreIfFn(478))(m_p, a0); return r; }
-	virtual void makeSelectionListDirty() { ((void (__cdecl*)(void*))coreIfFn(479))(m_p);  }
-	virtual bool mirrorsSelectionGroup() { bool r = ((bool (__cdecl*)(void*))coreIfFn(480))(m_p); return r; }
-	virtual bool canSelectionListFound() { bool r = ((bool (__cdecl*)(void*))coreIfFn(481))(m_p); return r; }
-	virtual void bringToTop(CvPopup * a0) { ((void (__cdecl*)(void*, CvPopup *))coreIfFn(482))(m_p, a0);  }
-	virtual bool isPopupUp() { bool r = ((bool (__cdecl*)(void*))coreIfFn(483))(m_p); return r; }
-	virtual bool isPopupQueued() { bool r = ((bool (__cdecl*)(void*))coreIfFn(484))(m_p); return r; }
-	virtual bool isDiploOrPopupWaiting() { bool r = ((bool (__cdecl*)(void*))coreIfFn(485))(m_p); return r; }
-	virtual CvUnit * getLastSelectedUnit() { CvUnit * r = ((CvUnit * (__cdecl*)(void*))coreIfFn(486))(m_p); return r; }
-	virtual void setLastSelectedUnit(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(487))(m_p, a0);  }
-	virtual void changePlotListColumn(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(488))(m_p, a0);  }
-	virtual CvPlot * getGotoPlot() { CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(489))(m_p); return r; }
-	virtual CvPlot * getSingleMoveGotoPlot() { CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(490))(m_p); return r; }
-	virtual CvPlot * getOriginalPlot() { CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(491))(m_p); return r; }
-	virtual void playGeneralSound(const char * a0, NiPoint3 a1) { ((void (__cdecl*)(void*, const char *, const NiPoint3*))coreIfFn(492))(m_p, a0, &a1);  }
-	virtual void playGeneralSound(int a0, int a1, NiPoint3 a2) { ((void (__cdecl*)(void*, int, int, const NiPoint3*))coreIfFn(493))(m_p, a0, a1, &a2);  }
-	virtual void clearQueuedPopups() { ((void (__cdecl*)(void*))coreIfFn(494))(m_p);  }
-	virtual CvSelectionGroup * getSelectionList() { CvSelectionGroup * r = ((CvSelectionGroup * (__cdecl*)(void*))coreIfFn(495))(m_p); return r; }
-	virtual void clearSelectionList() { ((void (__cdecl*)(void*))coreIfFn(496))(m_p);  }
-	virtual void insertIntoSelectionList(CvUnit * a0, bool a1, bool a2, bool a3, bool a4, bool a5) { ((void (__cdecl*)(void*, CvUnit *, bool, bool, bool, bool, bool))coreIfFn(497))(m_p, a0, a1, a2, a3, a4, a5);  }
-	virtual void selectionListPostChange() { ((void (__cdecl*)(void*))coreIfFn(498))(m_p);  }
-	virtual void selectionListPreChange() { ((void (__cdecl*)(void*))coreIfFn(499))(m_p);  }
-	virtual int getSymbolID(int a0) { int r = ((int (__cdecl*)(void*, int))coreIfFn(500))(m_p, a0); return r; }
-	virtual CLLNode<IDInfo> * deleteSelectionListNode(CLLNode<IDInfo> * a0) { CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*, CLLNode<IDInfo> *))coreIfFn(501))(m_p, a0); return r; }
-	virtual CLLNode<IDInfo> * nextSelectionListNode(CLLNode<IDInfo> * a0) { CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*, CLLNode<IDInfo> *))coreIfFn(502))(m_p, a0); return r; }
-	virtual int getLengthSelectionList() { int r = ((int (__cdecl*)(void*))coreIfFn(503))(m_p); return r; }
-	virtual CLLNode<IDInfo> * headSelectionListNode() { CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*))coreIfFn(504))(m_p); return r; }
-	virtual void selectCity(CvCity * a0, bool a1) { ((void (__cdecl*)(void*, CvCity *, bool))coreIfFn(505))(m_p, a0, a1);  }
-	virtual void selectLookAtCity(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(506))(m_p, a0);  }
-	virtual void addSelectedCity(CvCity * a0, bool a1) { ((void (__cdecl*)(void*, CvCity *, bool))coreIfFn(507))(m_p, a0, a1);  }
-	virtual void clearSelectedCities() { ((void (__cdecl*)(void*))coreIfFn(508))(m_p);  }
-	virtual bool isCitySelected(CvCity * a0) { bool r = ((bool (__cdecl*)(void*, CvCity *))coreIfFn(509))(m_p, a0); return r; }
-	virtual CvCity * getHeadSelectedCity() { CvCity * r = ((CvCity * (__cdecl*)(void*))coreIfFn(510))(m_p); return r; }
-	virtual bool isCitySelection() { bool r = ((bool (__cdecl*)(void*))coreIfFn(511))(m_p); return r; }
-	virtual CLLNode<IDInfo> * nextSelectedCitiesNode(CLLNode<IDInfo> * a0) { CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*, CLLNode<IDInfo> *))coreIfFn(512))(m_p, a0); return r; }
-	virtual CLLNode<IDInfo> * headSelectedCitiesNode() { CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*))coreIfFn(513))(m_p); return r; }
-	virtual void addMessage(PlayerTypes a0, bool a1, int a2, CvWString a3, const char * a4, InterfaceMessageTypes a5, const char * a6, ColorTypes a7, int a8, int a9, bool a10, bool a11) { const void* p3 = (const void*)a3.c_str(); int n3 = (int)a3.size(); ((void (__cdecl*)(void*, PlayerTypes, bool, int, const void*, int, const char *, InterfaceMessageTypes, const char *, ColorTypes, int, int, bool, bool))coreIfFn(514))(m_p, a0, a1, a2, p3, n3, a4, a5, a6, a7, a8, a9, a10, a11);  }
-	virtual void addCombatMessage(PlayerTypes a0, CvWString a1) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, PlayerTypes, const void*, int))coreIfFn(515))(m_p, a0, p1, n1);  }
-	virtual void addQuestMessage(PlayerTypes a0, CvWString a1, int a2) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, PlayerTypes, const void*, int, int))coreIfFn(516))(m_p, a0, p1, n1, a2);  }
-	virtual void showMessage(CvTalkingHeadMessage & a0) { ShimSerW w0; ShimSerT< CvTalkingHeadMessage >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< CvTalkingHeadMessage >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(517))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
-	virtual void flushTalkingHeadMessages() { ((void (__cdecl*)(void*))coreIfFn(518))(m_p);  }
-	virtual void clearEventMessages() { ((void (__cdecl*)(void*))coreIfFn(519))(m_p);  }
-	virtual void addPopup(CvPopupInfo * a0, PlayerTypes a1, bool a2, bool a3) { ((void (__cdecl*)(void*, CvPopupInfo *, PlayerTypes, bool, bool))coreIfFn(520))(m_p, a0, a1, a2, a3);  }
-	virtual void getDisplayedButtonPopups(std::list<CvPopupInfo *> & a0) { ShimSerW w0; ShimSerT< std::list<CvPopupInfo *> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::list<CvPopupInfo *> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(521))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
-	virtual int getCycleSelectionCounter() { int r = ((int (__cdecl*)(void*))coreIfFn(522))(m_p); return r; }
-	virtual void setCycleSelectionCounter(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(523))(m_p, a0);  }
-	virtual void changeCycleSelectionCounter(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(524))(m_p, a0);  }
-	virtual int getEndTurnCounter() { int r = ((int (__cdecl*)(void*))coreIfFn(525))(m_p); return r; }
-	virtual void setEndTurnCounter(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(526))(m_p, a0);  }
-	virtual void changeEndTurnCounter(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(527))(m_p, a0);  }
-	virtual bool isCombatFocus() { bool r = ((bool (__cdecl*)(void*))coreIfFn(528))(m_p); return r; }
-	virtual void setCombatFocus(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(529))(m_p, a0);  }
-	virtual void setDiploQueue(CvDiploParameters * a0, PlayerTypes a1) { ((void (__cdecl*)(void*, CvDiploParameters *, PlayerTypes))coreIfFn(530))(m_p, a0, a1);  }
-	virtual bool isDirty(InterfaceDirtyBits a0) { bool r = ((bool (__cdecl*)(void*, InterfaceDirtyBits))coreIfFn(531))(m_p, a0); return r; }
-	virtual void setDirty(InterfaceDirtyBits a0, bool a1) { ((void (__cdecl*)(void*, InterfaceDirtyBits, bool))coreIfFn(532))(m_p, a0, a1);  }
-	virtual void makeInterfaceDirty() { ((void (__cdecl*)(void*))coreIfFn(533))(m_p);  }
-	virtual bool updateCursorType() { bool r = ((bool (__cdecl*)(void*))coreIfFn(534))(m_p); return r; }
-	virtual void updatePythonScreens() { ((void (__cdecl*)(void*))coreIfFn(535))(m_p);  }
-	virtual void lookAt(NiPoint3 a0, CameraLookAtTypes a1, NiPoint3 a2) { ((void (__cdecl*)(void*, const NiPoint3*, CameraLookAtTypes, const NiPoint3*))coreIfFn(536))(m_p, &a0, a1, &a2);  }
-	virtual void centerCamera(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(537))(m_p, a0);  }
-	virtual void releaseLockedCamera() { ((void (__cdecl*)(void*))coreIfFn(538))(m_p);  }
-	virtual bool isFocusedWidget() { bool r = ((bool (__cdecl*)(void*))coreIfFn(539))(m_p); return r; }
-	virtual bool isFocused() { bool r = ((bool (__cdecl*)(void*))coreIfFn(540))(m_p); return r; }
-	virtual bool isBareMapMode() { bool r = ((bool (__cdecl*)(void*))coreIfFn(541))(m_p); return r; }
-	virtual void toggleBareMapMode() { ((void (__cdecl*)(void*))coreIfFn(542))(m_p);  }
-	virtual bool isShowYields() { bool r = ((bool (__cdecl*)(void*))coreIfFn(543))(m_p); return r; }
-	virtual void toggleYieldVisibleMode() { ((void (__cdecl*)(void*))coreIfFn(544))(m_p);  }
-	virtual bool isScoresVisible() { bool r = ((bool (__cdecl*)(void*))coreIfFn(545))(m_p); return r; }
-	virtual void toggleScoresVisible() { ((void (__cdecl*)(void*))coreIfFn(546))(m_p);  }
-	virtual bool isScoresMinimized() { bool r = ((bool (__cdecl*)(void*))coreIfFn(547))(m_p); return r; }
-	virtual void toggleScoresMinimized() { ((void (__cdecl*)(void*))coreIfFn(548))(m_p);  }
-	virtual bool isNetStatsVisible() { bool r = ((bool (__cdecl*)(void*))coreIfFn(549))(m_p); return r; }
-	virtual int getOriginalPlotCount() { int r = ((int (__cdecl*)(void*))coreIfFn(550))(m_p); return r; }
-	virtual bool isCityScreenUp() { bool r = ((bool (__cdecl*)(void*))coreIfFn(551))(m_p); return r; }
-	virtual bool isEndTurnMessage() { bool r = ((bool (__cdecl*)(void*))coreIfFn(552))(m_p); return r; }
-	virtual void setInterfaceMode(InterfaceModeTypes a0) { ((void (__cdecl*)(void*, InterfaceModeTypes))coreIfFn(553))(m_p, a0);  }
-	virtual InterfaceModeTypes getInterfaceMode() { InterfaceModeTypes r = ((InterfaceModeTypes (__cdecl*)(void*))coreIfFn(554))(m_p); return r; }
-	virtual InterfaceVisibility getShowInterface() { InterfaceVisibility r = ((InterfaceVisibility (__cdecl*)(void*))coreIfFn(555))(m_p); return r; }
-	virtual CvPlot * getMouseOverPlot() { CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(556))(m_p); return r; }
-	virtual void setFlashing(PlayerTypes a0, bool a1) { ((void (__cdecl*)(void*, PlayerTypes, bool))coreIfFn(557))(m_p, a0, a1);  }
-	virtual bool isFlashing(PlayerTypes a0) { bool r = ((bool (__cdecl*)(void*, PlayerTypes))coreIfFn(558))(m_p, a0); return r; }
-	virtual void setDiplomacyLocked(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(559))(m_p, a0);  }
-	virtual bool isDiplomacyLocked() { bool r = ((bool (__cdecl*)(void*))coreIfFn(560))(m_p); return r; }
-	virtual void setMinimapColor(MinimapModeTypes a0, int a1, int a2, ColorTypes a3, float a4) { ((void (__cdecl*)(void*, MinimapModeTypes, int, int, ColorTypes, float))coreIfFn(561))(m_p, a0, a1, a2, a3, a4);  }
-	virtual unsigned char * getMinimapBaseTexture() const { unsigned char * r = ((unsigned char * (__cdecl*)(void*))coreIfFn(562))(m_p); return r; }
-	virtual void setEndTurnMessage(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(563))(m_p, a0);  }
-	virtual bool isHasMovedUnit() { bool r = ((bool (__cdecl*)(void*))coreIfFn(564))(m_p); return r; }
-	virtual void setHasMovedUnit(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(565))(m_p, a0);  }
-	virtual bool isForcePopup() { bool r = ((bool (__cdecl*)(void*))coreIfFn(566))(m_p); return r; }
-	virtual void setForcePopup(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(567))(m_p, a0);  }
-	virtual void lookAtCityOffset(int a0) { ((void (__cdecl*)(void*, int))coreIfFn(568))(m_p, a0);  }
-	virtual void toggleTurnLog() { ((void (__cdecl*)(void*))coreIfFn(569))(m_p);  }
-	virtual void showTurnLog(ChatTargetTypes a0) { ((void (__cdecl*)(void*, ChatTargetTypes))coreIfFn(570))(m_p, a0);  }
-	virtual void dirtyTurnLog(PlayerTypes a0) { ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(571))(m_p, a0);  }
-	virtual int getPlotListColumn() { int r = ((int (__cdecl*)(void*))coreIfFn(572))(m_p); return r; }
-	virtual void verifyPlotListColumn() { ((void (__cdecl*)(void*))coreIfFn(573))(m_p);  }
-	virtual int getPlotListOffset() { int r = ((int (__cdecl*)(void*))coreIfFn(574))(m_p); return r; }
-	virtual void unlockPopupHelp() { ((void (__cdecl*)(void*))coreIfFn(575))(m_p);  }
-	virtual void showDetails(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(576))(m_p, a0);  }
-	virtual void showAdminDetails() { ((void (__cdecl*)(void*))coreIfFn(577))(m_p);  }
-	virtual void toggleClockAlarm(bool a0, int a1, int a2) { ((void (__cdecl*)(void*, bool, int, int))coreIfFn(578))(m_p, a0, a1, a2);  }
-	virtual bool isClockAlarmOn() { bool r = ((bool (__cdecl*)(void*))coreIfFn(579))(m_p); return r; }
-	virtual void setScreenDying(int a0, bool a1) { ((void (__cdecl*)(void*, int, bool))coreIfFn(580))(m_p, a0, a1);  }
-	virtual bool isExitingToMainMenu() { bool r = ((bool (__cdecl*)(void*))coreIfFn(581))(m_p); return r; }
-	virtual void exitingToMainMenu(const char * a0) { ((void (__cdecl*)(void*, const char *))coreIfFn(582))(m_p, a0);  }
-	virtual void setWorldBuilder(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(583))(m_p, a0);  }
-	virtual int getFontLeftJustify() { int r = ((int (__cdecl*)(void*))coreIfFn(584))(m_p); return r; }
-	virtual int getFontRightJustify() { int r = ((int (__cdecl*)(void*))coreIfFn(585))(m_p); return r; }
-	virtual int getFontCenterJustify() { int r = ((int (__cdecl*)(void*))coreIfFn(586))(m_p); return r; }
-	virtual int getFontCenterVertically() { int r = ((int (__cdecl*)(void*))coreIfFn(587))(m_p); return r; }
-	virtual int getFontAdditive() { int r = ((int (__cdecl*)(void*))coreIfFn(588))(m_p); return r; }
-	virtual void popupSetHeaderString(CvPopup * a0, CvWString a1, unsigned int a2) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, unsigned int))coreIfFn(589))(m_p, a0, p1, n1, a2);  }
-	virtual void popupSetBodyString(CvPopup * a0, CvWString a1, unsigned int a2, char * a3, CvWString a4) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, unsigned int, char *, const void*, int))coreIfFn(590))(m_p, a0, p1, n1, a2, a3, p4, n4);  }
-	virtual void popupLaunch(CvPopup * a0, bool a1, PopupStates a2, int a3) { ((void (__cdecl*)(void*, CvPopup *, bool, PopupStates, int))coreIfFn(591))(m_p, a0, a1, a2, a3);  }
-	virtual void popupSetPopupType(CvPopup * a0, PopupEventTypes a1, const char * a2) { ((void (__cdecl*)(void*, CvPopup *, PopupEventTypes, const char *))coreIfFn(592))(m_p, a0, a1, a2);  }
-	virtual void popupSetStyle(CvPopup * a0, const char * a1) { ((void (__cdecl*)(void*, CvPopup *, const char *))coreIfFn(593))(m_p, a0, a1);  }
-	virtual void popupAddDDS(CvPopup * a0, const char * a1, int a2, int a3, CvWString a4) { const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, const char *, int, int, const void*, int))coreIfFn(594))(m_p, a0, a1, a2, a3, p4, n4);  }
-	virtual void popupAddSeparator(CvPopup * a0, int a1) { ((void (__cdecl*)(void*, CvPopup *, int))coreIfFn(595))(m_p, a0, a1);  }
-	virtual void popupAddGenericButton(CvPopup * a0, CvWString a1, const char * a2, int a3, WidgetTypes a4, int a5, int a6, bool a7, PopupControlLayout a8, unsigned int a9) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, const char *, int, WidgetTypes, int, int, bool, PopupControlLayout, unsigned int))coreIfFn(596))(m_p, a0, p1, n1, a2, a3, a4, a5, a6, a7, a8, a9);  }
-	virtual void popupCreateEditBox(CvPopup * a0, CvWString a1, WidgetTypes a2, CvWString a3, int a4, PopupControlLayout a5, unsigned int a6, unsigned int a7) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); const void* p3 = (const void*)a3.c_str(); int n3 = (int)a3.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, WidgetTypes, const void*, int, int, PopupControlLayout, unsigned int, unsigned int))coreIfFn(597))(m_p, a0, p1, n1, a2, p3, n3, a4, a5, a6, a7);  }
-	virtual void popupEnableEditBox(CvPopup * a0, int a1, bool a2) { ((void (__cdecl*)(void*, CvPopup *, int, bool))coreIfFn(598))(m_p, a0, a1, a2);  }
-	virtual void popupCreateRadioButtons(CvPopup * a0, int a1, int a2, WidgetTypes a3, PopupControlLayout a4) { ((void (__cdecl*)(void*, CvPopup *, int, int, WidgetTypes, PopupControlLayout))coreIfFn(599))(m_p, a0, a1, a2, a3, a4);  }
-	virtual void popupSetRadioButtonText(CvPopup * a0, int a1, CvWString a2, int a3, CvWString a4) { const void* p2 = (const void*)a2.c_str(); int n2 = (int)a2.size(); const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, int, const void*, int, int, const void*, int))coreIfFn(600))(m_p, a0, a1, p2, n2, a3, p4, n4);  }
-	virtual void popupCreateCheckBoxes(CvPopup * a0, int a1, int a2, WidgetTypes a3, PopupControlLayout a4) { ((void (__cdecl*)(void*, CvPopup *, int, int, WidgetTypes, PopupControlLayout))coreIfFn(601))(m_p, a0, a1, a2, a3, a4);  }
-	virtual void popupSetCheckBoxText(CvPopup * a0, int a1, CvWString a2, int a3, CvWString a4) { const void* p2 = (const void*)a2.c_str(); int n2 = (int)a2.size(); const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, int, const void*, int, int, const void*, int))coreIfFn(602))(m_p, a0, a1, p2, n2, a3, p4, n4);  }
-	virtual void popupSetCheckBoxState(CvPopup * a0, int a1, bool a2, int a3) { ((void (__cdecl*)(void*, CvPopup *, int, bool, int))coreIfFn(603))(m_p, a0, a1, a2, a3);  }
-	virtual void popupSetAsCancelled(CvPopup * a0) { ((void (__cdecl*)(void*, CvPopup *))coreIfFn(604))(m_p, a0);  }
-	virtual bool popupIsDying(CvPopup * a0) { bool r = ((bool (__cdecl*)(void*, CvPopup *))coreIfFn(605))(m_p, a0); return r; }
-	virtual void setCityTabSelectionRow(CityTabTypes a0) { ((void (__cdecl*)(void*, CityTabTypes))coreIfFn(606))(m_p, a0);  }
-	virtual bool noTechSplash() { bool r = ((bool (__cdecl*)(void*))coreIfFn(607))(m_p); return r; }
-	virtual bool isInAdvancedStart() const { bool r = ((bool (__cdecl*)(void*))coreIfFn(608))(m_p); return r; }
-	virtual void setInAdvancedStart(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(609))(m_p, a0);  }
-	virtual bool isSpaceshipScreenUp() const { bool r = ((bool (__cdecl*)(void*))coreIfFn(610))(m_p); return r; }
-	virtual bool isDebugMenuCreated() const { bool r = ((bool (__cdecl*)(void*))coreIfFn(611))(m_p); return r; }
-	virtual void setBusy(bool a0) { ((void (__cdecl*)(void*, bool))coreIfFn(612))(m_p, a0);  }
-	virtual void getInterfaceScreenIdsForInput(std::vector<int> & a0) { ShimSerW w0; ShimSerT< std::vector<int> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<int> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(613))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
-	virtual void doPing(int a0, int a1, PlayerTypes a2) { ((void (__cdecl*)(void*, int, int, PlayerTypes))coreIfFn(614))(m_p, a0, a1, a2);  }
+	virtual void lookAtSelectionPlot(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::lookAtSelectionPlot"); ((void (__cdecl*)(void*, bool))coreIfFn(467))(m_p, a0);  }
+	virtual bool canHandleAction(int a0, CvPlot * a1, bool a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::canHandleAction"); bool r = ((bool (__cdecl*)(void*, int, CvPlot *, bool))coreIfFn(468))(m_p, a0, a1, a2); return r; }
+	virtual bool canDoInterfaceMode(InterfaceModeTypes a0, CvSelectionGroup * a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::canDoInterfaceMode"); bool r = ((bool (__cdecl*)(void*, InterfaceModeTypes, CvSelectionGroup *))coreIfFn(469))(m_p, a0, a1); return r; }
+	virtual CvPlot * getLookAtPlot() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getLookAtPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(470))(m_p); return r; }
+	virtual CvPlot * getSelectionPlot() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getSelectionPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(471))(m_p); return r; }
+	virtual CvUnit * getInterfacePlotUnit(const CvPlot * a0, int a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::getInterfacePlotUnit"); CvUnit * r = ((CvUnit * (__cdecl*)(void*, const CvPlot *, int))coreIfFn(472))(m_p, a0, a1); return r; }
+	virtual CvUnit * getSelectionUnit(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::getSelectionUnit"); CvUnit * r = ((CvUnit * (__cdecl*)(void*, int))coreIfFn(473))(m_p, a0); return r; }
+	virtual CvUnit * getHeadSelectedUnit() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit"); CvUnit * r = ((CvUnit * (__cdecl*)(void*))coreIfFn(474))(m_p); return r; }
+	virtual void selectUnit(CvUnit * a0, bool a1, bool a2, bool a3) { CORE_PROF("iface CvDLLInterfaceIFaceBase::selectUnit"); ((void (__cdecl*)(void*, CvUnit *, bool, bool, bool))coreIfFn(475))(m_p, a0, a1, a2, a3);  }
+	virtual void selectGroup(CvUnit * a0, bool a1, bool a2, bool a3) { CORE_PROF("iface CvDLLInterfaceIFaceBase::selectGroup"); ((void (__cdecl*)(void*, CvUnit *, bool, bool, bool))coreIfFn(476))(m_p, a0, a1, a2, a3);  }
+	virtual void selectAll(CvPlot * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::selectAll"); ((void (__cdecl*)(void*, CvPlot *))coreIfFn(477))(m_p, a0);  }
+	virtual bool removeFromSelectionList(CvUnit * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::removeFromSelectionList"); bool r = ((bool (__cdecl*)(void*, CvUnit *))coreIfFn(478))(m_p, a0); return r; }
+	virtual void makeSelectionListDirty() { CORE_PROF("iface CvDLLInterfaceIFaceBase::makeSelectionListDirty"); ((void (__cdecl*)(void*))coreIfFn(479))(m_p);  }
+	virtual bool mirrorsSelectionGroup() { CORE_PROF("iface CvDLLInterfaceIFaceBase::mirrorsSelectionGroup"); bool r = ((bool (__cdecl*)(void*))coreIfFn(480))(m_p); return r; }
+	virtual bool canSelectionListFound() { CORE_PROF("iface CvDLLInterfaceIFaceBase::canSelectionListFound"); bool r = ((bool (__cdecl*)(void*))coreIfFn(481))(m_p); return r; }
+	virtual void bringToTop(CvPopup * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::bringToTop"); ((void (__cdecl*)(void*, CvPopup *))coreIfFn(482))(m_p, a0);  }
+	virtual bool isPopupUp() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isPopupUp"); bool r = ((bool (__cdecl*)(void*))coreIfFn(483))(m_p); return r; }
+	virtual bool isPopupQueued() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isPopupQueued"); bool r = ((bool (__cdecl*)(void*))coreIfFn(484))(m_p); return r; }
+	virtual bool isDiploOrPopupWaiting() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isDiploOrPopupWaiting"); bool r = ((bool (__cdecl*)(void*))coreIfFn(485))(m_p); return r; }
+	virtual CvUnit * getLastSelectedUnit() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getLastSelectedUnit"); CvUnit * r = ((CvUnit * (__cdecl*)(void*))coreIfFn(486))(m_p); return r; }
+	virtual void setLastSelectedUnit(CvUnit * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setLastSelectedUnit"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(487))(m_p, a0);  }
+	virtual void changePlotListColumn(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::changePlotListColumn"); ((void (__cdecl*)(void*, int))coreIfFn(488))(m_p, a0);  }
+	virtual CvPlot * getGotoPlot() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getGotoPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(489))(m_p); return r; }
+	virtual CvPlot * getSingleMoveGotoPlot() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(490))(m_p); return r; }
+	virtual CvPlot * getOriginalPlot() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getOriginalPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(491))(m_p); return r; }
+	virtual void playGeneralSound(const char * a0, NiPoint3 a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::playGeneralSound"); ((void (__cdecl*)(void*, const char *, const NiPoint3*))coreIfFn(492))(m_p, a0, &a1);  }
+	virtual void playGeneralSound(int a0, int a1, NiPoint3 a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::playGeneralSound"); ((void (__cdecl*)(void*, int, int, const NiPoint3*))coreIfFn(493))(m_p, a0, a1, &a2);  }
+	virtual void clearQueuedPopups() { CORE_PROF("iface CvDLLInterfaceIFaceBase::clearQueuedPopups"); ((void (__cdecl*)(void*))coreIfFn(494))(m_p);  }
+	virtual CvSelectionGroup * getSelectionList() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getSelectionList"); CvSelectionGroup * r = ((CvSelectionGroup * (__cdecl*)(void*))coreIfFn(495))(m_p); return r; }
+	virtual void clearSelectionList() { CORE_PROF("iface CvDLLInterfaceIFaceBase::clearSelectionList"); ((void (__cdecl*)(void*))coreIfFn(496))(m_p);  }
+	virtual void insertIntoSelectionList(CvUnit * a0, bool a1, bool a2, bool a3, bool a4, bool a5) { CORE_PROF("iface CvDLLInterfaceIFaceBase::insertIntoSelectionList"); ((void (__cdecl*)(void*, CvUnit *, bool, bool, bool, bool, bool))coreIfFn(497))(m_p, a0, a1, a2, a3, a4, a5);  }
+	virtual void selectionListPostChange() { CORE_PROF("iface CvDLLInterfaceIFaceBase::selectionListPostChange"); ((void (__cdecl*)(void*))coreIfFn(498))(m_p);  }
+	virtual void selectionListPreChange() { CORE_PROF("iface CvDLLInterfaceIFaceBase::selectionListPreChange"); ((void (__cdecl*)(void*))coreIfFn(499))(m_p);  }
+	virtual int getSymbolID(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::getSymbolID"); int r = ((int (__cdecl*)(void*, int))coreIfFn(500))(m_p, a0); return r; }
+	virtual CLLNode<IDInfo> * deleteSelectionListNode(CLLNode<IDInfo> * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::deleteSelectionListNode"); CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*, CLLNode<IDInfo> *))coreIfFn(501))(m_p, a0); return r; }
+	virtual CLLNode<IDInfo> * nextSelectionListNode(CLLNode<IDInfo> * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::nextSelectionListNode"); CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*, CLLNode<IDInfo> *))coreIfFn(502))(m_p, a0); return r; }
+	virtual int getLengthSelectionList() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getLengthSelectionList"); int r = ((int (__cdecl*)(void*))coreIfFn(503))(m_p); return r; }
+	virtual CLLNode<IDInfo> * headSelectionListNode() { CORE_PROF("iface CvDLLInterfaceIFaceBase::headSelectionListNode"); CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*))coreIfFn(504))(m_p); return r; }
+	virtual void selectCity(CvCity * a0, bool a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::selectCity"); ((void (__cdecl*)(void*, CvCity *, bool))coreIfFn(505))(m_p, a0, a1);  }
+	virtual void selectLookAtCity(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::selectLookAtCity"); ((void (__cdecl*)(void*, bool))coreIfFn(506))(m_p, a0);  }
+	virtual void addSelectedCity(CvCity * a0, bool a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::addSelectedCity"); ((void (__cdecl*)(void*, CvCity *, bool))coreIfFn(507))(m_p, a0, a1);  }
+	virtual void clearSelectedCities() { CORE_PROF("iface CvDLLInterfaceIFaceBase::clearSelectedCities"); ((void (__cdecl*)(void*))coreIfFn(508))(m_p);  }
+	virtual bool isCitySelected(CvCity * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::isCitySelected"); bool r = ((bool (__cdecl*)(void*, CvCity *))coreIfFn(509))(m_p, a0); return r; }
+	virtual CvCity * getHeadSelectedCity() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getHeadSelectedCity"); CvCity * r = ((CvCity * (__cdecl*)(void*))coreIfFn(510))(m_p); return r; }
+	virtual bool isCitySelection() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isCitySelection"); bool r = ((bool (__cdecl*)(void*))coreIfFn(511))(m_p); return r; }
+	virtual CLLNode<IDInfo> * nextSelectedCitiesNode(CLLNode<IDInfo> * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::nextSelectedCitiesNode"); CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*, CLLNode<IDInfo> *))coreIfFn(512))(m_p, a0); return r; }
+	virtual CLLNode<IDInfo> * headSelectedCitiesNode() { CORE_PROF("iface CvDLLInterfaceIFaceBase::headSelectedCitiesNode"); CLLNode<IDInfo> * r = ((CLLNode<IDInfo> * (__cdecl*)(void*))coreIfFn(513))(m_p); return r; }
+	virtual void addMessage(PlayerTypes a0, bool a1, int a2, CvWString a3, const char * a4, InterfaceMessageTypes a5, const char * a6, ColorTypes a7, int a8, int a9, bool a10, bool a11) { CORE_PROF("iface CvDLLInterfaceIFaceBase::addMessage"); const void* p3 = (const void*)a3.c_str(); int n3 = (int)a3.size(); ((void (__cdecl*)(void*, PlayerTypes, bool, int, const void*, int, const char *, InterfaceMessageTypes, const char *, ColorTypes, int, int, bool, bool))coreIfFn(514))(m_p, a0, a1, a2, p3, n3, a4, a5, a6, a7, a8, a9, a10, a11);  }
+	virtual void addCombatMessage(PlayerTypes a0, CvWString a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::addCombatMessage"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, PlayerTypes, const void*, int))coreIfFn(515))(m_p, a0, p1, n1);  }
+	virtual void addQuestMessage(PlayerTypes a0, CvWString a1, int a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::addQuestMessage"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, PlayerTypes, const void*, int, int))coreIfFn(516))(m_p, a0, p1, n1, a2);  }
+	virtual void showMessage(CvTalkingHeadMessage & a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::showMessage"); ShimSerW w0; ShimSerT< CvTalkingHeadMessage >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< CvTalkingHeadMessage >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(517))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
+	virtual void flushTalkingHeadMessages() { CORE_PROF("iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages"); ((void (__cdecl*)(void*))coreIfFn(518))(m_p);  }
+	virtual void clearEventMessages() { CORE_PROF("iface CvDLLInterfaceIFaceBase::clearEventMessages"); ((void (__cdecl*)(void*))coreIfFn(519))(m_p);  }
+	virtual void addPopup(CvPopupInfo * a0, PlayerTypes a1, bool a2, bool a3) { CORE_PROF("iface CvDLLInterfaceIFaceBase::addPopup"); ((void (__cdecl*)(void*, CvPopupInfo *, PlayerTypes, bool, bool))coreIfFn(520))(m_p, a0, a1, a2, a3);  }
+	virtual void getDisplayedButtonPopups(std::list<CvPopupInfo *> & a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups"); ShimSerW w0; ShimSerT< std::list<CvPopupInfo *> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::list<CvPopupInfo *> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(521))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
+	virtual int getCycleSelectionCounter() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getCycleSelectionCounter"); int r = ((int (__cdecl*)(void*))coreIfFn(522))(m_p); return r; }
+	virtual void setCycleSelectionCounter(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter"); ((void (__cdecl*)(void*, int))coreIfFn(523))(m_p, a0);  }
+	virtual void changeCycleSelectionCounter(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::changeCycleSelectionCounter"); ((void (__cdecl*)(void*, int))coreIfFn(524))(m_p, a0);  }
+	virtual int getEndTurnCounter() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getEndTurnCounter"); int r = ((int (__cdecl*)(void*))coreIfFn(525))(m_p); return r; }
+	virtual void setEndTurnCounter(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setEndTurnCounter"); ((void (__cdecl*)(void*, int))coreIfFn(526))(m_p, a0);  }
+	virtual void changeEndTurnCounter(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::changeEndTurnCounter"); ((void (__cdecl*)(void*, int))coreIfFn(527))(m_p, a0);  }
+	virtual bool isCombatFocus() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isCombatFocus"); bool r = ((bool (__cdecl*)(void*))coreIfFn(528))(m_p); return r; }
+	virtual void setCombatFocus(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setCombatFocus"); ((void (__cdecl*)(void*, bool))coreIfFn(529))(m_p, a0);  }
+	virtual void setDiploQueue(CvDiploParameters * a0, PlayerTypes a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setDiploQueue"); ((void (__cdecl*)(void*, CvDiploParameters *, PlayerTypes))coreIfFn(530))(m_p, a0, a1);  }
+	virtual bool isDirty(InterfaceDirtyBits a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::isDirty"); bool r = ((bool (__cdecl*)(void*, InterfaceDirtyBits))coreIfFn(531))(m_p, a0); return r; }
+	virtual void setDirty(InterfaceDirtyBits a0, bool a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setDirty"); ((void (__cdecl*)(void*, InterfaceDirtyBits, bool))coreIfFn(532))(m_p, a0, a1);  }
+	virtual void makeInterfaceDirty() { CORE_PROF("iface CvDLLInterfaceIFaceBase::makeInterfaceDirty"); ((void (__cdecl*)(void*))coreIfFn(533))(m_p);  }
+	virtual bool updateCursorType() { CORE_PROF("iface CvDLLInterfaceIFaceBase::updateCursorType"); bool r = ((bool (__cdecl*)(void*))coreIfFn(534))(m_p); return r; }
+	virtual void updatePythonScreens() { CORE_PROF("iface CvDLLInterfaceIFaceBase::updatePythonScreens"); ((void (__cdecl*)(void*))coreIfFn(535))(m_p);  }
+	virtual void lookAt(NiPoint3 a0, CameraLookAtTypes a1, NiPoint3 a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::lookAt"); ((void (__cdecl*)(void*, const NiPoint3*, CameraLookAtTypes, const NiPoint3*))coreIfFn(536))(m_p, &a0, a1, &a2);  }
+	virtual void centerCamera(CvUnit * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::centerCamera"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(537))(m_p, a0);  }
+	virtual void releaseLockedCamera() { CORE_PROF("iface CvDLLInterfaceIFaceBase::releaseLockedCamera"); ((void (__cdecl*)(void*))coreIfFn(538))(m_p);  }
+	virtual bool isFocusedWidget() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isFocusedWidget"); bool r = ((bool (__cdecl*)(void*))coreIfFn(539))(m_p); return r; }
+	virtual bool isFocused() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isFocused"); bool r = ((bool (__cdecl*)(void*))coreIfFn(540))(m_p); return r; }
+	virtual bool isBareMapMode() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isBareMapMode"); bool r = ((bool (__cdecl*)(void*))coreIfFn(541))(m_p); return r; }
+	virtual void toggleBareMapMode() { CORE_PROF("iface CvDLLInterfaceIFaceBase::toggleBareMapMode"); ((void (__cdecl*)(void*))coreIfFn(542))(m_p);  }
+	virtual bool isShowYields() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isShowYields"); bool r = ((bool (__cdecl*)(void*))coreIfFn(543))(m_p); return r; }
+	virtual void toggleYieldVisibleMode() { CORE_PROF("iface CvDLLInterfaceIFaceBase::toggleYieldVisibleMode"); ((void (__cdecl*)(void*))coreIfFn(544))(m_p);  }
+	virtual bool isScoresVisible() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isScoresVisible"); bool r = ((bool (__cdecl*)(void*))coreIfFn(545))(m_p); return r; }
+	virtual void toggleScoresVisible() { CORE_PROF("iface CvDLLInterfaceIFaceBase::toggleScoresVisible"); ((void (__cdecl*)(void*))coreIfFn(546))(m_p);  }
+	virtual bool isScoresMinimized() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isScoresMinimized"); bool r = ((bool (__cdecl*)(void*))coreIfFn(547))(m_p); return r; }
+	virtual void toggleScoresMinimized() { CORE_PROF("iface CvDLLInterfaceIFaceBase::toggleScoresMinimized"); ((void (__cdecl*)(void*))coreIfFn(548))(m_p);  }
+	virtual bool isNetStatsVisible() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isNetStatsVisible"); bool r = ((bool (__cdecl*)(void*))coreIfFn(549))(m_p); return r; }
+	virtual int getOriginalPlotCount() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getOriginalPlotCount"); int r = ((int (__cdecl*)(void*))coreIfFn(550))(m_p); return r; }
+	virtual bool isCityScreenUp() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isCityScreenUp"); bool r = ((bool (__cdecl*)(void*))coreIfFn(551))(m_p); return r; }
+	virtual bool isEndTurnMessage() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isEndTurnMessage"); bool r = ((bool (__cdecl*)(void*))coreIfFn(552))(m_p); return r; }
+	virtual void setInterfaceMode(InterfaceModeTypes a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setInterfaceMode"); ((void (__cdecl*)(void*, InterfaceModeTypes))coreIfFn(553))(m_p, a0);  }
+	virtual InterfaceModeTypes getInterfaceMode() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getInterfaceMode"); InterfaceModeTypes r = ((InterfaceModeTypes (__cdecl*)(void*))coreIfFn(554))(m_p); return r; }
+	virtual InterfaceVisibility getShowInterface() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getShowInterface"); InterfaceVisibility r = ((InterfaceVisibility (__cdecl*)(void*))coreIfFn(555))(m_p); return r; }
+	virtual CvPlot * getMouseOverPlot() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getMouseOverPlot"); CvPlot * r = ((CvPlot * (__cdecl*)(void*))coreIfFn(556))(m_p); return r; }
+	virtual void setFlashing(PlayerTypes a0, bool a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setFlashing"); ((void (__cdecl*)(void*, PlayerTypes, bool))coreIfFn(557))(m_p, a0, a1);  }
+	virtual bool isFlashing(PlayerTypes a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::isFlashing"); bool r = ((bool (__cdecl*)(void*, PlayerTypes))coreIfFn(558))(m_p, a0); return r; }
+	virtual void setDiplomacyLocked(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setDiplomacyLocked"); ((void (__cdecl*)(void*, bool))coreIfFn(559))(m_p, a0);  }
+	virtual bool isDiplomacyLocked() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isDiplomacyLocked"); bool r = ((bool (__cdecl*)(void*))coreIfFn(560))(m_p); return r; }
+	virtual void setMinimapColor(MinimapModeTypes a0, int a1, int a2, ColorTypes a3, float a4) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setMinimapColor"); ((void (__cdecl*)(void*, MinimapModeTypes, int, int, ColorTypes, float))coreIfFn(561))(m_p, a0, a1, a2, a3, a4);  }
+	virtual unsigned char * getMinimapBaseTexture() const { CORE_PROF("iface CvDLLInterfaceIFaceBase::getMinimapBaseTexture"); unsigned char * r = ((unsigned char * (__cdecl*)(void*))coreIfFn(562))(m_p); return r; }
+	virtual void setEndTurnMessage(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setEndTurnMessage"); ((void (__cdecl*)(void*, bool))coreIfFn(563))(m_p, a0);  }
+	virtual bool isHasMovedUnit() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isHasMovedUnit"); bool r = ((bool (__cdecl*)(void*))coreIfFn(564))(m_p); return r; }
+	virtual void setHasMovedUnit(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setHasMovedUnit"); ((void (__cdecl*)(void*, bool))coreIfFn(565))(m_p, a0);  }
+	virtual bool isForcePopup() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isForcePopup"); bool r = ((bool (__cdecl*)(void*))coreIfFn(566))(m_p); return r; }
+	virtual void setForcePopup(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setForcePopup"); ((void (__cdecl*)(void*, bool))coreIfFn(567))(m_p, a0);  }
+	virtual void lookAtCityOffset(int a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::lookAtCityOffset"); ((void (__cdecl*)(void*, int))coreIfFn(568))(m_p, a0);  }
+	virtual void toggleTurnLog() { CORE_PROF("iface CvDLLInterfaceIFaceBase::toggleTurnLog"); ((void (__cdecl*)(void*))coreIfFn(569))(m_p);  }
+	virtual void showTurnLog(ChatTargetTypes a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::showTurnLog"); ((void (__cdecl*)(void*, ChatTargetTypes))coreIfFn(570))(m_p, a0);  }
+	virtual void dirtyTurnLog(PlayerTypes a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::dirtyTurnLog"); ((void (__cdecl*)(void*, PlayerTypes))coreIfFn(571))(m_p, a0);  }
+	virtual int getPlotListColumn() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getPlotListColumn"); int r = ((int (__cdecl*)(void*))coreIfFn(572))(m_p); return r; }
+	virtual void verifyPlotListColumn() { CORE_PROF("iface CvDLLInterfaceIFaceBase::verifyPlotListColumn"); ((void (__cdecl*)(void*))coreIfFn(573))(m_p);  }
+	virtual int getPlotListOffset() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getPlotListOffset"); int r = ((int (__cdecl*)(void*))coreIfFn(574))(m_p); return r; }
+	virtual void unlockPopupHelp() { CORE_PROF("iface CvDLLInterfaceIFaceBase::unlockPopupHelp"); ((void (__cdecl*)(void*))coreIfFn(575))(m_p);  }
+	virtual void showDetails(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::showDetails"); ((void (__cdecl*)(void*, bool))coreIfFn(576))(m_p, a0);  }
+	virtual void showAdminDetails() { CORE_PROF("iface CvDLLInterfaceIFaceBase::showAdminDetails"); ((void (__cdecl*)(void*))coreIfFn(577))(m_p);  }
+	virtual void toggleClockAlarm(bool a0, int a1, int a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::toggleClockAlarm"); ((void (__cdecl*)(void*, bool, int, int))coreIfFn(578))(m_p, a0, a1, a2);  }
+	virtual bool isClockAlarmOn() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isClockAlarmOn"); bool r = ((bool (__cdecl*)(void*))coreIfFn(579))(m_p); return r; }
+	virtual void setScreenDying(int a0, bool a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setScreenDying"); ((void (__cdecl*)(void*, int, bool))coreIfFn(580))(m_p, a0, a1);  }
+	virtual bool isExitingToMainMenu() { CORE_PROF("iface CvDLLInterfaceIFaceBase::isExitingToMainMenu"); bool r = ((bool (__cdecl*)(void*))coreIfFn(581))(m_p); return r; }
+	virtual void exitingToMainMenu(const char * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::exitingToMainMenu"); ((void (__cdecl*)(void*, const char *))coreIfFn(582))(m_p, a0);  }
+	virtual void setWorldBuilder(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setWorldBuilder"); ((void (__cdecl*)(void*, bool))coreIfFn(583))(m_p, a0);  }
+	virtual int getFontLeftJustify() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getFontLeftJustify"); int r = ((int (__cdecl*)(void*))coreIfFn(584))(m_p); return r; }
+	virtual int getFontRightJustify() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getFontRightJustify"); int r = ((int (__cdecl*)(void*))coreIfFn(585))(m_p); return r; }
+	virtual int getFontCenterJustify() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getFontCenterJustify"); int r = ((int (__cdecl*)(void*))coreIfFn(586))(m_p); return r; }
+	virtual int getFontCenterVertically() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getFontCenterVertically"); int r = ((int (__cdecl*)(void*))coreIfFn(587))(m_p); return r; }
+	virtual int getFontAdditive() { CORE_PROF("iface CvDLLInterfaceIFaceBase::getFontAdditive"); int r = ((int (__cdecl*)(void*))coreIfFn(588))(m_p); return r; }
+	virtual void popupSetHeaderString(CvPopup * a0, CvWString a1, unsigned int a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetHeaderString"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, unsigned int))coreIfFn(589))(m_p, a0, p1, n1, a2);  }
+	virtual void popupSetBodyString(CvPopup * a0, CvWString a1, unsigned int a2, char * a3, CvWString a4) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetBodyString"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, unsigned int, char *, const void*, int))coreIfFn(590))(m_p, a0, p1, n1, a2, a3, p4, n4);  }
+	virtual void popupLaunch(CvPopup * a0, bool a1, PopupStates a2, int a3) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupLaunch"); ((void (__cdecl*)(void*, CvPopup *, bool, PopupStates, int))coreIfFn(591))(m_p, a0, a1, a2, a3);  }
+	virtual void popupSetPopupType(CvPopup * a0, PopupEventTypes a1, const char * a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetPopupType"); ((void (__cdecl*)(void*, CvPopup *, PopupEventTypes, const char *))coreIfFn(592))(m_p, a0, a1, a2);  }
+	virtual void popupSetStyle(CvPopup * a0, const char * a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetStyle"); ((void (__cdecl*)(void*, CvPopup *, const char *))coreIfFn(593))(m_p, a0, a1);  }
+	virtual void popupAddDDS(CvPopup * a0, const char * a1, int a2, int a3, CvWString a4) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupAddDDS"); const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, const char *, int, int, const void*, int))coreIfFn(594))(m_p, a0, a1, a2, a3, p4, n4);  }
+	virtual void popupAddSeparator(CvPopup * a0, int a1) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupAddSeparator"); ((void (__cdecl*)(void*, CvPopup *, int))coreIfFn(595))(m_p, a0, a1);  }
+	virtual void popupAddGenericButton(CvPopup * a0, CvWString a1, const char * a2, int a3, WidgetTypes a4, int a5, int a6, bool a7, PopupControlLayout a8, unsigned int a9) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupAddGenericButton"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, const char *, int, WidgetTypes, int, int, bool, PopupControlLayout, unsigned int))coreIfFn(596))(m_p, a0, p1, n1, a2, a3, a4, a5, a6, a7, a8, a9);  }
+	virtual void popupCreateEditBox(CvPopup * a0, CvWString a1, WidgetTypes a2, CvWString a3, int a4, PopupControlLayout a5, unsigned int a6, unsigned int a7) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupCreateEditBox"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); const void* p3 = (const void*)a3.c_str(); int n3 = (int)a3.size(); ((void (__cdecl*)(void*, CvPopup *, const void*, int, WidgetTypes, const void*, int, int, PopupControlLayout, unsigned int, unsigned int))coreIfFn(597))(m_p, a0, p1, n1, a2, p3, n3, a4, a5, a6, a7);  }
+	virtual void popupEnableEditBox(CvPopup * a0, int a1, bool a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupEnableEditBox"); ((void (__cdecl*)(void*, CvPopup *, int, bool))coreIfFn(598))(m_p, a0, a1, a2);  }
+	virtual void popupCreateRadioButtons(CvPopup * a0, int a1, int a2, WidgetTypes a3, PopupControlLayout a4) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupCreateRadioButtons"); ((void (__cdecl*)(void*, CvPopup *, int, int, WidgetTypes, PopupControlLayout))coreIfFn(599))(m_p, a0, a1, a2, a3, a4);  }
+	virtual void popupSetRadioButtonText(CvPopup * a0, int a1, CvWString a2, int a3, CvWString a4) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetRadioButtonText"); const void* p2 = (const void*)a2.c_str(); int n2 = (int)a2.size(); const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, int, const void*, int, int, const void*, int))coreIfFn(600))(m_p, a0, a1, p2, n2, a3, p4, n4);  }
+	virtual void popupCreateCheckBoxes(CvPopup * a0, int a1, int a2, WidgetTypes a3, PopupControlLayout a4) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupCreateCheckBoxes"); ((void (__cdecl*)(void*, CvPopup *, int, int, WidgetTypes, PopupControlLayout))coreIfFn(601))(m_p, a0, a1, a2, a3, a4);  }
+	virtual void popupSetCheckBoxText(CvPopup * a0, int a1, CvWString a2, int a3, CvWString a4) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetCheckBoxText"); const void* p2 = (const void*)a2.c_str(); int n2 = (int)a2.size(); const void* p4 = (const void*)a4.c_str(); int n4 = (int)a4.size(); ((void (__cdecl*)(void*, CvPopup *, int, const void*, int, int, const void*, int))coreIfFn(602))(m_p, a0, a1, p2, n2, a3, p4, n4);  }
+	virtual void popupSetCheckBoxState(CvPopup * a0, int a1, bool a2, int a3) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetCheckBoxState"); ((void (__cdecl*)(void*, CvPopup *, int, bool, int))coreIfFn(603))(m_p, a0, a1, a2, a3);  }
+	virtual void popupSetAsCancelled(CvPopup * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupSetAsCancelled"); ((void (__cdecl*)(void*, CvPopup *))coreIfFn(604))(m_p, a0);  }
+	virtual bool popupIsDying(CvPopup * a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::popupIsDying"); bool r = ((bool (__cdecl*)(void*, CvPopup *))coreIfFn(605))(m_p, a0); return r; }
+	virtual void setCityTabSelectionRow(CityTabTypes a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setCityTabSelectionRow"); ((void (__cdecl*)(void*, CityTabTypes))coreIfFn(606))(m_p, a0);  }
+	virtual bool noTechSplash() { CORE_PROF("iface CvDLLInterfaceIFaceBase::noTechSplash"); bool r = ((bool (__cdecl*)(void*))coreIfFn(607))(m_p); return r; }
+	virtual bool isInAdvancedStart() const { CORE_PROF("iface CvDLLInterfaceIFaceBase::isInAdvancedStart"); bool r = ((bool (__cdecl*)(void*))coreIfFn(608))(m_p); return r; }
+	virtual void setInAdvancedStart(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setInAdvancedStart"); ((void (__cdecl*)(void*, bool))coreIfFn(609))(m_p, a0);  }
+	virtual bool isSpaceshipScreenUp() const { CORE_PROF("iface CvDLLInterfaceIFaceBase::isSpaceshipScreenUp"); bool r = ((bool (__cdecl*)(void*))coreIfFn(610))(m_p); return r; }
+	virtual bool isDebugMenuCreated() const { CORE_PROF("iface CvDLLInterfaceIFaceBase::isDebugMenuCreated"); bool r = ((bool (__cdecl*)(void*))coreIfFn(611))(m_p); return r; }
+	virtual void setBusy(bool a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::setBusy"); ((void (__cdecl*)(void*, bool))coreIfFn(612))(m_p, a0);  }
+	virtual void getInterfaceScreenIdsForInput(std::vector<int> & a0) { CORE_PROF("iface CvDLLInterfaceIFaceBase::getInterfaceScreenIdsForInput"); ShimSerW w0; ShimSerT< std::vector<int> >::put(w0, a0); int n0 = (int)w0.b.size(); ShimStrSink s0 = { &coreSerSink< std::vector<int> >, (void*)&a0 }; ((void (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(613))(m_p, w0.b.empty() ? (const void*)"" : (const void*)&w0.b[0], n0, s0);  }
+	virtual void doPing(int a0, int a1, PlayerTypes a2) { CORE_PROF("iface CvDLLInterfaceIFaceBase::doPing"); ((void (__cdecl*)(void*, int, int, PlayerTypes))coreIfFn(614))(m_p, a0, a1, a2);  }
 };
 
 class CoreW_CvDLLPlotBuilderIFaceBase : public CvDLLPlotBuilderIFaceBase
@@ -753,35 +754,35 @@ class CoreW_CvDLLPlotBuilderIFaceBase : public CvDLLPlotBuilderIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLPlotBuilderIFaceBase() : m_p(0) {}
-	virtual void init(CvPlotBuilder * a0, CvPlot * a1) { ((void (__cdecl*)(void*, CvPlotBuilder *, CvPlot *))coreIfFn(615))(m_p, a0, a1);  }
-	virtual CvPlotBuilder * create() { CvPlotBuilder * r = ((CvPlotBuilder * (__cdecl*)(void*))coreIfFn(616))(m_p); return r; }
-	virtual void destroy(CvPlotBuilder *& a0, bool a1) { ((void (__cdecl*)(void*, CvPlotBuilder **, bool))coreIfFn(617))(m_p, &a0, a1);  }
-	virtual void removeEntity(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(618))(m_p, a0);  }
-	virtual void addEntity(CvEntity * a0, unsigned int a1) { ((void (__cdecl*)(void*, CvEntity *, unsigned int))coreIfFn(619))(m_p, a0, a1);  }
-	virtual void setup(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(620))(m_p, a0);  }
-	virtual void setVisible(CvEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvEntity *, bool))coreIfFn(621))(m_p, a0, a1);  }
-	virtual void createCityEntity(CvCity * a0) { ((void (__cdecl*)(void*, CvCity *))coreIfFn(622))(m_p, a0);  }
-	virtual void createUnitEntity(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(623))(m_p, a0);  }
-	virtual void destroyEntity(CvEntity *& a0, bool a1) { ((void (__cdecl*)(void*, CvEntity **, bool))coreIfFn(624))(m_p, &a0, a1);  }
-	virtual void updatePosition(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(625))(m_p, a0);  }
-	virtual void setupFloodPlains(CvRiver * a0) { ((void (__cdecl*)(void*, CvRiver *))coreIfFn(626))(m_p, a0);  }
-	virtual bool IsSelected(const CvEntity * a0) const { bool r = ((bool (__cdecl*)(void*, const CvEntity *))coreIfFn(627))(m_p, a0); return r; }
-	virtual void PlayAnimation(CvEntity * a0, AnimationTypes a1, float a2, bool a3, int a4, float a5, float a6) { ((void (__cdecl*)(void*, CvEntity *, AnimationTypes, float, bool, int, float, float))coreIfFn(628))(m_p, a0, a1, a2, a3, a4, a5, a6);  }
-	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { ((void (__cdecl*)(void*, CvEntity *, AnimationTypes))coreIfFn(629))(m_p, a0, a1);  }
-	virtual void StopAnimation(CvEntity * a0) { ((void (__cdecl*)(void*, CvEntity *))coreIfFn(630))(m_p, a0);  }
-	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { ((void (__cdecl*)(void*, CvUnitEntity *, MissionTypes))coreIfFn(631))(m_p, a0, a1);  }
-	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(632))(m_p, a0, a1);  }
-	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(633))(m_p, a0, a1);  }
-	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { ((void (__cdecl*)(void*, CvUnitEntity *, float, bool))coreIfFn(634))(m_p, a0, a1, a2);  }
-	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(635))(m_p, a0, a1);  }
-	virtual void AddMission(const CvMissionDefinition * a0) { ((void (__cdecl*)(void*, const CvMissionDefinition *))coreIfFn(636))(m_p, a0);  }
-	virtual void RemoveUnitFromBattle(CvUnit * a0) { ((void (__cdecl*)(void*, CvUnit *))coreIfFn(637))(m_p, a0);  }
-	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(638))(m_p, a0, a1);  }
-	virtual void updateEnemyGlow(CvUnitEntity * a0) { ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(639))(m_p, a0);  }
-	virtual void updatePromotionLayers(CvUnitEntity * a0) { ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(640))(m_p, a0);  }
-	virtual void updateGraphicEra(CvUnitEntity * a0, EraTypes a1) { ((void (__cdecl*)(void*, CvUnitEntity *, EraTypes))coreIfFn(641))(m_p, a0, a1);  }
-	virtual void SetSiegeTower(CvUnitEntity * a0, bool a1) { ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(642))(m_p, a0, a1);  }
-	virtual bool GetSiegeTower(CvUnitEntity * a0) { bool r = ((bool (__cdecl*)(void*, CvUnitEntity *))coreIfFn(643))(m_p, a0); return r; }
+	virtual void init(CvPlotBuilder * a0, CvPlot * a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::init"); ((void (__cdecl*)(void*, CvPlotBuilder *, CvPlot *))coreIfFn(615))(m_p, a0, a1);  }
+	virtual CvPlotBuilder * create() { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::create"); CvPlotBuilder * r = ((CvPlotBuilder * (__cdecl*)(void*))coreIfFn(616))(m_p); return r; }
+	virtual void destroy(CvPlotBuilder *& a0, bool a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::destroy"); ((void (__cdecl*)(void*, CvPlotBuilder **, bool))coreIfFn(617))(m_p, &a0, a1);  }
+	virtual void removeEntity(CvEntity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::removeEntity"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(618))(m_p, a0);  }
+	virtual void addEntity(CvEntity * a0, unsigned int a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::addEntity"); ((void (__cdecl*)(void*, CvEntity *, unsigned int))coreIfFn(619))(m_p, a0, a1);  }
+	virtual void setup(CvEntity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::setup"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(620))(m_p, a0);  }
+	virtual void setVisible(CvEntity * a0, bool a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::setVisible"); ((void (__cdecl*)(void*, CvEntity *, bool))coreIfFn(621))(m_p, a0, a1);  }
+	virtual void createCityEntity(CvCity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::createCityEntity"); ((void (__cdecl*)(void*, CvCity *))coreIfFn(622))(m_p, a0);  }
+	virtual void createUnitEntity(CvUnit * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::createUnitEntity"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(623))(m_p, a0);  }
+	virtual void destroyEntity(CvEntity *& a0, bool a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::destroyEntity"); ((void (__cdecl*)(void*, CvEntity **, bool))coreIfFn(624))(m_p, &a0, a1);  }
+	virtual void updatePosition(CvEntity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::updatePosition"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(625))(m_p, a0);  }
+	virtual void setupFloodPlains(CvRiver * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::setupFloodPlains"); ((void (__cdecl*)(void*, CvRiver *))coreIfFn(626))(m_p, a0);  }
+	virtual bool IsSelected(const CvEntity * a0) const { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::IsSelected"); bool r = ((bool (__cdecl*)(void*, const CvEntity *))coreIfFn(627))(m_p, a0); return r; }
+	virtual void PlayAnimation(CvEntity * a0, AnimationTypes a1, float a2, bool a3, int a4, float a5, float a6) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::PlayAnimation"); ((void (__cdecl*)(void*, CvEntity *, AnimationTypes, float, bool, int, float, float))coreIfFn(628))(m_p, a0, a1, a2, a3, a4, a5, a6);  }
+	virtual void StopAnimation(CvEntity * a0, AnimationTypes a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::StopAnimation"); ((void (__cdecl*)(void*, CvEntity *, AnimationTypes))coreIfFn(629))(m_p, a0, a1);  }
+	virtual void StopAnimation(CvEntity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::StopAnimation"); ((void (__cdecl*)(void*, CvEntity *))coreIfFn(630))(m_p, a0);  }
+	virtual void NotifyEntity(CvUnitEntity * a0, MissionTypes a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::NotifyEntity"); ((void (__cdecl*)(void*, CvUnitEntity *, MissionTypes))coreIfFn(631))(m_p, a0, a1);  }
+	virtual void MoveTo(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::MoveTo"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(632))(m_p, a0, a1);  }
+	virtual void QueueMove(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::QueueMove"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(633))(m_p, a0, a1);  }
+	virtual void ExecuteMove(CvUnitEntity * a0, float a1, bool a2) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::ExecuteMove"); ((void (__cdecl*)(void*, CvUnitEntity *, float, bool))coreIfFn(634))(m_p, a0, a1, a2);  }
+	virtual void SetPosition(CvUnitEntity * a0, const CvPlot * a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::SetPosition"); ((void (__cdecl*)(void*, CvUnitEntity *, const CvPlot *))coreIfFn(635))(m_p, a0, a1);  }
+	virtual void AddMission(const CvMissionDefinition * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::AddMission"); ((void (__cdecl*)(void*, const CvMissionDefinition *))coreIfFn(636))(m_p, a0);  }
+	virtual void RemoveUnitFromBattle(CvUnit * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::RemoveUnitFromBattle"); ((void (__cdecl*)(void*, CvUnit *))coreIfFn(637))(m_p, a0);  }
+	virtual void showPromotionGlow(CvUnitEntity * a0, bool a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::showPromotionGlow"); ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(638))(m_p, a0, a1);  }
+	virtual void updateEnemyGlow(CvUnitEntity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::updateEnemyGlow"); ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(639))(m_p, a0);  }
+	virtual void updatePromotionLayers(CvUnitEntity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::updatePromotionLayers"); ((void (__cdecl*)(void*, CvUnitEntity *))coreIfFn(640))(m_p, a0);  }
+	virtual void updateGraphicEra(CvUnitEntity * a0, EraTypes a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::updateGraphicEra"); ((void (__cdecl*)(void*, CvUnitEntity *, EraTypes))coreIfFn(641))(m_p, a0, a1);  }
+	virtual void SetSiegeTower(CvUnitEntity * a0, bool a1) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::SetSiegeTower"); ((void (__cdecl*)(void*, CvUnitEntity *, bool))coreIfFn(642))(m_p, a0, a1);  }
+	virtual bool GetSiegeTower(CvUnitEntity * a0) { CORE_PROF("iface CvDLLPlotBuilderIFaceBase::GetSiegeTower"); bool r = ((bool (__cdecl*)(void*, CvUnitEntity *))coreIfFn(643))(m_p, a0); return r; }
 };
 
 class CoreW_CvDLLSymbolIFaceBase : public CvDLLSymbolIFaceBase
@@ -789,17 +790,17 @@ class CoreW_CvDLLSymbolIFaceBase : public CvDLLSymbolIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLSymbolIFaceBase() : m_p(0) {}
-	virtual void init(CvSymbol * a0, int a1, int a2, int a3, CvPlot * a4) { ((void (__cdecl*)(void*, CvSymbol *, int, int, int, CvPlot *))coreIfFn(644))(m_p, a0, a1, a2, a3, a4);  }
-	virtual CvSymbol * createSymbol() { CvSymbol * r = ((CvSymbol * (__cdecl*)(void*))coreIfFn(645))(m_p); return r; }
-	virtual void destroy(CvSymbol *& a0, bool a1) { ((void (__cdecl*)(void*, CvSymbol **, bool))coreIfFn(646))(m_p, &a0, a1);  }
-	virtual void setAlpha(CvSymbol * a0, float a1) { ((void (__cdecl*)(void*, CvSymbol *, float))coreIfFn(647))(m_p, a0, a1);  }
-	virtual void setScale(CvSymbol * a0, float a1) { ((void (__cdecl*)(void*, CvSymbol *, float))coreIfFn(648))(m_p, a0, a1);  }
-	virtual void Hide(CvSymbol * a0, bool a1) { ((void (__cdecl*)(void*, CvSymbol *, bool))coreIfFn(649))(m_p, a0, a1);  }
-	virtual bool IsHidden(CvSymbol * a0) { bool r = ((bool (__cdecl*)(void*, CvSymbol *))coreIfFn(650))(m_p, a0); return r; }
-	virtual void updatePosition(CvSymbol * a0) { ((void (__cdecl*)(void*, CvSymbol *))coreIfFn(651))(m_p, a0);  }
-	virtual int getID(CvSymbol * a0) { int r = ((int (__cdecl*)(void*, CvSymbol *))coreIfFn(652))(m_p, a0); return r; }
-	virtual SymbolTypes getSymbol(CvSymbol * a0) { SymbolTypes r = ((SymbolTypes (__cdecl*)(void*, CvSymbol *))coreIfFn(653))(m_p, a0); return r; }
-	virtual void setTypeYield(CvSymbol * a0, int a1, int a2) { ((void (__cdecl*)(void*, CvSymbol *, int, int))coreIfFn(654))(m_p, a0, a1, a2);  }
+	virtual void init(CvSymbol * a0, int a1, int a2, int a3, CvPlot * a4) { CORE_PROF("iface CvDLLSymbolIFaceBase::init"); ((void (__cdecl*)(void*, CvSymbol *, int, int, int, CvPlot *))coreIfFn(644))(m_p, a0, a1, a2, a3, a4);  }
+	virtual CvSymbol * createSymbol() { CORE_PROF("iface CvDLLSymbolIFaceBase::createSymbol"); CvSymbol * r = ((CvSymbol * (__cdecl*)(void*))coreIfFn(645))(m_p); return r; }
+	virtual void destroy(CvSymbol *& a0, bool a1) { CORE_PROF("iface CvDLLSymbolIFaceBase::destroy"); ((void (__cdecl*)(void*, CvSymbol **, bool))coreIfFn(646))(m_p, &a0, a1);  }
+	virtual void setAlpha(CvSymbol * a0, float a1) { CORE_PROF("iface CvDLLSymbolIFaceBase::setAlpha"); ((void (__cdecl*)(void*, CvSymbol *, float))coreIfFn(647))(m_p, a0, a1);  }
+	virtual void setScale(CvSymbol * a0, float a1) { CORE_PROF("iface CvDLLSymbolIFaceBase::setScale"); ((void (__cdecl*)(void*, CvSymbol *, float))coreIfFn(648))(m_p, a0, a1);  }
+	virtual void Hide(CvSymbol * a0, bool a1) { CORE_PROF("iface CvDLLSymbolIFaceBase::Hide"); ((void (__cdecl*)(void*, CvSymbol *, bool))coreIfFn(649))(m_p, a0, a1);  }
+	virtual bool IsHidden(CvSymbol * a0) { CORE_PROF("iface CvDLLSymbolIFaceBase::IsHidden"); bool r = ((bool (__cdecl*)(void*, CvSymbol *))coreIfFn(650))(m_p, a0); return r; }
+	virtual void updatePosition(CvSymbol * a0) { CORE_PROF("iface CvDLLSymbolIFaceBase::updatePosition"); ((void (__cdecl*)(void*, CvSymbol *))coreIfFn(651))(m_p, a0);  }
+	virtual int getID(CvSymbol * a0) { CORE_PROF("iface CvDLLSymbolIFaceBase::getID"); int r = ((int (__cdecl*)(void*, CvSymbol *))coreIfFn(652))(m_p, a0); return r; }
+	virtual SymbolTypes getSymbol(CvSymbol * a0) { CORE_PROF("iface CvDLLSymbolIFaceBase::getSymbol"); SymbolTypes r = ((SymbolTypes (__cdecl*)(void*, CvSymbol *))coreIfFn(653))(m_p, a0); return r; }
+	virtual void setTypeYield(CvSymbol * a0, int a1, int a2) { CORE_PROF("iface CvDLLSymbolIFaceBase::setTypeYield"); ((void (__cdecl*)(void*, CvSymbol *, int, int))coreIfFn(654))(m_p, a0, a1, a2);  }
 };
 
 class CoreW_CvDLLFeatureIFaceBase : public CvDLLFeatureIFaceBase
@@ -807,18 +808,18 @@ class CoreW_CvDLLFeatureIFaceBase : public CvDLLFeatureIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLFeatureIFaceBase() : m_p(0) {}
-	virtual CvFeature * createFeature() { CvFeature * r = ((CvFeature * (__cdecl*)(void*))coreIfFn(655))(m_p); return r; }
-	virtual void init(CvFeature * a0, int a1, int a2, int a3, CvPlot * a4) { ((void (__cdecl*)(void*, CvFeature *, int, int, int, CvPlot *))coreIfFn(656))(m_p, a0, a1, a2, a3, a4);  }
-	virtual FeatureTypes getFeature(CvFeature * a0) { FeatureTypes r = ((FeatureTypes (__cdecl*)(void*, CvFeature *))coreIfFn(657))(m_p, a0); return r; }
-	virtual void setDummyVisibility(CvFeature * a0, const char * a1, bool a2) { ((void (__cdecl*)(void*, CvFeature *, const char *, bool))coreIfFn(658))(m_p, a0, a1, a2);  }
-	virtual void addDummyModel(CvFeature * a0, const char * a1, const char * a2) { ((void (__cdecl*)(void*, CvFeature *, const char *, const char *))coreIfFn(659))(m_p, a0, a1, a2);  }
-	virtual void setDummyTexture(CvFeature * a0, const char * a1, const char * a2) { ((void (__cdecl*)(void*, CvFeature *, const char *, const char *))coreIfFn(660))(m_p, a0, a1, a2);  }
-	virtual CvString pickDummyTag(CvFeature * a0, int a1, int a2) { CvString r; ShimStrSink rs = { &coreStrSinkA, &r }; ((void (__cdecl*)(void*, CvFeature *, int, int, ShimStrSink))coreIfFn(661))(m_p, a0, a1, a2, rs); return r; }
-	virtual void resetModel(CvFeature * a0) { ((void (__cdecl*)(void*, CvFeature *))coreIfFn(662))(m_p, a0);  }
-	virtual void destroy(CvFeature *& a0, bool a1) { ((void (__cdecl*)(void*, CvFeature **, bool))coreIfFn(663))(m_p, &a0, a1);  }
-	virtual void Hide(CvFeature * a0, bool a1) { ((void (__cdecl*)(void*, CvFeature *, bool))coreIfFn(664))(m_p, a0, a1);  }
-	virtual bool IsHidden(CvFeature * a0) { bool r = ((bool (__cdecl*)(void*, CvFeature *))coreIfFn(665))(m_p, a0); return r; }
-	virtual void updatePosition(CvFeature * a0) { ((void (__cdecl*)(void*, CvFeature *))coreIfFn(666))(m_p, a0);  }
+	virtual CvFeature * createFeature() { CORE_PROF("iface CvDLLFeatureIFaceBase::createFeature"); CvFeature * r = ((CvFeature * (__cdecl*)(void*))coreIfFn(655))(m_p); return r; }
+	virtual void init(CvFeature * a0, int a1, int a2, int a3, CvPlot * a4) { CORE_PROF("iface CvDLLFeatureIFaceBase::init"); ((void (__cdecl*)(void*, CvFeature *, int, int, int, CvPlot *))coreIfFn(656))(m_p, a0, a1, a2, a3, a4);  }
+	virtual FeatureTypes getFeature(CvFeature * a0) { CORE_PROF("iface CvDLLFeatureIFaceBase::getFeature"); FeatureTypes r = ((FeatureTypes (__cdecl*)(void*, CvFeature *))coreIfFn(657))(m_p, a0); return r; }
+	virtual void setDummyVisibility(CvFeature * a0, const char * a1, bool a2) { CORE_PROF("iface CvDLLFeatureIFaceBase::setDummyVisibility"); ((void (__cdecl*)(void*, CvFeature *, const char *, bool))coreIfFn(658))(m_p, a0, a1, a2);  }
+	virtual void addDummyModel(CvFeature * a0, const char * a1, const char * a2) { CORE_PROF("iface CvDLLFeatureIFaceBase::addDummyModel"); ((void (__cdecl*)(void*, CvFeature *, const char *, const char *))coreIfFn(659))(m_p, a0, a1, a2);  }
+	virtual void setDummyTexture(CvFeature * a0, const char * a1, const char * a2) { CORE_PROF("iface CvDLLFeatureIFaceBase::setDummyTexture"); ((void (__cdecl*)(void*, CvFeature *, const char *, const char *))coreIfFn(660))(m_p, a0, a1, a2);  }
+	virtual CvString pickDummyTag(CvFeature * a0, int a1, int a2) { CORE_PROF("iface CvDLLFeatureIFaceBase::pickDummyTag"); CvString r; ShimStrSink rs = { &coreStrSinkA, &r }; ((void (__cdecl*)(void*, CvFeature *, int, int, ShimStrSink))coreIfFn(661))(m_p, a0, a1, a2, rs); return r; }
+	virtual void resetModel(CvFeature * a0) { CORE_PROF("iface CvDLLFeatureIFaceBase::resetModel"); ((void (__cdecl*)(void*, CvFeature *))coreIfFn(662))(m_p, a0);  }
+	virtual void destroy(CvFeature *& a0, bool a1) { CORE_PROF("iface CvDLLFeatureIFaceBase::destroy"); ((void (__cdecl*)(void*, CvFeature **, bool))coreIfFn(663))(m_p, &a0, a1);  }
+	virtual void Hide(CvFeature * a0, bool a1) { CORE_PROF("iface CvDLLFeatureIFaceBase::Hide"); ((void (__cdecl*)(void*, CvFeature *, bool))coreIfFn(664))(m_p, a0, a1);  }
+	virtual bool IsHidden(CvFeature * a0) { CORE_PROF("iface CvDLLFeatureIFaceBase::IsHidden"); bool r = ((bool (__cdecl*)(void*, CvFeature *))coreIfFn(665))(m_p, a0); return r; }
+	virtual void updatePosition(CvFeature * a0) { CORE_PROF("iface CvDLLFeatureIFaceBase::updatePosition"); ((void (__cdecl*)(void*, CvFeature *))coreIfFn(666))(m_p, a0);  }
 };
 
 class CoreW_CvDLLRouteIFaceBase : public CvDLLRouteIFaceBase
@@ -826,15 +827,15 @@ class CoreW_CvDLLRouteIFaceBase : public CvDLLRouteIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLRouteIFaceBase() : m_p(0) {}
-	virtual CvRoute * createRoute() { CvRoute * r = ((CvRoute * (__cdecl*)(void*))coreIfFn(667))(m_p); return r; }
-	virtual void init(CvRoute * a0, int a1, int a2, int a3, CvPlot * a4) { ((void (__cdecl*)(void*, CvRoute *, int, int, int, CvPlot *))coreIfFn(668))(m_p, a0, a1, a2, a3, a4);  }
-	virtual RouteTypes getRoute(CvRoute * a0) { RouteTypes r = ((RouteTypes (__cdecl*)(void*, CvRoute *))coreIfFn(669))(m_p, a0); return r; }
-	virtual void destroy(CvRoute *& a0, bool a1) { ((void (__cdecl*)(void*, CvRoute **, bool))coreIfFn(670))(m_p, &a0, a1);  }
-	virtual void Hide(CvRoute * a0, bool a1) { ((void (__cdecl*)(void*, CvRoute *, bool))coreIfFn(671))(m_p, a0, a1);  }
-	virtual bool IsHidden(CvRoute * a0) { bool r = ((bool (__cdecl*)(void*, CvRoute *))coreIfFn(672))(m_p, a0); return r; }
-	virtual void updatePosition(CvRoute * a0) { ((void (__cdecl*)(void*, CvRoute *))coreIfFn(673))(m_p, a0);  }
-	virtual int getConnectionMask(CvRoute * a0) { int r = ((int (__cdecl*)(void*, CvRoute *))coreIfFn(674))(m_p, a0); return r; }
-	virtual void updateGraphicEra(CvRoute * a0) { ((void (__cdecl*)(void*, CvRoute *))coreIfFn(675))(m_p, a0);  }
+	virtual CvRoute * createRoute() { CORE_PROF("iface CvDLLRouteIFaceBase::createRoute"); CvRoute * r = ((CvRoute * (__cdecl*)(void*))coreIfFn(667))(m_p); return r; }
+	virtual void init(CvRoute * a0, int a1, int a2, int a3, CvPlot * a4) { CORE_PROF("iface CvDLLRouteIFaceBase::init"); ((void (__cdecl*)(void*, CvRoute *, int, int, int, CvPlot *))coreIfFn(668))(m_p, a0, a1, a2, a3, a4);  }
+	virtual RouteTypes getRoute(CvRoute * a0) { CORE_PROF("iface CvDLLRouteIFaceBase::getRoute"); RouteTypes r = ((RouteTypes (__cdecl*)(void*, CvRoute *))coreIfFn(669))(m_p, a0); return r; }
+	virtual void destroy(CvRoute *& a0, bool a1) { CORE_PROF("iface CvDLLRouteIFaceBase::destroy"); ((void (__cdecl*)(void*, CvRoute **, bool))coreIfFn(670))(m_p, &a0, a1);  }
+	virtual void Hide(CvRoute * a0, bool a1) { CORE_PROF("iface CvDLLRouteIFaceBase::Hide"); ((void (__cdecl*)(void*, CvRoute *, bool))coreIfFn(671))(m_p, a0, a1);  }
+	virtual bool IsHidden(CvRoute * a0) { CORE_PROF("iface CvDLLRouteIFaceBase::IsHidden"); bool r = ((bool (__cdecl*)(void*, CvRoute *))coreIfFn(672))(m_p, a0); return r; }
+	virtual void updatePosition(CvRoute * a0) { CORE_PROF("iface CvDLLRouteIFaceBase::updatePosition"); ((void (__cdecl*)(void*, CvRoute *))coreIfFn(673))(m_p, a0);  }
+	virtual int getConnectionMask(CvRoute * a0) { CORE_PROF("iface CvDLLRouteIFaceBase::getConnectionMask"); int r = ((int (__cdecl*)(void*, CvRoute *))coreIfFn(674))(m_p, a0); return r; }
+	virtual void updateGraphicEra(CvRoute * a0) { CORE_PROF("iface CvDLLRouteIFaceBase::updateGraphicEra"); ((void (__cdecl*)(void*, CvRoute *))coreIfFn(675))(m_p, a0);  }
 };
 
 class CoreW_CvDLLRiverIFaceBase : public CvDLLRiverIFaceBase
@@ -842,12 +843,12 @@ class CoreW_CvDLLRiverIFaceBase : public CvDLLRiverIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLRiverIFaceBase() : m_p(0) {}
-	virtual CvRiver * createRiver() { CvRiver * r = ((CvRiver * (__cdecl*)(void*))coreIfFn(676))(m_p); return r; }
-	virtual void init(CvRiver * a0, int a1, int a2, int a3, CvPlot * a4) { ((void (__cdecl*)(void*, CvRiver *, int, int, int, CvPlot *))coreIfFn(677))(m_p, a0, a1, a2, a3, a4);  }
-	virtual void destroy(CvRiver *& a0, bool a1) { ((void (__cdecl*)(void*, CvRiver **, bool))coreIfFn(678))(m_p, &a0, a1);  }
-	virtual void Hide(CvRiver * a0, bool a1) { ((void (__cdecl*)(void*, CvRiver *, bool))coreIfFn(679))(m_p, a0, a1);  }
-	virtual bool IsHidden(CvRiver * a0) { bool r = ((bool (__cdecl*)(void*, CvRiver *))coreIfFn(680))(m_p, a0); return r; }
-	virtual void updatePosition(CvRiver * a0) { ((void (__cdecl*)(void*, CvRiver *))coreIfFn(681))(m_p, a0);  }
+	virtual CvRiver * createRiver() { CORE_PROF("iface CvDLLRiverIFaceBase::createRiver"); CvRiver * r = ((CvRiver * (__cdecl*)(void*))coreIfFn(676))(m_p); return r; }
+	virtual void init(CvRiver * a0, int a1, int a2, int a3, CvPlot * a4) { CORE_PROF("iface CvDLLRiverIFaceBase::init"); ((void (__cdecl*)(void*, CvRiver *, int, int, int, CvPlot *))coreIfFn(677))(m_p, a0, a1, a2, a3, a4);  }
+	virtual void destroy(CvRiver *& a0, bool a1) { CORE_PROF("iface CvDLLRiverIFaceBase::destroy"); ((void (__cdecl*)(void*, CvRiver **, bool))coreIfFn(678))(m_p, &a0, a1);  }
+	virtual void Hide(CvRiver * a0, bool a1) { CORE_PROF("iface CvDLLRiverIFaceBase::Hide"); ((void (__cdecl*)(void*, CvRiver *, bool))coreIfFn(679))(m_p, a0, a1);  }
+	virtual bool IsHidden(CvRiver * a0) { CORE_PROF("iface CvDLLRiverIFaceBase::IsHidden"); bool r = ((bool (__cdecl*)(void*, CvRiver *))coreIfFn(680))(m_p, a0); return r; }
+	virtual void updatePosition(CvRiver * a0) { CORE_PROF("iface CvDLLRiverIFaceBase::updatePosition"); ((void (__cdecl*)(void*, CvRiver *))coreIfFn(681))(m_p, a0);  }
 };
 
 class CoreW_CvDLLXmlIFaceBase : public CvDLLXmlIFaceBase
@@ -855,48 +856,48 @@ class CoreW_CvDLLXmlIFaceBase : public CvDLLXmlIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLXmlIFaceBase() : m_p(0) {}
-	virtual FXml * CreateFXml(FXmlSchemaCache * a0) { FXml * r = ((FXml * (__cdecl*)(void*, FXmlSchemaCache *))coreIfFn(682))(m_p, a0); return r; }
-	virtual void DestroyFXml(FXml *& a0) { ((void (__cdecl*)(void*, FXml **))coreIfFn(683))(m_p, &a0);  }
-	virtual void DestroyFXmlSchemaCache(FXmlSchemaCache *& a0) { ((void (__cdecl*)(void*, FXmlSchemaCache **))coreIfFn(684))(m_p, &a0);  }
-	virtual FXmlSchemaCache * CreateFXmlSchemaCache() { FXmlSchemaCache * r = ((FXmlSchemaCache * (__cdecl*)(void*))coreIfFn(685))(m_p); return r; }
-	virtual bool LoadXml(FXml * a0, const char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, const char *))coreIfFn(686))(m_p, a0, a1); return r; }
-	virtual bool Validate(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(687))(m_p, a0, a1); return r; }
-	virtual bool LocateNode(FXml * a0, const char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, const char *))coreIfFn(688))(m_p, a0, a1); return r; }
-	virtual bool LocateFirstSiblingNodeByTagName(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(689))(m_p, a0, a1); return r; }
-	virtual bool LocateNextSiblingNodeByTagName(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(690))(m_p, a0, a1); return r; }
-	virtual bool NextSibling(FXml * a0) { bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(691))(m_p, a0); return r; }
-	virtual bool PrevSibling(FXml * a0) { bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(692))(m_p, a0); return r; }
-	virtual bool SetToChild(FXml * a0) { bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(693))(m_p, a0); return r; }
-	virtual bool SetToChildByTagName(FXml * a0, const char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, const char *))coreIfFn(694))(m_p, a0, a1); return r; }
-	virtual bool SetToParent(FXml * a0) { bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(695))(m_p, a0); return r; }
-	virtual bool AddChildNode(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(696))(m_p, a0, a1); return r; }
-	virtual bool AddSiblingNodeBefore(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(697))(m_p, a0, a1); return r; }
-	virtual bool AddSiblingNodeAfter(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(698))(m_p, a0, a1); return r; }
-	virtual bool WriteXml(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(699))(m_p, a0, a1); return r; }
-	virtual bool SetInsertedNodeAttribute(FXml * a0, char * a1, char * a2) { bool r = ((bool (__cdecl*)(void*, FXml *, char *, char *))coreIfFn(700))(m_p, a0, a1, a2); return r; }
-	virtual int GetLastNodeTextSize(FXml * a0) { int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(701))(m_p, a0); return r; }
-	virtual bool GetLastNodeText(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(702))(m_p, a0, a1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, std::basic_string<char> & a1) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ShimStrSink s1 = { &coreStrSinkA, (void*)&a1 }; bool r = ((bool (__cdecl*)(void*, FXml *, const void*, int, ShimStrSink))coreIfFn(703))(m_p, a0, p1, n1, s1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, std::basic_string<unsigned short> & a1) { const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ShimStrSink s1 = { &coreStrSinkW, (void*)&a1 }; bool r = ((bool (__cdecl*)(void*, FXml *, const void*, int, ShimStrSink))coreIfFn(704))(m_p, a0, p1, n1, s1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(705))(m_p, a0, a1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, unsigned short * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, unsigned short *))coreIfFn(706))(m_p, a0, a1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, bool * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, bool *))coreIfFn(707))(m_p, a0, a1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, int * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, int *))coreIfFn(708))(m_p, a0, a1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, float * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, float *))coreIfFn(709))(m_p, a0, a1); return r; }
-	virtual bool GetLastNodeValue(FXml * a0, unsigned int * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, unsigned int *))coreIfFn(710))(m_p, a0, a1); return r; }
-	virtual int GetInsertedNodeTextSize(FXml * a0) { int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(711))(m_p, a0); return r; }
-	virtual bool GetInsertedNodeText(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(712))(m_p, a0, a1); return r; }
-	virtual bool SetInsertedNodeText(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(713))(m_p, a0, a1); return r; }
-	virtual bool GetLastLocatedNodeType(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(714))(m_p, a0, a1); return r; }
-	virtual bool GetLastInsertedNodeType(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(715))(m_p, a0, a1); return r; }
-	virtual bool IsLastLocatedNodeCommentNode(FXml * a0) { bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(716))(m_p, a0); return r; }
-	virtual int NumOfElementsByTagName(FXml * a0, char * a1) { int r = ((int (__cdecl*)(void*, FXml *, char *))coreIfFn(717))(m_p, a0, a1); return r; }
-	virtual int NumOfChildrenByTagName(FXml * a0, const char * a1) { int r = ((int (__cdecl*)(void*, FXml *, const char *))coreIfFn(718))(m_p, a0, a1); return r; }
-	virtual int GetNumSiblings(FXml * a0) { int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(719))(m_p, a0); return r; }
-	virtual int GetNumChildren(FXml * a0) { int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(720))(m_p, a0); return r; }
-	virtual bool GetLastLocatedNodeTagName(FXml * a0, char * a1) { bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(721))(m_p, a0, a1); return r; }
-	virtual bool IsAllowXMLCaching() { bool r = ((bool (__cdecl*)(void*))coreIfFn(722))(m_p); return r; }
-	virtual void MapChildren(FXml * a0) { ((void (__cdecl*)(void*, FXml *))coreIfFn(723))(m_p, a0);  }
+	virtual FXml * CreateFXml(FXmlSchemaCache * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::CreateFXml"); FXml * r = ((FXml * (__cdecl*)(void*, FXmlSchemaCache *))coreIfFn(682))(m_p, a0); return r; }
+	virtual void DestroyFXml(FXml *& a0) { CORE_PROF("iface CvDLLXmlIFaceBase::DestroyFXml"); ((void (__cdecl*)(void*, FXml **))coreIfFn(683))(m_p, &a0);  }
+	virtual void DestroyFXmlSchemaCache(FXmlSchemaCache *& a0) { CORE_PROF("iface CvDLLXmlIFaceBase::DestroyFXmlSchemaCache"); ((void (__cdecl*)(void*, FXmlSchemaCache **))coreIfFn(684))(m_p, &a0);  }
+	virtual FXmlSchemaCache * CreateFXmlSchemaCache() { CORE_PROF("iface CvDLLXmlIFaceBase::CreateFXmlSchemaCache"); FXmlSchemaCache * r = ((FXmlSchemaCache * (__cdecl*)(void*))coreIfFn(685))(m_p); return r; }
+	virtual bool LoadXml(FXml * a0, const char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::LoadXml"); bool r = ((bool (__cdecl*)(void*, FXml *, const char *))coreIfFn(686))(m_p, a0, a1); return r; }
+	virtual bool Validate(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::Validate"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(687))(m_p, a0, a1); return r; }
+	virtual bool LocateNode(FXml * a0, const char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::LocateNode"); bool r = ((bool (__cdecl*)(void*, FXml *, const char *))coreIfFn(688))(m_p, a0, a1); return r; }
+	virtual bool LocateFirstSiblingNodeByTagName(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::LocateFirstSiblingNodeByTagName"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(689))(m_p, a0, a1); return r; }
+	virtual bool LocateNextSiblingNodeByTagName(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::LocateNextSiblingNodeByTagName"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(690))(m_p, a0, a1); return r; }
+	virtual bool NextSibling(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::NextSibling"); bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(691))(m_p, a0); return r; }
+	virtual bool PrevSibling(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::PrevSibling"); bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(692))(m_p, a0); return r; }
+	virtual bool SetToChild(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::SetToChild"); bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(693))(m_p, a0); return r; }
+	virtual bool SetToChildByTagName(FXml * a0, const char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::SetToChildByTagName"); bool r = ((bool (__cdecl*)(void*, FXml *, const char *))coreIfFn(694))(m_p, a0, a1); return r; }
+	virtual bool SetToParent(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::SetToParent"); bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(695))(m_p, a0); return r; }
+	virtual bool AddChildNode(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::AddChildNode"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(696))(m_p, a0, a1); return r; }
+	virtual bool AddSiblingNodeBefore(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::AddSiblingNodeBefore"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(697))(m_p, a0, a1); return r; }
+	virtual bool AddSiblingNodeAfter(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::AddSiblingNodeAfter"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(698))(m_p, a0, a1); return r; }
+	virtual bool WriteXml(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::WriteXml"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(699))(m_p, a0, a1); return r; }
+	virtual bool SetInsertedNodeAttribute(FXml * a0, char * a1, char * a2) { CORE_PROF("iface CvDLLXmlIFaceBase::SetInsertedNodeAttribute"); bool r = ((bool (__cdecl*)(void*, FXml *, char *, char *))coreIfFn(700))(m_p, a0, a1, a2); return r; }
+	virtual int GetLastNodeTextSize(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeTextSize"); int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(701))(m_p, a0); return r; }
+	virtual bool GetLastNodeText(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeText"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(702))(m_p, a0, a1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, std::basic_string<char> & a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ShimStrSink s1 = { &coreStrSinkA, (void*)&a1 }; bool r = ((bool (__cdecl*)(void*, FXml *, const void*, int, ShimStrSink))coreIfFn(703))(m_p, a0, p1, n1, s1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, std::basic_string<unsigned short> & a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); const void* p1 = (const void*)a1.c_str(); int n1 = (int)a1.size(); ShimStrSink s1 = { &coreStrSinkW, (void*)&a1 }; bool r = ((bool (__cdecl*)(void*, FXml *, const void*, int, ShimStrSink))coreIfFn(704))(m_p, a0, p1, n1, s1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(705))(m_p, a0, a1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, unsigned short * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); bool r = ((bool (__cdecl*)(void*, FXml *, unsigned short *))coreIfFn(706))(m_p, a0, a1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, bool * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); bool r = ((bool (__cdecl*)(void*, FXml *, bool *))coreIfFn(707))(m_p, a0, a1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, int * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); bool r = ((bool (__cdecl*)(void*, FXml *, int *))coreIfFn(708))(m_p, a0, a1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, float * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); bool r = ((bool (__cdecl*)(void*, FXml *, float *))coreIfFn(709))(m_p, a0, a1); return r; }
+	virtual bool GetLastNodeValue(FXml * a0, unsigned int * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastNodeValue"); bool r = ((bool (__cdecl*)(void*, FXml *, unsigned int *))coreIfFn(710))(m_p, a0, a1); return r; }
+	virtual int GetInsertedNodeTextSize(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::GetInsertedNodeTextSize"); int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(711))(m_p, a0); return r; }
+	virtual bool GetInsertedNodeText(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetInsertedNodeText"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(712))(m_p, a0, a1); return r; }
+	virtual bool SetInsertedNodeText(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::SetInsertedNodeText"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(713))(m_p, a0, a1); return r; }
+	virtual bool GetLastLocatedNodeType(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastLocatedNodeType"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(714))(m_p, a0, a1); return r; }
+	virtual bool GetLastInsertedNodeType(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastInsertedNodeType"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(715))(m_p, a0, a1); return r; }
+	virtual bool IsLastLocatedNodeCommentNode(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::IsLastLocatedNodeCommentNode"); bool r = ((bool (__cdecl*)(void*, FXml *))coreIfFn(716))(m_p, a0); return r; }
+	virtual int NumOfElementsByTagName(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::NumOfElementsByTagName"); int r = ((int (__cdecl*)(void*, FXml *, char *))coreIfFn(717))(m_p, a0, a1); return r; }
+	virtual int NumOfChildrenByTagName(FXml * a0, const char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::NumOfChildrenByTagName"); int r = ((int (__cdecl*)(void*, FXml *, const char *))coreIfFn(718))(m_p, a0, a1); return r; }
+	virtual int GetNumSiblings(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::GetNumSiblings"); int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(719))(m_p, a0); return r; }
+	virtual int GetNumChildren(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::GetNumChildren"); int r = ((int (__cdecl*)(void*, FXml *))coreIfFn(720))(m_p, a0); return r; }
+	virtual bool GetLastLocatedNodeTagName(FXml * a0, char * a1) { CORE_PROF("iface CvDLLXmlIFaceBase::GetLastLocatedNodeTagName"); bool r = ((bool (__cdecl*)(void*, FXml *, char *))coreIfFn(721))(m_p, a0, a1); return r; }
+	virtual bool IsAllowXMLCaching() { CORE_PROF("iface CvDLLXmlIFaceBase::IsAllowXMLCaching"); bool r = ((bool (__cdecl*)(void*))coreIfFn(722))(m_p); return r; }
+	virtual void MapChildren(FXml * a0) { CORE_PROF("iface CvDLLXmlIFaceBase::MapChildren"); ((void (__cdecl*)(void*, FXml *))coreIfFn(723))(m_p, a0);  }
 };
 
 // Streams: a pool of 8 adapters keyed by the exe stream's address (round robin when full).

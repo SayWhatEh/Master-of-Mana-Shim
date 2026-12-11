@@ -1,0 +1,3632 @@
+T 980
+  8144.1 6751.6 22930 iface CvDLLFAStarIFaceBase::GeneratePath
+  6893.3 5.4 28 CvGame::update
+  6885.0 3.7 28 CvGame::updateMoves
+  4216.5 129.9 45 CvPlayerAI::AI_unitUpdate
+  4080.1 13.7 17 CvTeam::doTurn
+  3993.9 5.6 13533 CvSelectionGroup::generatePath
+  2874.6 18.1 42 CvAIGroup::update type 0
+  2285.9 156.0 18 CvPlayer::doTurn
+  851.5 18.0 132 CvCity::doTurn
+  625.3 620.8 18 CvPlayerAI::AI_doTurnPost
+  613.2 398.3 132 CvCityAI::AI_doTurn
+  543.5 543.5 22128087 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  477.0 477.0 18773379 iface CvDLLFAStarIFaceBase::GetInfo
+  456.7 387.0 18 CvPlayerAI::AI_doTurnPre
+  381.3 0.4 6 CvAIGroup::update type 8
+  375.4 3.5 42596 iface CvDLLPythonIFaceBase::callFunction
+  367.7 117.0 18 CvPlayer::doTurnUnits
+  346.4 59.9 569 CvUnitAI::AI_update
+  289.0 289.0 2830712 CvPlayerAI::AI_getPlotDanger
+  205.5 162.3 91 CvCityAI::AI_chooseProduction
+  203.3 203.3 18 CvPlayerAI::AI_doTurnUnitsPost
+  115.9 39.2 26 CvAIGroup::update type 3
+  93.2 9.1 226 CvAIGroup::update type 1
+  90.3 8.3 541 CvAIGroup::update type 4
+  88.3 88.3 3273892 iface CvDLLFAStarIFaceBase::IsPathDest
+  72.8 61.0 303 py CvEventInterface.onEvent
+  65.1 65.1 7641 py CvGameInterface.AI_CivicValue
+  56.6 45.4 1 CvMap::doTurn
+  54.5 0.5 10 CvAIGroup::update type 6
+  54.1 54.1 278 py CvSpellInterface.canCast
+  50.5 50.5 15 py CvSpellInterface.cast
+  48.7 48.7 4 iface CvDLLEngineIFaceBase::RebuildPlot
+  42.5 42.5 1 py CvRandomEventInterface.canTriggerAntelope
+  32.9 31.9 1360 iface CvDLLEntityIFaceBase::NotifyEntity
+  31.5 31.5 26408 py MoM_WildErebus.useClimateBasedStartPos
+  25.6 1.2 16 CvAIGroup::update type 5
+  23.0 23.0 28 iface CvDLLFlagEntityIFaceBase::create
+  20.8 20.8 1 iface CvDLLEngineIFaceBase::DoTurn
+  20.0 20.0 1832 py CvGameInterface.cannotConstruct
+  19.1 18.2 26408 iface CvDLLPythonIFaceBase::getMapScriptModule
+  16.3 16.3 1153 py CvGameInterface.cannotTrain
+  14.7 3.5 18 CvPlayerAI::AI_doTurnUnitsPre
+  9.8 9.8 303846 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  9.4 9.4 11750 iface CvDLLUtilityIFaceBase::logMsg
+  8.4 8.4 2737 py CvGameInterface.getBuildingCostMod
+  8.2 8.2 316614 iface CvDLLUtilityIFaceBase::getEngineIFace
+  7.7 7.7 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  6.8 6.8 10 iface CvDLLEngineIFaceBase::RebuildTileArt
+  4.5 4.5 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  4.1 4.1 28 iface CvDLLSymbolIFaceBase::destroy
+  3.4 3.4 330 py CvGameInterface.calculateScore
+  2.8 2.8 2137 iface CvDLLUtilityIFaceBase::getObjectText
+  2.6 2.6 90285 iface CvDLLUtilityIFaceBase::getPythonIFace
+  2.5 2.3 380 iface CvDLLEntityIFaceBase::SetPosition
+  2.5 0.0 10 iface CvDLLFeatureIFaceBase::destroy
+  2.4 2.3 173 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.9 1.9 70273 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.7 1.7 28 iface CvDLLEntityIFaceBase::setup
+  1.7 1.7 617 py CvGameInterface.AI_getGuildValue
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.4 1.4 95 iface CvDLLInterfaceIFaceBase::addMessage
+  1.2 1.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  1.2 1.2 7642 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  1.1 1.1 25788 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.0 1.0 26408 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.9 0.9 298 py CvGameInterface.AI_DistrictValue
+  0.9 0.9 8 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.9 0.9 16873 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.8 0.8 5565 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.7 0.7 273 py CvGameInterface.cannotResearch
+  0.7 0.7 3363 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.7 0.7 13 iface CvDLLEntityIFaceBase::destroyEntity
+  0.6 0.6 13473 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.6 0.3 1 py CvRandomEventInterface.doMistforms
+  0.6 0.6 13 iface CvDLLEntityIFaceBase::removeEntity
+  0.5 0.5 18438 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.5 0.3 533 iface CvDLLSymbolIFaceBase::updatePosition
+  0.5 0.5 3523 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.4 0.4 18 py CvSpellInterface.onMoveFeature
+  0.4 0.4 533 iface CvDLLSymbolIFaceBase::setAlpha
+  0.4 0.4 45 py CvGameInterface.cannotCreate
+  0.4 0.4 14001 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 9088 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.3 0.3 749 iface CvDLLFlagEntityIFaceBase::destroy
+  0.3 0.3 13192 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.3 0.3 8652 iface CvDLLEntityIFaceBase::IsSelected
+  0.3 0.1 13 CvAIGroup::update type 11
+  0.3 0.3 9127 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 17 iface CvDLLSymbolIFaceBase::init
+  0.3 0.3 2143 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 7587 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 8929 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8929 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 3399 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 27 CvAIGroup::update type 12
+  0.2 0.2 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 47 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.1 0.1 1 iface CvDLLFeatureIFaceBase::init
+  0.1 0.1 155 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 303 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 641 iface CvDLLPythonIFaceBase::isInitialized
+  0.1 0.1 28 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.1 0.1 27 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.1 0.1 1918 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 27 iface CvDLLEngineIFaceBase::pickPlot
+  0.1 0.1 380 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.0 0.0 1 py CvRandomEventInterface.CanTriggerTrappedFrostlings
+  0.0 0.0 1739 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerTraitor
+  0.0 0.0 656 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 303 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 4 CvAIGroup::update type 16
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerSmugglers
+  0.0 0.0 27 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 4 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 1123 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 297 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 303 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 461 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 196 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 533 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 303 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::sendPlayerOption
+  0.0 0.0 28 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 43 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 85 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 120 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 9 CvAIGroup::update type 13
+  0.0 0.0 28 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 75 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 1 py CvGameInterface.AI_needEarlyTech
+  0.0 0.0 145 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 264 iface CvDLLEngineIFaceBase::BlackenVisibility
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 21 iface CvDLLUtilityIFaceBase::GetAutorun
+  0.0 0.0 1 py CvGameInterface.updateColoredPlots
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 155 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 17 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 29 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::isInAdvancedStart
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 27 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::isEndTurnMessage
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 13 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::getPlayerOption
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 13 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 13 iface FDataStreamBase::Read
+  0.0 0.0 17 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 13 iface FDataStreamBase::Write
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::addPopup
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::clearColoredPlots
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 17 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 1 iface FDataStreamBase::WriteString
+  0.0 0.0 5 iface CvDLLEngineIFaceBase::clearAreaBorderPlots
+  0.0 0.0 1 iface CvDLLEntityIFaceBase::setVisible
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isForcePopup
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 4 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 iface FDataStreamBase::ReadString
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 981
+  11044.6 1.4 6 CvGame::update
+  7547.3 6198.7 20348 iface CvDLLFAStarIFaceBase::GeneratePath
+  6379.1 7.2 6 CvGame::updateMoves
+  4662.4 24.3 1 CvGame::doTurn
+  4154.1 128.8 23 CvPlayerAI::AI_unitUpdate
+  3957.8 5.1 12172 CvSelectionGroup::generatePath
+  3571.5 13.1 17 CvTeam::doTurn
+  2892.9 19.8 38 CvAIGroup::update type 0
+  1830.2 147.7 18 CvPlayer::doTurn
+  719.7 18.0 132 CvCity::doTurn
+  623.6 410.7 132 CvCityAI::AI_doTurn
+  534.2 534.2 21741290 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  467.3 467.3 18387508 iface CvDLLFAStarIFaceBase::GetInfo
+  465.2 454.0 18 CvPlayerAI::AI_doTurnPost
+  462.1 391.9 18 CvPlayerAI::AI_doTurnPre
+  437.6 62.5 1 iface CvDLLEngineIFaceBase::AutoSave
+  380.6 0.3 7 CvAIGroup::update type 8
+  350.3 116.3 18 CvPlayer::doTurnUnits
+  320.8 57.1 572 CvUnitAI::AI_update
+  303.1 303.1 1893395 iface FDataStreamBase::Write
+  278.7 2.7 33797 iface CvDLLPythonIFaceBase::callFunction
+  263.3 263.3 2840391 CvPlayerAI::AI_getPlotDanger
+  202.1 202.0 18 CvPlayerAI::AI_doTurnUnitsPost
+  103.6 35.5 20 CvAIGroup::update type 3
+  88.5 88.5 3281982 iface CvDLLFAStarIFaceBase::IsPathDest
+  78.6 7.5 433 CvAIGroup::update type 4
+  71.9 71.9 135047 iface FDataStreamBase::WriteString
+  66.3 50.8 37 CvCityAI::AI_chooseProduction
+  65.0 65.0 7550 py CvGameInterface.AI_CivicValue
+  63.2 7.3 200 CvAIGroup::update type 1
+  58.2 58.2 283 py CvSpellInterface.canCast
+  57.0 0.5 11 CvAIGroup::update type 6
+  54.2 54.2 15 py CvSpellInterface.cast
+  43.9 27.9 228 py CvEventInterface.onEvent
+  40.2 11.0 1 CvMap::doTurn
+  36.3 36.3 3 iface CvDLLEngineIFaceBase::RebuildPlot
+  24.6 24.6 20592 py MoM_WildErebus.useClimateBasedStartPos
+  23.2 23.2 1 iface CvDLLEngineIFaceBase::DoTurn
+  18.3 17.4 1330 iface CvDLLEntityIFaceBase::NotifyEntity
+  16.1 9.1 9 CvAIGroup::update type 5
+  14.9 14.1 20592 iface CvDLLPythonIFaceBase::getMapScriptModule
+  13.3 2.8 18 CvPlayerAI::AI_doTurnUnitsPre
+  9.4 9.4 11854 iface CvDLLUtilityIFaceBase::logMsg
+  8.0 8.0 519 py CvGameInterface.cannotTrain
+  7.7 7.7 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  7.3 7.3 636 py CvGameInterface.cannotConstruct
+  5.3 5.3 117 iface CvDLLSymbolIFaceBase::destroy
+  4.0 4.0 1265 py CvGameInterface.getBuildingCostMod
+  3.5 3.5 4 iface CvDLLEngineIFaceBase::RebuildTileArt
+  2.4 2.2 369 iface CvDLLEntityIFaceBase::SetPosition
+  2.2 2.2 134 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  2.2 2.2 220 py CvGameInterface.calculateScore
+  2.1 2.1 1587 iface CvDLLUtilityIFaceBase::getObjectText
+  1.9 1.9 69761 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 617 py CvGameInterface.AI_getGuildValue
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.4 1.4 18 iface CvDLLEntityIFaceBase::removeEntity
+  1.3 1.3 21 iface CvDLLEntityIFaceBase::setup
+  1.3 1.3 38558 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.1 112 iface CvDLLSymbolIFaceBase::init
+  1.2 1.2 41799 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.1 1.1 43293 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.1 1.1 24645 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.0 1.0 18 iface CvDLLEntityIFaceBase::destroyEntity
+  1.0 1.0 11 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.7 0.5 880 iface CvDLLSymbolIFaceBase::updatePosition
+  0.7 0.7 175 py CvRandomEventInterface.canTriggerMutateUnit
+  0.7 0.7 20592 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 3328 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.7 0.7 880 iface CvDLLSymbolIFaceBase::setAlpha
+  0.6 0.6 762 iface CvDLLFlagEntityIFaceBase::destroy
+  0.6 0.0 4 iface CvDLLFeatureIFaceBase::destroy
+  0.6 0.6 13236 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.5 0.5 213 py CvGameInterface.cannotResearch
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerAmuriteTrialUnit
+  0.5 0.5 155 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerWarGamesUnit
+  0.5 0.5 1 iface CvDLLFeatureIFaceBase::init
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerFoodSicknessUnit
+  0.4 0.4 16301 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.4 0.4 15 py CvSpellInterface.onMoveFeature
+  0.3 0.3 12279 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 2052 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.3 0.3 7437 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.3 0.3 2 iface CvDLLFlagEntityIFaceBase::create
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 69 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 10828 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.3 0.3 6369 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 2094 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 6728 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 3379 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 8069 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8069 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.1 11 CvAIGroup::update type 11
+  0.1 0.1 712 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 21 CvAIGroup::update type 12
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 161 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 3497 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 228 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 682 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 369 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.1 0.1 1394 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 1507 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 1405 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.1 0.1 291 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 1 py CvRandomEventInterface.CanTriggerTrappedFrostlings
+  0.0 0.0 15 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.0 0.0 484 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 228 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 1032 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 880 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerTraitor
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerLunaticCity
+  0.0 0.0 3 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 448 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 257 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerSmugglers
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 228 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 112 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 205 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 5 py CvRandomEventInterface.CanTriggerUnfortunateAssassinCity
+  0.0 0.0 1 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 132 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 228 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 2 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 132 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 112 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerInfernalFilter
+  0.0 0.0 1 py CvRandomEventInterface.doMarketTheft2
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvGameInterface.AI_needEarlyTech
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 84 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 161 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 21 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvRandomEventInterface.canDoEsus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 25 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 112 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 112 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 40 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 19 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 6 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 7 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLEntityIFaceBase::setVisible
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+T 982
+  8777.5 1.2 6 CvGame::update
+  6141.8 5223.5 19475 iface CvDLLFAStarIFaceBase::GeneratePath
+  4642.5 3.9 6 CvGame::updateMoves
+  4132.1 25.9 1 CvGame::doTurn
+  3584.0 13.1 17 CvTeam::doTurn
+  2736.9 121.6 23 CvPlayerAI::AI_unitUpdate
+  2537.8 4.7 11341 CvSelectionGroup::generatePath
+  1589.6 16.4 38 CvAIGroup::update type 0
+  1522.3 145.6 18 CvPlayer::doTurn
+  712.2 16.9 132 CvCity::doTurn
+  624.7 410.1 132 CvCityAI::AI_doTurn
+  459.7 388.6 18 CvPlayerAI::AI_doTurnPre
+  437.6 62.6 1 iface CvDLLEngineIFaceBase::AutoSave
+  372.1 115.5 18 CvPlayer::doTurnUnits
+  340.0 340.0 13855580 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  324.9 58.8 561 CvUnitAI::AI_update
+  321.3 0.2 7 CvAIGroup::update type 8
+  302.8 302.8 1893888 iface FDataStreamBase::Write
+  297.1 297.1 11727396 iface CvDLLFAStarIFaceBase::GetInfo
+  241.6 2.8 35104 iface CvDLLPythonIFaceBase::callFunction
+  230.2 230.2 1721638 CvPlayerAI::AI_getPlotDanger
+  209.3 209.3 18 CvPlayerAI::AI_doTurnUnitsPost
+  190.3 184.8 18 CvPlayerAI::AI_doTurnPost
+  93.8 29.4 20 CvAIGroup::update type 3
+  72.1 72.1 134884 iface FDataStreamBase::WriteString
+  65.3 65.3 7558 py CvGameInterface.AI_CivicValue
+  62.9 7.6 445 CvAIGroup::update type 4
+  60.8 48.1 31 CvCityAI::AI_chooseProduction
+  55.6 55.6 2058579 iface CvDLLFAStarIFaceBase::IsPathDest
+  54.5 0.5 10 CvAIGroup::update type 6
+  48.2 48.2 279 py CvSpellInterface.canCast
+  45.5 6.3 195 CvAIGroup::update type 1
+  44.4 44.4 14 py CvSpellInterface.cast
+  37.9 10.6 18 CvPlayerAI::AI_doTurnUnitsPre
+  34.3 26.7 1 CvMap::doTurn
+  29.7 9.4 7 CvAIGroup::update type 5
+  29.0 26.4 218 py CvEventInterface.onEvent
+  27.8 27.8 23263 py MoM_WildErebus.useClimateBasedStartPos
+  22.0 21.1 1290 iface CvDLLEntityIFaceBase::NotifyEntity
+  16.9 16.1 23263 iface CvDLLPythonIFaceBase::getMapScriptModule
+  10.3 10.3 1 iface CvDLLEngineIFaceBase::DoTurn
+  9.4 9.4 11888 iface CvDLLUtilityIFaceBase::logMsg
+  6.6 6.6 412 py CvGameInterface.cannotTrain
+  6.3 6.3 538 py CvGameInterface.cannotConstruct
+  6.0 6.0 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  5.3 5.3 6 iface CvDLLEngineIFaceBase::RebuildTileArt
+  3.7 3.7 1180 py CvGameInterface.getBuildingCostMod
+  2.2 2.2 16 iface CvDLLSymbolIFaceBase::destroy
+  2.2 2.2 220 py CvGameInterface.calculateScore
+  2.1 2.0 131 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  2.0 1.8 303 iface CvDLLEntityIFaceBase::SetPosition
+  2.0 2.0 72141 iface CvDLLUtilityIFaceBase::getPythonIFace
+  2.0 2.0 1586 iface CvDLLUtilityIFaceBase::getObjectText
+  1.7 1.7 617 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 340 py CvGameInterface.cannotDoCivic
+  1.6 0.0 6 iface CvDLLFeatureIFaceBase::destroy
+  1.5 1.5 21 iface CvDLLEntityIFaceBase::removeEntity
+  1.3 1.3 48625 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.3 1.3 72 iface CvDLLInterfaceIFaceBase::addMessage
+  1.2 1.2 21 iface CvDLLEntityIFaceBase::destroyEntity
+  1.2 1.2 37422 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.1 1.1 20 iface CvDLLEntityIFaceBase::setup
+  1.1 1.1 43587 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.1 1.1 24705 iface CvDLLInterfaceIFaceBase::isCitySelected
+  0.8 0.8 23263 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.6 0.5 765 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 3099 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 3841 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.6 0.6 765 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11872 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.5 0.5 623 iface CvDLLFlagEntityIFaceBase::destroy
+  0.5 0.5 148 py CvGameInterface.AI_DistrictValue
+  0.4 0.4 15846 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.4 0.4 9776 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.4 0.3 14 py CvSpellInterface.onMoveFeature
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 3 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 11383 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 11182 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.3 0.3 6943 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 1527 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.2 0.2 2063 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 6713 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 1527 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.2 0.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.2 0.2 3128 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.1 0.1 9 iface CvDLLSymbolIFaceBase::init
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 20 CvAIGroup::update type 12
+  0.1 0.1 11 CvAIGroup::update type 11
+  0.1 0.1 3054 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 3065 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 136 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 218 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 25 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.1 0.1 25 py CvRandomEventInterface.canTriggerWarGamesUnit
+  0.1 0.1 3 iface CvDLLFlagEntityIFaceBase::create
+  0.1 0.1 2367 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 1507 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 1 py CvRandomEventInterface.canTriggerAntelope
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.0 0.0 303 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 12 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 218 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 765 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 888 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 218 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 249 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 377 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 4 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 218 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 4 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 3 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 199 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 4 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 218 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 132 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 1 py CvGameInterface.cannotResearch
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 128 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 136 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 6 CvAIGroup::update type 13
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 84 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 20 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 20 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerInfernalFilter
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 28 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 49 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 5 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 21 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 9 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 9 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 18 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 19 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 10 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 9 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 2 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 9 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 2 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 983
+  8820.5 0.8 5 CvGame::update
+  6247.4 5312.9 19750 iface CvDLLFAStarIFaceBase::GeneratePath
+  4694.7 3.1 5 CvGame::updateMoves
+  4124.5 27.7 1 CvGame::doTurn
+  3581.3 14.1 17 CvTeam::doTurn
+  2802.9 120.5 22 CvPlayerAI::AI_unitUpdate
+  2626.9 4.8 11653 CvSelectionGroup::generatePath
+  1628.7 22.9 35 CvAIGroup::update type 0
+  1519.2 144.0 18 CvPlayer::doTurn
+  734.0 20.2 132 CvCity::doTurn
+  609.3 407.9 132 CvCityAI::AI_doTurn
+  455.8 386.1 18 CvPlayerAI::AI_doTurnPre
+  437.1 62.5 1 iface CvDLLEngineIFaceBase::AutoSave
+  372.0 115.4 18 CvPlayer::doTurnUnits
+  355.0 355.0 14464075 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  349.5 46.4 552 CvUnitAI::AI_update
+  311.6 311.6 12311099 iface CvDLLFAStarIFaceBase::GetInfo
+  309.9 0.3 7 CvAIGroup::update type 8
+  302.8 302.8 1893506 iface FDataStreamBase::Write
+  238.9 2.5 30792 iface CvDLLPythonIFaceBase::callFunction
+  216.4 216.4 1849251 CvPlayerAI::AI_getPlotDanger
+  210.2 210.0 18 CvPlayerAI::AI_doTurnUnitsPost
+  170.4 165.3 18 CvPlayerAI::AI_doTurnPost
+  90.5 28.3 19 CvAIGroup::update type 3
+  71.7 71.7 134720 iface FDataStreamBase::WriteString
+  71.5 7.0 394 CvAIGroup::update type 4
+  70.4 6.3 183 CvAIGroup::update type 1
+  65.0 65.0 7529 py CvGameInterface.AI_CivicValue
+  61.3 47.3 27 CvCityAI::AI_chooseProduction
+  59.8 0.5 10 CvAIGroup::update type 6
+  56.2 56.2 2082892 iface CvDLLFAStarIFaceBase::IsPathDest
+  49.4 49.4 297 py CvSpellInterface.canCast
+  45.3 45.3 12 py CvSpellInterface.cast
+  30.4 27.8 242 py CvEventInterface.onEvent
+  24.0 7.5 18 CvPlayerAI::AI_doTurnUnitsPre
+  23.2 23.2 19293 py MoM_WildErebus.useClimateBasedStartPos
+  21.6 20.7 1254 iface CvDLLEntityIFaceBase::NotifyEntity
+  14.0 13.3 19293 iface CvDLLPythonIFaceBase::getMapScriptModule
+  9.0 9.0 11388 iface CvDLLUtilityIFaceBase::logMsg
+  7.1 7.1 618 py CvGameInterface.cannotConstruct
+  6.7 6.7 428 py CvGameInterface.cannotTrain
+  5.2 0.9 7 CvAIGroup::update type 5
+  4.9 3.8 1 CvMap::doTurn
+  4.4 4.4 1 iface CvDLLEngineIFaceBase::DoTurn
+  2.9 2.9 895 py CvGameInterface.getBuildingCostMod
+  2.1 0.1 11 CvAIGroup::update type 11
+  2.0 1.8 286 iface CvDLLEntityIFaceBase::SetPosition
+  1.8 1.8 63624 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 165 py CvGameInterface.calculateScore
+  1.6 1.6 1298 iface CvDLLUtilityIFaceBase::getObjectText
+  1.5 1.5 325 py CvGameInterface.cannotDoCivic
+  1.4 1.4 101 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.3 1.2 20 iface CvDLLEntityIFaceBase::setup
+  1.2 1.2 15 iface CvDLLEntityIFaceBase::removeEntity
+  1.2 1.2 12 iface CvDLLEntityIFaceBase::showPromotionGlow
+  1.1 1.1 4 iface CvDLLFlagEntityIFaceBase::create
+  1.1 1.1 24684 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.0 1.0 36716 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.0 1.0 1 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.0 1.0 15 iface CvDLLEntityIFaceBase::destroyEntity
+  0.9 0.9 9 iface CvDLLSymbolIFaceBase::destroy
+  0.8 0.8 22606 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  0.7 0.7 19293 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 26477 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.6 0.6 3079 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.5 763 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 763 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11515 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 139 py CvGameInterface.AI_DistrictValue
+  0.4 0.4 15838 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 12 py CvSpellInterface.onMoveFeature
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 11714 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 63 iface CvDLLInterfaceIFaceBase::addMessage
+  0.2 0.2 9079 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 5251 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.2 0.2 8036 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 6704 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 4983 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 8036 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 2032 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 1277 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.2 0.2 2999 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 579 iface CvDLLFlagEntityIFaceBase::destroy
+  0.1 0.1 7 iface CvDLLSymbolIFaceBase::init
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 18 CvAIGroup::update type 12
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 242 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 115 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 396 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 2342 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 388 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.1 0.1 286 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 1233 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 792 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 242 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 784 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 1 py CvSpellInterface.onMove
+  0.0 0.0 1 py CvSpellInterface.atRange
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 763 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 785 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 168 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 262 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 242 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 340 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 2 py CvGameInterface.cannotResearch
+  0.0 0.0 242 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 163 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 4 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 108 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 23 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 16 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 20 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 115 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 97 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 70 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 67 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 35 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 7 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 15 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 14 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 7 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::addPopup
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 5 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 7 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 6 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::changeCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 7 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 984
+  8411.4 0.9 4 CvGame::update
+  5891.4 5057.8 18579 iface CvDLLFAStarIFaceBase::GeneratePath
+  4321.2 3.9 4 CvGame::updateMoves
+  4087.7 26.2 1 CvGame::doTurn
+  3591.5 13.3 17 CvTeam::doTurn
+  2432.3 118.9 21 CvPlayerAI::AI_unitUpdate
+  2281.5 4.3 10399 CvSelectionGroup::generatePath
+  1512.1 144.2 18 CvPlayer::doTurn
+  1382.3 13.3 35 CvAIGroup::update type 0
+  685.0 17.0 132 CvCity::doTurn
+  604.2 406.9 132 CvCityAI::AI_doTurn
+  454.6 387.2 18 CvPlayerAI::AI_doTurnPre
+  438.6 62.7 1 iface CvDLLEngineIFaceBase::AutoSave
+  364.2 115.5 18 CvPlayer::doTurnUnits
+  318.8 45.9 550 CvUnitAI::AI_update
+  306.7 306.7 12507147 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  303.6 303.6 1894155 iface FDataStreamBase::Write
+  268.8 268.8 10633325 iface CvDLLFAStarIFaceBase::GetInfo
+  227.0 2.3 28541 iface CvDLLPythonIFaceBase::callFunction
+  218.1 0.4 6 CvAIGroup::update type 8
+  214.1 214.1 1622996 CvPlayerAI::AI_getPlotDanger
+  213.7 199.8 18 CvPlayerAI::AI_doTurnPost
+  208.9 208.5 18 CvPlayerAI::AI_doTurnUnitsPost
+  93.8 7.6 391 CvAIGroup::update type 4
+  86.8 27.4 17 CvAIGroup::update type 3
+  72.2 72.2 134577 iface FDataStreamBase::WriteString
+  62.7 62.7 7518 py CvGameInterface.AI_CivicValue
+  60.2 6.1 182 CvAIGroup::update type 1
+  60.0 0.4 10 CvAIGroup::update type 6
+  53.6 41.6 26 CvCityAI::AI_chooseProduction
+  48.6 48.6 1808254 iface CvDLLFAStarIFaceBase::IsPathDest
+  46.1 46.1 268 py CvSpellInterface.canCast
+  42.4 42.4 12 py CvSpellInterface.cast
+  31.0 26.8 223 py CvEventInterface.onEvent
+  24.1 23.2 1229 iface CvDLLEntityIFaceBase::NotifyEntity
+  20.7 20.7 17353 py MoM_WildErebus.useClimateBasedStartPos
+  17.4 4.2 1 CvMap::doTurn
+  14.1 14.1 1 iface CvDLLEngineIFaceBase::DoTurn
+  12.6 11.9 17353 iface CvDLLPythonIFaceBase::getMapScriptModule
+  11.9 11.9 1 iface CvDLLEngineIFaceBase::RebuildPlot
+  11.0 0.9 18 CvPlayerAI::AI_doTurnUnitsPre
+  9.0 9.0 11356 iface CvDLLUtilityIFaceBase::logMsg
+  7.0 7.0 448 py CvGameInterface.cannotTrain
+  5.6 5.6 479 py CvGameInterface.cannotConstruct
+  4.1 0.3 10 CvAIGroup::update type 11
+  3.0 3.0 63 iface CvDLLInterfaceIFaceBase::addMessage
+  2.3 2.3 713 py CvGameInterface.getBuildingCostMod
+  2.2 2.2 220 py CvGameInterface.calculateScore
+  1.7 1.7 2 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.7 1.5 231 iface CvDLLEntityIFaceBase::SetPosition
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 58961 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.6 1.5 91 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 26 iface CvDLLEntityIFaceBase::destroyEntity
+  1.4 1.4 1144 iface CvDLLUtilityIFaceBase::getObjectText
+  1.4 1.4 26 iface CvDLLEntityIFaceBase::removeEntity
+  1.4 1.4 23 iface CvDLLEntityIFaceBase::setup
+  1.1 1.1 35620 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.1 1.1 24725 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.0 1.0 35665 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.0 1.0 39164 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.0 1.0 9 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.9 0.9 12 iface CvDLLSymbolIFaceBase::destroy
+  0.7 0.2 6 CvAIGroup::update type 5
+  0.6 0.5 772 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 17353 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.6 0.6 2913 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 772 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11199 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 124 py CvGameInterface.AI_DistrictValue
+  0.4 0.4 18 py CvSpellInterface.onMoveFeature
+  0.4 0.4 13657 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 10535 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 1 iface CvDLLFeatureIFaceBase::init
+  0.2 0.2 543 iface CvDLLFlagEntityIFaceBase::destroy
+  0.2 0.2 2111 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8806 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 4887 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 11 iface CvDLLSymbolIFaceBase::init
+  0.2 0.2 8044 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 8044 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 6707 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 4749 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 1093 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.2 0.2 2777 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 223 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 313 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 91 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 2401 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.0 0.0 2 iface CvDLLFlagEntityIFaceBase::create
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 309 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.0 0.0 231 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 223 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 630 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 622 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 772 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 234 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 1 py CvSpellInterface.atRange
+  0.0 0.0 727 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 250 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 223 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 317 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 133 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 223 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 88 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 28 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 23 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 89 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 1 py CvGameInterface.cannotResearch
+  0.0 0.0 2 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 91 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 53 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 26 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 11 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 23 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 2 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::stripSpecialCharacters
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 11 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 4 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 11 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+T 985
+  10070.3 1.2 6 CvGame::update
+  7435.7 6133.1 18035 iface CvDLLFAStarIFaceBase::GeneratePath
+  5943.7 4.0 6 CvGame::updateMoves
+  4123.7 27.5 1 CvGame::doTurn
+  3985.1 131.4 23 CvPlayerAI::AI_unitUpdate
+  3787.9 4.2 9726 CvSelectionGroup::generatePath
+  3589.2 13.3 17 CvTeam::doTurn
+  2678.2 19.7 41 CvAIGroup::update type 0
+  1594.4 147.1 18 CvPlayer::doTurn
+  692.4 16.5 132 CvCity::doTurn
+  610.8 412.9 132 CvCityAI::AI_doTurn
+  516.5 516.5 21064439 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  458.3 387.9 18 CvPlayerAI::AI_doTurnPre
+  453.4 453.4 17889600 iface CvDLLFAStarIFaceBase::GetInfo
+  444.4 0.5 8 CvAIGroup::update type 8
+  438.8 62.6 1 iface CvDLLEngineIFaceBase::AutoSave
+  353.2 116.6 18 CvPlayer::doTurnUnits
+  326.0 47.5 556 CvUnitAI::AI_update
+  304.3 304.3 1893507 iface FDataStreamBase::Write
+  252.5 252.5 2717266 CvPlayerAI::AI_getPlotDanger
+  238.3 2.7 32551 iface CvDLLPythonIFaceBase::callFunction
+  211.9 211.9 18 CvPlayerAI::AI_doTurnUnitsPost
+  205.3 182.3 18 CvPlayerAI::AI_doTurnPost
+  105.7 35.7 20 CvAIGroup::update type 3
+  86.0 86.0 7 iface CvDLLEngineIFaceBase::RebuildPlot
+  83.9 83.9 3111957 iface CvDLLFAStarIFaceBase::IsPathDest
+  72.9 7.7 439 CvAIGroup::update type 4
+  71.8 71.8 134411 iface FDataStreamBase::WriteString
+  65.6 6.9 205 CvAIGroup::update type 1
+  65.1 65.1 7527 py CvGameInterface.AI_CivicValue
+  64.6 0.5 12 CvAIGroup::update type 6
+  55.5 44.7 27 CvCityAI::AI_chooseProduction
+  50.0 4.8 1 CvMap::doTurn
+  49.4 49.4 276 py CvSpellInterface.canCast
+  45.0 45.0 12 py CvSpellInterface.cast
+  29.2 26.7 224 py CvEventInterface.onEvent
+  25.6 25.6 21279 py MoM_WildErebus.useClimateBasedStartPos
+  16.6 16.6 1 iface CvDLLEngineIFaceBase::DoTurn
+  16.6 3.5 18 CvPlayerAI::AI_doTurnUnitsPre
+  15.4 14.7 21279 iface CvDLLPythonIFaceBase::getMapScriptModule
+  9.3 9.3 11708 iface CvDLLUtilityIFaceBase::logMsg
+  7.7 6.9 1237 iface CvDLLEntityIFaceBase::NotifyEntity
+  5.9 5.9 498 py CvGameInterface.cannotConstruct
+  5.2 5.2 302 py CvGameInterface.cannotTrain
+  4.3 4.3 42 iface CvDLLSymbolIFaceBase::destroy
+  2.7 2.6 163 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  2.4 2.4 750 py CvGameInterface.getBuildingCostMod
+  2.3 2.3 10 iface CvDLLFlagEntityIFaceBase::create
+  2.2 2.2 220 py CvGameInterface.calculateScore
+  2.0 2.0 1503 iface CvDLLUtilityIFaceBase::getObjectText
+  1.9 0.0 9 iface CvDLLRouteIFaceBase::destroy
+  1.8 1.8 66868 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.8 1.6 241 iface CvDLLEntityIFaceBase::SetPosition
+  1.7 1.7 6 iface CvDLLRouteIFaceBase::init
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 1 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.4 0.1 11 CvAIGroup::update type 11
+  1.3 1.3 20 iface CvDLLEntityIFaceBase::setup
+  1.2 1.2 38322 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.2 19 iface CvDLLEntityIFaceBase::destroyEntity
+  1.2 1.2 19 iface CvDLLEntityIFaceBase::removeEntity
+  1.1 1.1 38783 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.1 1.1 24879 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 42111 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.8 0.8 21279 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.5 810 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 810 iface CvDLLSymbolIFaceBase::setAlpha
+  0.6 0.6 2882 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.5 0.5 11289 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.5 0.5 148 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 30 iface CvDLLSymbolIFaceBase::init
+  0.5 0.5 5 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.5 0.5 1 iface CvDLLPlotBuilderIFaceBase::init
+  0.5 0.5 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.4 0.4 650 iface CvDLLFlagEntityIFaceBase::destroy
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 12047 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 13 py CvSpellInterface.onMoveFeature
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 61 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 6394 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.3 0.3 9995 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 9387 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 78 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.2 0.2 1584 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.2 0.2 5383 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 2037 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8040 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8040 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 6713 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.2 0.2 2763 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.1 0.1 21 CvAIGroup::update type 12
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 6 CvAIGroup::update type 5
+  0.1 0.1 224 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 444 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 109 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 2655 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 444 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.1 0.1 1423 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.1 0.1 18 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.1 0.1 241 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 6 py CvGameInterface.cannotResearch
+  0.0 0.0 900 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 488 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 888 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 1 py CvSpellInterface.onMove
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 224 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 987 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 1 py CvRandomEventInterface.doGovernorAssassination
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 810 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerSmugglers
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBrothersInNeed
+  0.0 0.0 224 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 406 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 247 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 63 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 198 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 10 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLanunPirates
+  0.0 0.0 141 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 154 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 224 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerHeroicGesture
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 84 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerInfernalFilter
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 20 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 109 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 30 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 46 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 5 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 19 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 1 iface CvDLLPlotBuilderIFaceBase::create
+  0.0 0.0 20 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 17 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 7 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 7 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 6 iface CvDLLRouteIFaceBase::createRoute
+  0.0 0.0 6 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 10 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 6 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 6 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 21 iface CvDLLUtilityIFaceBase::getRouteIFace
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::isInAdvancedStart
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 2 iface CvDLLUtilityIFaceBase::getPlotBuilderIFace
+T 986
+  8756.2 0.9 4 CvGame::update
+  5969.7 5102.0 17379 iface CvDLLFAStarIFaceBase::GeneratePath
+  4597.3 3.8 4 CvGame::updateMoves
+  4156.3 26.8 1 CvGame::doTurn
+  3556.4 13.3 17 CvTeam::doTurn
+  2568.8 118.6 21 CvPlayerAI::AI_unitUpdate
+  2375.4 3.9 9224 CvSelectionGroup::generatePath
+  1664.2 146.2 18 CvPlayer::doTurn
+  1493.9 15.6 36 CvAIGroup::update type 0
+  717.4 17.5 132 CvCity::doTurn
+  613.9 415.8 132 CvCityAI::AI_doTurn
+  459.0 389.1 18 CvPlayerAI::AI_doTurnPre
+  440.3 62.8 1 iface CvDLLEngineIFaceBase::AutoSave
+  361.8 118.0 18 CvPlayer::doTurnUnits
+  326.2 50.7 548 CvUnitAI::AI_update
+  319.6 319.6 13035075 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  313.9 308.7 18 CvPlayerAI::AI_doTurnPost
+  304.6 304.6 1893724 iface FDataStreamBase::Write
+  281.7 281.7 11129739 iface CvDLLFAStarIFaceBase::GetInfo
+  268.6 2.6 30056 iface CvDLLPythonIFaceBase::callFunction
+  263.8 243.4 1 CvMap::doTurn
+  238.9 0.4 6 CvAIGroup::update type 8
+  220.3 220.3 1650369 CvPlayerAI::AI_getPlotDanger
+  209.8 209.7 18 CvPlayerAI::AI_doTurnUnitsPost
+  85.9 27.8 17 CvAIGroup::update type 3
+  75.6 60.1 33 CvCityAI::AI_chooseProduction
+  72.8 72.8 134244 iface FDataStreamBase::WriteString
+  69.3 7.9 391 CvAIGroup::update type 4
+  67.1 1.0 10 CvAIGroup::update type 6
+  64.9 64.9 7576 py CvGameInterface.AI_CivicValue
+  59.0 6.4 182 CvAIGroup::update type 1
+  56.1 56.1 271 py CvSpellInterface.canCast
+  52.8 52.8 14 py CvSpellInterface.cast
+  49.7 49.7 1843119 iface CvDLLFAStarIFaceBase::IsPathDest
+  44.7 37.7 229 py CvEventInterface.onEvent
+  22.3 2.2 18 CvPlayerAI::AI_doTurnUnitsPre
+  22.0 22.0 18164 py MoM_WildErebus.useClimateBasedStartPos
+  14.2 14.2 1 iface CvDLLEngineIFaceBase::DoTurn
+  13.4 12.7 18164 iface CvDLLPythonIFaceBase::getMapScriptModule
+  11.3 10.4 1206 iface CvDLLEntityIFaceBase::NotifyEntity
+  9.1 9.1 11524 iface CvDLLUtilityIFaceBase::logMsg
+  7.7 7.7 681 py CvGameInterface.cannotConstruct
+  6.6 6.6 413 py CvGameInterface.cannotTrain
+  3.4 3.4 5 iface CvDLLEngineIFaceBase::RebuildTileArt
+  3.3 3.3 1043 py CvGameInterface.getBuildingCostMod
+  2.7 2.7 275 py CvGameInterface.calculateScore
+  2.1 1.9 302 iface CvDLLEntityIFaceBase::SetPosition
+  1.9 1.9 31 iface CvDLLSymbolIFaceBase::destroy
+  1.8 1.8 30 iface CvDLLEntityIFaceBase::setup
+  1.7 1.7 62165 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 21 iface CvDLLEntityIFaceBase::removeEntity
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 1153 iface CvDLLUtilityIFaceBase::getObjectText
+  1.5 1.4 90 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.3 1.3 21 iface CvDLLEntityIFaceBase::destroyEntity
+  1.2 1.2 37116 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.2 42907 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.1 1.1 26436 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 42083 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.9 0.9 8 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.8 0.8 4 iface CvDLLFeatureIFaceBase::init
+  0.7 0.5 807 iface CvDLLSymbolIFaceBase::updatePosition
+  0.7 0.7 18164 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.6 0.6 203 py CvGameInterface.AI_DistrictValue
+  0.6 0.6 3024 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 807 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11903 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 27 iface CvDLLSymbolIFaceBase::init
+  0.4 0.4 2508 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.4 0.4 610 iface CvDLLFlagEntityIFaceBase::destroy
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 12641 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 15 py CvSpellInterface.onMoveFeature
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 54 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 5962 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.3 0.3 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.2 0.2 9274 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 9312 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 2117 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 5117 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 6708 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 13 iface CvDLLFAStarIFaceBase::Initialize
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.1 10 CvAIGroup::update type 11
+  0.2 0.2 2911 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 977 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 955 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 4 CvAIGroup::update type 5
+  0.1 0.1 229 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 3 iface CvDLLFlagEntityIFaceBase::create
+  0.1 0.1 110 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 1932 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 1941 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.1 0.1 2613 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 302 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 500 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 4 py CvGameInterface.cannotResearch
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 229 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 807 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 793 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 2 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 229 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 248 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 3 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 350 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 49 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 229 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 129 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 30 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 80 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 87 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 110 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 27 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 25 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 42 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 9 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 25 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 5 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 9 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 21 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 4 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 15 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 27 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::stripSpecialCharacters
+  0.0 0.0 4 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 17 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 27 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 6 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 4 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 987
+  9079.8 0.9 4 CvGame::update
+  5952.7 5066.9 17068 iface CvDLLFAStarIFaceBase::GeneratePath
+  4741.5 6.7 4 CvGame::updateMoves
+  4335.7 27.9 1 CvGame::doTurn
+  3533.6 13.1 17 CvTeam::doTurn
+  2559.9 117.4 21 CvPlayerAI::AI_unitUpdate
+  2398.2 3.8 8933 CvSelectionGroup::generatePath
+  1782.9 146.1 18 CvPlayer::doTurn
+  1450.7 14.0 36 CvAIGroup::update type 0
+  721.9 17.1 132 CvCity::doTurn
+  631.5 419.1 132 CvCityAI::AI_doTurn
+  467.4 396.7 18 CvPlayerAI::AI_doTurnPre
+  438.9 62.7 1 iface CvDLLEngineIFaceBase::AutoSave
+  426.1 420.6 18 CvPlayerAI::AI_doTurnPost
+  394.9 45.3 550 CvUnitAI::AI_update
+  385.0 118.3 18 CvPlayer::doTurnUnits
+  318.6 318.6 12960365 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  303.6 303.6 1895884 iface FDataStreamBase::Write
+  279.6 279.6 11040659 iface CvDLLFAStarIFaceBase::GetInfo
+  266.6 2.7 32872 iface CvDLLPythonIFaceBase::callFunction
+  245.0 0.3 6 CvAIGroup::update type 8
+  241.8 241.8 1714965 CvPlayerAI::AI_getPlotDanger
+  220.6 220.6 18 CvPlayerAI::AI_doTurnUnitsPost
+  89.9 29.4 17 CvAIGroup::update type 3
+  72.5 72.5 134233 iface FDataStreamBase::WriteString
+  65.1 65.1 7550 py CvGameInterface.AI_CivicValue
+  64.9 1.0 10 CvAIGroup::update type 6
+  62.6 49.1 28 CvCityAI::AI_chooseProduction
+  60.9 7.1 391 CvAIGroup::update type 4
+  56.4 56.4 277 py CvSpellInterface.canCast
+  53.4 53.4 15 py CvSpellInterface.cast
+  50.2 50.2 1859354 iface CvDLLFAStarIFaceBase::IsPathDest
+  39.5 35.6 212 py CvEventInterface.onEvent
+  36.0 10.0 18 CvPlayerAI::AI_doTurnUnitsPre
+  35.3 28.6 1 CvMap::doTurn
+  26.5 6.1 182 CvAIGroup::update type 1
+  25.8 25.8 21430 py MoM_WildErebus.useClimateBasedStartPos
+  20.5 20.5 1 iface CvDLLEngineIFaceBase::DoTurn
+  15.6 14.8 21430 iface CvDLLPythonIFaceBase::getMapScriptModule
+  9.8 8.9 1184 iface CvDLLEntityIFaceBase::NotifyEntity
+  9.0 9.0 11465 iface CvDLLUtilityIFaceBase::logMsg
+  7.5 7.5 485 py CvGameInterface.cannotTrain
+  6.6 6.6 575 py CvGameInterface.cannotConstruct
+  3.9 3.9 7 iface CvDLLEngineIFaceBase::RebuildTileArt
+  3.1 3.1 26 iface CvDLLSymbolIFaceBase::destroy
+  2.4 2.4 764 py CvGameInterface.getBuildingCostMod
+  2.1 2.1 220 py CvGameInterface.calculateScore
+  1.9 1.9 67725 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 0.0 7 iface CvDLLFeatureIFaceBase::destroy
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 88 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.5 1.5 1144 iface CvDLLUtilityIFaceBase::getObjectText
+  1.4 1.3 203 iface CvDLLEntityIFaceBase::SetPosition
+  1.4 1.4 49683 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.2 1.2 37872 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.2 26531 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 44205 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.1 1.1 16 iface CvDLLEntityIFaceBase::setup
+  1.0 1.0 16 iface CvDLLEntityIFaceBase::removeEntity
+  1.0 1.0 16 iface CvDLLEntityIFaceBase::destroyEntity
+  0.8 0.8 21430 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 4316 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.7 0.5 801 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 801 iface CvDLLSymbolIFaceBase::setAlpha
+  0.6 0.6 2741 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.5 0.5 162 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 11453 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 3 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.4 0.4 1 iface CvDLLFeatureIFaceBase::init
+  0.4 0.4 536 iface CvDLLFlagEntityIFaceBase::destroy
+  0.4 0.4 7929 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 11407 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 21 iface CvDLLSymbolIFaceBase::init
+  0.3 0.3 1794 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.3 0.3 54 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 5993 iface CvDLLEntityIFaceBase::IsSelected
+  0.3 0.3 9882 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 1785 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.2 0.2 8975 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 2117 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 9 py CvSpellInterface.onMoveFeature
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 6709 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.1 10 CvAIGroup::update type 11
+  0.2 0.2 2589 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 3579 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 3586 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 4 CvAIGroup::update type 5
+  0.1 0.1 212 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 2561 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 80 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 3 py CvSpellInterface.onMove
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 203 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 487 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::Initialize
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 212 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::create
+  0.0 0.0 801 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 2 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 2 py CvGameInterface.cannotResearch
+  0.0 0.0 713 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 212 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 229 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 312 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 47 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 137 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 212 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 80 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 87 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 9 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 16 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 80 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 21 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 20 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 4 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 17 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 33 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 16 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 10 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 21 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 21 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 4 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 2 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+T 988
+  8441.0 0.8 4 CvGame::update
+  5886.7 5039.8 16893 iface CvDLLFAStarIFaceBase::GeneratePath
+  4336.9 2.8 4 CvGame::updateMoves
+  4102.2 30.3 1 CvGame::doTurn
+  3559.3 13.7 17 CvTeam::doTurn
+  2499.7 118.9 21 CvPlayerAI::AI_unitUpdate
+  2303.2 3.8 8827 CvSelectionGroup::generatePath
+  1471.2 147.3 18 CvPlayer::doTurn
+  1382.8 14.4 36 CvAIGroup::update type 0
+  711.8 16.7 132 CvCity::doTurn
+  624.1 420.8 132 CvCityAI::AI_doTurn
+  459.8 389.8 18 CvPlayerAI::AI_doTurnPre
+  446.1 68.7 1 iface CvDLLEngineIFaceBase::AutoSave
+  366.3 119.3 18 CvPlayer::doTurnUnits
+  362.4 57.8 548 CvUnitAI::AI_update
+  306.2 306.2 12481917 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  304.3 304.3 1895500 iface FDataStreamBase::Write
+  269.2 269.2 10614472 iface CvDLLFAStarIFaceBase::GetInfo
+  267.3 2.8 32926 iface CvDLLPythonIFaceBase::callFunction
+  250.1 0.2 6 CvAIGroup::update type 8
+  227.8 227.8 1637983 CvPlayerAI::AI_getPlotDanger
+  214.3 214.3 18 CvPlayerAI::AI_doTurnUnitsPost
+  124.0 121.0 18 CvPlayerAI::AI_doTurnPost
+  93.6 8.1 391 CvAIGroup::update type 4
+  90.5 29.5 17 CvAIGroup::update type 3
+  72.9 72.9 134033 iface FDataStreamBase::WriteString
+  65.4 0.4 10 CvAIGroup::update type 6
+  64.9 64.9 7564 py CvGameInterface.AI_CivicValue
+  61.6 48.2 27 CvCityAI::AI_chooseProduction
+  55.1 55.1 274 py CvSpellInterface.canCast
+  53.3 51.7 16 py CvSpellInterface.cast
+  48.7 48.7 1807723 iface CvDLLFAStarIFaceBase::IsPathDest
+  39.4 34.6 235 py CvEventInterface.onEvent
+  25.7 4.5 1 CvMap::doTurn
+  23.6 23.6 19701 py MoM_WildErebus.useClimateBasedStartPos
+  21.2 8.4 18 CvPlayerAI::AI_doTurnUnitsPre
+  19.8 19.8 1 iface CvDLLEngineIFaceBase::DoTurn
+  17.6 5.4 182 CvAIGroup::update type 1
+  14.3 13.6 19701 iface CvDLLPythonIFaceBase::getMapScriptModule
+  10.8 10.0 1258 iface CvDLLEntityIFaceBase::NotifyEntity
+  10.0 2.3 5 CvAIGroup::update type 5
+  9.2 9.2 11636 iface CvDLLUtilityIFaceBase::logMsg
+  7.5 7.5 483 py CvGameInterface.cannotTrain
+  6.3 6.3 540 py CvGameInterface.cannotConstruct
+  3.5 3.5 1103 py CvGameInterface.getBuildingCostMod
+  2.7 2.7 3 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.9 1.9 67840 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 165 py CvGameInterface.calculateScore
+  1.6 1.6 17 iface CvDLLSymbolIFaceBase::destroy
+  1.6 1.4 227 iface CvDLLEntityIFaceBase::SetPosition
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 1149 iface CvDLLUtilityIFaceBase::getObjectText
+  1.3 1.3 79 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.3 1.3 16 iface CvDLLEntityIFaceBase::destroyEntity
+  1.3 1.3 428 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  1.3 1.3 19 iface CvDLLEntityIFaceBase::setup
+  1.3 1.3 1 py CvDungeonInterface.reqdungeon
+  1.2 1.2 428 py CvRandomEventInterface.canTriggerWarGamesUnit
+  1.1 1.1 428 py CvRandomEventInterface.canTriggerAmuriteTrialUnit
+  1.1 1.1 26498 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 16 iface CvDLLEntityIFaceBase::removeEntity
+  1.1 1.1 38758 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  0.9 0.9 28060 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  0.8 0.8 32026 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.7 0.7 19701 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.5 795 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 4 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.6 0.6 13236 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.6 0.6 795 iface CvDLLSymbolIFaceBase::setAlpha
+  0.6 0.6 2831 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 178 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 2 iface CvDLLFeatureIFaceBase::init
+  0.5 0.5 1 iface CvDLLPlotBuilderIFaceBase::init
+  0.4 0.4 93 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 11158 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 1 py CvDungeonInterface.dungeon
+  0.3 0.3 15 iface CvDLLSymbolIFaceBase::init
+  0.3 0.3 96 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.2 0.2 8 py CvSpellInterface.onMoveFeature
+  0.2 0.2 1468 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.2 0.2 8742 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 8839 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 2125 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8054 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 4593 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 6710 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 8054 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.1 10 CvAIGroup::update type 11
+  0.2 0.2 4676 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 541 iface CvDLLFlagEntityIFaceBase::destroy
+  0.2 0.2 2725 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.1 0.1 1 py CvRandomEventInterface.applyMalakimPilgrimage1
+  0.1 0.1 564 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSageKeep
+  0.1 0.1 235 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 97 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 562 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 2494 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.0 0.0 1126 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 1134 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 227 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 501 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 235 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 795 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 4 py CvGameInterface.cannotResearch
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerAntelope
+  0.0 0.0 699 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 235 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 253 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 310 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 235 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 137 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 80 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 79 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 19 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 97 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 46 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 15 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 40 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 14 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 16 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 3 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 14 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 1 iface CvDLLPlotBuilderIFaceBase::create
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 12 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 7 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 2 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 8 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 7 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 15 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::addPopup
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 2 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 15 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 2 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 2 iface CvDLLUtilityIFaceBase::getPlotBuilderIFace
+T 989
+  8788.2 4.6 6 CvGame::update
+  6095.8 5177.6 17046 iface CvDLLFAStarIFaceBase::GeneratePath
+  4668.1 1.8 6 CvGame::updateMoves
+  4113.9 29.8 1 CvGame::doTurn
+  3550.9 12.7 17 CvTeam::doTurn
+  2681.4 121.0 23 CvPlayerAI::AI_unitUpdate
+  2445.4 3.8 8833 CvSelectionGroup::generatePath
+  1614.2 240.1 18 CvPlayer::doTurn
+  1438.7 13.7 41 CvAIGroup::update type 0
+  703.0 17.4 132 CvCity::doTurn
+  624.4 420.7 132 CvCityAI::AI_doTurn
+  456.3 388.1 18 CvPlayerAI::AI_doTurnPre
+  444.5 68.6 1 iface CvDLLEngineIFaceBase::AutoSave
+  398.1 53.0 546 CvUnitAI::AI_update
+  369.3 118.5 18 CvPlayer::doTurnUnits
+  339.4 339.4 13825913 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  309.3 0.2 8 CvAIGroup::update type 8
+  302.4 302.4 1896201 iface FDataStreamBase::Write
+  300.4 300.4 11860452 iface CvDLLFAStarIFaceBase::GetInfo
+  286.5 2.8 33112 iface CvDLLPythonIFaceBase::callFunction
+  231.6 231.6 1758418 CvPlayerAI::AI_getPlotDanger
+  209.6 209.5 18 CvPlayerAI::AI_doTurnUnitsPost
+  177.9 173.2 18 CvPlayerAI::AI_doTurnPost
+  107.1 32.1 22 CvAIGroup::update type 3
+  85.4 8.4 448 CvAIGroup::update type 4
+  73.5 73.5 133974 iface FDataStreamBase::WriteString
+  68.2 4.9 1 CvMap::doTurn
+  67.5 0.5 10 CvAIGroup::update type 6
+  63.0 63.0 7519 py CvGameInterface.AI_CivicValue
+  59.5 59.5 287 py CvSpellInterface.canCast
+  56.0 56.0 15 py CvSpellInterface.cast
+  51.3 51.3 1905408 iface CvDLLFAStarIFaceBase::IsPathDest
+  49.9 39.3 25 CvCityAI::AI_chooseProduction
+  37.0 27.2 217 py CvEventInterface.onEvent
+  24.4 24.4 20354 py MoM_WildErebus.useClimateBasedStartPos
+  20.6 1.6 18 CvPlayerAI::AI_doTurnUnitsPre
+  20.3 19.5 1190 iface CvDLLEntityIFaceBase::NotifyEntity
+  20.1 5.7 196 CvAIGroup::update type 1
+  18.3 0.2 1 py CvRandomEventInterface.doDissent2
+  17.3 17.3 2 iface CvDLLEngineIFaceBase::TriggerEffect
+  15.5 15.5 1 iface CvDLLEngineIFaceBase::DoTurn
+  14.7 14.0 20354 iface CvDLLPythonIFaceBase::getMapScriptModule
+  9.2 9.2 11659 iface CvDLLUtilityIFaceBase::logMsg
+  8.4 8.4 176 iface CvDLLSymbolIFaceBase::destroy
+  7.6 7.6 496 py CvGameInterface.cannotTrain
+  7.5 7.5 79 iface CvDLLInterfaceIFaceBase::addMessage
+  4.5 4.5 376 py CvGameInterface.cannotConstruct
+  2.8 2.8 879 py CvGameInterface.getBuildingCostMod
+  2.1 2.1 1585 iface CvDLLUtilityIFaceBase::getObjectText
+  1.9 1.9 68068 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.9 1.8 180 iface CvDLLSymbolIFaceBase::init
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 1 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.6 1.6 165 py CvGameInterface.calculateScore
+  1.5 1.5 331 py CvGameInterface.cannotDoCivic
+  1.5 1.5 2 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  1.4 1.4 98 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.3 1.1 188 iface CvDLLEntityIFaceBase::SetPosition
+  1.3 1.3 428 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  1.2 1.2 26807 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.2 1.2 18 iface CvDLLEntityIFaceBase::setup
+  1.2 1.2 428 py CvRandomEventInterface.canTriggerWarGamesUnit
+  1.2 1.2 428 py CvRandomEventInterface.canTriggerAmuriteTrialUnit
+  1.1 1.1 38314 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.0 0.7 1214 iface CvDLLSymbolIFaceBase::updatePosition
+  1.0 1.0 1214 iface CvDLLSymbolIFaceBase::setAlpha
+  0.9 0.9 13 iface CvDLLEntityIFaceBase::destroyEntity
+  0.9 0.9 9 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.8 0.8 23476 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  0.8 0.8 13 iface CvDLLEntityIFaceBase::removeEntity
+  0.7 0.7 20354 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 26737 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.6 0.6 12781 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.6 0.6 2683 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.4 0.4 131 py CvGameInterface.AI_DistrictValue
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 12 py CvSpellInterface.onMoveFeature
+  0.3 0.3 11117 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.3 0.3 96 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.2 0.2 8946 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 5362 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 8666 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 2139 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8100 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.1 12 CvAIGroup::update type 11
+  0.2 0.2 6710 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 8100 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 4699 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.2 0.2 2546 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.1 0.1 21 CvAIGroup::update type 12
+  0.1 0.1 947 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.1 0.1 4937 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 5 CvAIGroup::update type 5
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSageKeep
+  0.1 0.1 217 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 289 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 399 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.1 0.1 85 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 1507 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 257 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 281 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerAntelope
+  0.0 0.0 583 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 1214 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::create
+  0.0 0.0 217 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 180 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 4 py CvGameInterface.cannotResearch
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 1 iface CvDLLEntityIFaceBase::QueueMove
+  0.0 0.0 570 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 581 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 729 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 1 py CvSpellInterface.atRange
+  0.0 0.0 204 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 217 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 1 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 237 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 315 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 532 iface CvDLLFlagEntityIFaceBase::destroy
+  0.0 0.0 180 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 217 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 110 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 1 py CvRandomEventInterface.canApplyDissent4
+  0.0 0.0 18 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 79 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 180 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 180 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 97 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 85 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 32 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 19 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 19 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 17 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 17 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::GetAutorun
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 13 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 4 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 980
+  8025.6 6644.4 22930 iface CvDLLFAStarIFaceBase::GeneratePath
+  6772.6 3.9 24 CvGame::update
+  6766.0 3.6 24 CvGame::updateMoves
+  4131.7 130.0 41 CvPlayerAI::AI_unitUpdate
+  4051.8 13.6 17 CvTeam::doTurn
+  3904.5 5.8 13533 CvSelectionGroup::generatePath
+  2804.5 17.9 42 CvAIGroup::update type 0
+  2276.6 156.1 18 CvPlayer::doTurn
+  845.3 17.9 132 CvCity::doTurn
+  625.0 620.5 18 CvPlayerAI::AI_doTurnPost
+  607.6 397.0 132 CvCityAI::AI_doTurn
+  542.1 542.1 22128087 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  475.3 475.3 18773379 iface CvDLLFAStarIFaceBase::GetInfo
+  457.8 388.7 18 CvPlayerAI::AI_doTurnPre
+  372.0 3.4 42586 iface CvDLLPythonIFaceBase::callFunction
+  371.2 0.4 6 CvAIGroup::update type 8
+  349.9 114.8 18 CvPlayer::doTurnUnits
+  345.3 59.5 569 CvUnitAI::AI_update
+  286.8 286.8 2830712 CvPlayerAI::AI_getPlotDanger
+  204.9 162.0 91 CvCityAI::AI_chooseProduction
+  203.0 203.0 18 CvPlayerAI::AI_doTurnUnitsPost
+  116.5 38.7 26 CvAIGroup::update type 3
+  91.3 9.1 226 CvAIGroup::update type 1
+  89.1 8.3 541 CvAIGroup::update type 4
+  82.4 82.4 3273892 iface CvDLLFAStarIFaceBase::IsPathDest
+  70.1 59.0 293 py CvEventInterface.onEvent
+  64.5 64.5 7641 py CvGameInterface.AI_CivicValue
+  55.6 44.9 1 CvMap::doTurn
+  53.9 53.9 278 py CvSpellInterface.canCast
+  53.6 0.5 10 CvAIGroup::update type 6
+  51.0 50.9 15 py CvSpellInterface.cast
+  47.6 47.6 4 iface CvDLLEngineIFaceBase::RebuildPlot
+  42.4 42.4 1 py CvRandomEventInterface.canTriggerAntelope
+  31.7 31.7 26408 py MoM_WildErebus.useClimateBasedStartPos
+  25.2 1.2 16 CvAIGroup::update type 5
+  21.8 21.8 1 iface CvDLLEngineIFaceBase::DoTurn
+  20.1 19.1 26408 iface CvDLLPythonIFaceBase::getMapScriptModule
+  20.0 20.0 1832 py CvGameInterface.cannotConstruct
+  18.0 17.0 1360 iface CvDLLEntityIFaceBase::NotifyEntity
+  16.2 16.2 1153 py CvGameInterface.cannotTrain
+  14.6 3.5 18 CvPlayerAI::AI_doTurnUnitsPre
+  9.8 9.8 28 iface CvDLLFlagEntityIFaceBase::create
+  9.8 9.8 303700 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  9.3 9.3 11750 iface CvDLLUtilityIFaceBase::logMsg
+  8.4 8.4 2737 py CvGameInterface.getBuildingCostMod
+  8.1 8.1 316458 iface CvDLLUtilityIFaceBase::getEngineIFace
+  6.9 6.9 10 iface CvDLLEngineIFaceBase::RebuildTileArt
+  3.9 3.9 28 iface CvDLLSymbolIFaceBase::destroy
+  3.2 3.2 330 py CvGameInterface.calculateScore
+  2.7 2.7 2137 iface CvDLLUtilityIFaceBase::getObjectText
+  2.6 2.3 380 iface CvDLLEntityIFaceBase::SetPosition
+  2.5 2.5 90062 iface CvDLLUtilityIFaceBase::getPythonIFace
+  2.5 0.0 10 iface CvDLLFeatureIFaceBase::destroy
+  2.3 2.2 173 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.9 1.9 70255 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.7 1.7 617 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 28 iface CvDLLEntityIFaceBase::setup
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.1 1.1 25788 iface CvDLLInterfaceIFaceBase::isCitySelected
+  0.9 0.9 26408 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.9 0.9 298 py CvGameInterface.AI_DistrictValue
+  0.8 0.8 8 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.8 0.8 16733 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.8 0.8 3363 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.8 0.8 5565 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.7 0.7 273 py CvGameInterface.cannotResearch
+  0.7 0.7 95 iface CvDLLInterfaceIFaceBase::addMessage
+  0.6 0.6 13 iface CvDLLEntityIFaceBase::destroyEntity
+  0.6 0.6 7642 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.6 0.6 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.6 0.3 1 py CvRandomEventInterface.doMistforms
+  0.6 0.6 13472 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.6 0.6 13 iface CvDLLEntityIFaceBase::removeEntity
+  0.5 0.5 18438 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.5 0.3 533 iface CvDLLSymbolIFaceBase::updatePosition
+  0.5 0.5 3523 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.4 0.4 533 iface CvDLLSymbolIFaceBase::setAlpha
+  0.4 0.4 18 py CvSpellInterface.onMoveFeature
+  0.4 0.4 45 py CvGameInterface.cannotCreate
+  0.4 0.4 14001 iface CvDLLFAStarIFaceBase::SetData
+  0.4 0.1 13 CvAIGroup::update type 11
+  0.3 0.3 9088 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.3 0.3 13192 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.3 0.3 9123 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.3 0.3 749 iface CvDLLFlagEntityIFaceBase::destroy
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 8652 iface CvDLLEntityIFaceBase::IsSelected
+  0.3 0.3 17 iface CvDLLSymbolIFaceBase::init
+  0.3 0.3 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.2 0.2 2143 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8929 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.2 0.2 8929 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 3399 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 7587 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 1 iface CvDLLFeatureIFaceBase::init
+  0.2 0.2 27 CvAIGroup::update type 12
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 47 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.1 0.1 155 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 293 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 1918 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 27 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.1 0.1 568 iface CvDLLPythonIFaceBase::isInitialized
+  0.1 0.1 28 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.1 0.1 380 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.0 0.0 17 iface CvDLLEngineIFaceBase::pickPlot
+  0.0 0.0 1 py CvRandomEventInterface.CanTriggerTrappedFrostlings
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 1739 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerTraitor
+  0.0 0.0 656 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 293 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 4 CvAIGroup::update type 16
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerSmugglers
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 4 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 1123 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 9 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 23 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 297 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 461 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 293 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 196 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 533 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 28 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 293 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::sendPlayerOption
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 43 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 120 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 77 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 9 CvAIGroup::update type 13
+  0.0 0.0 68 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 264 iface CvDLLEngineIFaceBase::BlackenVisibility
+  0.0 0.0 28 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvGameInterface.updateColoredPlots
+  0.0 0.0 1 py CvGameInterface.AI_needEarlyTech
+  0.0 0.0 17 iface CvDLLUtilityIFaceBase::GetAutorun
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 145 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 155 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 17 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 27 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 25 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::isInAdvancedStart
+  0.0 0.0 13 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::isEndTurnMessage
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 13 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::getPlayerOption
+  0.0 0.0 17 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 17 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 13 iface FDataStreamBase::Write
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 13 iface FDataStreamBase::Read
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::addPopup
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::clearColoredPlots
+  0.0 0.0 4 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isForcePopup
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLEntityIFaceBase::setVisible
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 1 iface FDataStreamBase::WriteString
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 5 iface CvDLLEngineIFaceBase::clearAreaBorderPlots
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 iface FDataStreamBase::ReadString
+  0.0 0.0 1 CvAIGroup::update type 7
+T 981
+  10922.3 1.2 6 CvGame::update
+  7484.0 6143.0 20348 iface CvDLLFAStarIFaceBase::GeneratePath
+  6291.9 7.1 6 CvGame::updateMoves
+  4627.7 23.9 1 CvGame::doTurn
+  4090.1 127.1 23 CvPlayerAI::AI_unitUpdate
+  3893.8 5.4 12172 CvSelectionGroup::generatePath
+  3572.6 13.4 17 CvTeam::doTurn
+  2845.1 19.7 38 CvAIGroup::update type 0
+  1823.0 147.3 18 CvPlayer::doTurn
+  714.9 17.9 132 CvCity::doTurn
+  619.7 410.0 132 CvCityAI::AI_doTurn
+  534.0 534.0 21741290 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  466.2 455.1 18 CvPlayerAI::AI_doTurnPost
+  466.1 466.1 18387508 iface CvDLLFAStarIFaceBase::GetInfo
+  459.2 390.3 18 CvPlayerAI::AI_doTurnPre
+  437.0 62.5 1 iface CvDLLEngineIFaceBase::AutoSave
+  373.3 0.3 7 CvAIGroup::update type 8
+  342.1 115.4 18 CvPlayer::doTurnUnits
+  316.4 55.8 572 CvUnitAI::AI_update
+  301.6 301.6 1893395 iface FDataStreamBase::Write
+  276.9 2.7 33797 iface CvDLLPythonIFaceBase::callFunction
+  262.5 262.5 2840391 CvPlayerAI::AI_getPlotDanger
+  202.5 202.5 18 CvPlayerAI::AI_doTurnUnitsPost
+  103.2 35.3 20 CvAIGroup::update type 3
+  82.9 82.9 3281982 iface CvDLLFAStarIFaceBase::IsPathDest
+  77.4 7.4 433 CvAIGroup::update type 4
+  72.9 72.9 135047 iface FDataStreamBase::WriteString
+  65.6 50.3 37 CvCityAI::AI_chooseProduction
+  63.8 63.8 7550 py CvGameInterface.AI_CivicValue
+  62.7 7.4 200 CvAIGroup::update type 1
+  58.3 58.3 283 py CvSpellInterface.canCast
+  56.3 0.5 11 CvAIGroup::update type 6
+  54.3 54.2 15 py CvSpellInterface.cast
+  43.5 27.7 228 py CvEventInterface.onEvent
+  40.3 11.0 1 CvMap::doTurn
+  36.2 36.2 3 iface CvDLLEngineIFaceBase::RebuildPlot
+  24.6 24.6 20592 py MoM_WildErebus.useClimateBasedStartPos
+  23.7 23.7 1 iface CvDLLEngineIFaceBase::DoTurn
+  15.8 8.9 9 CvAIGroup::update type 5
+  14.9 14.2 20592 iface CvDLLPythonIFaceBase::getMapScriptModule
+  13.1 2.8 18 CvPlayerAI::AI_doTurnUnitsPre
+  10.7 9.7 1330 iface CvDLLEntityIFaceBase::NotifyEntity
+  9.4 9.4 11854 iface CvDLLUtilityIFaceBase::logMsg
+  7.9 7.9 519 py CvGameInterface.cannotTrain
+  7.2 7.2 636 py CvGameInterface.cannotConstruct
+  5.5 5.5 117 iface CvDLLSymbolIFaceBase::destroy
+  3.9 3.9 1265 py CvGameInterface.getBuildingCostMod
+  3.5 3.5 4 iface CvDLLEngineIFaceBase::RebuildTileArt
+  2.4 2.2 369 iface CvDLLEntityIFaceBase::SetPosition
+  2.2 2.2 220 py CvGameInterface.calculateScore
+  2.1 2.0 134 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  2.0 2.0 1587 iface CvDLLUtilityIFaceBase::getObjectText
+  1.9 1.9 69764 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 617 py CvGameInterface.AI_getGuildValue
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.4 1.4 18 iface CvDLLEntityIFaceBase::removeEntity
+  1.3 1.3 21 iface CvDLLEntityIFaceBase::setup
+  1.3 1.3 38560 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.2 112 iface CvDLLSymbolIFaceBase::init
+  1.2 1.2 41799 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.1 1.1 43295 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.1 1.1 24645 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 18 iface CvDLLEntityIFaceBase::destroyEntity
+  1.0 1.0 11 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.8 0.6 880 iface CvDLLSymbolIFaceBase::updatePosition
+  0.7 0.7 3328 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.7 0.7 175 py CvRandomEventInterface.canTriggerMutateUnit
+  0.7 0.7 20592 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 880 iface CvDLLSymbolIFaceBase::setAlpha
+  0.6 0.6 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.6 0.6 13238 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.6 0.6 762 iface CvDLLFlagEntityIFaceBase::destroy
+  0.5 0.5 213 py CvGameInterface.cannotResearch
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.5 0.0 4 iface CvDLLFeatureIFaceBase::destroy
+  0.5 0.5 155 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 1 iface CvDLLFeatureIFaceBase::init
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerWarGamesUnit
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerAmuriteTrialUnit
+  0.5 0.5 175 py CvRandomEventInterface.canTriggerFoodSicknessUnit
+  0.4 0.4 16301 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.4 0.4 15 py CvSpellInterface.onMoveFeature
+  0.3 0.3 7437 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.3 0.3 12279 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 69 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 2 iface CvDLLFlagEntityIFaceBase::create
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 10828 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.3 0.3 6369 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 2094 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 3379 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 8069 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8069 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 2052 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.2 0.2 6728 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.1 11 CvAIGroup::update type 11
+  0.2 0.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 21 CvAIGroup::update type 12
+  0.1 0.1 712 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 161 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 682 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 228 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 3497 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 1507 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 369 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.1 0.1 1394 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 1405 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 291 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 1 py CvRandomEventInterface.CanTriggerTrappedFrostlings
+  0.0 0.0 15 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.0 0.0 484 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 228 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 1032 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 880 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerLunaticCity
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerTraitor
+  0.0 0.0 258 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 448 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerSmugglers
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 112 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 228 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 5 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 3 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 5 py CvRandomEventInterface.CanTriggerUnfortunateAssassinCity
+  0.0 0.0 205 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 1 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 132 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 2 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 228 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 112 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerInfernalFilter
+  0.0 0.0 1 py CvRandomEventInterface.doMarketTheft2
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 132 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 161 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvGameInterface.AI_needEarlyTech
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 21 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 84 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 1 py CvRandomEventInterface.canDoEsus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 112 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 25 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 112 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 40 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 19 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 7 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 6 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLEntityIFaceBase::setVisible
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 982
+  8721.8 1.2 6 CvGame::update
+  6066.7 5152.3 19475 iface CvDLLFAStarIFaceBase::GeneratePath
+  4582.5 3.8 6 CvGame::updateMoves
+  4136.3 26.0 1 CvGame::doTurn
+  3551.1 13.1 17 CvTeam::doTurn
+  2689.2 121.3 23 CvPlayerAI::AI_unitUpdate
+  2495.9 4.8 11341 CvSelectionGroup::generatePath
+  1559.9 16.3 38 CvAIGroup::update type 0
+  1513.5 145.4 18 CvPlayer::doTurn
+  707.6 16.7 132 CvCity::doTurn
+  621.4 409.6 132 CvCityAI::AI_doTurn
+  456.3 387.2 18 CvPlayerAI::AI_doTurnPre
+  439.8 62.6 1 iface CvDLLEngineIFaceBase::AutoSave
+  373.9 116.1 18 CvPlayer::doTurnUnits
+  340.4 340.4 13855580 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  325.2 58.8 561 CvUnitAI::AI_update
+  313.1 0.2 7 CvAIGroup::update type 8
+  303.3 303.3 1893888 iface FDataStreamBase::Write
+  296.4 296.4 11727396 iface CvDLLFAStarIFaceBase::GetInfo
+  240.9 2.7 35104 iface CvDLLPythonIFaceBase::callFunction
+  230.2 230.2 1721638 CvPlayerAI::AI_getPlotDanger
+  210.7 210.6 18 CvPlayerAI::AI_doTurnUnitsPost
+  189.9 184.5 18 CvPlayerAI::AI_doTurnPost
+  93.0 29.0 20 CvAIGroup::update type 3
+  73.8 73.8 134884 iface FDataStreamBase::WriteString
+  64.2 64.2 7558 py CvGameInterface.AI_CivicValue
+  62.6 7.6 445 CvAIGroup::update type 4
+  59.8 47.5 31 CvCityAI::AI_chooseProduction
+  54.0 0.4 10 CvAIGroup::update type 6
+  52.1 52.1 2058579 iface CvDLLFAStarIFaceBase::IsPathDest
+  48.7 48.7 279 py CvSpellInterface.canCast
+  45.3 45.3 14 py CvSpellInterface.cast
+  44.7 6.3 195 CvAIGroup::update type 1
+  37.8 10.5 18 CvPlayerAI::AI_doTurnUnitsPre
+  34.2 26.7 1 CvMap::doTurn
+  28.7 26.0 218 py CvEventInterface.onEvent
+  27.7 27.7 23263 py MoM_WildErebus.useClimateBasedStartPos
+  21.0 9.4 7 CvAIGroup::update type 5
+  16.7 15.9 23263 iface CvDLLPythonIFaceBase::getMapScriptModule
+  13.4 12.5 1290 iface CvDLLEntityIFaceBase::NotifyEntity
+  10.6 10.6 1 iface CvDLLEngineIFaceBase::DoTurn
+  9.4 9.4 11888 iface CvDLLUtilityIFaceBase::logMsg
+  6.4 6.4 412 py CvGameInterface.cannotTrain
+  6.1 6.1 538 py CvGameInterface.cannotConstruct
+  5.5 5.5 6 iface CvDLLEngineIFaceBase::RebuildTileArt
+  3.6 3.6 1180 py CvGameInterface.getBuildingCostMod
+  2.3 2.3 220 py CvGameInterface.calculateScore
+  2.2 2.2 16 iface CvDLLSymbolIFaceBase::destroy
+  2.0 1.8 303 iface CvDLLEntityIFaceBase::SetPosition
+  2.0 2.0 72144 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.9 1.9 131 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.9 1.9 1586 iface CvDLLUtilityIFaceBase::getObjectText
+  1.7 1.7 617 py CvGameInterface.AI_getGuildValue
+  1.6 0.0 6 iface CvDLLFeatureIFaceBase::destroy
+  1.6 1.6 340 py CvGameInterface.cannotDoCivic
+  1.3 1.3 48625 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.3 1.3 21 iface CvDLLEntityIFaceBase::removeEntity
+  1.2 1.2 37424 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.2 21 iface CvDLLEntityIFaceBase::destroyEntity
+  1.1 1.1 43589 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.1 1.1 20 iface CvDLLEntityIFaceBase::setup
+  1.1 1.1 24705 iface CvDLLInterfaceIFaceBase::isCitySelected
+  0.8 0.8 23263 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.7 0.7 3099 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.5 765 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 765 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11874 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.5 0.5 72 iface CvDLLInterfaceIFaceBase::addMessage
+  0.5 0.5 623 iface CvDLLFlagEntityIFaceBase::destroy
+  0.5 0.5 148 py CvGameInterface.AI_DistrictValue
+  0.4 0.4 9776 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.4 0.4 15846 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 14 py CvSpellInterface.onMoveFeature
+  0.3 0.3 3 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 3841 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.3 0.3 11383 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 11182 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.3 0.3 6943 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 1527 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.2 0.2 2063 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 1527 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.2 0.2 3128 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 6713 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.1 9 iface CvDLLSymbolIFaceBase::init
+  0.1 0.1 11 CvAIGroup::update type 11
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 20 CvAIGroup::update type 12
+  0.1 0.1 3054 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 3065 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 218 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 136 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 25 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.1 0.1 25 py CvRandomEventInterface.canTriggerWarGamesUnit
+  0.1 0.1 2367 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 1507 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 3 iface CvDLLFlagEntityIFaceBase::create
+  0.1 0.1 1 py CvRandomEventInterface.canTriggerAntelope
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 303 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 12 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 218 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 888 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 765 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 218 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 250 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 4 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 377 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 218 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 4 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 199 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 4 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 218 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 3 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 132 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 128 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 84 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 6 CvAIGroup::update type 13
+  0.0 0.0 20 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 1 py CvGameInterface.cannotResearch
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 20 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerInfernalFilter
+  0.0 0.0 136 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 49 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 28 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 5 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 9 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 21 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 18 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 19 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 9 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 10 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 2 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 9 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 2 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 9 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 983
+  8734.8 0.8 5 CvGame::update
+  6219.0 5291.7 19750 iface CvDLLFAStarIFaceBase::GeneratePath
+  4642.8 3.1 5 CvGame::updateMoves
+  4090.7 27.6 1 CvGame::doTurn
+  3595.3 14.3 17 CvTeam::doTurn
+  2761.7 119.6 22 CvPlayerAI::AI_unitUpdate
+  2585.2 5.0 11653 CvSelectionGroup::generatePath
+  1597.9 22.7 35 CvAIGroup::update type 0
+  1507.5 143.4 18 CvPlayer::doTurn
+  727.6 20.0 132 CvCity::doTurn
+  604.0 406.4 132 CvCityAI::AI_doTurn
+  453.6 385.0 18 CvPlayerAI::AI_doTurnPre
+  436.2 62.3 1 iface CvDLLEngineIFaceBase::AutoSave
+  373.9 116.3 18 CvPlayer::doTurnUnits
+  354.0 354.0 14464075 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  349.2 46.4 552 CvUnitAI::AI_update
+  310.4 310.4 12311099 iface CvDLLFAStarIFaceBase::GetInfo
+  304.0 0.3 7 CvAIGroup::update type 8
+  301.4 301.4 1893506 iface FDataStreamBase::Write
+  235.7 2.4 30792 iface CvDLLPythonIFaceBase::callFunction
+  215.1 215.1 1849251 CvPlayerAI::AI_getPlotDanger
+  211.2 211.1 18 CvPlayerAI::AI_doTurnUnitsPost
+  168.1 163.1 18 CvPlayerAI::AI_doTurnPost
+  90.0 28.0 19 CvAIGroup::update type 3
+  72.4 72.4 134720 iface FDataStreamBase::WriteString
+  71.1 7.0 394 CvAIGroup::update type 4
+  69.9 6.3 183 CvAIGroup::update type 1
+  63.9 63.9 7529 py CvGameInterface.AI_CivicValue
+  61.0 47.1 27 CvCityAI::AI_chooseProduction
+  59.5 0.4 10 CvAIGroup::update type 6
+  52.4 52.4 2082892 iface CvDLLFAStarIFaceBase::IsPathDest
+  48.7 48.7 297 py CvSpellInterface.canCast
+  44.6 44.6 12 py CvSpellInterface.cast
+  30.1 27.4 242 py CvEventInterface.onEvent
+  23.9 7.5 18 CvPlayerAI::AI_doTurnUnitsPre
+  23.1 23.1 19293 py MoM_WildErebus.useClimateBasedStartPos
+  21.6 20.7 1254 iface CvDLLEntityIFaceBase::NotifyEntity
+  13.9 13.2 19293 iface CvDLLPythonIFaceBase::getMapScriptModule
+  9.0 9.0 11388 iface CvDLLUtilityIFaceBase::logMsg
+  7.0 7.0 618 py CvGameInterface.cannotConstruct
+  6.6 6.6 428 py CvGameInterface.cannotTrain
+  5.1 0.9 7 CvAIGroup::update type 5
+  4.9 3.8 1 CvMap::doTurn
+  4.6 4.6 1 iface CvDLLEngineIFaceBase::DoTurn
+  2.9 2.9 895 py CvGameInterface.getBuildingCostMod
+  2.1 0.1 11 CvAIGroup::update type 11
+  1.9 1.7 286 iface CvDLLEntityIFaceBase::SetPosition
+  1.7 1.7 63624 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 165 py CvGameInterface.calculateScore
+  1.6 1.6 1298 iface CvDLLUtilityIFaceBase::getObjectText
+  1.5 1.5 325 py CvGameInterface.cannotDoCivic
+  1.4 1.4 101 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.2 1.2 1 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.2 1.2 12 iface CvDLLEntityIFaceBase::showPromotionGlow
+  1.2 1.1 20 iface CvDLLEntityIFaceBase::setup
+  1.1 1.1 4 iface CvDLLFlagEntityIFaceBase::create
+  1.1 1.1 15 iface CvDLLEntityIFaceBase::removeEntity
+  1.1 1.1 24684 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.0 1.0 36716 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  0.9 0.9 15 iface CvDLLEntityIFaceBase::destroyEntity
+  0.8 0.8 9 iface CvDLLSymbolIFaceBase::destroy
+  0.7 0.7 22606 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  0.7 0.7 19293 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 26477 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.7 0.7 3079 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.5 763 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 763 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11515 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 139 py CvGameInterface.AI_DistrictValue
+  0.4 0.4 15838 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 12 py CvSpellInterface.onMoveFeature
+  0.3 0.3 11714 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 63 iface CvDLLInterfaceIFaceBase::addMessage
+  0.2 0.2 9079 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 5251 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 8036 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8036 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 2032 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.2 0.2 4983 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 2999 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.2 0.2 6704 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 579 iface CvDLLFlagEntityIFaceBase::destroy
+  0.1 0.1 18 CvAIGroup::update type 12
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 7 iface CvDLLSymbolIFaceBase::init
+  0.1 0.1 1277 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 242 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 115 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 396 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 2342 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 388 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.0 0.0 1233 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 286 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 784 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 792 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 242 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 1 py CvSpellInterface.onMove
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 763 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 785 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 1 py CvSpellInterface.atRange
+  0.0 0.0 168 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 262 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 340 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 242 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 163 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 2 py CvGameInterface.cannotResearch
+  0.0 0.0 242 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 4 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 23 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 108 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 115 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 70 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 16 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 97 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 20 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 67 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 7 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 35 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 7 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 14 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 15 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::addPopup
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 6 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 3 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 5 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 7 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 7 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::changeCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::getFeatureIFace
+T 984
+  8408.5 0.9 4 CvGame::update
+  5849.1 5016.8 18579 iface CvDLLFAStarIFaceBase::GeneratePath
+  4304.0 3.9 4 CvGame::updateMoves
+  4102.0 25.7 1 CvGame::doTurn
+  3572.6 13.4 17 CvTeam::doTurn
+  2412.1 119.0 21 CvPlayerAI::AI_unitUpdate
+  2258.4 4.5 10399 CvSelectionGroup::generatePath
+  1512.6 144.7 18 CvPlayer::doTurn
+  1363.1 13.4 35 CvAIGroup::update type 0
+  685.1 17.1 132 CvCity::doTurn
+  603.4 407.5 132 CvCityAI::AI_doTurn
+  453.5 386.4 18 CvPlayerAI::AI_doTurnPre
+  438.3 62.6 1 iface CvDLLEngineIFaceBase::AutoSave
+  365.4 117.4 18 CvPlayer::doTurnUnits
+  320.6 46.5 550 CvUnitAI::AI_update
+  307.0 307.0 12507147 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  303.0 303.0 1894155 iface FDataStreamBase::Write
+  269.6 269.6 10633325 iface CvDLLFAStarIFaceBase::GetInfo
+  227.7 2.3 28541 iface CvDLLPythonIFaceBase::callFunction
+  215.7 0.4 6 CvAIGroup::update type 8
+  214.8 214.8 1622996 CvPlayerAI::AI_getPlotDanger
+  214.6 200.8 18 CvPlayerAI::AI_doTurnPost
+  211.4 210.9 18 CvPlayerAI::AI_doTurnUnitsPost
+  93.6 7.6 391 CvAIGroup::update type 4
+  87.0 27.5 17 CvAIGroup::update type 3
+  72.6 72.6 134577 iface FDataStreamBase::WriteString
+  62.4 62.4 7518 py CvGameInterface.AI_CivicValue
+  60.0 6.1 182 CvAIGroup::update type 1
+  59.4 0.4 10 CvAIGroup::update type 6
+  54.3 42.0 26 CvCityAI::AI_chooseProduction
+  46.2 46.2 268 py CvSpellInterface.canCast
+  45.6 45.6 1808254 iface CvDLLFAStarIFaceBase::IsPathDest
+  42.6 42.6 12 py CvSpellInterface.cast
+  31.2 27.1 223 py CvEventInterface.onEvent
+  22.6 21.7 1229 iface CvDLLEntityIFaceBase::NotifyEntity
+  20.8 20.8 17353 py MoM_WildErebus.useClimateBasedStartPos
+  17.6 4.3 1 CvMap::doTurn
+  13.9 13.9 1 iface CvDLLEngineIFaceBase::DoTurn
+  12.5 11.9 17353 iface CvDLLPythonIFaceBase::getMapScriptModule
+  12.0 12.0 1 iface CvDLLEngineIFaceBase::RebuildPlot
+  11.0 0.9 18 CvPlayerAI::AI_doTurnUnitsPre
+  9.0 9.0 11356 iface CvDLLUtilityIFaceBase::logMsg
+  7.0 7.0 448 py CvGameInterface.cannotTrain
+  5.7 5.7 479 py CvGameInterface.cannotConstruct
+  4.2 0.3 10 CvAIGroup::update type 11
+  2.3 2.3 713 py CvGameInterface.getBuildingCostMod
+  2.2 2.2 220 py CvGameInterface.calculateScore
+  1.7 1.7 2 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.7 1.5 231 iface CvDLLEntityIFaceBase::SetPosition
+  1.6 1.6 58961 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 26 iface CvDLLEntityIFaceBase::destroyEntity
+  1.5 1.4 91 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.4 1.4 26 iface CvDLLEntityIFaceBase::removeEntity
+  1.4 1.4 63 iface CvDLLInterfaceIFaceBase::addMessage
+  1.4 1.4 1144 iface CvDLLUtilityIFaceBase::getObjectText
+  1.4 1.4 23 iface CvDLLEntityIFaceBase::setup
+  1.2 1.2 35620 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.1 1.1 24725 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.0 1.0 35665 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.0 1.0 39164 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.9 0.9 12 iface CvDLLSymbolIFaceBase::destroy
+  0.9 0.9 9 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.7 0.2 6 CvAIGroup::update type 5
+  0.6 0.6 2913 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.5 772 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 17353 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.6 0.6 772 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11199 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 124 py CvGameInterface.AI_DistrictValue
+  0.4 0.3 18 py CvSpellInterface.onMoveFeature
+  0.4 0.4 13657 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 543 iface CvDLLFlagEntityIFaceBase::destroy
+  0.3 0.3 10535 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 1 iface CvDLLFeatureIFaceBase::init
+  0.2 0.2 2111 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8806 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 4887 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 8044 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 11 iface CvDLLSymbolIFaceBase::init
+  0.2 0.2 8044 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 4749 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 2777 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 6707 iface CvDLLFAStarIFaceBase::ForceReset
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 1093 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.1 0.0 1 CvAIGroup::update type 17
+  0.1 0.1 223 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 91 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 313 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 2401 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 2 iface CvDLLFlagEntityIFaceBase::create
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 231 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 309 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 223 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 1 py CvSpellInterface.atRange
+  0.0 0.0 622 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 630 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 772 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 234 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 727 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 250 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 223 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 133 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 317 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 223 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 16 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 28 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 88 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 23 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 2 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 1 py CvGameInterface.cannotResearch
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 89 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 91 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 53 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 11 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 23 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 26 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 2 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::stripSpecialCharacters
+  0.0 0.0 11 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 11 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 4 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+T 985
+  9993.6 1.2 6 CvGame::update
+  7354.8 6055.5 18035 iface CvDLLFAStarIFaceBase::GeneratePath
+  5888.2 3.9 6 CvGame::updateMoves
+  4102.5 27.6 1 CvGame::doTurn
+  3936.4 130.4 23 CvPlayerAI::AI_unitUpdate
+  3738.7 4.4 9726 CvSelectionGroup::generatePath
+  3557.8 13.3 17 CvTeam::doTurn
+  2637.5 19.7 41 CvAIGroup::update type 0
+  1587.9 146.6 18 CvPlayer::doTurn
+  688.5 16.4 132 CvCity::doTurn
+  607.6 411.9 132 CvCityAI::AI_doTurn
+  517.8 517.8 21064439 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  456.9 387.2 18 CvPlayerAI::AI_doTurnPre
+  454.5 454.5 17889600 iface CvDLLFAStarIFaceBase::GetInfo
+  440.4 0.5 8 CvAIGroup::update type 8
+  437.9 62.5 1 iface CvDLLEngineIFaceBase::AutoSave
+  353.3 116.1 18 CvPlayer::doTurnUnits
+  326.1 48.0 556 CvUnitAI::AI_update
+  302.7 302.7 1893507 iface FDataStreamBase::Write
+  251.9 251.9 2717266 CvPlayerAI::AI_getPlotDanger
+  236.0 2.6 32551 iface CvDLLPythonIFaceBase::callFunction
+  212.7 212.7 18 CvPlayerAI::AI_doTurnUnitsPost
+  205.0 182.0 18 CvPlayerAI::AI_doTurnPost
+  105.2 35.5 20 CvAIGroup::update type 3
+  85.6 85.6 7 iface CvDLLEngineIFaceBase::RebuildPlot
+  78.6 78.6 3111957 iface CvDLLFAStarIFaceBase::IsPathDest
+  72.6 72.6 134411 iface FDataStreamBase::WriteString
+  72.1 7.7 439 CvAIGroup::update type 4
+  65.8 7.0 205 CvAIGroup::update type 1
+  64.4 64.4 7527 py CvGameInterface.AI_CivicValue
+  63.8 0.5 12 CvAIGroup::update type 6
+  55.2 44.5 27 CvCityAI::AI_chooseProduction
+  50.1 5.0 1 CvMap::doTurn
+  48.7 48.7 276 py CvSpellInterface.canCast
+  44.8 44.8 12 py CvSpellInterface.cast
+  28.9 26.3 224 py CvEventInterface.onEvent
+  25.6 25.6 21279 py MoM_WildErebus.useClimateBasedStartPos
+  17.4 17.4 1 iface CvDLLEngineIFaceBase::DoTurn
+  16.5 3.5 18 CvPlayerAI::AI_doTurnUnitsPre
+  15.4 14.6 21279 iface CvDLLPythonIFaceBase::getMapScriptModule
+  9.2 9.2 11708 iface CvDLLUtilityIFaceBase::logMsg
+  7.9 7.0 1237 iface CvDLLEntityIFaceBase::NotifyEntity
+  5.8 5.8 498 py CvGameInterface.cannotConstruct
+  5.1 5.1 302 py CvGameInterface.cannotTrain
+  4.2 4.2 42 iface CvDLLSymbolIFaceBase::destroy
+  2.5 2.5 163 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  2.4 2.4 750 py CvGameInterface.getBuildingCostMod
+  2.2 2.2 10 iface CvDLLFlagEntityIFaceBase::create
+  2.2 2.2 220 py CvGameInterface.calculateScore
+  2.0 2.0 1503 iface CvDLLUtilityIFaceBase::getObjectText
+  1.9 1.9 66868 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.8 1.6 241 iface CvDLLEntityIFaceBase::SetPosition
+  1.7 0.0 9 iface CvDLLRouteIFaceBase::destroy
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.7 1.7 6 iface CvDLLRouteIFaceBase::init
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 1 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.4 0.1 11 CvAIGroup::update type 11
+  1.2 1.2 20 iface CvDLLEntityIFaceBase::setup
+  1.2 1.2 38322 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.2 19 iface CvDLLEntityIFaceBase::destroyEntity
+  1.1 1.1 19 iface CvDLLEntityIFaceBase::removeEntity
+  1.1 1.1 38783 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.1 1.1 24879 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 42111 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.8 0.8 21279 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.5 810 iface CvDLLSymbolIFaceBase::updatePosition
+  0.7 0.7 2882 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 810 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 11289 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.5 0.5 148 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 5 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.5 0.5 30 iface CvDLLSymbolIFaceBase::init
+  0.5 0.5 1 iface CvDLLPlotBuilderIFaceBase::init
+  0.4 0.4 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 650 iface CvDLLFlagEntityIFaceBase::destroy
+  0.3 0.3 12047 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 13 py CvSpellInterface.onMoveFeature
+  0.3 0.3 36 py CvGameInterface.cannotCreate
+  0.3 0.3 6394 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.3 0.3 61 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 9995 iface CvDLLFAStarIFaceBase::SetData
+  0.3 0.3 9387 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 78 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  0.2 0.2 2037 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8040 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 5383 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 8040 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 2763 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 6713 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.2 0.2 21 CvAIGroup::update type 12
+  0.1 0.1 1584 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 6 CvAIGroup::update type 5
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 224 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 444 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 109 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 2655 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 444 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 1423 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.1 0.1 18 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.0 0.0 241 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 888 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 488 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 900 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 6 py CvGameInterface.cannotResearch
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 1 py CvSpellInterface.onMove
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 810 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 224 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 987 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 1 py CvRandomEventInterface.doGovernorAssassination
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerSmugglers
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.0 0.0 6 py CvRandomEventInterface.canTriggerSageKeep
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBrothersInNeed
+  0.0 0.0 406 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 247 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 63 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 224 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 198 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 10 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLanunPirates
+  0.0 0.0 224 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 141 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 154 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 20 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerHeroicGesture
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 84 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerInfernalFilter
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 20 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 109 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 30 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 46 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 5 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 1 iface CvDLLPlotBuilderIFaceBase::create
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 17 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 19 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 7 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 7 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 6 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 21 iface CvDLLUtilityIFaceBase::getRouteIFace
+  0.0 0.0 6 iface CvDLLRouteIFaceBase::createRoute
+  0.0 0.0 10 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 6 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 6 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::isInAdvancedStart
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 2 iface CvDLLUtilityIFaceBase::getPlotBuilderIFace
+T 986
+  8702.9 0.9 4 CvGame::update
+  5949.9 5084.3 17379 iface CvDLLFAStarIFaceBase::GeneratePath
+  4577.5 3.8 4 CvGame::updateMoves
+  4122.8 26.9 1 CvGame::doTurn
+  3562.1 13.3 17 CvTeam::doTurn
+  2546.5 118.6 21 CvPlayerAI::AI_unitUpdate
+  2350.1 4.1 9224 CvSelectionGroup::generatePath
+  1665.1 146.6 18 CvPlayer::doTurn
+  1475.9 15.6 36 CvAIGroup::update type 0
+  716.3 17.6 132 CvCity::doTurn
+  611.8 415.5 132 CvCityAI::AI_doTurn
+  459.7 389.9 18 CvPlayerAI::AI_doTurnPre
+  437.5 62.5 1 iface CvDLLEngineIFaceBase::AutoSave
+  363.3 117.9 18 CvPlayer::doTurnUnits
+  326.7 51.2 548 CvUnitAI::AI_update
+  320.4 320.4 13035075 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  314.8 309.7 18 CvPlayerAI::AI_doTurnPost
+  302.8 302.8 1893724 iface FDataStreamBase::Write
+  281.8 281.8 11129739 iface CvDLLFAStarIFaceBase::GetInfo
+  269.5 2.4 30056 iface CvDLLPythonIFaceBase::callFunction
+  262.9 242.8 1 CvMap::doTurn
+  234.9 0.4 6 CvAIGroup::update type 8
+  220.4 220.4 1650369 CvPlayerAI::AI_getPlotDanger
+  211.4 211.3 18 CvPlayerAI::AI_doTurnUnitsPost
+  85.2 27.4 17 CvAIGroup::update type 3
+  76.3 60.7 33 CvCityAI::AI_chooseProduction
+  72.2 72.2 134244 iface FDataStreamBase::WriteString
+  68.9 7.9 391 CvAIGroup::update type 4
+  66.5 1.0 10 CvAIGroup::update type 6
+  64.7 64.7 7576 py CvGameInterface.AI_CivicValue
+  58.8 6.4 182 CvAIGroup::update type 1
+  57.0 57.0 271 py CvSpellInterface.canCast
+  53.1 53.1 14 py CvSpellInterface.cast
+  46.6 46.6 1843119 iface CvDLLFAStarIFaceBase::IsPathDest
+  44.6 37.9 229 py CvEventInterface.onEvent
+  22.1 2.2 18 CvPlayerAI::AI_doTurnUnitsPre
+  21.9 21.9 18164 py MoM_WildErebus.useClimateBasedStartPos
+  13.6 13.6 1 iface CvDLLEngineIFaceBase::DoTurn
+  13.2 12.5 18164 iface CvDLLPythonIFaceBase::getMapScriptModule
+  11.3 10.4 1206 iface CvDLLEntityIFaceBase::NotifyEntity
+  9.1 9.1 11524 iface CvDLLUtilityIFaceBase::logMsg
+  7.8 7.8 681 py CvGameInterface.cannotConstruct
+  6.6 6.6 413 py CvGameInterface.cannotTrain
+  3.4 3.4 1043 py CvGameInterface.getBuildingCostMod
+  3.3 3.3 5 iface CvDLLEngineIFaceBase::RebuildTileArt
+  2.8 2.8 275 py CvGameInterface.calculateScore
+  2.1 1.9 302 iface CvDLLEntityIFaceBase::SetPosition
+  2.0 2.0 31 iface CvDLLSymbolIFaceBase::destroy
+  1.8 1.7 30 iface CvDLLEntityIFaceBase::setup
+  1.7 1.7 62165 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 21 iface CvDLLEntityIFaceBase::removeEntity
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 1153 iface CvDLLUtilityIFaceBase::getObjectText
+  1.4 1.4 90 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.3 1.3 21 iface CvDLLEntityIFaceBase::destroyEntity
+  1.2 1.2 37116 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.2 1.2 42907 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.1 1.1 26436 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 42083 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.0 1.0 8 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.8 0.8 4 iface CvDLLFeatureIFaceBase::init
+  0.7 0.5 807 iface CvDLLSymbolIFaceBase::updatePosition
+  0.7 0.7 3024 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 18164 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.6 0.6 807 iface CvDLLSymbolIFaceBase::setAlpha
+  0.6 0.6 203 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 11903 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 27 iface CvDLLSymbolIFaceBase::init
+  0.4 0.4 610 iface CvDLLFlagEntityIFaceBase::destroy
+  0.4 0.3 15 py CvSpellInterface.onMoveFeature
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 12641 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 54 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.2 0.2 5962 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 9312 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 9274 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 2117 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 2508 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.2 0.2 5117 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.2 0.2 2911 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 13 iface CvDLLFAStarIFaceBase::Initialize
+  0.2 0.1 10 CvAIGroup::update type 11
+  0.2 0.2 6708 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 977 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 955 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 229 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 4 CvAIGroup::update type 5
+  0.1 0.1 110 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 3 iface CvDLLFlagEntityIFaceBase::create
+  0.1 0.1 1932 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 1941 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.1 0.1 2613 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 302 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 500 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 4 py CvGameInterface.cannotResearch
+  0.0 0.0 229 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 807 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 793 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 2 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 248 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 229 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 350 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 229 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 3 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 49 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 129 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 30 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 80 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 110 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 27 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 87 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 25 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 25 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 42 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 9 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 5 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 3 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 21 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 15 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 17 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 9 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 27 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 3 CvAIGroup::update type 13
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 4 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::stripSpecialCharacters
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 4 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 27 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 6 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 4 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 987
+  9052.2 0.9 4 CvGame::update
+  5905.3 5023.5 17068 iface CvDLLFAStarIFaceBase::GeneratePath
+  4709.6 6.7 4 CvGame::updateMoves
+  4340.1 28.0 1 CvGame::doTurn
+  3519.6 13.2 17 CvTeam::doTurn
+  2528.4 117.9 21 CvPlayerAI::AI_unitUpdate
+  2364.7 4.0 8933 CvSelectionGroup::generatePath
+  1781.0 146.4 18 CvPlayer::doTurn
+  1425.0 13.9 36 CvAIGroup::update type 0
+  720.6 17.2 132 CvCity::doTurn
+  629.3 419.2 132 CvCityAI::AI_doTurn
+  465.8 396.2 18 CvPlayerAI::AI_doTurnPre
+  439.0 62.5 1 iface CvDLLEngineIFaceBase::AutoSave
+  427.1 421.5 18 CvPlayerAI::AI_doTurnPost
+  395.8 45.9 550 CvUnitAI::AI_update
+  386.6 119.3 18 CvPlayer::doTurnUnits
+  317.8 317.8 12960365 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  303.7 303.7 1895884 iface FDataStreamBase::Write
+  279.5 279.5 11040659 iface CvDLLFAStarIFaceBase::GetInfo
+  263.2 2.6 32872 iface CvDLLPythonIFaceBase::callFunction
+  242.0 242.0 1714965 CvPlayerAI::AI_getPlotDanger
+  241.0 0.3 6 CvAIGroup::update type 8
+  221.2 221.1 18 CvPlayerAI::AI_doTurnUnitsPost
+  89.4 29.0 17 CvAIGroup::update type 3
+  72.7 72.7 134233 iface FDataStreamBase::WriteString
+  64.1 64.1 7550 py CvGameInterface.AI_CivicValue
+  63.9 1.0 10 CvAIGroup::update type 6
+  63.5 49.8 28 CvCityAI::AI_chooseProduction
+  60.1 7.0 391 CvAIGroup::update type 4
+  56.2 56.2 277 py CvSpellInterface.canCast
+  52.9 52.9 15 py CvSpellInterface.cast
+  46.9 46.9 1859354 iface CvDLLFAStarIFaceBase::IsPathDest
+  38.0 34.0 212 py CvEventInterface.onEvent
+  36.2 9.9 18 CvPlayerAI::AI_doTurnUnitsPre
+  34.8 28.3 1 CvMap::doTurn
+  26.3 6.0 182 CvAIGroup::update type 1
+  25.8 25.8 21430 py MoM_WildErebus.useClimateBasedStartPos
+  20.6 20.6 1 iface CvDLLEngineIFaceBase::DoTurn
+  15.5 14.8 21430 iface CvDLLPythonIFaceBase::getMapScriptModule
+  9.8 8.9 1184 iface CvDLLEntityIFaceBase::NotifyEntity
+  9.1 9.1 11465 iface CvDLLUtilityIFaceBase::logMsg
+  7.4 7.4 485 py CvGameInterface.cannotTrain
+  6.7 6.7 575 py CvGameInterface.cannotConstruct
+  4.0 4.0 7 iface CvDLLEngineIFaceBase::RebuildTileArt
+  3.0 3.0 26 iface CvDLLSymbolIFaceBase::destroy
+  2.5 2.5 764 py CvGameInterface.getBuildingCostMod
+  2.1 2.1 220 py CvGameInterface.calculateScore
+  1.9 1.9 67725 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.7 0.0 7 iface CvDLLFeatureIFaceBase::destroy
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.3 203 iface CvDLLEntityIFaceBase::SetPosition
+  1.5 1.5 1144 iface CvDLLUtilityIFaceBase::getObjectText
+  1.4 1.4 88 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.4 1.4 49683 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.2 1.2 37872 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  1.1 1.1 26531 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 44205 iface CvDLLUtilityIFaceBase::getEngineIFace
+  1.1 1.1 16 iface CvDLLEntityIFaceBase::setup
+  1.0 1.0 16 iface CvDLLEntityIFaceBase::removeEntity
+  1.0 1.0 16 iface CvDLLEntityIFaceBase::destroyEntity
+  0.8 0.8 21430 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.5 801 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 2741 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 801 iface CvDLLSymbolIFaceBase::setAlpha
+  0.5 0.5 162 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 11453 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.4 0.4 3 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.4 0.4 1 iface CvDLLFeatureIFaceBase::init
+  0.3 0.3 7929 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.3 0.3 4316 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.3 0.3 21 iface CvDLLSymbolIFaceBase::init
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 11407 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 1794 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.3 0.3 536 iface CvDLLFlagEntityIFaceBase::destroy
+  0.3 0.3 54 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 9882 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 5993 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 8975 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 1785 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.2 0.2 2117 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 9 py CvSpellInterface.onMoveFeature
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 8092 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.1 10 CvAIGroup::update type 11
+  0.2 0.2 6709 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 2589 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.1 0.1 3579 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 3586 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 4 CvAIGroup::update type 5
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 212 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 80 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 2561 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 3 py CvSpellInterface.onMove
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 203 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 487 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 212 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 1 iface CvDLLFAStarIFaceBase::Initialize
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::create
+  0.0 0.0 801 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 2 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 713 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 2 py CvGameInterface.cannotResearch
+  0.0 0.0 16 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 229 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 212 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 312 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 47 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 137 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 212 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 80 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 87 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 9 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 80 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 21 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 17 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 20 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 4 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 33 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 16 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 4 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 21 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 10 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 21 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 2 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+T 988
+  8366.1 0.8 4 CvGame::update
+  5796.2 4955.6 16893 iface CvDLLFAStarIFaceBase::GeneratePath
+  4288.1 2.8 4 CvGame::updateMoves
+  4076.1 29.2 1 CvGame::doTurn
+  3513.4 13.6 17 CvTeam::doTurn
+  2459.9 117.7 21 CvPlayerAI::AI_unitUpdate
+  2258.6 4.0 8827 CvSelectionGroup::generatePath
+  1461.0 147.6 18 CvPlayer::doTurn
+  1353.8 14.3 36 CvAIGroup::update type 0
+  705.1 16.5 132 CvCity::doTurn
+  618.5 419.4 132 CvCityAI::AI_doTurn
+  457.2 388.5 18 CvPlayerAI::AI_doTurnPre
+  436.9 62.0 1 iface CvDLLEngineIFaceBase::AutoSave
+  367.3 117.9 18 CvPlayer::doTurnUnits
+  358.9 57.1 548 CvUnitAI::AI_update
+  306.2 306.2 12481917 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  302.4 302.4 1895500 iface FDataStreamBase::Write
+  268.1 2.6 32926 iface CvDLLPythonIFaceBase::callFunction
+  267.9 267.9 10614472 iface CvDLLFAStarIFaceBase::GetInfo
+  244.2 0.2 6 CvAIGroup::update type 8
+  225.7 225.7 1637983 CvPlayerAI::AI_getPlotDanger
+  216.6 216.6 18 CvPlayerAI::AI_doTurnUnitsPost
+  123.2 120.2 18 CvPlayerAI::AI_doTurnPost
+  91.9 8.0 391 CvAIGroup::update type 4
+  89.8 29.2 17 CvAIGroup::update type 3
+  72.3 72.3 134033 iface FDataStreamBase::WriteString
+  64.8 0.4 10 CvAIGroup::update type 6
+  63.7 63.7 7564 py CvGameInterface.AI_CivicValue
+  60.9 47.7 27 CvCityAI::AI_chooseProduction
+  56.3 56.3 274 py CvSpellInterface.canCast
+  55.3 53.7 16 py CvSpellInterface.cast
+  45.7 45.7 1807723 iface CvDLLFAStarIFaceBase::IsPathDest
+  39.0 34.2 235 py CvEventInterface.onEvent
+  25.4 4.4 1 CvMap::doTurn
+  23.6 23.6 19701 py MoM_WildErebus.useClimateBasedStartPos
+  21.1 8.4 18 CvPlayerAI::AI_doTurnUnitsPre
+  19.5 19.5 1 iface CvDLLEngineIFaceBase::DoTurn
+  17.3 5.3 182 CvAIGroup::update type 1
+  14.3 13.5 19701 iface CvDLLPythonIFaceBase::getMapScriptModule
+  10.9 10.0 1258 iface CvDLLEntityIFaceBase::NotifyEntity
+  9.9 2.3 5 CvAIGroup::update type 5
+  9.1 9.1 11636 iface CvDLLUtilityIFaceBase::logMsg
+  7.3 7.3 483 py CvGameInterface.cannotTrain
+  6.1 6.1 540 py CvGameInterface.cannotConstruct
+  3.4 3.4 1103 py CvGameInterface.getBuildingCostMod
+  2.6 2.6 3 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.9 1.9 67840 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 165 py CvGameInterface.calculateScore
+  1.5 1.4 227 iface CvDLLEntityIFaceBase::SetPosition
+  1.5 1.5 330 py CvGameInterface.cannotDoCivic
+  1.5 1.5 17 iface CvDLLSymbolIFaceBase::destroy
+  1.4 1.4 1149 iface CvDLLUtilityIFaceBase::getObjectText
+  1.3 1.3 16 iface CvDLLEntityIFaceBase::destroyEntity
+  1.3 1.3 1 py CvDungeonInterface.reqdungeon
+  1.3 1.3 79 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.3 1.3 428 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  1.3 1.2 19 iface CvDLLEntityIFaceBase::setup
+  1.1 1.1 26498 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 428 py CvRandomEventInterface.canTriggerWarGamesUnit
+  1.1 1.1 428 py CvRandomEventInterface.canTriggerAmuriteTrialUnit
+  1.1 1.1 16 iface CvDLLEntityIFaceBase::removeEntity
+  1.1 1.1 38758 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  0.9 0.9 28060 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  0.8 0.8 32026 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.7 0.7 19701 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.5 795 iface CvDLLSymbolIFaceBase::updatePosition
+  0.6 0.6 2 iface CvDLLFeatureIFaceBase::init
+  0.6 0.6 2831 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 4 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.6 0.6 795 iface CvDLLSymbolIFaceBase::setAlpha
+  0.6 0.6 13236 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.6 0.6 178 py CvGameInterface.AI_DistrictValue
+  0.5 0.5 1 iface CvDLLPlotBuilderIFaceBase::init
+  0.4 0.4 93 iface CvDLLInterfaceIFaceBase::addMessage
+  0.3 0.3 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 11158 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 1 py CvDungeonInterface.dungeon
+  0.3 0.3 15 iface CvDLLSymbolIFaceBase::init
+  0.3 0.3 96 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.2 0.2 8839 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 8 py CvSpellInterface.onMoveFeature
+  0.2 0.2 8742 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 2125 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 8054 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8054 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.2 4593 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 4676 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.1 10 CvAIGroup::update type 11
+  0.2 0.2 6710 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 541 iface CvDLLFlagEntityIFaceBase::destroy
+  0.2 0.2 2725 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.1 0.1 1 iface CvDLLEngineIFaceBase::TriggerEffect
+  0.1 0.1 1 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.1 0.1 1468 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.1 0.1 17 CvAIGroup::update type 12
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.1 0.1 1 py CvRandomEventInterface.applyMalakimPilgrimage1
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 564 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSageKeep
+  0.1 0.1 235 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 562 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.1 0.1 2494 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 97 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 10 py CvGameInterface.doGold
+  0.1 0.1 18 py CvGameInterface.doResearch
+  0.0 0.0 1134 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 1096 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 1126 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 227 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 501 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 10 py CvGameInterface.AI_doDiplo
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerAntelope
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 4 py CvGameInterface.cannotResearch
+  0.0 0.0 235 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 795 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 699 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 253 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 235 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 310 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 235 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 137 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 22 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 30 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 80 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 19 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 97 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 10 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 79 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 56 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 4 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 46 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 15 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 40 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 14 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 16 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 3 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 14 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 1 iface CvDLLPlotBuilderIFaceBase::create
+  0.0 0.0 13 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 12 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 7 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 7 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 2 iface CvDLLFeatureIFaceBase::IsHidden
+  0.0 0.0 8 iface CvDLLInterfaceIFaceBase::noTechSplash
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::addPopup
+  0.0 0.0 15 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 15 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 9 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 4 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 2 iface CvDLLFeatureIFaceBase::createFeature
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 2 iface CvDLLSymbolIFaceBase::IsHidden
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit
+  0.0 0.0 2 iface CvDLLUtilityIFaceBase::getPlotBuilderIFace
+T 989
+  8680.9 4.6 6 CvGame::update
+  6018.0 5106.4 17046 iface CvDLLFAStarIFaceBase::GeneratePath
+  4615.2 1.8 6 CvGame::updateMoves
+  4059.5 29.1 1 CvGame::doTurn
+  3510.7 12.6 17 CvTeam::doTurn
+  2640.7 121.5 23 CvPlayerAI::AI_unitUpdate
+  2408.7 4.0 8833 CvSelectionGroup::generatePath
+  1603.7 240.3 18 CvPlayer::doTurn
+  1411.0 13.6 41 CvAIGroup::update type 0
+  694.6 17.2 132 CvCity::doTurn
+  616.9 417.1 132 CvCityAI::AI_doTurn
+  456.8 389.4 18 CvPlayerAI::AI_doTurnPre
+  438.0 62.5 1 iface CvDLLEngineIFaceBase::AutoSave
+  397.4 53.0 546 CvUnitAI::AI_update
+  367.8 119.1 18 CvPlayer::doTurnUnits
+  338.7 338.7 13825913 iface CvDLLUtilityIFaceBase::getFAStarIFace
+  305.3 0.2 8 CvAIGroup::update type 8
+  303.0 303.0 1896201 iface FDataStreamBase::Write
+  299.6 299.6 11860452 iface CvDLLFAStarIFaceBase::GetInfo
+  284.5 2.6 33112 iface CvDLLPythonIFaceBase::callFunction
+  229.9 229.9 1758418 CvPlayerAI::AI_getPlotDanger
+  209.4 209.4 18 CvPlayerAI::AI_doTurnUnitsPost
+  175.5 171.0 18 CvPlayerAI::AI_doTurnPost
+  106.2 31.6 22 CvAIGroup::update type 3
+  85.3 8.4 448 CvAIGroup::update type 4
+  72.5 72.5 133974 iface FDataStreamBase::WriteString
+  68.3 4.9 1 CvMap::doTurn
+  66.7 0.5 10 CvAIGroup::update type 6
+  62.3 62.3 7519 py CvGameInterface.AI_CivicValue
+  59.5 59.5 287 py CvSpellInterface.canCast
+  55.9 55.9 15 py CvSpellInterface.cast
+  49.4 38.9 25 CvCityAI::AI_chooseProduction
+  48.0 48.0 1905408 iface CvDLLFAStarIFaceBase::IsPathDest
+  36.7 27.2 217 py CvEventInterface.onEvent
+  24.2 24.2 20354 py MoM_WildErebus.useClimateBasedStartPos
+  20.4 1.6 18 CvPlayerAI::AI_doTurnUnitsPre
+  19.8 5.6 196 CvAIGroup::update type 1
+  18.4 17.5 1190 iface CvDLLEntityIFaceBase::NotifyEntity
+  17.7 0.2 1 py CvRandomEventInterface.doDissent2
+  16.4 16.4 1 iface CvDLLEngineIFaceBase::DoTurn
+  14.6 13.9 20354 iface CvDLLPythonIFaceBase::getMapScriptModule
+  11.6 11.6 2 iface CvDLLEngineIFaceBase::TriggerEffect
+  9.1 9.1 11659 iface CvDLLUtilityIFaceBase::logMsg
+  8.0 8.0 176 iface CvDLLSymbolIFaceBase::destroy
+  7.5 7.5 496 py CvGameInterface.cannotTrain
+  4.5 4.5 376 py CvGameInterface.cannotConstruct
+  2.8 2.8 879 py CvGameInterface.getBuildingCostMod
+  2.0 2.0 1585 iface CvDLLUtilityIFaceBase::getObjectText
+  1.9 1.9 68068 iface CvDLLUtilityIFaceBase::getPythonIFace
+  1.8 1.8 180 iface CvDLLSymbolIFaceBase::init
+  1.7 1.7 1 iface CvDLLEngineIFaceBase::RebuildTileArt
+  1.7 1.7 616 py CvGameInterface.AI_getGuildValue
+  1.6 1.6 165 py CvGameInterface.calculateScore
+  1.5 1.5 331 py CvGameInterface.cannotDoCivic
+  1.4 1.4 98 iface CvDLLFlagEntityIFaceBase::updateUnitInfo
+  1.3 1.1 188 iface CvDLLEntityIFaceBase::SetPosition
+  1.2 1.2 428 py CvRandomEventInterface.canTriggerSlaveRevoltUnit
+  1.2 1.2 18 iface CvDLLEntityIFaceBase::setup
+  1.2 1.2 428 py CvRandomEventInterface.canTriggerAmuriteTrialUnit
+  1.2 1.2 428 py CvRandomEventInterface.canTriggerWarGamesUnit
+  1.1 1.1 26807 iface CvDLLInterfaceIFaceBase::isCitySelected
+  1.1 1.1 38314 iface CvDLLUtilityIFaceBase::getInterfaceIFace
+  1.0 0.7 1214 iface CvDLLSymbolIFaceBase::updatePosition
+  0.9 0.9 1214 iface CvDLLSymbolIFaceBase::setAlpha
+  0.9 0.9 13 iface CvDLLEntityIFaceBase::removeEntity
+  0.9 0.9 13 iface CvDLLEntityIFaceBase::destroyEntity
+  0.9 0.9 9 iface CvDLLEntityIFaceBase::showPromotionGlow
+  0.8 0.8 23476 iface CvDLLEngineIFaceBase::GetLandscapeGameDimensions
+  0.7 0.7 20354 iface CvDLLUtilityIFaceBase::getTransferredMap
+  0.7 0.7 26737 iface CvDLLUtilityIFaceBase::getEngineIFace
+  0.6 0.6 2683 iface CvDLLEngineIFaceBase::GetHeightmapZ
+  0.6 0.6 79 iface CvDLLInterfaceIFaceBase::addMessage
+  0.6 0.6 12781 iface CvDLLPythonIFaceBase::MakeFunctionArgs
+  0.5 0.5 2 iface CvDLLInterfaceIFaceBase::playGeneralSound
+  0.4 0.4 131 py CvGameInterface.AI_DistrictValue
+  0.3 0.3 132 py CvGameInterface.doMeltdown
+  0.3 0.3 39 py CvGameInterface.cannotCreate
+  0.3 0.3 1 iface CvDLLInterfaceIFaceBase::flushTalkingHeadMessages
+  0.3 0.3 12 py CvSpellInterface.onMoveFeature
+  0.3 0.3 11117 iface CvDLLFAStarIFaceBase::GetLastNode
+  0.3 0.3 96 py CvRandomEventInterface.canTriggerCityKuriotatesWorkboat
+  0.2 0.2 5362 iface CvDLLInterfaceIFaceBase::getHeadSelectedUnit
+  0.2 0.2 8946 iface CvDLLFAStarIFaceBase::SetData
+  0.2 0.2 8666 iface CvDLLUtilityIFaceBase::getEntityIFace
+  0.2 0.2 8100 iface CvDLLFAStarIFaceBase::GetStartY
+  0.2 0.2 8100 iface CvDLLFAStarIFaceBase::GetStartX
+  0.2 0.1 12 CvAIGroup::update type 11
+  0.2 0.2 2139 iface CvDLLEntityIFaceBase::updatePromotionLayers
+  0.2 0.2 4699 iface CvDLLEntityIFaceBase::IsSelected
+  0.2 0.2 6710 iface CvDLLFAStarIFaceBase::ForceReset
+  0.2 0.2 2546 iface CvDLLInterfaceIFaceBase::getSelectionPlot
+  0.2 0.2 36 iface CvDLLInterfaceIFaceBase::updateCursorType
+  0.1 0.1 21 CvAIGroup::update type 12
+  0.1 0.1 4937 iface CvDLLUtilityIFaceBase::getSymbolIFace
+  0.1 0.1 10 py CvGameInterface.AI_earlyCitySpecialization
+  0.1 0.1 5 CvAIGroup::update type 5
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSkilledJeweler
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerMerchantKeep
+  0.1 0.1 32 py CvRandomEventInterface.canTriggerSageKeep
+  0.1 0.1 947 iface CvDLLInterfaceIFaceBase::setMinimapColor
+  0.1 0.1 217 iface CvDLLUtilityIFaceBase::getChtLvl
+  0.1 0.1 399 iface CvDLLSymbolIFaceBase::setTypeYield
+  0.1 0.1 85 iface CvDLLEntityIFaceBase::ExecuteMove
+  0.1 0.1 289 iface CvDLLEngineIFaceBase::DarkenVisibility
+  0.1 0.1 10 py CvGameInterface.AI_doDiplo
+  0.1 0.1 1507 iface CvDLLUtilityIFaceBase::getGraphicOption
+  0.0 0.0 18 py CvGameInterface.doResearch
+  0.0 0.0 257 iface CvDLLEntityIFaceBase::updateEnemyGlow
+  0.0 0.0 10 py CvGameInterface.doGold
+  0.0 0.0 281 iface CvDLLEngineIFaceBase::LightenVisibility
+  0.0 0.0 583 iface CvDLLInterfaceIFaceBase::setDirty
+  0.0 0.0 1214 iface CvDLLSymbolIFaceBase::setScale
+  0.0 0.0 55 CvAIGroup::update type 18
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::create
+  0.0 0.0 180 iface CvDLLSymbolIFaceBase::createSymbol
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerAntelope
+  0.0 0.0 217 iface CvDLLUtilityIFaceBase::altKey
+  0.0 0.0 4 py CvGameInterface.cannotResearch
+  0.0 0.0 1 iface CvDLLEntityIFaceBase::QueueMove
+  0.0 0.0 58 iface CvDLLInterfaceIFaceBase::getDisplayedButtonPopups
+  0.0 0.0 581 iface CvDLLInterfaceIFaceBase::isCityScreenUp
+  0.0 0.0 570 iface CvDLLInterfaceIFaceBase::isBareMapMode
+  0.0 0.0 1 py CvSpellInterface.atRange
+  0.0 0.0 729 iface CvDLLUtilityIFaceBase::getFlagEntityIFace
+  0.0 0.0 532 iface CvDLLFlagEntityIFaceBase::destroy
+  0.0 0.0 204 iface CvDLLUtilityIFaceBase::getSymbolID
+  0.0 0.0 1 py CvGameInterface.AI_ChoosePromotionSpecialization
+  0.0 0.0 315 iface CvDLLInterfaceIFaceBase::getSingleMoveGotoPlot
+  0.0 0.0 237 iface CvDLLPythonIFaceBase::isInitialized
+  0.0 0.0 217 iface CvDLLUtilityIFaceBase::shiftKey
+  0.0 0.0 180 iface CvDLLInterfaceIFaceBase::isShowYields
+  0.0 0.0 2 py CvRandomEventInterface.canTriggerPlotEmpty
+  0.0 0.0 1 CvAIGroup::update type 17
+  0.0 0.0 217 iface CvDLLUtilityIFaceBase::ctrlKey
+  0.0 0.0 110 iface CvDLLInterfaceIFaceBase::headSelectionListNode
+  0.0 0.0 18 iface CvDLLUtilityIFaceBase::IsPitbossHost
+  0.0 0.0 24 iface CvDLLUtilityIFaceBase::isDescFileName
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerLiteracy
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerMarathon
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::getFirstBadConnection
+  0.0 0.0 12 iface CvDLLInterfaceIFaceBase::dirtyTurnLog
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerBabyBoom
+  0.0 0.0 79 iface CvDLLInterfaceIFaceBase::getSymbolID
+  0.0 0.0 1 py CvRandomEventInterface.canApplyDissent4
+  0.0 0.0 18 iface CvDLLEntityIFaceBase::createUnitEntity
+  0.0 0.0 2 CvAIGroup::update type 16
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerPenguins
+  0.0 0.0 180 iface CvDLLSymbolIFaceBase::Hide
+  0.0 0.0 1 py CvGameInterface.isVictoryTest
+  0.0 0.0 97 iface CvDLLFlagEntityIFaceBase::getPlayer
+  0.0 0.0 180 iface CvDLLSymbolIFaceBase::getID
+  0.0 0.0 1 iface CvDLLFlagEntityIFaceBase::setPlot
+  0.0 0.0 85 iface CvDLLUtilityIFaceBase::getMillisecsPerTurn
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureGuardian
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeatureLetumFrigus
+  0.0 0.0 1 py CvRandomEventInterface.canTriggerUniqueFeaturePyreOfTheSeraphic
+  0.0 0.0 32 iface CvDLLEntityIFaceBase::RemoveUnitFromBattle
+  0.0 0.0 19 iface CvDLLUtilityIFaceBase::GetWorldBuilderMode
+  0.0 0.0 2 iface CvDLLEngineIFaceBase::addLandmark
+  0.0 0.0 17 iface CvDLLFAStarIFaceBase::create
+  0.0 0.0 19 iface CvDLLInterfaceIFaceBase::isCitySelection
+  0.0 0.0 13 iface CvDLLUtilityIFaceBase::GetDone
+  0.0 0.0 5 iface CvDLLUtilityIFaceBase::GetAutorun
+  0.0 0.0 17 iface CvDLLFAStarIFaceBase::destroy
+  0.0 0.0 2 iface CvDLLInterfaceIFaceBase::isFocusedWidget
+  0.0 0.0 3 iface CvDLLUtilityIFaceBase::getModName
+  0.0 0.0 11 iface CvDLLInterfaceIFaceBase::removeFromSelectionList
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isMPDiplomacyScreenUp
+  0.0 0.0 6 iface CvDLLUtilityIFaceBase::isDiplomacy
+  0.0 0.0 1 iface CvDLLFeatureIFaceBase::destroy
+  0.0 0.0 6 iface CvDLLInterfaceIFaceBase::getInterfaceMode
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getLengthSelectionList
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setEndTurnMessage
+  0.0 0.0 1 iface CvDLLEngineIFaceBase::SetDirty
+  0.0 0.0 4 iface CvDLLEntityIFaceBase::SetSiegeTower
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::clearQueuedPopups
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getShowInterface
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setForcePopup
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::getHeadSelectedCity
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setCycleSelectionCounter
+  0.0 0.0 1 iface CvDLLUtilityIFaceBase::getFeatureIFace
+  0.0 0.0 1 CvAIGroup::update type 7
+  0.0 0.0 1 iface CvDLLInterfaceIFaceBase::setHasMovedUnit

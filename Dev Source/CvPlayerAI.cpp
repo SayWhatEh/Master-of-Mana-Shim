@@ -1,6 +1,7 @@
 // playerAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvPlayerAI.h"
 #include "CvRandom.h"
 #include "CvGlobals.h"
@@ -392,6 +393,7 @@ int CvPlayerAI::AI_getFlavorValue(FlavorTypes eFlavor) const
 
 void CvPlayerAI::AI_doTurnPre()
 {
+	CORE_PROF("CvPlayerAI::AI_doTurnPre");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	FAssertMsg(getPersonalityType() != NO_LEADER, "getPersonalityType() is not expected to be equal with NO_LEADER");
@@ -609,6 +611,7 @@ oosLog("AISelectionGroup"
 
 void CvPlayerAI::AI_doTurnPost()
 {
+	CORE_PROF("CvPlayerAI::AI_doTurnPost");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	if (isHuman())
@@ -649,6 +652,7 @@ void CvPlayerAI::AI_doTurnPost()
 
 void CvPlayerAI::AI_doTurnUnitsPre()
 {
+	CORE_PROF("CvPlayerAI::AI_doTurnUnitsPre");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 /*************************************************************************************************/
@@ -716,6 +720,7 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 
 void CvPlayerAI::AI_doTurnUnitsPost()
 {
+	CORE_PROF("CvPlayerAI::AI_doTurnUnitsPost");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvUnit* pLoopUnit;
@@ -1524,6 +1529,7 @@ int CvPlayerAI::AI_movementPriority(CvSelectionGroup* pGroup) const
 
 void CvPlayerAI::AI_unitUpdate()
 {
+	CORE_PROF("CvPlayerAI::AI_unitUpdate");   // Phase 5 profiler (oracle builds)
 /*********************************************************************/
 /** DEBUG **/
 	GC.getTimeMeasure().Start("AI UnitUpdate");
@@ -3762,6 +3768,7 @@ bool CvPlayerAI::AI_isCommercePlot(CvPlot* pPlot) const
 
 int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) const
 {
+	CORE_PROF("CvPlayerAI::AI_getPlotDanger");   // Phase 5 profiler (oracle builds)
 
 /*************************************************************************************************/
 /**	SPEEDTWEAK (CAR MOD) merged Sephi                                         					**/

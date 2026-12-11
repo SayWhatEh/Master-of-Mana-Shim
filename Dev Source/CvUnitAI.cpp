@@ -1,6 +1,7 @@
 // unitAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvUnitAI.h"
 #include "CvMap.h"
 #include "CvArea.h"
@@ -87,6 +88,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 // AI_update returns true when we should abort the loop and wait until next slice
 bool CvUnitAI::AI_update()
 {
+	CORE_PROF("CvUnitAI::AI_update");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvUnit* pTransportUnit;

@@ -1,6 +1,7 @@
 // city.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "ShimHooks.h"
 #include "CvGlobals.h"
 #include "CvCity.h"
@@ -1177,6 +1178,7 @@ void CvCity::kill(bool bUpdatePlotGroups)
 
 void CvCity::doTurn()
 {
+	CORE_PROF("CvCity::doTurn");   // Phase 5 profiler (oracle builds)
 	PROFILE("CvCity::doTurn()");
 
 	CvPlot* pLoopPlot;

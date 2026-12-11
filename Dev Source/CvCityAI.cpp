@@ -1,6 +1,7 @@
 // cityAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvGlobals.h"
 #include "CvGameCoreUtils.h"
 #include "CvCityAI.h"
@@ -261,6 +262,7 @@ void CvCityAI::AI_reset()
 
 void CvCityAI::AI_doTurn()
 {
+	CORE_PROF("CvCityAI::AI_doTurn");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	int iI;
@@ -1006,6 +1008,7 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 
 void CvCityAI::AI_chooseProduction()
 {
+	CORE_PROF("CvCityAI::AI_chooseProduction");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvArea* pWaterArea;

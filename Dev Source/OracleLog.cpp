@@ -18,6 +18,7 @@
 #include "CvDLLUtilityIFaceBase.h"
 #include <stdio.h>
 #include "CvAIGroup.h"
+#include "CoreProfile.h"
 #include <map>
 
 // The build script passes the tag unquoted (quotes don't survive wine's command line).
@@ -297,6 +298,7 @@ void oracleLogTurn()
 	fclose(f);
 
 	strandedLogTurn();
+	coreProfWriteTurn(kGame.getGameTurn());
 }
 
 #endif // ORACLE_LOG

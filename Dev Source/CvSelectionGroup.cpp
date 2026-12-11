@@ -1,6 +1,7 @@
 // selectionGroup.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvGlobals.h"
 #include "CvSelectionGroup.h"
 #include "CvGameAI.h"
@@ -4392,6 +4393,7 @@ CvPlot* CvSelectionGroup::getPathEndTurnPlot() const
 
 bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags, bool bReuse, int* piPathTurns) const
 {
+	CORE_PROF("CvSelectionGroup::generatePath");   // Phase 5 profiler (oracle builds)
 /*************************************************************************************************/
 /**	TIME MEASURE																	Sephi		**/
 /*************************************************************************************************/

@@ -1,6 +1,7 @@
 // game.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvGameCoreUtils.h"
 #include "CvGame.h"
 #include "CvGameAI.h"
@@ -2624,6 +2625,10 @@ int CvGame::getTeamClosenessScore(int** aaiDistances, int* aiStartingLocs)
 
 void CvGame::update()
 {
+#ifdef ORACLE_LOG
+	coreProfSetMainThread();   // Phase 5 profiler: the thread that runs the game
+#endif
+	CORE_PROF("CvGame::update");   // Phase 5 profiler (oracle builds)
 	if(isOption(GAMEOPTION_OPTIMIZATION_MEMORY_LARGE_MAPS)) {
 		CvPlot* lookatPlot = gDLL->getInterfaceIFace()->getLookAtPlot();
 		if ( lookatPlot != NULL )
@@ -6434,6 +6439,7 @@ void CvGame::addGreatPersonBornName(const CvWString& szName)
 
 void CvGame::doTurn()
 {
+	CORE_PROF("CvGame::doTurn");   // Phase 5 profiler (oracle builds)
 	PROFILE_BEGIN("CvGame::doTurn()");
 
 	int aiShuffle[MAX_PLAYERS];
@@ -9096,6 +9102,7 @@ void CvGame::updateWar()
 
 void CvGame::updateMoves()
 {
+	CORE_PROF("CvGame::updateMoves");   // Phase 5 profiler (oracle builds)
 	CvSelectionGroup* pLoopSelectionGroup;
 	int aiShuffle[MAX_PLAYERS];
 	int iLoop;

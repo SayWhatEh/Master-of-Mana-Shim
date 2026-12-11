@@ -1,0 +1,404 @@
+# run start, build=msvc2022_a5bf64e
+L new_random_seed_option=1 soren_from_save=2422232618 reseed_skipped=1
+# time turn=980 ms=25969
+T 980 slice=1331702 checksum=-1832910848 soren=1573907204 map=2184792286 cities=132 pop=1861 deals=101
+  P 0 score=1171 gold=92722 pop=71 land=165 power=6122582 assets=3074 cities=5 units=70 research=18/26707 unithash=44d57561 cityhash=e48690af
+  P 1 score=1080 gold=650 pop=89 land=105 power=592154 assets=2463 cities=6 units=78 research=32/14137 unithash=214ad545 cityhash=b10f48dd
+  P 2 score=549 gold=30234 pop=15 land=40 power=276340 assets=2347 cities=1 units=25 research=32/8191 unithash=ab7f12f8 cityhash=46a757f7
+  P 4 score=3218 gold=21416 pop=385 land=383 power=3659786 assets=7920 cities=32 units=428 research=34/46095 unithash=95c7f097 cityhash=9433c05a
+  P 5 score=1332 gold=51618 pop=148 land=94 power=126833 assets=2593 cities=9 units=47 research=-1/-1 unithash=b1bd1062 cityhash=3cc4d71f
+  P 6 score=2870 gold=1089 pop=341 land=248 power=1879733 assets=5229 cities=18 units=182 research=34/76229 unithash=2417a600 cityhash=f838d1bd
+  P 7 score=947 gold=4194 pop=62 land=98 power=89687 assets=2595 cities=4 units=25 research=34/573 unithash=8df9ccae cityhash=119ffa57
+  P 8 score=1897 gold=2728 pop=219 land=156 power=67459 assets=3419 cities=13 units=57 research=32/19874 unithash=7ee2b0c7 cityhash=cea8a804
+  P 11 score=3996 gold=7655 pop=501 land=480 power=991254 assets=5759 cities=39 units=245 research=34/82529 unithash=f237e5d2 cityhash=c522eacd
+  P 12 score=828 gold=24808 pop=30 land=34 power=390991 assets=4134 cities=5 units=175 research=34/46095 unithash=e43d5857 cityhash=7d9c1107
+  P 50 score=0 gold=1104 pop=0 land=0 power=273607 assets=2825 cities=0 units=184 research=-1/-1 unithash=93dfc77d cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506185 assets=2652 cities=0 units=316 research=-1/-1 unithash=10608559 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2027 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=981 ms=11437
+T 981 slice=1331708 checksum=1388773376 soren=3879842917 map=2184792286 cities=132 pop=1864 deals=104
+  P 0 score=1171 gold=92850 pop=71 land=165 power=6097580 assets=3092 cities=5 units=71 research=18/27417 unithash=d7a89489 cityhash=2d8cdfd4
+  P 1 score=1080 gold=598 pop=89 land=105 power=593693 assets=2464 cities=6 units=78 research=32/14833 unithash=465318cd cityhash=c6405dc8
+  P 2 score=549 gold=30238 pop=15 land=40 power=278491 assets=2347 cities=1 units=25 research=32/8499 unithash=f4e9c348 cityhash=70ada1d1
+  P 4 score=3229 gold=21840 pop=387 land=383 power=3659795 assets=7928 cities=32 units=428 research=34/48140 unithash=637e5a87 cityhash=94b2aad5
+  P 5 score=1338 gold=52113 pop=149 land=94 power=126833 assets=2595 cities=9 units=46 research=34/885 unithash=fe9f926b cityhash=89042d70
+  P 6 score=2865 gold=1103 pop=340 land=248 power=1879733 assets=5227 cities=18 units=182 research=34/79001 unithash=1ff15118 cityhash=fb53efab
+  P 7 score=957 gold=4181 pop=62 land=98 power=88974 assets=2606 cities=4 units=25 research=34/1147 unithash=ab7cd8a7 cityhash=4eaf36ad
+  P 8 score=1902 gold=2625 pop=220 land=156 power=65555 assets=3421 cities=13 units=57 research=32/20825 unithash=695e51f4 cityhash=6da2f2be
+  P 11 score=4008 gold=7927 pop=501 land=481 power=995641 assets=5827 cities=39 units=248 research=34/0 unithash=aaa57b19 cityhash=90f80108
+  P 12 score=828 gold=24844 pop=30 land=34 power=390991 assets=4134 cities=5 units=175 research=34/48140 unithash=446b74f7 cityhash=62d5d086
+  P 50 score=0 gold=1104 pop=0 land=0 power=273607 assets=2825 cities=0 units=184 research=-1/-1 unithash=4b54a2e6 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506185 assets=2652 cities=0 units=316 research=-1/-1 unithash=3777bbee cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2027 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=982 ms=9531
+T 982 slice=1331714 checksum=2043558912 soren=3946024893 map=2184792286 cities=132 pop=1869 deals=104
+  P 0 score=1171 gold=92857 pop=71 land=165 power=5929457 assets=3092 cities=5 units=71 research=18/27417 unithash=e64a01b3 cityhash=f20f06d6
+  P 1 score=1080 gold=577 pop=89 land=105 power=593693 assets=2464 cities=6 units=78 research=32/15483 unithash=31388fe0 cityhash=897900b5
+  P 2 score=549 gold=30240 pop=15 land=40 power=278491 assets=2347 cities=1 units=25 research=32/8807 unithash=bb57b6cb cityhash=69ac54b8
+  P 4 score=3235 gold=22250 pop=388 land=383 power=3659800 assets=7944 cities=32 units=427 research=34/50188 unithash=e26d12cb cityhash=440a803e
+  P 5 score=1349 gold=52623 pop=151 land=94 power=128863 assets=2605 cities=9 units=46 research=34/1389 unithash=b8157ee5 cityhash=e5839384
+  P 6 score=2865 gold=951 pop=340 land=248 power=1879733 assets=5227 cities=18 units=182 research=34/81766 unithash=42384558 cityhash=19db5d9c
+  P 7 score=957 gold=4171 pop=62 land=98 power=87805 assets=2606 cities=4 units=25 research=34/1682 unithash=a957b521 cityhash=989fb92b
+  P 8 score=1902 gold=2623 pop=220 land=156 power=66666 assets=3421 cities=13 units=58 research=32/21778 unithash=79631f85 cityhash=c562c646
+  P 11 score=4025 gold=7848 pop=502 land=481 power=979428 assets=5845 cities=39 units=249 research=34/3585 unithash=56f26f8c cityhash=2c2a9716
+  P 12 score=833 gold=24886 pop=31 land=34 power=390991 assets=4136 cities=5 units=175 research=34/50188 unithash=d304ea62 cityhash=b8193cab
+  P 50 score=0 gold=1104 pop=0 land=0 power=260635 assets=2801 cities=0 units=182 research=-1/-1 unithash=81bfae39 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506299 assets=2652 cities=0 units=316 research=-1/-1 unithash=eef5e0e6 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2027 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=983 ms=9219
+T 983 slice=1331719 checksum=-1293189184 soren=3856649704 map=2184792286 cities=132 pop=1870 deals=104
+  P 0 score=1171 gold=92864 pop=71 land=165 power=5879243 assets=3092 cities=5 units=71 research=18/27417 unithash=c29c7236 cityhash=ba1e1a28
+  P 1 score=1080 gold=588 pop=89 land=105 power=593693 assets=2464 cities=6 units=78 research=32/16084 unithash=d6ff1f8b cityhash=958c0abb
+  P 2 score=549 gold=30242 pop=15 land=40 power=194404 assets=2347 cities=1 units=24 research=32/9115 unithash=97813087 cityhash=45209167
+  P 4 score=3240 gold=22663 pop=389 land=383 power=3659806 assets=7957 cities=32 units=427 research=34/52250 unithash=6cfa7442 cityhash=b1a8024e
+  P 5 score=1358 gold=53121 pop=151 land=94 power=124895 assets=2614 cities=9 units=46 research=34/1898 unithash=221f3850 cityhash=b21c5a82
+  P 6 score=2862 gold=885 pop=339 land=248 power=1879732 assets=5229 cities=18 units=182 research=34/84532 unithash=27954872 cityhash=4e661ccd
+  P 7 score=957 gold=4161 pop=62 land=98 power=87091 assets=2606 cities=4 units=25 research=34/2217 unithash=a957b521 cityhash=0f07d355
+  P 8 score=1902 gold=3236 pop=220 land=156 power=74946 assets=3431 cities=13 units=59 research=32/22734 unithash=568053ec cityhash=217642bb
+  P 11 score=4025 gold=7971 pop=502 land=481 power=1000548 assets=5845 cities=39 units=254 research=34/6874 unithash=9584630b cityhash=b3c9847d
+  P 12 score=839 gold=24928 pop=32 land=34 power=392471 assets=4138 cities=5 units=175 research=34/52250 unithash=840b3b31 cityhash=75953dd8
+  P 50 score=0 gold=1104 pop=0 land=0 power=260635 assets=2809 cities=0 units=182 research=-1/-1 unithash=26aec162 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=86cf303f cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=984 ms=8906
+T 984 slice=1331723 checksum=-1086271488 soren=1883727644 map=2184792286 cities=132 pop=1877 deals=104
+  P 0 score=1176 gold=92871 pop=72 land=165 power=5482272 assets=3094 cities=5 units=63 research=18/27417 unithash=6adabddc cityhash=e9630a65
+  P 1 score=1080 gold=630 pop=89 land=105 power=594479 assets=2464 cities=6 units=78 research=32/16637 unithash=14cebd79 cityhash=a1065315
+  P 2 score=549 gold=30244 pop=15 land=40 power=194404 assets=2347 cities=1 units=24 research=32/9423 unithash=93f0ff79 cityhash=ee701132
+  P 4 score=3246 gold=23144 pop=390 land=383 power=3659807 assets=7966 cities=32 units=427 research=34/54324 unithash=bbf4b434 cityhash=3ee399c2
+  P 5 score=1368 gold=53619 pop=152 land=94 power=124897 assets=2621 cities=9 units=46 research=34/2409 unithash=e6fc6a4e cityhash=20f2d770
+  P 6 score=2874 gold=729 pop=339 land=248 power=1879733 assets=5293 cities=18 units=182 research=34/0 unithash=bfdb8952 cityhash=0fbc0a36
+  P 7 score=963 gold=4151 pop=63 land=98 power=87091 assets=2612 cities=4 units=25 research=34/2752 unithash=a957b521 cityhash=9bae25cb
+  P 8 score=1913 gold=2802 pop=222 land=156 power=78740 assets=3435 cities=13 units=61 research=32/23715 unithash=4b09ca39 cityhash=6874e87d
+  P 11 score=4030 gold=7835 pop=503 land=481 power=1027036 assets=5847 cities=39 units=256 research=34/10164 unithash=de245e96 cityhash=fc5e6b9e
+  P 12 score=839 gold=24972 pop=32 land=34 power=392471 assets=4138 cities=5 units=176 research=34/54324 unithash=0ee86988 cityhash=dc45388b
+  P 50 score=0 gold=1104 pop=0 land=0 power=260635 assets=2809 cities=0 units=182 research=-1/-1 unithash=1bf90b74 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=0148aba1 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=985 ms=10766
+T 985 slice=1331729 checksum=-1927833728 soren=3793471792 map=2184792286 cities=132 pop=1883 deals=104
+  P 0 score=1182 gold=93029 pop=73 land=165 power=5339301 assets=3096 cities=5 units=63 research=18/28250 unithash=e43b6e2f cityhash=48ea11dd
+  P 1 score=1080 gold=578 pop=89 land=105 power=594479 assets=2464 cities=6 units=78 research=32/17333 unithash=c93c90c5 cityhash=bab41752
+  P 2 score=549 gold=30246 pop=15 land=40 power=194404 assets=2347 cities=1 units=24 research=32/9731 unithash=3c202465 cityhash=f739b2b5
+  P 4 score=3263 gold=23558 pop=393 land=383 power=3659808 assets=7977 cities=32 units=427 research=34/56401 unithash=f54fcb1b cityhash=36bf74a0
+  P 5 score=1368 gold=54113 pop=152 land=94 power=123267 assets=2621 cities=9 units=47 research=34/2921 unithash=e54466bf cityhash=d843ae73
+  P 6 score=2874 gold=550 pop=339 land=248 power=1878861 assets=5293 cities=18 units=182 research=34/4618 unithash=61fd8030 cityhash=93de3984
+  P 7 score=965 gold=4142 pop=63 land=98 power=87091 assets=2614 cities=4 units=25 research=34/3287 unithash=a957b521 cityhash=05ff6409
+  P 8 score=1913 gold=2848 pop=222 land=156 power=92143 assets=3435 cities=13 units=62 research=32/24693 unithash=302b4b65 cityhash=75fdbebe
+  P 11 score=4049 gold=8009 pop=505 land=480 power=1038200 assets=5858 cities=39 units=257 research=34/13529 unithash=a3b39c58 cityhash=79279036
+  P 12 score=839 gold=25016 pop=32 land=34 power=392471 assets=4140 cities=5 units=176 research=34/56401 unithash=35bf0056 cityhash=570179b8
+  P 50 score=0 gold=1104 pop=0 land=0 power=257707 assets=2797 cities=0 units=180 research=-1/-1 unithash=6a4712e4 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=587e0538 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=986 ms=9547
+T 986 slice=1331733 checksum=137270272 soren=2158198832 map=2184792286 cities=132 pop=1886 deals=105
+  P 0 score=1185 gold=93179 pop=73 land=165 power=5408295 assets=3107 cities=5 units=64 research=18/29083 unithash=da4f7e88 cityhash=69051cb8
+  P 1 score=1080 gold=557 pop=89 land=105 power=599399 assets=2464 cities=6 units=79 research=32/17983 unithash=79f13428 cityhash=83bc09d9
+  P 2 score=549 gold=30248 pop=15 land=40 power=353419 assets=2347 cities=1 units=24 research=32/10039 unithash=1f4f8c9f cityhash=4d8a7497
+  P 4 score=3268 gold=23996 pop=394 land=383 power=3659809 assets=7987 cities=32 units=427 research=34/58492 unithash=e74be5c3 cityhash=690bf3fd
+  P 5 score=1369 gold=53320 pop=152 land=94 power=125692 assets=2622 cities=9 units=48 research=34/3434 unithash=de97a558 cityhash=b28fda06
+  P 6 score=2874 gold=480 pop=339 land=242 power=1882749 assets=5293 cities=18 units=183 research=34/7253 unithash=2dadcd1a cityhash=f2d1cafc
+  P 7 score=971 gold=4133 pop=64 land=98 power=89360 assets=2628 cities=4 units=26 research=34/3822 unithash=7b1ff3c4 cityhash=2a31ec47
+  P 8 score=1913 gold=2996 pop=222 land=156 power=96138 assets=3441 cities=13 units=63 research=32/25658 unithash=f87de32c cityhash=9f98363d
+  P 11 score=4049 gold=7989 pop=505 land=480 power=1083308 assets=5870 cities=39 units=259 research=34/16830 unithash=b4eee0ea cityhash=ed75a172
+  P 12 score=845 gold=25067 pop=33 land=34 power=392471 assets=4142 cities=5 units=176 research=34/58492 unithash=4755eb0e cityhash=2f0ca228
+  P 50 score=0 gold=1104 pop=0 land=0 power=254149 assets=2797 cities=0 units=181 research=-1/-1 unithash=1d2f7a63 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=578fab19 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=987 ms=9390
+T 987 slice=1331737 checksum=1293944832 soren=4031931258 map=2184792286 cities=132 pop=1889 deals=108
+  P 0 score=1190 gold=93334 pop=74 land=165 power=5361004 assets=3127 cities=5 units=65 research=18/29916 unithash=d66f8bd6 cityhash=48fa7407
+  P 1 score=1080 gold=571 pop=89 land=105 power=598637 assets=2464 cities=6 units=76 research=32/18585 unithash=7ef76dd0 cityhash=56ce8502
+  P 2 score=549 gold=30250 pop=15 land=40 power=353419 assets=2347 cities=1 units=24 research=32/10347 unithash=1f4f8c9f cityhash=10ebd898
+  P 4 score=3279 gold=24403 pop=396 land=383 power=3654025 assets=8002 cities=32 units=428 research=34/60589 unithash=0c5a586e cityhash=e0e3cf03
+  P 5 score=1369 gold=53824 pop=152 land=94 power=125692 assets=2622 cities=9 units=48 research=34/3944 unithash=fc27956c cityhash=fd233428
+  P 6 score=2869 gold=546 pop=338 land=242 power=1889665 assets=5293 cities=18 units=183 research=34/9700 unithash=d74ee683 cityhash=97d0b56b
+  P 7 score=971 gold=4122 pop=64 land=98 power=89360 assets=2628 cities=4 units=26 research=34/4360 unithash=5d9ad1c8 cityhash=e9db0512
+  P 8 score=1913 gold=3018 pop=222 land=156 power=97572 assets=3441 cities=13 units=64 research=32/26629 unithash=54ae6d37 cityhash=eccae9d3
+  P 11 score=4054 gold=7808 pop=506 land=480 power=1092677 assets=5894 cities=39 units=259 research=34/20126 unithash=8ec2f87f cityhash=05b464f1
+  P 12 score=845 gold=25120 pop=33 land=34 power=392471 assets=4142 cities=5 units=176 research=34/60589 unithash=167366d2 cityhash=0966cf47
+  P 50 score=0 gold=1104 pop=0 land=0 power=254149 assets=2797 cities=0 units=181 research=-1/-1 unithash=d8951057 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=f2fd6884 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=988 ms=8954
+T 988 slice=1331741 checksum=1678698496 soren=1679447830 map=2184792286 cities=132 pop=1890 deals=108
+  P 0 score=1190 gold=93489 pop=74 land=165 power=5473444 assets=3139 cities=5 units=66 research=18/30749 unithash=4ccc8c09 cityhash=fa449005
+  P 1 score=1080 gold=670 pop=89 land=105 power=598637 assets=2464 cities=6 units=76 research=32/19042 unithash=fb06978f cityhash=ac001786
+  P 2 score=549 gold=30252 pop=15 land=40 power=349705 assets=2347 cities=1 units=23 research=32/10655 unithash=2fe1ae8d cityhash=34d5dfe9
+  P 4 score=3290 gold=25287 pop=398 land=383 power=3654026 assets=8012 cities=32 units=428 research=34/62701 unithash=77c2cef1 cityhash=68bb20a9
+  P 5 score=1374 gold=54333 pop=153 land=94 power=132619 assets=2624 cities=9 units=48 research=34/4454 unithash=c6dc4f06 cityhash=2a25de60
+  P 6 score=2863 gold=450 pop=337 land=242 power=1889664 assets=5291 cities=18 units=183 research=34/11869 unithash=d1ecdc4b cityhash=b5107c86
+  P 7 score=970 gold=4111 pop=64 land=97 power=89360 assets=2627 cities=4 units=26 research=34/4898 unithash=6d4a36ad cityhash=b1a4b6de
+  P 8 score=1913 gold=2818 pop=222 land=156 power=107023 assets=3451 cities=13 units=67 research=32/27606 unithash=9d076c54 cityhash=cbbb8e42
+  P 11 score=4049 gold=8003 pop=505 land=481 power=1094416 assets=5892 cities=39 units=262 research=34/23426 unithash=4b901040 cityhash=bb41da81
+  P 12 score=845 gold=25173 pop=33 land=34 power=392471 assets=4146 cities=5 units=176 research=34/62701 unithash=86d08b9a cityhash=48ba7f34
+  P 50 score=0 gold=1104 pop=0 land=0 power=252583 assets=2804 cities=0 units=178 research=-1/-1 unithash=77f2ba85 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2676 cities=0 units=316 research=-1/-1 unithash=6687dcc2 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2051 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=989 ms=9390
+T 989 slice=1331747 checksum=57409536 soren=946298524 map=2184792286 cities=132 pop=1892 deals=106
+  P 0 score=1190 gold=93644 pop=74 land=165 power=5492287 assets=3175 cities=5 units=68 research=18/31582 unithash=493edefc cityhash=38170e36
+  P 1 score=1080 gold=612 pop=89 land=105 power=597851 assets=2464 cities=6 units=76 research=32/19738 unithash=a2da7622 cityhash=90196521
+  P 2 score=549 gold=30254 pop=15 land=40 power=354052 assets=2347 cities=1 units=23 research=32/10963 unithash=e3ce5d3a cityhash=285099ce
+  P 4 score=3296 gold=25602 pop=399 land=383 power=3654026 assets=8017 cities=32 units=428 research=34/64816 unithash=0de17e24 cityhash=a4615c12
+  P 5 score=1374 gold=54828 pop=153 land=94 power=132619 assets=2624 cities=9 units=48 research=34/4988 unithash=d581b531 cityhash=15244b74
+  P 6 score=2858 gold=840 pop=336 land=242 power=1889665 assets=5289 cities=18 units=183 research=34/13891 unithash=98ca7014 cityhash=865f60cb
+  P 7 score=970 gold=4100 pop=64 land=97 power=89360 assets=2627 cities=4 units=26 research=34/5436 unithash=5aa832a4 cityhash=a81157a1
+  P 8 score=1913 gold=2960 pop=222 land=156 power=110362 assets=3455 cities=13 units=69 research=32/28587 unithash=daf9e4cb cityhash=cbbbee39
+  P 11 score=4060 gold=7916 pop=507 land=478 power=1100677 assets=5896 cities=39 units=263 research=34/26672 unithash=c5b73e49 cityhash=be829dd4
+  P 12 score=845 gold=25228 pop=33 land=34 power=392471 assets=4146 cities=5 units=176 research=34/64816 unithash=b456e7ad cityhash=dfb38b53
+  P 50 score=0 gold=1104 pop=0 land=0 power=252583 assets=2804 cities=0 units=178 research=-1/-1 unithash=5dba7b80 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2676 cities=0 units=316 research=-1/-1 unithash=d8874df8 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2051 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# run start, build=msvc2022_a5bf64e
+L new_random_seed_option=1 soren_from_save=2422232618 reseed_skipped=1
+# time turn=980 ms=24140
+T 980 slice=1331698 checksum=-1832910848 soren=1573907204 map=2184792286 cities=132 pop=1861 deals=101
+  P 0 score=1171 gold=92722 pop=71 land=165 power=6122582 assets=3074 cities=5 units=70 research=18/26707 unithash=44d57561 cityhash=e48690af
+  P 1 score=1080 gold=650 pop=89 land=105 power=592154 assets=2463 cities=6 units=78 research=32/14137 unithash=214ad545 cityhash=b10f48dd
+  P 2 score=549 gold=30234 pop=15 land=40 power=276340 assets=2347 cities=1 units=25 research=32/8191 unithash=ab7f12f8 cityhash=46a757f7
+  P 4 score=3218 gold=21416 pop=385 land=383 power=3659786 assets=7920 cities=32 units=428 research=34/46095 unithash=95c7f097 cityhash=9433c05a
+  P 5 score=1332 gold=51618 pop=148 land=94 power=126833 assets=2593 cities=9 units=47 research=-1/-1 unithash=b1bd1062 cityhash=3cc4d71f
+  P 6 score=2870 gold=1089 pop=341 land=248 power=1879733 assets=5229 cities=18 units=182 research=34/76229 unithash=2417a600 cityhash=f838d1bd
+  P 7 score=947 gold=4194 pop=62 land=98 power=89687 assets=2595 cities=4 units=25 research=34/573 unithash=8df9ccae cityhash=119ffa57
+  P 8 score=1897 gold=2728 pop=219 land=156 power=67459 assets=3419 cities=13 units=57 research=32/19874 unithash=7ee2b0c7 cityhash=cea8a804
+  P 11 score=3996 gold=7655 pop=501 land=480 power=991254 assets=5759 cities=39 units=245 research=34/82529 unithash=f237e5d2 cityhash=c522eacd
+  P 12 score=828 gold=24808 pop=30 land=34 power=390991 assets=4134 cities=5 units=175 research=34/46095 unithash=e43d5857 cityhash=7d9c1107
+  P 50 score=0 gold=1104 pop=0 land=0 power=273607 assets=2825 cities=0 units=184 research=-1/-1 unithash=93dfc77d cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506185 assets=2652 cities=0 units=316 research=-1/-1 unithash=10608559 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2027 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=981 ms=11344
+T 981 slice=1331704 checksum=1388773376 soren=3879842917 map=2184792286 cities=132 pop=1864 deals=104
+  P 0 score=1171 gold=92850 pop=71 land=165 power=6097580 assets=3092 cities=5 units=71 research=18/27417 unithash=d7a89489 cityhash=2d8cdfd4
+  P 1 score=1080 gold=598 pop=89 land=105 power=593693 assets=2464 cities=6 units=78 research=32/14833 unithash=465318cd cityhash=c6405dc8
+  P 2 score=549 gold=30238 pop=15 land=40 power=278491 assets=2347 cities=1 units=25 research=32/8499 unithash=f4e9c348 cityhash=70ada1d1
+  P 4 score=3229 gold=21840 pop=387 land=383 power=3659795 assets=7928 cities=32 units=428 research=34/48140 unithash=637e5a87 cityhash=94b2aad5
+  P 5 score=1338 gold=52113 pop=149 land=94 power=126833 assets=2595 cities=9 units=46 research=34/885 unithash=fe9f926b cityhash=89042d70
+  P 6 score=2865 gold=1103 pop=340 land=248 power=1879733 assets=5227 cities=18 units=182 research=34/79001 unithash=1ff15118 cityhash=fb53efab
+  P 7 score=957 gold=4181 pop=62 land=98 power=88974 assets=2606 cities=4 units=25 research=34/1147 unithash=ab7cd8a7 cityhash=4eaf36ad
+  P 8 score=1902 gold=2625 pop=220 land=156 power=65555 assets=3421 cities=13 units=57 research=32/20825 unithash=695e51f4 cityhash=6da2f2be
+  P 11 score=4008 gold=7927 pop=501 land=481 power=995641 assets=5827 cities=39 units=248 research=34/0 unithash=aaa57b19 cityhash=90f80108
+  P 12 score=828 gold=24844 pop=30 land=34 power=390991 assets=4134 cities=5 units=175 research=34/48140 unithash=446b74f7 cityhash=62d5d086
+  P 50 score=0 gold=1104 pop=0 land=0 power=273607 assets=2825 cities=0 units=184 research=-1/-1 unithash=4b54a2e6 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506185 assets=2652 cities=0 units=316 research=-1/-1 unithash=3777bbee cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2027 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=982 ms=9453
+T 982 slice=1331710 checksum=2043558912 soren=3946024893 map=2184792286 cities=132 pop=1869 deals=104
+  P 0 score=1171 gold=92857 pop=71 land=165 power=5929457 assets=3092 cities=5 units=71 research=18/27417 unithash=e64a01b3 cityhash=f20f06d6
+  P 1 score=1080 gold=577 pop=89 land=105 power=593693 assets=2464 cities=6 units=78 research=32/15483 unithash=31388fe0 cityhash=897900b5
+  P 2 score=549 gold=30240 pop=15 land=40 power=278491 assets=2347 cities=1 units=25 research=32/8807 unithash=bb57b6cb cityhash=69ac54b8
+  P 4 score=3235 gold=22250 pop=388 land=383 power=3659800 assets=7944 cities=32 units=427 research=34/50188 unithash=e26d12cb cityhash=440a803e
+  P 5 score=1349 gold=52623 pop=151 land=94 power=128863 assets=2605 cities=9 units=46 research=34/1389 unithash=b8157ee5 cityhash=e5839384
+  P 6 score=2865 gold=951 pop=340 land=248 power=1879733 assets=5227 cities=18 units=182 research=34/81766 unithash=42384558 cityhash=19db5d9c
+  P 7 score=957 gold=4171 pop=62 land=98 power=87805 assets=2606 cities=4 units=25 research=34/1682 unithash=a957b521 cityhash=989fb92b
+  P 8 score=1902 gold=2623 pop=220 land=156 power=66666 assets=3421 cities=13 units=58 research=32/21778 unithash=79631f85 cityhash=c562c646
+  P 11 score=4025 gold=7848 pop=502 land=481 power=979428 assets=5845 cities=39 units=249 research=34/3585 unithash=56f26f8c cityhash=2c2a9716
+  P 12 score=833 gold=24886 pop=31 land=34 power=390991 assets=4136 cities=5 units=175 research=34/50188 unithash=d304ea62 cityhash=b8193cab
+  P 50 score=0 gold=1104 pop=0 land=0 power=260635 assets=2801 cities=0 units=182 research=-1/-1 unithash=81bfae39 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506299 assets=2652 cities=0 units=316 research=-1/-1 unithash=eef5e0e6 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2027 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2024 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=983 ms=9172
+T 983 slice=1331715 checksum=-1293189184 soren=3856649704 map=2184792286 cities=132 pop=1870 deals=104
+  P 0 score=1171 gold=92864 pop=71 land=165 power=5879243 assets=3092 cities=5 units=71 research=18/27417 unithash=c29c7236 cityhash=ba1e1a28
+  P 1 score=1080 gold=588 pop=89 land=105 power=593693 assets=2464 cities=6 units=78 research=32/16084 unithash=d6ff1f8b cityhash=958c0abb
+  P 2 score=549 gold=30242 pop=15 land=40 power=194404 assets=2347 cities=1 units=24 research=32/9115 unithash=97813087 cityhash=45209167
+  P 4 score=3240 gold=22663 pop=389 land=383 power=3659806 assets=7957 cities=32 units=427 research=34/52250 unithash=6cfa7442 cityhash=b1a8024e
+  P 5 score=1358 gold=53121 pop=151 land=94 power=124895 assets=2614 cities=9 units=46 research=34/1898 unithash=221f3850 cityhash=b21c5a82
+  P 6 score=2862 gold=885 pop=339 land=248 power=1879732 assets=5229 cities=18 units=182 research=34/84532 unithash=27954872 cityhash=4e661ccd
+  P 7 score=957 gold=4161 pop=62 land=98 power=87091 assets=2606 cities=4 units=25 research=34/2217 unithash=a957b521 cityhash=0f07d355
+  P 8 score=1902 gold=3236 pop=220 land=156 power=74946 assets=3431 cities=13 units=59 research=32/22734 unithash=568053ec cityhash=217642bb
+  P 11 score=4025 gold=7971 pop=502 land=481 power=1000548 assets=5845 cities=39 units=254 research=34/6874 unithash=9584630b cityhash=b3c9847d
+  P 12 score=839 gold=24928 pop=32 land=34 power=392471 assets=4138 cities=5 units=175 research=34/52250 unithash=840b3b31 cityhash=75953dd8
+  P 50 score=0 gold=1104 pop=0 land=0 power=260635 assets=2809 cities=0 units=182 research=-1/-1 unithash=26aec162 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=86cf303f cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=984 ms=8844
+T 984 slice=1331719 checksum=-1086271488 soren=1883727644 map=2184792286 cities=132 pop=1877 deals=104
+  P 0 score=1176 gold=92871 pop=72 land=165 power=5482272 assets=3094 cities=5 units=63 research=18/27417 unithash=6adabddc cityhash=e9630a65
+  P 1 score=1080 gold=630 pop=89 land=105 power=594479 assets=2464 cities=6 units=78 research=32/16637 unithash=14cebd79 cityhash=a1065315
+  P 2 score=549 gold=30244 pop=15 land=40 power=194404 assets=2347 cities=1 units=24 research=32/9423 unithash=93f0ff79 cityhash=ee701132
+  P 4 score=3246 gold=23144 pop=390 land=383 power=3659807 assets=7966 cities=32 units=427 research=34/54324 unithash=bbf4b434 cityhash=3ee399c2
+  P 5 score=1368 gold=53619 pop=152 land=94 power=124897 assets=2621 cities=9 units=46 research=34/2409 unithash=e6fc6a4e cityhash=20f2d770
+  P 6 score=2874 gold=729 pop=339 land=248 power=1879733 assets=5293 cities=18 units=182 research=34/0 unithash=bfdb8952 cityhash=0fbc0a36
+  P 7 score=963 gold=4151 pop=63 land=98 power=87091 assets=2612 cities=4 units=25 research=34/2752 unithash=a957b521 cityhash=9bae25cb
+  P 8 score=1913 gold=2802 pop=222 land=156 power=78740 assets=3435 cities=13 units=61 research=32/23715 unithash=4b09ca39 cityhash=6874e87d
+  P 11 score=4030 gold=7835 pop=503 land=481 power=1027036 assets=5847 cities=39 units=256 research=34/10164 unithash=de245e96 cityhash=fc5e6b9e
+  P 12 score=839 gold=24972 pop=32 land=34 power=392471 assets=4138 cities=5 units=176 research=34/54324 unithash=0ee86988 cityhash=dc45388b
+  P 50 score=0 gold=1104 pop=0 land=0 power=260635 assets=2809 cities=0 units=182 research=-1/-1 unithash=1bf90b74 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=0148aba1 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=985 ms=10656
+T 985 slice=1331725 checksum=-1927833728 soren=3793471792 map=2184792286 cities=132 pop=1883 deals=104
+  P 0 score=1182 gold=93029 pop=73 land=165 power=5339301 assets=3096 cities=5 units=63 research=18/28250 unithash=e43b6e2f cityhash=48ea11dd
+  P 1 score=1080 gold=578 pop=89 land=105 power=594479 assets=2464 cities=6 units=78 research=32/17333 unithash=c93c90c5 cityhash=bab41752
+  P 2 score=549 gold=30246 pop=15 land=40 power=194404 assets=2347 cities=1 units=24 research=32/9731 unithash=3c202465 cityhash=f739b2b5
+  P 4 score=3263 gold=23558 pop=393 land=383 power=3659808 assets=7977 cities=32 units=427 research=34/56401 unithash=f54fcb1b cityhash=36bf74a0
+  P 5 score=1368 gold=54113 pop=152 land=94 power=123267 assets=2621 cities=9 units=47 research=34/2921 unithash=e54466bf cityhash=d843ae73
+  P 6 score=2874 gold=550 pop=339 land=248 power=1878861 assets=5293 cities=18 units=182 research=34/4618 unithash=61fd8030 cityhash=93de3984
+  P 7 score=965 gold=4142 pop=63 land=98 power=87091 assets=2614 cities=4 units=25 research=34/3287 unithash=a957b521 cityhash=05ff6409
+  P 8 score=1913 gold=2848 pop=222 land=156 power=92143 assets=3435 cities=13 units=62 research=32/24693 unithash=302b4b65 cityhash=75fdbebe
+  P 11 score=4049 gold=8009 pop=505 land=480 power=1038200 assets=5858 cities=39 units=257 research=34/13529 unithash=a3b39c58 cityhash=79279036
+  P 12 score=839 gold=25016 pop=32 land=34 power=392471 assets=4140 cities=5 units=176 research=34/56401 unithash=35bf0056 cityhash=570179b8
+  P 50 score=0 gold=1104 pop=0 land=0 power=257707 assets=2797 cities=0 units=180 research=-1/-1 unithash=6a4712e4 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=587e0538 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=986 ms=9500
+T 986 slice=1331729 checksum=137270272 soren=2158198832 map=2184792286 cities=132 pop=1886 deals=105
+  P 0 score=1185 gold=93179 pop=73 land=165 power=5408295 assets=3107 cities=5 units=64 research=18/29083 unithash=da4f7e88 cityhash=69051cb8
+  P 1 score=1080 gold=557 pop=89 land=105 power=599399 assets=2464 cities=6 units=79 research=32/17983 unithash=79f13428 cityhash=83bc09d9
+  P 2 score=549 gold=30248 pop=15 land=40 power=353419 assets=2347 cities=1 units=24 research=32/10039 unithash=1f4f8c9f cityhash=4d8a7497
+  P 4 score=3268 gold=23996 pop=394 land=383 power=3659809 assets=7987 cities=32 units=427 research=34/58492 unithash=e74be5c3 cityhash=690bf3fd
+  P 5 score=1369 gold=53320 pop=152 land=94 power=125692 assets=2622 cities=9 units=48 research=34/3434 unithash=de97a558 cityhash=b28fda06
+  P 6 score=2874 gold=480 pop=339 land=242 power=1882749 assets=5293 cities=18 units=183 research=34/7253 unithash=2dadcd1a cityhash=f2d1cafc
+  P 7 score=971 gold=4133 pop=64 land=98 power=89360 assets=2628 cities=4 units=26 research=34/3822 unithash=7b1ff3c4 cityhash=2a31ec47
+  P 8 score=1913 gold=2996 pop=222 land=156 power=96138 assets=3441 cities=13 units=63 research=32/25658 unithash=f87de32c cityhash=9f98363d
+  P 11 score=4049 gold=7989 pop=505 land=480 power=1083308 assets=5870 cities=39 units=259 research=34/16830 unithash=b4eee0ea cityhash=ed75a172
+  P 12 score=845 gold=25067 pop=33 land=34 power=392471 assets=4142 cities=5 units=176 research=34/58492 unithash=4755eb0e cityhash=2f0ca228
+  P 50 score=0 gold=1104 pop=0 land=0 power=254149 assets=2797 cities=0 units=181 research=-1/-1 unithash=1d2f7a63 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=578fab19 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=987 ms=9344
+T 987 slice=1331733 checksum=1293944832 soren=4031931258 map=2184792286 cities=132 pop=1889 deals=108
+  P 0 score=1190 gold=93334 pop=74 land=165 power=5361004 assets=3127 cities=5 units=65 research=18/29916 unithash=d66f8bd6 cityhash=48fa7407
+  P 1 score=1080 gold=571 pop=89 land=105 power=598637 assets=2464 cities=6 units=76 research=32/18585 unithash=7ef76dd0 cityhash=56ce8502
+  P 2 score=549 gold=30250 pop=15 land=40 power=353419 assets=2347 cities=1 units=24 research=32/10347 unithash=1f4f8c9f cityhash=10ebd898
+  P 4 score=3279 gold=24403 pop=396 land=383 power=3654025 assets=8002 cities=32 units=428 research=34/60589 unithash=0c5a586e cityhash=e0e3cf03
+  P 5 score=1369 gold=53824 pop=152 land=94 power=125692 assets=2622 cities=9 units=48 research=34/3944 unithash=fc27956c cityhash=fd233428
+  P 6 score=2869 gold=546 pop=338 land=242 power=1889665 assets=5293 cities=18 units=183 research=34/9700 unithash=d74ee683 cityhash=97d0b56b
+  P 7 score=971 gold=4122 pop=64 land=98 power=89360 assets=2628 cities=4 units=26 research=34/4360 unithash=5d9ad1c8 cityhash=e9db0512
+  P 8 score=1913 gold=3018 pop=222 land=156 power=97572 assets=3441 cities=13 units=64 research=32/26629 unithash=54ae6d37 cityhash=eccae9d3
+  P 11 score=4054 gold=7808 pop=506 land=480 power=1092677 assets=5894 cities=39 units=259 research=34/20126 unithash=8ec2f87f cityhash=05b464f1
+  P 12 score=845 gold=25120 pop=33 land=34 power=392471 assets=4142 cities=5 units=176 research=34/60589 unithash=167366d2 cityhash=0966cf47
+  P 50 score=0 gold=1104 pop=0 land=0 power=254149 assets=2797 cities=0 units=181 research=-1/-1 unithash=d8951057 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2660 cities=0 units=316 research=-1/-1 unithash=f2fd6884 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2035 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2032 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=988 ms=8859
+T 988 slice=1331737 checksum=1678698496 soren=1679447830 map=2184792286 cities=132 pop=1890 deals=108
+  P 0 score=1190 gold=93489 pop=74 land=165 power=5473444 assets=3139 cities=5 units=66 research=18/30749 unithash=4ccc8c09 cityhash=fa449005
+  P 1 score=1080 gold=670 pop=89 land=105 power=598637 assets=2464 cities=6 units=76 research=32/19042 unithash=fb06978f cityhash=ac001786
+  P 2 score=549 gold=30252 pop=15 land=40 power=349705 assets=2347 cities=1 units=23 research=32/10655 unithash=2fe1ae8d cityhash=34d5dfe9
+  P 4 score=3290 gold=25287 pop=398 land=383 power=3654026 assets=8012 cities=32 units=428 research=34/62701 unithash=77c2cef1 cityhash=68bb20a9
+  P 5 score=1374 gold=54333 pop=153 land=94 power=132619 assets=2624 cities=9 units=48 research=34/4454 unithash=c6dc4f06 cityhash=2a25de60
+  P 6 score=2863 gold=450 pop=337 land=242 power=1889664 assets=5291 cities=18 units=183 research=34/11869 unithash=d1ecdc4b cityhash=b5107c86
+  P 7 score=970 gold=4111 pop=64 land=97 power=89360 assets=2627 cities=4 units=26 research=34/4898 unithash=6d4a36ad cityhash=b1a4b6de
+  P 8 score=1913 gold=2818 pop=222 land=156 power=107023 assets=3451 cities=13 units=67 research=32/27606 unithash=9d076c54 cityhash=cbbb8e42
+  P 11 score=4049 gold=8003 pop=505 land=481 power=1094416 assets=5892 cities=39 units=262 research=34/23426 unithash=4b901040 cityhash=bb41da81
+  P 12 score=845 gold=25173 pop=33 land=34 power=392471 assets=4146 cities=5 units=176 research=34/62701 unithash=86d08b9a cityhash=48ba7f34
+  P 50 score=0 gold=1104 pop=0 land=0 power=252583 assets=2804 cities=0 units=178 research=-1/-1 unithash=77f2ba85 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2676 cities=0 units=316 research=-1/-1 unithash=6687dcc2 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2051 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+# time turn=989 ms=9281
+T 989 slice=1331743 checksum=57409536 soren=946298524 map=2184792286 cities=132 pop=1892 deals=106
+  P 0 score=1190 gold=93644 pop=74 land=165 power=5492287 assets=3175 cities=5 units=68 research=18/31582 unithash=493edefc cityhash=38170e36
+  P 1 score=1080 gold=612 pop=89 land=105 power=597851 assets=2464 cities=6 units=76 research=32/19738 unithash=a2da7622 cityhash=90196521
+  P 2 score=549 gold=30254 pop=15 land=40 power=354052 assets=2347 cities=1 units=23 research=32/10963 unithash=e3ce5d3a cityhash=285099ce
+  P 4 score=3296 gold=25602 pop=399 land=383 power=3654026 assets=8017 cities=32 units=428 research=34/64816 unithash=0de17e24 cityhash=a4615c12
+  P 5 score=1374 gold=54828 pop=153 land=94 power=132619 assets=2624 cities=9 units=48 research=34/4988 unithash=d581b531 cityhash=15244b74
+  P 6 score=2858 gold=840 pop=336 land=242 power=1889665 assets=5289 cities=18 units=183 research=34/13891 unithash=98ca7014 cityhash=865f60cb
+  P 7 score=970 gold=4100 pop=64 land=97 power=89360 assets=2627 cities=4 units=26 research=34/5436 unithash=5aa832a4 cityhash=a81157a1
+  P 8 score=1913 gold=2960 pop=222 land=156 power=110362 assets=3455 cities=13 units=69 research=32/28587 unithash=daf9e4cb cityhash=cbbbee39
+  P 11 score=4060 gold=7916 pop=507 land=478 power=1100677 assets=5896 cities=39 units=263 research=34/26672 unithash=c5b73e49 cityhash=be829dd4
+  P 12 score=845 gold=25228 pop=33 land=34 power=392471 assets=4146 cities=5 units=176 research=34/64816 unithash=b456e7ad cityhash=dfb38b53
+  P 50 score=0 gold=1104 pop=0 land=0 power=252583 assets=2804 cities=0 units=178 research=-1/-1 unithash=5dba7b80 cityhash=811c9dc5
+  P 51 score=0 gold=600 pop=0 land=0 power=506413 assets=2676 cities=0 units=316 research=-1/-1 unithash=d8874df8 cityhash=811c9dc5
+  P 52 score=0 gold=600 pop=0 land=0 power=9181 assets=2051 cities=0 units=1 research=-1/-1 unithash=80339b19 cityhash=811c9dc5
+  P 53 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 54 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 55 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 56 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5
+  P 57 score=0 gold=600 pop=0 land=0 power=106 assets=2048 cities=0 units=0 research=-1/-1 unithash=811c9dc5 cityhash=811c9dc5

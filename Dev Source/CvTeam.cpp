@@ -1,6 +1,7 @@
 // team.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvPlayerAI.h"
 #include "CvDefines.h"
 #include "CvGameCoreUtils.h"
@@ -989,6 +990,7 @@ void CvTeam::processBuilding(BuildingTypes eBuilding, int iChange)
 
 void CvTeam::doTurn()
 {
+	CORE_PROF("CvTeam::doTurn");   // Phase 5 profiler (oracle builds)
 	PROFILE("CvTeam::doTurn()")
 
 	int iCount;

@@ -1,6 +1,7 @@
 // player.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvGlobals.h"
 #include "CvArea.h"
 #include "CvGameAI.h"
@@ -3658,6 +3659,7 @@ const TCHAR* CvPlayer::getUnitButton(UnitTypes eUnit) const
 
 void CvPlayer::doTurn()
 {
+	CORE_PROF("CvPlayer::doTurn");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 /*
@@ -4382,6 +4384,7 @@ void CvPlayer::doTurn()
 
 void CvPlayer::doTurnUnits()
 {
+	CORE_PROF("CvPlayer::doTurnUnits");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvSelectionGroup* pLoopSelectionGroup;

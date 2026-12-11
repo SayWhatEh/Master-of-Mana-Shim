@@ -277,6 +277,36 @@ every build since reused the objects (`SKIP_PYBIND=1`), so it never ran. Fixed. 
 up the header changes since then (`hdr/CvGameCoreDLL.h`, `CombatDetails::sUnitName` as ExeWString); the binding
 table and its signature are unchanged, so the core needed no rebuild.
 
+## Phase 5: profiler (2026-12-11)
+
+`Dev Source/CoreProfile.h/.cpp` (oracle builds only): `CORE_PROF("name")` scopes record calls, inclusive and
+exclusive time per name; `oracleLogTurn` writes them per turn to `Oracle\profile.log` (`T turn`, then
+`incl_ms excl_ms calls name`, largest first). Timed: game/player/team/map/city turn functions, city AI and
+production choice, unit AI, each AI group type, `generatePath`, `AI_getPlotDanger`, and every core → exe
+interface call by method (generated, `tools/gen_ifaces.py`), Python `callFunction` also by module and function.
+Only the thread that runs `CvGame::update` is timed; names are registered under a lock.
+
+Two startup hangs on the way. The first build timed the exe's memory functions too. The core's `operator new`
+goes through `gDLL->newMem`; setting up the timer for `newMem` (a function-local static) allocated, which called
+`newMem` again while its static was still being initialised, and MSVC's thread-safe statics wait for that forever.
+The memory functions (`*Mem*`) are not timed now. (The second build added the thread checks, which are worth
+keeping but were not the cause.)
+
+First profile (runs 84–85, 10 turns from `JN19 Shim`, identical to each other and to runs 82–83 through turn 988;
+`docs/oracle-runs/2026-12-11-profile-first.log`). The profiler adds about 28% (9.4 s vs 7.3 s per turn), mostly on
+the ~30 million tiny exe calls below. Per turn, turns 981–989:
+
+- Pathfinding: `GeneratePath` 6.3 s inclusive, 18,285 searches (10,123 through `CvSelectionGroup::generatePath`).
+  Inside it the core's callbacks call back into the exe for things that never change during a search:
+  `getFAStarIFace` 15.1 M calls, `GetInfo` 12.8 M, `IsPathDest` 2.2 M. In the original DLL those were direct
+  virtual calls; through the shim each is a core → shim → exe round trip.
+- `CvTeam::doTurn` 3.55 s inclusive (includes the players' turns), `AI_unitUpdate` 2.9 s, AI group type 0
+  (reserve) 1.74 s, city AI 0.61 s, `AI_doTurnPre` 0.46 s, `AI_doTurnPost` 0.25 s, `AI_doTurnUnitsPost` 0.21 s.
+- `AI_getPlotDanger` 1.9 M calls, 0.23 s.
+- Autosave 0.44 s, of which `FDataStreamBase::Write` 1.9 M calls (0.30 s): the save is written value by value
+  through the interface.
+- Python in total 0.26 s: `AI_CivicValue` 64 ms, `canCast` 53 ms, `cast` 50 ms, `onEvent` 36 ms. Not a bottleneck.
+
 ## Phase 5, fix 3: path costs (territory and danger) (2026-12-11)
 
 `pathCost` (CvGameCoreUtils.cpp) ranks paths by moves (`PATH_MOVEMENT_WEIGHT` 1000 per move unit, 60 units a

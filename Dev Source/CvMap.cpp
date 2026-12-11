@@ -9,6 +9,7 @@
 
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "ShimHooks.h"
 #include "CvMap.h"
 #include "CvCity.h"
@@ -440,6 +441,7 @@ void CvMap::setAllPlotTypes(PlotTypes ePlotType)
 // XXX generalize these funcs? (macro?)
 void CvMap::doTurn()
 {
+	CORE_PROF("CvMap::doTurn");   // Phase 5 profiler (oracle builds)
 /*************************************************************************************************/
 /**	TIME MEASURE																	Sephi		**/
 /*************************************************************************************************/

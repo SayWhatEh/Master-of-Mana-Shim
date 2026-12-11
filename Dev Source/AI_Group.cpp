@@ -1,6 +1,7 @@
 // CombatAura.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvAIGroup.h"
 #include "Hilfsfunktionen.h"
 
@@ -2131,6 +2132,23 @@ void CvAIGroup::AIGroup_Pillage(CvCity* pTarget,int iRange, bool bIgnoreDanger)
 
 void CvAIGroup::update()
 {
+#ifdef ORACLE_LOG
+	// Phase 5 profiler: one slot per AI group type.
+	static int s_aiProfSlot[NUM_AIGROUP_TYPES + 1];
+	static bool s_bProfInit = false;
+	if (!s_bProfInit)
+	{
+		for (int iI = 0; iI <= NUM_AIGROUP_TYPES; iI++)
+		{
+			char szName[64];
+			sprintf(szName, "CvAIGroup::update type %d", iI < NUM_AIGROUP_TYPES ? iI : -1);
+			s_aiProfSlot[iI] = coreProfSlot(szName);
+		}
+		s_bProfInit = true;
+	}
+	int iProfType = (getGroupType() >= 0 && getGroupType() < NUM_AIGROUP_TYPES) ? (int)getGroupType() : NUM_AIGROUP_TYPES;
+	CoreProfScope profScope(s_aiProfSlot[iProfType]);
+#endif
 	/** Carnival Bizarre **/
 	if (GC.getMapINLINE().getArea(getMissionArea()) == NULL)
 	{

@@ -393,6 +393,14 @@ def main():
                 cbody = f"{cpre}{cret} r = {ccall}; {cpost}{cend}"
             if "(*)" in rts:
                 sys.exit(f"gen_ifaces: function-pointer return in {where}")
+            # Phase 5 profiler (oracle builds): time every call into the exe by interface and method, and Python
+            # calls also by module and function (CoreProfile.h; nothing without ORACLE_LOG).
+            # Not the memory functions: the core's operator new goes through them, and the profiler allocates
+            # while setting up a timer, so a timed newMem would re-enter its own static initialisation and hang.
+            prof = "" if "Mem" in m.spelling else f'CORE_PROF("iface {cn}::{m.spelling}"); '
+            if cn == "CvDLLPythonIFaceBase" and m.spelling == "callFunction":
+                prof += "CORE_PROF_PY(a0, a1); "
+            cbody = prof + cbody
             core_cls.append(f"\tvirtual {rts} {m.spelling}({mdecl}){const} {{ {cbody} }}\n")
             shim_fns.append(f"// {cn}::{m.spelling}\nextern \"C\" {cret} __cdecl shimif_{K}("
                             + ", ".join(["void* self"] + sparams) + ")\n"
@@ -440,7 +448,7 @@ def main():
     for h in headers:
         co.append(f'#include "{h}"\n')
     co.append('#include "CvTalkingHeadMessage.h"\n#include "CvReplayInfo.h"\n#include "CvPopupInfo.h"\n'
-              '#include <stdarg.h>\n#include "ShimHooks.h"\n#include "../ShimSer.h"\n#include "core_ifaces.h"\n\n'
+              '#include <stdarg.h>\n#include "ShimHooks.h"\n#include "../ShimSer.h"\n#include "core_ifaces.h"\n#include "CoreProfile.h"\n\n'
               "#pragma warning(disable: 4100 4702)\n\n"
               f"static const int CORE_IF_COUNT = {NK};\nstatic const unsigned CORE_IF_SIG = 0x{sig_val:08X}u;\n"
               "static void* const* s_ifFns = 0;\n"
