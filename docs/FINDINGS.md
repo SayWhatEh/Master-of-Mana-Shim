@@ -277,6 +277,18 @@ every build since reused the objects (`SKIP_PYBIND=1`), so it never ran. Fixed. 
 up the header changes since then (`hdr/CvGameCoreDLL.h`, `CombatDetails::sUnitName` as ExeWString); the binding
 table and its signature are unchanged, so the core needed no rebuild.
 
+## Manual game, turn ~500: use-after-free in `CvPlayer::doGold` (2026-12-09)
+
+A mod bug, not a boundary one. When a player has been on gold strike for more than 3 turns, `doGold` hands its
+highest-revolt city to the barbarians. It walked the city plot's unit list while changing it:
+`withdrawlToNearestValidPlot()` (a transport takes its cargo along) and `convert()` (kills the old unit) can
+free the list node the loop had already saved as "next". The crash read a node at `BEB2FADA`. With the old
+msvcr71 heap the freed node probably still held its old contents, so the loop happened to work. The MSVC 2022
+CRT heap reuses memory differently. Fix: both loops copy the unit IDs first and skip units that are gone or no
+longer on the plot, the way `acquireCity` already does. Same result whenever the old code didn't read freed memory.
+Lesson: the new heap turns the mod's latent use-after-free bugs into crashes. Other "save next, then change the
+list" loops may need the same treatment when they show up.
+
 ## Right-click move: the exe's pathfinder hands the core its group block (2026-12-07)
 
 Found by the maintainer in a manual game: right-clicking to move a unit crashed in `CvUnit::movesLeft` on NULL,

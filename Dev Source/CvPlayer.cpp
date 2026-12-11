@@ -16562,11 +16562,28 @@ void CvPlayer::doGold()
 				{
 					int iCounter=0;
 
-					CLLNode<IDInfo>* pUnitNode = pBestCity->plot()->headUnitNode();
+					// Shim/MSVC 2022: the plot's unit list changes inside these loops (withdrawing a transport moves
+					// its cargo, convert() kills the old unit and its cargo), so the next list node could be freed
+					// before it was read. Work on a copy of the unit IDs, as acquireCity does (FINDINGS).
+					CvPlot* pTarget=pBestCity->plot();
+					CLinkList<IDInfo> plotUnits;
+					CLLNode<IDInfo>* pUnitNode = pTarget->headUnitNode();
+					while (pUnitNode != NULL)
+					{
+						plotUnits.insertAtEnd(pUnitNode->m_data);
+						pUnitNode = pTarget->nextUnitNode(pUnitNode);
+					}
+
+					pUnitNode = plotUnits.head();
 					while (pUnitNode != NULL)
 					{
 						CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
-						pUnitNode = pBestCity->plot()->nextUnitNode(pUnitNode);
+						pUnitNode = plotUnits.next(pUnitNode);
+
+						if (pLoopUnit == NULL || pLoopUnit->plot() != pTarget)
+						{
+							continue;
+						}
 
 						if(pLoopUnit->isHasSecondChance() || iCounter>5 || pLoopUnit->getTeam()!=getTeam())
 						{
@@ -16578,16 +16595,23 @@ void CvPlayer::doGold()
 						}
 					}
 
-					CvPlot* pTarget=pBestCity->plot();
 					GET_PLAYER((PlayerTypes)GC.getBARBARIAN_PLAYER()).acquireCity(pBestCity,false,true,true);
 
+					plotUnits.clear();
 					pUnitNode = pTarget->headUnitNode();
 					while (pUnitNode != NULL)
 					{
-						CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+						plotUnits.insertAtEnd(pUnitNode->m_data);
 						pUnitNode = pTarget->nextUnitNode(pUnitNode);
+					}
 
-						if(pLoopUnit!=NULL && pLoopUnit->getOwnerINLINE()!=GC.getBARBARIAN_PLAYER())
+					pUnitNode = plotUnits.head();
+					while (pUnitNode != NULL)
+					{
+						CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+						pUnitNode = plotUnits.next(pUnitNode);
+
+						if(pLoopUnit!=NULL && pLoopUnit->plot()==pTarget && pLoopUnit->getOwnerINLINE()!=GC.getBARBARIAN_PLAYER())
 						{
 							CvUnit* pNewUnit=GET_PLAYER((PlayerTypes)GC.getBARBARIAN_PLAYER()).initUnit(pLoopUnit->getUnitType(),pTarget->getX_INLINE(),pTarget->getY_INLINE());
 							pNewUnit->convert(pLoopUnit);

@@ -144,4 +144,7 @@ fixes (streams wrapped in every core function, all info strings + engine-facing 
 structs) **oracle runs 57–58 are identical to the baseline**: the MSVC 2022 core plays exactly like the original.
 Lesson: the exe was built with Firaxis' internal headers and reads more core data inline than the SDK shows.
 Dev Source files are CRLF: edit them as bytes (Python text mode rewrites them as LF).
-Also worth doing once: a manual (non-AutoPlay) play session with the audit on, to cover UI paths.
+Manual play done (2026-12-11): ~500 turns, then ~800 turns on `JN20`, audit clean. It found three bugs the oracle
+can't see (FINDINGS): map scripts' `CvRandom` (shim/pybind/exetypes.cpp), the exe's group block in the path
+callbacks (`coreGroupOf`), and a use-after-free in `CvPlayer::doGold` that the new heap turned into a crash.
+Expect more latent mod bugs of that last kind; fix them in Dev Source the way `acquireCity` copies unit lists.
