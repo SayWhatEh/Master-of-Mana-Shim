@@ -20550,6 +20550,7 @@ bool CvUnitAI::AI_choke(int iRange)
 
 bool CvUnitAI::AI_solveBlockageProblem(CvPlot* pDestPlot, bool bDeclareWar)
 {
+	CORE_PROF("CvUnitAI::AI_solveBlockageProblem");   // Phase 5 profiler (oracle builds)
 	FAssert(pDestPlot != NULL);
 
 

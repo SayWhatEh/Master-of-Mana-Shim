@@ -1360,6 +1360,7 @@ void CvMap::resetPathDistance()
 int CvMap::calculatePathDistance(CvPlot *pSource, CvPlot *pDest, CvPlot *pInvalidPlot)
 // Super Forts end
 {
+	CORE_PROF("CvMap::calculatePathDistance");   // Phase 5 profiler (oracle builds)
 	FAStarNode* pNode;
 
 	if (pSource == NULL || pDest == NULL)
@@ -1539,6 +1540,7 @@ void CvMap::rebuild(int iGridW, int iGridH, int iTopLatitude, int iBottomLatitud
 
 void CvMap::calculateAreas()
 {
+	CORE_PROF("CvMap::calculateAreas");   // Phase 5 profiler (oracle builds)
 	PROFILE("CvMap::calculateAreas");
 	CvPlot* pLoopPlot;
 	CvArea* pArea;

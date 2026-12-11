@@ -5150,6 +5150,7 @@ int CvPlayer::countOwnedBonuses(BonusTypes eBonus) const
 
 int CvPlayer::countUnimprovedBonuses(CvArea* pArea, CvPlot* pFromPlot) const
 {
+	CORE_PROF("CvPlayer::countUnimprovedBonuses");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvPlot* pLoopPlot;

@@ -19706,14 +19706,43 @@ void CvCity::spawnGarrisonUnits() const
 //SpyFanatic: plot distance to another plot without counting impassable, water and plot which require resistance
 int CvCity::getStepDistance(CvPlot* pTargetPlot)
 {
+	CORE_PROF("CvCity::getStepDistance");   // Phase 5 profiler (oracle builds)
+
+	// Phase 5 (FINDINGS): AI_doWar asks for the same city-to-city step distances every turn (6,000 searches a turn,
+	// half the turn time). A step distance depends only on impassability, land/water and areas, so results are kept
+	// until g_iStepTerrainVersion changes. Each result is the search's own answer, so nothing changes in play.
+	// Results are stored by direction. The search checks every plot but its start, so when a path was found and both
+	// ends are passable, the reverse direction has the same (shortest) answer and is stored too. (Without a path the
+	// result is whatever node the search ended on, which can differ by direction.)
+	static std::map<std::pair<int, int>, int> s_cache;
+	static int s_iVersion = -1;
+	if (s_iVersion != g_iStepTerrainVersion)
+	{
+		s_cache.clear();
+		s_iVersion = g_iStepTerrainVersion;
+	}
+	int iFrom = GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE());
+	int iTo = GC.getMapINLINE().plotNumINLINE(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE());
+	std::map<std::pair<int, int>, int>::const_iterator it = s_cache.find(std::make_pair(iFrom, iTo));
+	if (it != s_cache.end())
+	{
+		return it->second;
+	}
+
+	int iResult = -1;
 	gDLL->getFAStarIFace()->ForceReset(&GC.getStepUnitFinder());
-	gDLL->getFAStarIFace()->GeneratePath(&GC.getStepUnitFinder(), getX_INLINE(), getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), false, 0, false);
+	bool bFound = gDLL->getFAStarIFace()->GeneratePath(&GC.getStepUnitFinder(), getX_INLINE(), getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), false, 0, false);
 	FAStarNode* pNode = gDLL->getFAStarIFace()->GetLastNode(&GC.getStepUnitFinder());
 	if(pNode != NULL)
 	{
-		return pNode->m_iData1;
+		iResult = pNode->m_iData1;
 	}
-	return -1;
+	s_cache[std::make_pair(iFrom, iTo)] = iResult;
+	if (bFound && !plot()->isImpassable() && !pTargetPlot->isImpassable())
+	{
+		s_cache[std::make_pair(iTo, iFrom)] = iResult;
+	}
+	return iResult;
 }
 
 /*************************************************************************************************/

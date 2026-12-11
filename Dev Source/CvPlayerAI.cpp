@@ -1395,6 +1395,7 @@ void CvPlayerAI::AI_updateFoundValues(bool bStartingLoc) const
 
 void CvPlayerAI::AI_updateAreaTargets()
 {
+	CORE_PROF("CvPlayerAI::AI_updateAreaTargets");   // Phase 5 profiler (oracle builds)
 	CvArea* pLoopArea;
 	int iLoop;
 

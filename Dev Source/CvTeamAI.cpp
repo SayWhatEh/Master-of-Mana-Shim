@@ -1,6 +1,7 @@
 // teamAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvTeamAI.h"
 #include "CvPlayerAI.h"
 #include "CvRandom.h"
@@ -182,6 +183,7 @@ void CvTeamAI::AI_reset(bool bConstructor)
 
 void CvTeamAI::AI_doTurnPre()
 {
+	CORE_PROF("CvTeamAI::AI_doTurnPre");   // Phase 5 profiler (oracle builds)
 	AI_doCounter();
 
 /*************************************************************************************************/
@@ -211,6 +213,7 @@ void CvTeamAI::AI_doTurnPre()
 
 void CvTeamAI::AI_doTurnPost()
 {
+	CORE_PROF("CvTeamAI::AI_doTurnPost");   // Phase 5 profiler (oracle builds)
 	AI_updateWorstEnemy();
 
 	AI_updateAreaStragies(false);
@@ -267,6 +270,7 @@ void CvTeamAI::AI_makeAssignWorkDirty()
 
 void CvTeamAI::AI_updateAreaStragies(bool bTargets)
 {
+	CORE_PROF("CvTeamAI::AI_updateAreaStragies");   // Phase 5 profiler (oracle builds)
 	CvArea* pLoopArea;
 	int iLoop;
 
@@ -289,6 +293,7 @@ void CvTeamAI::AI_updateAreaStragies(bool bTargets)
 
 void CvTeamAI::AI_updateAreaTargets()
 {
+	CORE_PROF("CvTeamAI::AI_updateAreaTargets");   // Phase 5 profiler (oracle builds)
 /*************************************************************************************************/
 /**	SPEEDTWEAK (CAR MOD) merged Sephi                                         					**/
 /**																								**/
@@ -497,6 +502,7 @@ bool CvTeamAI::AI_hasCitiesInPrimaryArea(TeamTypes eTeam) const
 
 AreaAITypes CvTeamAI::AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal) const
 {
+	CORE_PROF("CvTeamAI::AI_calculateAreaAIType");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	bool bRecentAttack;
@@ -725,6 +731,7 @@ AreaAITypes CvTeamAI::AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal
 
 int CvTeamAI::AI_calculateAdjacentLandPlots(TeamTypes eTeam) const
 {
+	CORE_PROF("CvTeamAI::AI_calculateAdjacentLandPlots");   // Phase 5 profiler (oracle builds)
 	CvPlot* pLoopPlot;
 	int iCount;
 	int iI;
@@ -879,6 +886,7 @@ bool CvTeamAI::AI_isWarPossible() const
 
 bool CvTeamAI::AI_isLandTarget(TeamTypes eTeam) const
 {
+	CORE_PROF("CvTeamAI::AI_isLandTarget");   // Phase 5 profiler (oracle builds)
 /*************************************************************************************************/
 /**	SPEEDTWEAK (CAR MOD) merged Sephi                                         					**/
 /**																								**/
@@ -1208,6 +1216,7 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 
 int CvTeamAI::AI_startWarVal(TeamTypes eTeam) const
 {
+	CORE_PROF("CvTeamAI::AI_startWarVal");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	int iValue;
@@ -1324,6 +1333,7 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam) const
 // XXX this should consider area power...
 int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 {
+	CORE_PROF("CvTeamAI::AI_endWarVal");   // Phase 5 profiler (oracle builds)
 	int iValue;
 
 	FAssertMsg(eTeam != getID(), "shouldn't call this function on ourselves");
@@ -3148,6 +3158,7 @@ TeamTypes CvTeamAI::AI_getWorstEnemy() const
 
 void CvTeamAI::AI_updateWorstEnemy()
 {
+	CORE_PROF("CvTeamAI::AI_updateWorstEnemy");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	TeamTypes eBestTeam = NO_TEAM;
@@ -3562,6 +3573,7 @@ void CvTeamAI::AI_setWarPlan(TeamTypes eIndex, WarPlanTypes eNewValue, bool bWar
 //this may be expensive to run, kinda O(N^2)...
 int CvTeamAI::AI_teamCloseness(TeamTypes eIndex, int iMaxDistance) const
 {
+	CORE_PROF("CvTeamAI::AI_teamCloseness");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	if (iMaxDistance == -1)
@@ -4206,6 +4218,7 @@ int CvTeamAI::AI_noWarAttitudeProb(AttitudeTypes eAttitude) const
 
 void CvTeamAI::AI_doCounter()
 {
+	CORE_PROF("CvTeamAI::AI_doCounter");   // Phase 5 profiler (oracle builds)
 	int iI;
 
 	for (iI = 0; iI < MAX_TEAMS; iI++)
@@ -4262,6 +4275,7 @@ void CvTeamAI::AI_doCounter()
 
 void CvTeamAI::AI_doWar()
 {
+	CORE_PROF("CvTeamAI::AI_doWar");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	int iI;

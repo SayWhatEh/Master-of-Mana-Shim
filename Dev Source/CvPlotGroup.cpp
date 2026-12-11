@@ -1,6 +1,7 @@
 // plotGroup.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvPlotGroup.h"
 #include "CvPlot.h"
 #include "CvGlobals.h"
@@ -111,6 +112,7 @@ void CvPlotGroup::removePlot(CvPlot* pPlot)
 
 void CvPlotGroup::recalculatePlots()
 {
+	CORE_PROF("CvPlotGroup::recalculatePlots");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CLLNode<XYCoords>* pPlotNode;

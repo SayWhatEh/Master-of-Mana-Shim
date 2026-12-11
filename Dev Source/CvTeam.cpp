@@ -6215,6 +6215,7 @@ void CvTeam::changeImprovementYieldChange(ImprovementTypes eIndex1, YieldTypes e
 
 void CvTeam::doWarWeariness()
 {
+	CORE_PROF("CvTeam::doWarWeariness");   // Phase 5 profiler (oracle builds)
 	int iI;
 
 	for (iI = 0; iI < MAX_TEAMS; iI++)
@@ -6292,6 +6293,7 @@ void CvTeam::updateTechShare()
 
 void CvTeam::testCircumnavigated()
 {
+	CORE_PROF("CvTeam::testCircumnavigated");   // Phase 5 profiler (oracle builds)
 	CvPlot* pPlot;
 	CvWString szBuffer;
 	bool bFoundVisible;

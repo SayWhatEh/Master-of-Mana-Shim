@@ -167,6 +167,10 @@ inline int plotDistance(int iX1, int iY1, int iX2, int iY2)													// Expos
 // 3 | 3 | 3 | 3 | 3 | 3 | 3
 //
 // Returns the distance between plots according to the pattern above...
+// Phase 5 (FINDINGS): bumped whenever a change could alter a step distance (a plot's impassability, land/water,
+// or area changes; a plot is reset or loaded). CvCity::getStepDistance keeps its results while it is unchanged.
+extern int g_iStepTerrainVersion;
+
 inline int stepDistance(int iX1, int iY1, int iX2, int iY2)													// Exposed to Python
 {
 	return std::max(xDistance(iX1, iX2), yDistance(iY1, iY2));

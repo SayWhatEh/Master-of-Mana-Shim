@@ -5260,6 +5260,7 @@ CvCity* CvCityAI::AI_getRouteToCity() const
 
 void CvCityAI::AI_updateRouteToCity()
 {
+	CORE_PROF("CvCityAI::AI_updateRouteToCity");   // Phase 5 profiler (oracle builds)
 	CvCity* pLoopCity;
 	CvCity* pBestCity;
 	int iValue;

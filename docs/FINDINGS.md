@@ -314,6 +314,24 @@ core started itself (its `iInfo` is fixed for the search; searches the exe start
 `GeneratePath` 6.29 s → 4.77 s, `AI_unitUpdate` 2.90 s → 1.55 s. Part of that is profiler overhead that went away
 with the calls; the real saving without the profiler is smaller and still to be measured.
 
+More timers (runs 88–89, identical to 86–87; `docs/oracle-runs/2026-12-11-profile-team.log`): of the 3.5 s in
+`CvTeam::doTurn`, practically all is `CvTeamAI::AI_doWar` → `CvCity::getStepDistance`, 6,014 calls a turn, each a
+fresh step-finder search (`AI_War.cpp`, the aggressive-AI target choice: every enemy city against every own city
+on the same area, for every team, every turn). That is ~46% of the turn and 6,000 of the 8,000 searches that are
+not unit paths.
+
+Fix: `getStepDistance` keeps its results. A step distance depends only on impassability,
+land/water and areas, so the cache is cleared when `g_iStepTerrainVersion` changes: `CvPlot` bumps it when a
+setter changes a plot's impassability or water (checked on the way out of `setPlotType`/`setTerrainType`/
+`setFeatureType`), on any area change, and on reset/read. Results are stored by direction; when a path was found and
+both ends are passable the reverse is stored too (the search checks every plot but its start, and step costs are
+uniform). Each stored value is the search's own answer, so the oracle must stay identical.
+
+Result (runs 90–91, identical to each other and to runs 88–89): `getStepDistance` 3,496 ms → 0.5 ms a turn (6,015
+calls, almost all answered from the cache); searches per turn 18,285 → 12,272. Turn time with the profiler 8.05 s →
+4.56 s (−43%). Now: unit paths 1.27 s (10,123 searches), `AI_unitUpdate` 1.54 s, city AI 0.51 s,
+`AI_doTurnPre` 0.46 s, autosave 0.44 s, `AI_doTurnPost` 0.25 s, `AI_getPlotDanger` 0.23 s, Python 0.25 s.
+
 ## Phase 5, fix 3: path costs (territory and danger) (2026-12-11)
 
 `pathCost` (CvGameCoreUtils.cpp) ranks paths by moves (`PATH_MOVEMENT_WEIGHT` 1000 per move unit, 60 units a

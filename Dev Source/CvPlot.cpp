@@ -1,6 +1,7 @@
 // plot.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvPlot.h"
 #include "CvCity.h"
 #include "CvUnit.h"
@@ -231,8 +232,29 @@ void CvPlot::uninit()
 
 // FUNCTION: reset()
 // Initializes data members that are serialized.
+// Phase 5: see g_iStepTerrainVersion (CvGameCoreUtils.h). Checks on the way out of a setter, early returns included.
+int g_iStepTerrainVersion = 0;
+namespace
+{
+	struct StepTerrainWatch
+	{
+		const CvPlot* m_pPlot;
+		bool m_bImpassable;
+		bool m_bWater;
+		explicit StepTerrainWatch(const CvPlot* pPlot) : m_pPlot(pPlot), m_bImpassable(pPlot->isImpassable()), m_bWater(pPlot->isWater()) {}
+		~StepTerrainWatch()
+		{
+			if (m_pPlot->isImpassable() != m_bImpassable || m_pPlot->isWater() != m_bWater)
+			{
+				++g_iStepTerrainVersion;
+			}
+		}
+	};
+}
+
 void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 {
+	++g_iStepTerrainVersion;
 	int iI;
 
 	//--------------------------------
@@ -3906,6 +3928,7 @@ void CvPlot::doImprovementCulture()
 // Super Forts begin *canal* *choke*
 int CvPlot::countRegionPlots(const CvPlot* pInvalidPlot) const
 {
+	CORE_PROF("CvPlot::countRegionPlots");   // Phase 5 profiler (oracle builds)
 	int iCount = 0;
 	int iInvalidPlot = (pInvalidPlot == NULL) ? 0 : GC.getMapINLINE().plotNum(pInvalidPlot->getX_INLINE(), pInvalidPlot->getY_INLINE()) + 1;
 	FAStar* pRegionFinder = gDLL->getFAStarIFace()->create();
@@ -5685,6 +5708,7 @@ void CvPlot::setArea(int iNewValue)
 
 	if (getArea() != iNewValue)
 	{
+		++g_iStepTerrainVersion;   // Phase 5
 		bOldLake = isLake();
 /*
 		oosLog("AreaPower"
@@ -6787,6 +6811,7 @@ bool CvPlot::isPeak() const
 
 void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGraphics)
 {
+	StepTerrainWatch stepWatch(this);   // Phase 5
 	CvArea* pNewArea;
 	CvArea* pCurrArea;
 	CvArea* pLastArea;
@@ -7051,6 +7076,7 @@ TerrainTypes CvPlot::getTerrainType() const
 
 void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bRebuildGraphics)
 {
+	StepTerrainWatch stepWatch(this);   // Phase 5
 	bool bUpdateSight;
 
 	TerrainTypes eNewTerrain=eNewValue;
@@ -7130,6 +7156,7 @@ FeatureTypes CvPlot::getFeatureType() const
 
 void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 {
+	StepTerrainWatch stepWatch(this);   // Phase 5
 	CvCity* pLoopCity;
 	CvPlot* pLoopPlot;
 	FeatureTypes eOldFeature;
@@ -11384,6 +11411,7 @@ ColorTypes CvPlot::plotMinimapColor()
 //
 void CvPlot::read(FDataStreamBase* pStream)
 {
+	++g_iStepTerrainVersion;   // Phase 5
 	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iI;
 	bool bVal;
