@@ -73,6 +73,7 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 | 2026-12-07 | **Phase 4.2 part 3** (`exel`): pre-gDLL allocations, `_strdup` and the replicas on the original allocators | 2 runs (52, 53) identical to each other and to the baseline (32↔52, 33↔53); audit clean. **Phase 4.2 complete.** |
 | 2026-12-07 | **Phase 4.3: the core built by MSVC 2022** (`msvc2022`, /MT, no Boost) after four crash fixes (FINDINGS) | 2 runs (57, 58) identical to each other and to the baseline (32↔57/58, 33↔57/58) over all 11 turns; audit clean; UI check fine. |
 | 2026-12-08 | Map-script `CvRandom` converter (shim) + exe group block in the path callbacks (core), FINDINGS | Run 61 identical to the baseline (33↔61) over all 11 turns. Run 60 differs from turn 980 on, already in P 0's units and in the slice count before the first logged turn (manual play before AutoPlay). Right-click moves and new MoM_WildErebus maps work. |
+| 2026-12-11 | Human attacks on an adjacent plot are direct (`groupAttack`, FINDINGS "Phase 5, fix 1"); log tag `b7163de` (uncommitted change) | Runs 73, 74 identical to each other and to the baseline (33↔73/74) over all 11 turns: AI-only play is unchanged. Hill-to-hill attack with extra moves tested by hand (after turn 989): no sidestep. Log: `docs/oracle-runs/2026-12-11-direct-attack.log` |
 
 Note: the `build=` tag in the log names the **core's** commit. A shim-only change keeps the old tag.
 

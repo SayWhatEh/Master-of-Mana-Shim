@@ -3500,7 +3500,11 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 	{
 		if ((getDomainType() == DOMAIN_AIR) || (stepDistance(getX(), getY(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()) == 1) || bPortal)
 		{
-			if (bPortal || (iFlags & MOVE_DIRECT_ATTACK) || (getDomainType() == DOMAIN_AIR) || (iFlags & MOVE_THROUGH_ENEMY) || (generatePath(plot(), pDestPlot, iFlags) && (getPathFirstPlot() == pDestPlot)))
+			// Human attacks on an adjacent plot are always made from where the group stands. The exe never sets
+			// MOVE_DIRECT_ATTACK, and when the pathfinder found a cheaper first step (e.g. a road beside the
+			// target) the group sidestepped and attacked from there, leaving its defenders behind. The attack
+			// still needs a unit that can attack into the plot from here (AI_getBestGroupAttacker below).
+			if (bPortal || (iFlags & MOVE_DIRECT_ATTACK) || isHuman() || (getDomainType() == DOMAIN_AIR) || (iFlags & MOVE_THROUGH_ENEMY) || (generatePath(plot(), pDestPlot, iFlags) && (getPathFirstPlot() == pDestPlot)))
 			{
 				int iAttackOdds;
 				CvUnit* pBestAttackUnit = AI_getBestGroupAttacker(pDestPlot, true, iAttackOdds);

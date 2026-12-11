@@ -277,6 +277,17 @@ every build since reused the objects (`SKIP_PYBIND=1`), so it never ran. Fixed. 
 up the header changes since then (`hdr/CvGameCoreDLL.h`, `CombatDetails::sUnitName` as ExeWString); the binding
 table and its signature are unchanged, so the core needed no rebuild.
 
+## Phase 5, fix 1: human attacks on an adjacent plot sidestepped (2026-12-11)
+
+Reported by the maintainer: ordering a unit to attack the next tile (mouse or numpad) could move it onto a
+neighbouring tile first, e.g. off a forested hill onto a road, and attack from there, leaving it alone and exposed.
+Cause: `CvSelectionGroup::groupAttack` attacks an adjacent plot directly only with `MOVE_DIRECT_ATTACK` (which the
+AI sets and the exe never does) or when the pathfinder's first step is the target itself. When a detour is as cheap,
+the order falls through to `groupPathTo`, which takes the detour and attacks from the new plot. Fix: human groups
+always attack an adjacent plot from where they stand, when a unit can attack into it from there. Otherwise nothing
+changes. AIAutoPlay makes every player AI, so the oracle should stay identical to the baseline; the change is only
+visible in manual play. The AI keeps its own behaviour (it chooses `MOVE_DIRECT_ATTACK` itself).
+
 ## Manual game, turn ~500: use-after-free in `CvPlayer::doGold` (2026-12-09)
 
 A mod bug, not a boundary one. When a player has been on gold strike for more than 3 turns, `doGold` hands its
