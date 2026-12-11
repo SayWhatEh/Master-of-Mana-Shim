@@ -17,6 +17,8 @@
 #include "CvGlobals.h"
 #include "CvDLLUtilityIFaceBase.h"
 #include <stdio.h>
+#include "CvAIGroup.h"
+#include <map>
 
 // The build script passes the tag unquoted (quotes don't survive wine's command line).
 #define ORACLE_STR2(x) #x
@@ -57,6 +59,121 @@ namespace
 
 static bool s_bHeaderWritten = false;
 
+// Stranded-units log (Oracle\stranded.log, FINDINGS "Phase 5"): land units standing on water and not carried,
+// and flying/water-walking land units that haven't moved, with how many turns in a row they've been like that.
+// Key: (owner, unit ID). Value: (turns, x * 65536 + y at the last check).
+static std::map<std::pair<int, int>, std::pair<int, int> > s_stranded;
+static bool s_bStrandedHeaderWritten = false;
+
+static FILE* openStrandedLog()
+{
+	CvString szDir = gDLL->getModName(true);
+	if (szDir.empty())
+	{
+		return NULL;
+	}
+	szDir += "Oracle";
+	CreateDirectoryA(szDir.c_str(), NULL);
+	CvString szFile = szDir + "\\stranded.log";
+	return fopen(szFile.c_str(), "a");
+}
+
+static void strandedLogTurn()
+{
+	FILE* f = openStrandedLog();
+	if (f == NULL)
+	{
+		return;
+	}
+	CvGame& kGame = GC.getGameINLINE();
+	if (!s_bStrandedHeaderWritten)
+	{
+		fprintf(f, "# run start, build=%s\n", ORACLE_BUILD_TAG);
+		fprintf(f, "# U turn player unit type unitai groupflag aigroup aiarea aistatus(x,y) plotarea x,y water fly walk mission(x,y) turns\n");
+		s_bStrandedHeaderWritten = true;
+	}
+
+	std::map<std::pair<int, int>, std::pair<int, int> > now;
+	int iOnWater = 0, iOnWaterLong = 0, iIdle = 0, iIdleLong = 0;
+
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isAlive())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvUnit* pUnit = kPlayer.firstUnit(&iLoop); pUnit != NULL; pUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (pUnit->getDomainType() != DOMAIN_LAND || pUnit->getTransportUnit() != NULL)
+			{
+				continue;
+			}
+			const CvPlot* pPlot = pUnit->plot();
+			if (pPlot == NULL)
+			{
+				continue;
+			}
+			bool bWater = pPlot->isWater();
+			bool bFly = pUnit->isFlying();
+			bool bWalk = pUnit->isWaterWalking();
+			if (!bWater && !bFly && !bWalk)
+			{
+				continue;
+			}
+
+			std::pair<int, int> key(iI, pUnit->getID());
+			int iPos = pUnit->getX() * 65536 + pUnit->getY();
+			int iTurns = 1;
+			std::map<std::pair<int, int>, std::pair<int, int> >::const_iterator it = s_stranded.find(key);
+			if (it != s_stranded.end())
+			{
+				// On water: turns in a row on water. On land: turns in a row without moving.
+				iTurns = (bWater || it->second.second == iPos) ? it->second.first + 1 : 1;
+			}
+			now[key] = std::make_pair(iTurns, iPos);
+			if (!bWater && (pPlot->isCity() || iTurns < 2))
+			{
+				continue;   // a flier or water walker resting in a city is normal; one turn still isn't idle
+			}
+
+			if (bWater)
+			{
+				iOnWater++;
+				if (iTurns >= 3) iOnWaterLong++;
+			}
+			else
+			{
+				iIdle++;
+				if (iTurns >= 3) iIdleLong++;
+			}
+
+			CvAIGroup* pAIGroup = pUnit->getAIGroup();
+			const CvPlot* pAIPlot = (pAIGroup != NULL) ? pAIGroup->getMissionPlot() : NULL;
+			const CvSelectionGroup* pGroup = pUnit->getGroup();
+			const CLLNode<MissionData>* pMission = (pGroup != NULL) ? pGroup->headMissionQueueNode() : NULL;
+
+			fprintf(f, "U %d %d %d %s %d %d %d %d %d(%d,%d) %d %d,%d %d %d %d %d(%d,%d) %d\n",
+				kGame.getGameTurn(), iI, pUnit->getID(), GC.getUnitInfo(pUnit->getUnitType()).getType(),
+				(int)pUnit->AI_getUnitAIType(), pUnit->AI_getGroupflag(),
+				(pAIGroup != NULL) ? (int)pAIGroup->getGroupType() : -1,
+				(pAIGroup != NULL) ? pAIGroup->getMissionArea() : -1,
+				(pAIGroup != NULL) ? pAIGroup->getMissionStatus() : -1,
+				(pAIPlot != NULL) ? pAIPlot->getX() : -1, (pAIPlot != NULL) ? pAIPlot->getY() : -1,
+				pPlot->getArea(), pUnit->getX(), pUnit->getY(), bWater ? 1 : 0, bFly ? 1 : 0, bWalk ? 1 : 0,
+				(pMission != NULL) ? (int)pMission->m_data.eMissionType : -1,
+				(pMission != NULL) ? pMission->m_data.iData1 : -1, (pMission != NULL) ? pMission->m_data.iData2 : -1,
+				iTurns);
+		}
+	}
+	s_stranded.swap(now);
+
+	fprintf(f, "S %d onwater=%d onwater3=%d idle=%d idle3=%d\n",
+		kGame.getGameTurn(), iOnWater, iOnWaterLong, iIdle, iIdleLong);
+	fclose(f);
+}
+
 static void writeHeaderOnce(FILE* f)
 {
 	if (!s_bHeaderWritten)
@@ -76,6 +193,8 @@ void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed)
 		return;
 	}
 	s_bHeaderWritten = false;   // a load inside the same session starts a new run
+	s_bStrandedHeaderWritten = false;
+	s_stranded.clear();
 	writeHeaderOnce(f);
 	fprintf(f, "L new_random_seed_option=%d soren_from_save=%lu reseed_skipped=%d\n",
 		bNewRandomSeedOption ? 1 : 0, ulSavedSorenSeed, bNewRandomSeedOption ? 1 : 0);
@@ -139,6 +258,8 @@ void oracleLogTurn()
 	}
 
 	fclose(f);
+
+	strandedLogTurn();
 }
 
 #endif // ORACLE_LOG

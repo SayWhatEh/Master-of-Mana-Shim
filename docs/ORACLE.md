@@ -74,6 +74,17 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 | 2026-12-07 | **Phase 4.3: the core built by MSVC 2022** (`msvc2022`, /MT, no Boost) after four crash fixes (FINDINGS) | 2 runs (57, 58) identical to each other and to the baseline (32↔57/58, 33↔57/58) over all 11 turns; audit clean; UI check fine. |
 | 2026-12-08 | Map-script `CvRandom` converter (shim) + exe group block in the path callbacks (core), FINDINGS | Run 61 identical to the baseline (33↔61) over all 11 turns. Run 60 differs from turn 980 on, already in P 0's units and in the slice count before the first logged turn (manual play before AutoPlay). Right-click moves and new MoM_WildErebus maps work. |
 | 2026-12-11 | Human attacks on an adjacent plot are direct (`groupAttack`, FINDINGS "Phase 5, fix 1"); log tag `b7163de` (uncommitted change) | Runs 73, 74 identical to each other and to the baseline (33↔73/74) over all 11 turns: AI-only play is unchanged. Hill-to-hill attack with extra moves tested by hand (after turn 989): no sidestep. Log: `docs/oracle-runs/2026-12-11-direct-attack.log` |
+| 2026-12-11 | Stranded-units log added (`Oracle\stranded.log`, read-only) | Run 75 (10 turns) identical to the baseline (33↔75). Run 76 (100 turns) identical through turn 988 and differs from 989 on, as expected for a longer run (see below). Stranded log of run 76: `docs/oracle-runs/2026-12-11-stranded-before.log`. Oracle log: `docs/oracle-runs/2026-12-11-stranded-log.log` |
+
+Runs of different lengths: AIAutoPlay (`Revolution/Gameready/AIAutoPlay.py`) switches itself off at the
+first player after the human in the run's last turn, so the rest of that turn plays with the human player
+human again. A 10-turn run's last turn (989) therefore differs from the same turn in a longer run. Compare
+runs of different lengths only up to the turn before the shorter run's last turn.
+
+`Oracle\stranded.log` (oracle builds, Phase 5): per turn, `U` lines for land units on water and not carried,
+and for fliers/water walkers that haven't moved for 2+ turns outside a city
+(`turn player unit type unitai groupflag aigroup aiarea aistatus(x,y) plotarea x,y water fly walk mission(x,y)
+turns`), and an `S` summary line (`onwater`, `onwater3` = 3+ turns, `idle`, `idle3`).
 
 Note: the `build=` tag in the log names the **core's** commit. A shim-only change keeps the old tag.
 
