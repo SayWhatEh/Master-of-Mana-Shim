@@ -89,7 +89,7 @@ static void strandedLogTurn()
 	if (!s_bStrandedHeaderWritten)
 	{
 		fprintf(f, "# run start, build=%s\n", ORACLE_BUILD_TAG);
-		fprintf(f, "# U turn player unit type unitai groupflag aigroup aiarea aistatus(x,y) plotarea x,y water fly walk mission(x,y) turns\n");
+		fprintf(f, "# U turn player unit type unitai groupflag aigroup aiarea aistatus(x,y) plotarea x,y water fly walk mission(x,y) turns city impr moves/max activity groupsize ownships\n");
 		s_bStrandedHeaderWritten = true;
 	}
 
@@ -154,7 +154,17 @@ static void strandedLogTurn()
 			const CvSelectionGroup* pGroup = pUnit->getGroup();
 			const CLLNode<MissionData>* pMission = (pGroup != NULL) ? pGroup->headMissionQueueNode() : NULL;
 
-			fprintf(f, "U %d %d %d %s %d %d %d %d %d(%d,%d) %d %d,%d %d %d %d %d(%d,%d) %d\n",
+			int iOwnShips = 0;
+			for (CLLNode<IDInfo>* pNode = pPlot->headUnitNode(); pNode != NULL; pNode = pPlot->nextUnitNode(pNode))
+			{
+				const CvUnit* pOther = ::getUnit(pNode->m_data);
+				if (pOther != NULL && pOther->getOwnerINLINE() == iI && pOther->getDomainType() == DOMAIN_SEA)
+				{
+					iOwnShips++;
+				}
+			}
+
+			fprintf(f, "U %d %d %d %s %d %d %d %d %d(%d,%d) %d %d,%d %d %d %d %d(%d,%d) %d %d %d %d/%d %d %d %d\n",
 				kGame.getGameTurn(), iI, pUnit->getID(), GC.getUnitInfo(pUnit->getUnitType()).getType(),
 				(int)pUnit->AI_getUnitAIType(), pUnit->AI_getGroupflag(),
 				(pAIGroup != NULL) ? (int)pAIGroup->getGroupType() : -1,
@@ -164,7 +174,9 @@ static void strandedLogTurn()
 				pPlot->getArea(), pUnit->getX(), pUnit->getY(), bWater ? 1 : 0, bFly ? 1 : 0, bWalk ? 1 : 0,
 				(pMission != NULL) ? (int)pMission->m_data.eMissionType : -1,
 				(pMission != NULL) ? pMission->m_data.iData1 : -1, (pMission != NULL) ? pMission->m_data.iData2 : -1,
-				iTurns);
+				iTurns, pPlot->isCity() ? 1 : 0, (int)pPlot->getImprovementType(), pUnit->movesLeft(), pUnit->maxMoves(),
+				(pGroup != NULL) ? (int)pGroup->getActivityType() : -2, (pGroup != NULL) ? pGroup->getNumUnits() : 0,
+				iOwnShips);
 		}
 	}
 	s_stranded.swap(now);

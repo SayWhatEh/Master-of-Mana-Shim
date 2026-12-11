@@ -277,6 +277,36 @@ every build since reused the objects (`SKIP_PYBIND=1`), so it never ran. Fixed. 
 up the header changes since then (`hdr/CvGameCoreDLL.h`, `CombatDetails::sUnitName` as ExeWString); the binding
 table and its signature are unchanged, so the core needed no rebuild.
 
+## Phase 5, fix 2: units stranded at sea (2026-12-11)
+
+Measured with `Oracle\stranded.log` over 100 AIAutoPlay turns from `JN19 Shim` (run 76,
+`docs/oracle-runs/2026-12-11-stranded-before.log`): about 90 land units stood on water every turn, 68 of them
+for all 100 turns. None had orders (no mission queued).
+
+- Player 11 (60): mostly water walkers (sea hags, mages, catapults, workers) plus fliers, in an `AIGROUP_RESERVE`
+  whose mission area is the ocean they stand on. A unit that ends a turn at sea joins the reserve of the area it
+  stands in (`AIGroup_Reserve_join(getArea())`). A water reserve has nothing to do: `update_Reserve_RetreatToCity`
+  only runs when the area has the owner's cities, and the earlier patch in `update_Reserve_ReinforceCities` only
+  helps when a city needs defenders. So those units stayed at sea for good.
+- Animals (34): flying animals (griffons, pegasi, drakes) have no AI group and stay over water. Not fixed yet.
+- No stuck unit had crossed into an area other than its mission area: the problem is joining an ocean reserve.
+
+Fix: `update_Reserve_RetreatToCity` handles a water reserve. Units that reached land join the reserve of their land
+area; units still at sea and not carried go to the nearest own city they can reach (`AI_retreatToCity`). The
+unit list is copied first, because joining another group changes this one.
+
+Result (run 77, 100 turns): land units at sea fell from ~90 to ~53 within 10 turns and stayed there; player 11's
+from 60 to 22. Left over, all on the same tile for 100 turns: 11 workers (not water walkers, no AI group) on one
+water tile; sea hags in city-defence/reserve groups of land areas; three sea hags in an ocean reserve for which
+`AI_retreatToCity` finds nothing; the animals. The log now also records city, improvement, moves, activity,
+group size and own ships on the tile, to tell "can't move" from "won't move".
+
+With those fields (runs 78–79): all of them are awake or holding with full moves, single-unit groups, no own ship
+on the tile. The 11 workers (and a fireball) stand in an `IMPROVEMENT_PIRATE_PORT` (acts as a city) on a water
+tile; `AI_update_specialCases` treats any land unit on water that can't walk on water as cargo and skips its turn
+forever. The sea hags (Lanun, `UNITAI_WARWIZARD`, water walking from a promotion, nothing in the XML stops them
+from entering land) and the fire drake forms are awake with full moves and simply get no order. Not fixed yet.
+
 ## Phase 5, fix 1: human attacks on an adjacent plot sidestepped (2026-12-11)
 
 Reported by the maintainer: ordering a unit to attack the next tile (mouse or numpad) could move it onto a

@@ -2884,6 +2884,37 @@ void CvAIGroup::update_Reserve_Upgrade()
 void CvAIGroup::update_Reserve_RetreatToCity()
 {
 	CvArea* pArea=GC.getMapINLINE().getArea(getMissionArea());
+
+	// Phase 5 (FINDINGS): a reserve whose area is water. Fliers and water walkers that end a turn at sea join the
+	// reserve of that ocean, which has no cities to return to, so they stood there for good. Units that reached
+	// land join the reserve of their land area; units still at sea head for the nearest own city they can reach.
+	// The unit list is copied first: joining another group changes this one.
+	if(pArea!=NULL && pArea->isWater())
+	{
+		std::vector<IDInfo> aUnits;
+		for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+		{
+			aUnits.push_back(pUnitNode->m_data);
+		}
+		for (size_t iI = 0; iI < aUnits.size(); iI++)
+		{
+			CvUnitAI* pLoopUnit = static_cast<CvUnitAI*>(::getUnit(aUnits[iI]));
+			if(pLoopUnit == NULL || pLoopUnit->getAIGroup() != this || pLoopUnit->getDomainType() != DOMAIN_LAND)
+			{
+				continue;
+			}
+			if(!pLoopUnit->plot()->isWater())
+			{
+				pLoopUnit->AIGroup_Reserve_join(pLoopUnit->getArea());
+			}
+			else if(pLoopUnit->getTransportUnit() == NULL && pLoopUnit->canMove())
+			{
+				pLoopUnit->AI_retreatToCity();
+			}
+		}
+		return;
+	}
+
 	if(pArea!=NULL && pArea->getCitiesPerPlayer(getOwnerINLINE())>0)
 	{
 		for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
