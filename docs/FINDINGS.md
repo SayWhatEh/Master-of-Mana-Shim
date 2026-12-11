@@ -277,6 +277,23 @@ every build since reused the objects (`SKIP_PYBIND=1`), so it never ran. Fixed. 
 up the header changes since then (`hdr/CvGameCoreDLL.h`, `CombatDetails::sUnitName` as ExeWString); the binding
 table and its signature are unchanged, so the core needed no rebuild.
 
+## Phase 5, fix 3: path costs (territory and danger) (2026-12-11)
+
+`pathCost` (CvGameCoreUtils.cpp) ranks paths by moves (`PATH_MOVEMENT_WEIGHT` 1000 per move unit, 60 units a
+move); smaller terms only choose between equally fast paths. At each turn end it adds
+`PATH_DEFENSE_WEIGHT * (200 - defense%)` (flat 2000, forested hill 1250) but only `PATH_TERRITORY_WEIGHT` = 3 for
+ending outside own borders, and nothing for danger. So among equally fast paths the most defensible stop always won,
+wherever it was. Change: `PATH_TERRITORY_WEIGHT` 1000 (own borders beat a small defense gain outside; a large one
+still wins), and for AI-controlled groups `PATH_DANGER_WEIGHT` 1500 when the turn-end plot has
+`AI_getPlotDanger > 0` (cached per plot; computed once per `pathCost` call). Applies to human move orders too
+(territory term only). Cannot make a path longer in moves.
+
+Result (runs 82–83, 100 turns, identical to each other; compared with runs 80–81): time per turn 8.61 s → 8.47 s.
+Turn 1079 totals: units 2291 → 2288, military power +1.4%, score 18085 → 18081. Per-player numbers move both ways
+(e.g. player 4 power +8%, player 8 −11%), which is what one trajectory of a chaotic game gives: a single pair of
+runs can't show whether the AI fights better. Measuring that needs a count of units lost in combat, ideally over
+several seeds.
+
 ## Phase 5, fix 2: units stranded at sea (2026-12-11)
 
 Measured with `Oracle\stranded.log` over 100 AIAutoPlay turns from `JN19 Shim` (run 76,

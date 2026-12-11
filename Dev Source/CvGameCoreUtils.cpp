@@ -24,7 +24,13 @@
 #define PATH_RIVER_WEIGHT											(100)
 #define PATH_CITY_WEIGHT											(100)
 #define PATH_DEFENSE_WEIGHT										(10)
-#define PATH_TERRITORY_WEIGHT									(3)
+// Phase 5 (FINDINGS): was 3, which never outweighed the defense term (up to 2000 between flat and 200%
+// defense), so among equally fast paths units ended turns on any defensive plot outside their borders. 1000
+// makes a turn end inside own borders beat a small defense gain outside them (forest/hill: 250-750); a large one
+// (forts, 150%+) still wins. Like the other weights it only chooses between paths of the same length in moves.
+#define PATH_TERRITORY_WEIGHT									(1000)
+// Phase 5: AI groups ending a turn where enemy units can reach them (AI_getPlotDanger > 0, cached per plot).
+#define PATH_DANGER_WEIGHT										(1500)
 #define PATH_STEP_WEIGHT											(2)
 #define PATH_STRAIGHT_WEIGHT									(1)
 
@@ -1442,6 +1448,8 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 	iWorstMovesLeft = MAX_INT;
 	iWorstMax = MAX_INT;
 
+	int iDangerCost = -1;   // Phase 5: computed once, at the first turn-end check
+
 	pUnitNode = pSelectionGroup->headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -1479,6 +1487,16 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 					{
 						iCost += PATH_TERRITORY_WEIGHT;
 					}
+
+					if (iDangerCost < 0)
+					{
+						iDangerCost = 0;
+						if (pSelectionGroup->AI_isControlled() && GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getPlotDanger(pToPlot) > 0)
+						{
+							iDangerCost = PATH_DANGER_WEIGHT;
+						}
+					}
+					iCost += iDangerCost;
 
 					// Damage caused by features (mods)
 					if (0 != GC.getPATH_DAMAGE_WEIGHT())
