@@ -307,6 +307,13 @@ the ~30 million tiny exe calls below. Per turn, turns 981–989:
   through the interface.
 - Python in total 0.26 s: `AI_CivicValue` 64 ms, `canCast` 53 ms, `cast` 50 ms, `onEvent` 36 ms. Not a bottleneck.
 
+Step 1, caching (runs 86–87, identical to runs 84–85 and to each other): the core-side adapters keep the
+utility interface's `get*IFace()` pointers after the first call, and answer FAStar `GetInfo` for a search the
+core started itself (its `iInfo` is fixed for the search; searches the exe starts still ask the exe). This removes
+~28 M crossings per turn. With the profiler on: turn 9.6 s → 8.1 s, DLL time (`CvGame::update`) 9.06 s → 7.54 s,
+`GeneratePath` 6.29 s → 4.77 s, `AI_unitUpdate` 2.90 s → 1.55 s. Part of that is profiler overhead that went away
+with the calls; the real saving without the profiler is smaller and still to be measured.
+
 ## Phase 5, fix 3: path costs (territory and danger) (2026-12-11)
 
 `pathCost` (CvGameCoreUtils.cpp) ranks paths by moves (`PATH_MOVEMENT_WEIGHT` 1000 per move unit, 60 units a

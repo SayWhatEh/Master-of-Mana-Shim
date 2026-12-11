@@ -25,6 +25,10 @@
 #include "core_ifaces.h"
 #include "CoreProfile.h"
 
+// The search the core is running (FAStar GeneratePath) and its info, for GetInfo (Phase 5).
+static FAStar* g_pCoreSearchFinder = 0;
+static int g_iCoreSearchInfo = 0;
+
 #pragma warning(disable: 4100 4702)
 
 static const int CORE_IF_COUNT = 724;
@@ -135,19 +139,19 @@ class CoreW_CvDLLUtilityIFaceBase : public CvDLLUtilityIFaceBase
 public:
 	void* m_p;   // the exe's object
 	CoreW_CvDLLUtilityIFaceBase() : m_p(0) {}
-	virtual CvDLLEntityIFaceBase * getEntityIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getEntityIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(68))(m_p); return (CvDLLEntityIFaceBase *)coreWrapIFace_CvDLLEntityIFaceBase(r); }
-	virtual CvDLLInterfaceIFaceBase * getInterfaceIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getInterfaceIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(69))(m_p); return (CvDLLInterfaceIFaceBase *)coreWrapIFace_CvDLLInterfaceIFaceBase(r); }
-	virtual CvDLLEngineIFaceBase * getEngineIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getEngineIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(70))(m_p); return (CvDLLEngineIFaceBase *)coreWrapIFace_CvDLLEngineIFaceBase(r); }
-	virtual CvDLLIniParserIFaceBase * getIniParserIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getIniParserIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(71))(m_p); return (CvDLLIniParserIFaceBase *)coreWrapIFace_CvDLLIniParserIFaceBase(r); }
-	virtual CvDLLSymbolIFaceBase * getSymbolIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getSymbolIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(72))(m_p); return (CvDLLSymbolIFaceBase *)coreWrapIFace_CvDLLSymbolIFaceBase(r); }
-	virtual CvDLLFeatureIFaceBase * getFeatureIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getFeatureIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(73))(m_p); return (CvDLLFeatureIFaceBase *)coreWrapIFace_CvDLLFeatureIFaceBase(r); }
-	virtual CvDLLRouteIFaceBase * getRouteIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getRouteIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(74))(m_p); return (CvDLLRouteIFaceBase *)coreWrapIFace_CvDLLRouteIFaceBase(r); }
-	virtual CvDLLPlotBuilderIFaceBase * getPlotBuilderIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getPlotBuilderIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(75))(m_p); return (CvDLLPlotBuilderIFaceBase *)coreWrapIFace_CvDLLPlotBuilderIFaceBase(r); }
-	virtual CvDLLRiverIFaceBase * getRiverIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getRiverIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(76))(m_p); return (CvDLLRiverIFaceBase *)coreWrapIFace_CvDLLRiverIFaceBase(r); }
-	virtual CvDLLFAStarIFaceBase * getFAStarIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getFAStarIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(77))(m_p); return (CvDLLFAStarIFaceBase *)coreWrapIFace_CvDLLFAStarIFaceBase(r); }
-	virtual CvDLLXmlIFaceBase * getXMLIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getXMLIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(78))(m_p); return (CvDLLXmlIFaceBase *)coreWrapIFace_CvDLLXmlIFaceBase(r); }
-	virtual CvDLLFlagEntityIFaceBase * getFlagEntityIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getFlagEntityIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(79))(m_p); return (CvDLLFlagEntityIFaceBase *)coreWrapIFace_CvDLLFlagEntityIFaceBase(r); }
-	virtual CvDLLPythonIFaceBase * getPythonIFace() { CORE_PROF("iface CvDLLUtilityIFaceBase::getPythonIFace"); void* r = ((void* (__cdecl*)(void*))coreIfFn(80))(m_p); return (CvDLLPythonIFaceBase *)coreWrapIFace_CvDLLPythonIFaceBase(r); }
+	virtual CvDLLEntityIFaceBase * getEntityIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLEntityIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(68))(m_p); s_pCached = coreWrapIFace_CvDLLEntityIFaceBase(r); return (CvDLLEntityIFaceBase *)s_pCached; }
+	virtual CvDLLInterfaceIFaceBase * getInterfaceIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLInterfaceIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(69))(m_p); s_pCached = coreWrapIFace_CvDLLInterfaceIFaceBase(r); return (CvDLLInterfaceIFaceBase *)s_pCached; }
+	virtual CvDLLEngineIFaceBase * getEngineIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLEngineIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(70))(m_p); s_pCached = coreWrapIFace_CvDLLEngineIFaceBase(r); return (CvDLLEngineIFaceBase *)s_pCached; }
+	virtual CvDLLIniParserIFaceBase * getIniParserIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLIniParserIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(71))(m_p); s_pCached = coreWrapIFace_CvDLLIniParserIFaceBase(r); return (CvDLLIniParserIFaceBase *)s_pCached; }
+	virtual CvDLLSymbolIFaceBase * getSymbolIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLSymbolIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(72))(m_p); s_pCached = coreWrapIFace_CvDLLSymbolIFaceBase(r); return (CvDLLSymbolIFaceBase *)s_pCached; }
+	virtual CvDLLFeatureIFaceBase * getFeatureIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLFeatureIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(73))(m_p); s_pCached = coreWrapIFace_CvDLLFeatureIFaceBase(r); return (CvDLLFeatureIFaceBase *)s_pCached; }
+	virtual CvDLLRouteIFaceBase * getRouteIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLRouteIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(74))(m_p); s_pCached = coreWrapIFace_CvDLLRouteIFaceBase(r); return (CvDLLRouteIFaceBase *)s_pCached; }
+	virtual CvDLLPlotBuilderIFaceBase * getPlotBuilderIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLPlotBuilderIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(75))(m_p); s_pCached = coreWrapIFace_CvDLLPlotBuilderIFaceBase(r); return (CvDLLPlotBuilderIFaceBase *)s_pCached; }
+	virtual CvDLLRiverIFaceBase * getRiverIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLRiverIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(76))(m_p); s_pCached = coreWrapIFace_CvDLLRiverIFaceBase(r); return (CvDLLRiverIFaceBase *)s_pCached; }
+	virtual CvDLLFAStarIFaceBase * getFAStarIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLFAStarIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(77))(m_p); s_pCached = coreWrapIFace_CvDLLFAStarIFaceBase(r); return (CvDLLFAStarIFaceBase *)s_pCached; }
+	virtual CvDLLXmlIFaceBase * getXMLIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLXmlIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(78))(m_p); s_pCached = coreWrapIFace_CvDLLXmlIFaceBase(r); return (CvDLLXmlIFaceBase *)s_pCached; }
+	virtual CvDLLFlagEntityIFaceBase * getFlagEntityIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLFlagEntityIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(79))(m_p); s_pCached = coreWrapIFace_CvDLLFlagEntityIFaceBase(r); return (CvDLLFlagEntityIFaceBase *)s_pCached; }
+	virtual CvDLLPythonIFaceBase * getPythonIFace() { static void* s_pCached = 0; if (s_pCached) return (CvDLLPythonIFaceBase *)s_pCached; void* r = ((void* (__cdecl*)(void*))coreIfFn(80))(m_p); s_pCached = coreWrapIFace_CvDLLPythonIFaceBase(r); return (CvDLLPythonIFaceBase *)s_pCached; }
 	virtual void delMem(void * a0) { ((void (__cdecl*)(void*, void *))coreIfFn(81))(m_p, a0);  }
 	virtual void * newMem(unsigned int a0) { void * r = ((void * (__cdecl*)(void*, unsigned int))coreIfFn(82))(m_p, a0); return r; }
 	virtual void delMem(void * a0, const char * a1, int a2) { ((void (__cdecl*)(void*, void *, const char *, int))coreIfFn(83))(m_p, a0, a1, a2);  }
@@ -524,7 +528,7 @@ public:
 	CoreW_CvDLLFAStarIFaceBase() : m_p(0) {}
 	virtual FAStar * create() { CORE_PROF("iface CvDLLFAStarIFaceBase::create"); FAStar * r = ((FAStar * (__cdecl*)(void*))coreIfFn(411))(m_p); return r; }
 	virtual void destroy(FAStar *& a0, bool a1) { CORE_PROF("iface CvDLLFAStarIFaceBase::destroy"); ((void (__cdecl*)(void*, FAStar **, bool))coreIfFn(412))(m_p, &a0, a1);  }
-	virtual bool GeneratePath(FAStar * a0, int a1, int a2, int a3, int a4, bool a5, int a6, bool a7) { CORE_PROF("iface CvDLLFAStarIFaceBase::GeneratePath"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int, int, int, bool, int, bool))coreIfFn(413))(m_p, a0, a1, a2, a3, a4, a5, a6, a7); return r; }
+	virtual bool GeneratePath(FAStar * a0, int a1, int a2, int a3, int a4, bool a5, int a6, bool a7) { FAStar* pPrevFinder = g_pCoreSearchFinder; int iPrevInfo = g_iCoreSearchInfo; g_pCoreSearchFinder = a0; g_iCoreSearchInfo = a6; CORE_PROF("iface CvDLLFAStarIFaceBase::GeneratePath"); bool r = ((bool (__cdecl*)(void*, FAStar *, int, int, int, int, bool, int, bool))coreIfFn(413))(m_p, a0, a1, a2, a3, a4, a5, a6, a7);  g_pCoreSearchFinder = pPrevFinder; g_iCoreSearchInfo = iPrevInfo; return r; }
 	virtual void Initialize(FAStar * a0, int a1, int a2, bool a3, bool a4, int (*a5)(int, int, const void *, FAStar *), int (*a6)(int, int, int, int), int (*a7)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a8)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a9)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*a10)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void * a11) { CORE_PROF("iface CvDLLFAStarIFaceBase::Initialize"); ((void (__cdecl*)(void*, FAStar *, int, int, bool, bool, int (*)(int, int, const void *, FAStar *), int (*)(int, int, int, int), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), int (*)(FAStarNode *, FAStarNode *, int, const void *, FAStar *), void *))coreIfFn(414))(m_p, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);  }
 	virtual void SetData(FAStar * a0, const void * a1) { CORE_PROF("iface CvDLLFAStarIFaceBase::SetData"); ((void (__cdecl*)(void*, FAStar *, const void *))coreIfFn(415))(m_p, a0, a1);  }
 	virtual FAStarNode * GetLastNode(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetLastNode"); FAStarNode * r = ((FAStarNode * (__cdecl*)(void*, FAStar *))coreIfFn(416))(m_p, a0); return r; }
@@ -534,7 +538,7 @@ public:
 	virtual int GetStartY(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetStartY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(420))(m_p, a0); return r; }
 	virtual int GetDestX(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestX"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(421))(m_p, a0); return r; }
 	virtual int GetDestY(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetDestY"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(422))(m_p, a0); return r; }
-	virtual int GetInfo(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::GetInfo"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(423))(m_p, a0); return r; }
+	virtual int GetInfo(FAStar * a0) { if (a0 == g_pCoreSearchFinder) return g_iCoreSearchInfo; CORE_PROF("iface CvDLLFAStarIFaceBase::GetInfo"); int r = ((int (__cdecl*)(void*, FAStar *))coreIfFn(423))(m_p, a0); return r; }
 	virtual void ForceReset(FAStar * a0) { CORE_PROF("iface CvDLLFAStarIFaceBase::ForceReset"); ((void (__cdecl*)(void*, FAStar *))coreIfFn(424))(m_p, a0);  }
 };
 

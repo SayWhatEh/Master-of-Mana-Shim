@@ -79,6 +79,7 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 | 2026-12-11 | Port units not cargo, `AI_leaveWater` sweep after every AI group update, `# time` lines (log tag `0d8de96`) | Runs 80, 81 (100 turns) identical to each other. Units at sea ~53 → ~43 (32 animals, 11 workers trapped in a flooded pirate port). ~8.8 s per turn. Logs: `docs/oracle-runs/2026-12-11-leave-water.log`, `...-stranded-leave-water.log` |
 | 2026-12-11 | Path costs: `PATH_TERRITORY_WEIGHT` 3 → 1000, `PATH_DANGER_WEIGHT` 1500 for AI groups (log tag `0e0473f`) | Runs 82, 83 (100 turns) identical to each other. 8.47 s per turn (was 8.61). Unit totals unchanged, power +1.4%. Log: `docs/oracle-runs/2026-12-11-path-costs.log` |
 | 2026-12-11 | Profiler (`Oracle\profile.log`, oracle builds; log tag `a5bf64e`) | Runs 84, 85 (10 turns) identical to each other and to runs 82–83 through turn 988 (989 is the last-turn effect). Profiler overhead ~28%. Logs: `docs/oracle-runs/2026-12-11-profiler.log`, `...-profile-first.log` |
+| 2026-12-11 | Interface caching: `get*IFace()` pointers kept, FAStar `GetInfo` answered core-side during core searches (log tag `e4fd529`) | Runs 86, 87 (10 turns) identical to each other and to runs 84–85. With profiler: 9.6 s → 8.1 s per turn. Logs: `docs/oracle-runs/2026-12-11-iface-cache.log`, `...-profile-iface-cache.log` |
 
 Runs of different lengths: AIAutoPlay (`Revolution/Gameready/AIAutoPlay.py`) switches itself off at the
 first player after the human in the run's last turn, so the rest of that turn plays with the human player

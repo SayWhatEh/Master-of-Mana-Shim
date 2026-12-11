@@ -401,6 +401,22 @@ def main():
             if cn == "CvDLLPythonIFaceBase" and m.spelling == "callFunction":
                 prof += "CORE_PROF_PY(a0, a1); "
             cbody = prof + cbody
+            # Phase 5 (FINDINGS): calls that cross into the exe millions of times per turn for values that don't change.
+            # - The utility interface's get*IFace() getters return the exe's singletons: wrap once and keep the pointer.
+            # - FAStar's search info is set by GeneratePath and has no setter, so while a search the core started is
+            #   running, GetInfo on that finder is its iInfo. Searches the exe starts itself (the interface path
+            #   finder) aren't seen here, so GetInfo on any other finder still asks the exe.
+            if cn == "CvDLLUtilityIFaceBase" and not ps and rpointee in classes and m.spelling.startswith("get"):
+                cbody = (f"static void* s_pCached = 0; if (s_pCached) return ({rts})s_pCached; "
+                         f"void* r = ((void* (__cdecl*)(void*))coreIfFn({K}))(m_p); "
+                         f"s_pCached = coreWrapIFace_{rpointee}(r); return ({rts})s_pCached;")
+            elif cn == "CvDLLFAStarIFaceBase" and m.spelling == "GeneratePath":
+                assert len(ps) == 8, where
+                cbody = ("FAStar* pPrevFinder = g_pCoreSearchFinder; int iPrevInfo = g_iCoreSearchInfo; "
+                         "g_pCoreSearchFinder = a0; g_iCoreSearchInfo = a6; " + cbody.replace("return r;", "")
+                         + " g_pCoreSearchFinder = pPrevFinder; g_iCoreSearchInfo = iPrevInfo; return r;")
+            elif cn == "CvDLLFAStarIFaceBase" and m.spelling == "GetInfo":
+                cbody = "if (a0 == g_pCoreSearchFinder) return g_iCoreSearchInfo; " + cbody
             core_cls.append(f"\tvirtual {rts} {m.spelling}({mdecl}){const} {{ {cbody} }}\n")
             shim_fns.append(f"// {cn}::{m.spelling}\nextern \"C\" {cret} __cdecl shimif_{K}("
                             + ", ".join(["void* self"] + sparams) + ")\n"
@@ -449,6 +465,8 @@ def main():
         co.append(f'#include "{h}"\n')
     co.append('#include "CvTalkingHeadMessage.h"\n#include "CvReplayInfo.h"\n#include "CvPopupInfo.h"\n'
               '#include <stdarg.h>\n#include "ShimHooks.h"\n#include "../ShimSer.h"\n#include "core_ifaces.h"\n#include "CoreProfile.h"\n\n'
+              '// The search the core is running (FAStar GeneratePath) and its info, for GetInfo (Phase 5).\n'
+              'static FAStar* g_pCoreSearchFinder = 0;\nstatic int g_iCoreSearchInfo = 0;\n\n'
               "#pragma warning(disable: 4100 4702)\n\n"
               f"static const int CORE_IF_COUNT = {NK};\nstatic const unsigned CORE_IF_SIG = 0x{sig_val:08X}u;\n"
               "static void* const* s_ifFns = 0;\n"
