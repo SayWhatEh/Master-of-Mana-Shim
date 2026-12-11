@@ -76,11 +76,14 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 | 2026-12-11 | Human attacks on an adjacent plot are direct (`groupAttack`, FINDINGS "Phase 5, fix 1"); log tag `b7163de` (uncommitted change) | Runs 73, 74 identical to each other and to the baseline (33↔73/74) over all 11 turns: AI-only play is unchanged. Hill-to-hill attack with extra moves tested by hand (after turn 989): no sidestep. Log: `docs/oracle-runs/2026-12-11-direct-attack.log` |
 | 2026-12-11 | Stranded-units log added (`Oracle\stranded.log`, read-only) | Run 75 (10 turns) identical to the baseline (33↔75). Run 76 (100 turns) identical through turn 988 and differs from 989 on, as expected for a longer run (see below). Stranded log of run 76: `docs/oracle-runs/2026-12-11-stranded-before.log`. Oracle log: `docs/oracle-runs/2026-12-11-stranded-log.log` |
 | 2026-12-11 | Water reserves send units home (`update_Reserve_RetreatToCity`, FINDINGS "Phase 5, fix 2"); log gains city/improvement/moves/activity/group size/ships (log tag `556c148`) | AI play changes, so no baseline match expected. Runs 78, 79 (100 turns) identical to each other and to run 77 (the fix without the extra log fields): deterministic, and the extra fields read only. Units at sea: ~90 → ~53 (player 11: 60 → 22). Logs: `docs/oracle-runs/2026-12-11-water-reserve.log`, `...-stranded-after.log` |
+| 2026-12-11 | Port units not cargo, `AI_leaveWater` sweep after every AI group update, `# time` lines (log tag `0d8de96`) | Runs 80, 81 (100 turns) identical to each other. Units at sea ~53 → ~43 (32 animals, 11 workers trapped in a flooded pirate port). ~8.8 s per turn. Logs: `docs/oracle-runs/2026-12-11-leave-water.log`, `...-stranded-leave-water.log` |
 
 Runs of different lengths: AIAutoPlay (`Revolution/Gameready/AIAutoPlay.py`) switches itself off at the
 first player after the human in the run's last turn, so the rest of that turn plays with the human player
 human again. A 10-turn run's last turn (989) therefore differs from the same turn in a longer run. Compare
 runs of different lengths only up to the turn before the shorter run's last turn.
+
+`# time turn=N ms=M` lines in oracle.log: wall-clock time between turn ends (ignored by the diff).
 
 `Oracle\stranded.log` (oracle builds, Phase 5): per turn, `U` lines for land units on water and not carried,
 and for fliers/water walkers that haven't moved for 2+ turns outside a city

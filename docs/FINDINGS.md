@@ -305,7 +305,22 @@ With those fields (runs 78–79): all of them are awake or holding with full mov
 on the tile. The 11 workers (and a fireball) stand in an `IMPROVEMENT_PIRATE_PORT` (acts as a city) on a water
 tile; `AI_update_specialCases` treats any land unit on water that can't walk on water as cargo and skips its turn
 forever. The sea hags (Lanun, `UNITAI_WARWIZARD`, water walking from a promotion, nothing in the XML stops them
-from entering land) and the fire drake forms are awake with full moves and simply get no order. Not fixed yet.
+from entering land) and the fire drake forms are awake with full moves and simply get no order.
+
+Fixes (2026-12-11): (a) `AI_update_specialCases`/`AI_update_AIControl` no longer treat a land
+unit in a port or other acts-as-city improvement on water as cargo (`plot()->isCity(true)`). (b) At the end of
+every `CvAIGroup::update`, a land unit of the group that stands on water (not carried, not in a port), can walk on
+water, has its full moves and no order gets `CvUnitAI::AI_leaveWater()`: the nearest own city it can reach, else
+the nearest land plot it can reach within 8 plots. Units crossing water have an order and are left alone. Oracle
+builds record each result in the stranded log (`leavewater` = result@turn: 1 city, 2 land, 0 nowhere).
+(c) Oracle builds write `# time turn=N ms=M` lines to oracle.log: wall-clock time between turn ends.
+
+Result (runs 80–81, 100 turns, identical to each other): land units at sea ~43 (from ~90 originally), of which
+32 are animals. All sea hags and drake forms left the water: `AI_leaveWater` sent units to a city 94 times and to
+land 56 times. Left over: the 11 workers in the pirate port at (15,23). `plot()->isCity(true)` is true there, so
+they now get the normal worker AI, which finds nothing to do: a pirate port needs flatland, so this tile was land
+and became water later, and a land unit without water walking can't leave it except on a ship. A map edge case,
+not a general bug; left as is. Time per turn on this save: about 8.8 s (the first turn after loading ~24 s).
 
 ## Phase 5, fix 1: human attacks on an adjacent plot sidestepped (2026-12-11)
 

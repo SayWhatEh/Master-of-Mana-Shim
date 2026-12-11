@@ -305,6 +305,7 @@ protected:
 	bool AI_routeTerritory(bool bImprovementOnly = false);
 	bool AI_travelToUpgradeCity();
 	bool AI_retreatToCity(bool bPrimary = false, bool bAirlift = false, int iMaxPath = MAX_INT);
+	int AI_leaveWater();   // Phase 5: 1 = going to a city, 2 = going to land, 0 = nowhere to go
 
 	bool AI_pickup(UnitAITypes eUnitAI);
 

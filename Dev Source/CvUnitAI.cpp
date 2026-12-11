@@ -117,7 +117,8 @@ bool CvUnitAI::AI_update()
 
 	if (getDomainType() == DOMAIN_LAND)
 	{
-		if (plot()->isWater() && !canMoveAllTerrain())
+		// Phase 5 (FINDINGS): a land unit on water is cargo, except in a port or other improvement that acts as a city.
+		if (plot()->isWater() && !canMoveAllTerrain() && !plot()->isCity(true))
 		{
 			getGroup()->pushMission(MISSION_SKIP);
 			return false;
@@ -17886,6 +17887,50 @@ bool CvUnitAI::AI_travelToUpgradeCity()
 }
 
 // Returns true if a mission was pushed...
+// Phase 5 (FINDINGS): a flier or water walker left at sea without an order. Go to the nearest own city it can
+// reach; otherwise to the nearest land plot it can reach within 8 plots (closest ring first, fewest turns).
+int CvUnitAI::AI_leaveWater()
+{
+	if (AI_retreatToCity())
+	{
+		return 1;
+	}
+
+	CvPlot* pBestPlot = NULL;
+	int iBestTurns = MAX_INT;
+	for (int iRange = 1; iRange <= 8 && pBestPlot == NULL; iRange++)
+	{
+		for (int iDX = -iRange; iDX <= iRange; iDX++)
+		{
+			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			{
+				if (std::max(abs(iDX), abs(iDY)) != iRange)
+				{
+					continue;
+				}
+				CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL || pLoopPlot->isWater() || !AI_plotValid(pLoopPlot) || pLoopPlot->isVisibleEnemyUnit(this))
+				{
+					continue;
+				}
+				int iPathTurns;
+				if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns < iBestTurns)
+				{
+					iBestTurns = iPathTurns;
+					pBestPlot = pLoopPlot;
+				}
+			}
+		}
+	}
+
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return 2;
+	}
+	return 0;
+}
+
 bool CvUnitAI::AI_retreatToCity(bool bPrimary, bool bAirlift, int iMaxPath)
 {
 	PROFILE_FUNC();

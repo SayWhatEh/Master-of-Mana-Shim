@@ -450,7 +450,8 @@ bool CvUnitAI::AI_update_specialCases()
 
 	if (getDomainType() == DOMAIN_LAND)
 	{
-		if (plot()->isWater() && !canMoveAllTerrain())
+		// Phase 5 (FINDINGS): a land unit on water is cargo, except in a port or other improvement that acts as a city.
+		if (plot()->isWater() && !canMoveAllTerrain() && !plot()->isCity(true))
 		{
 			getGroup()->pushMission(MISSION_SKIP);
 			return true;

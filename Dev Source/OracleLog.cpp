@@ -65,6 +65,16 @@ static bool s_bHeaderWritten = false;
 static std::map<std::pair<int, int>, std::pair<int, int> > s_stranded;
 static bool s_bStrandedHeaderWritten = false;
 
+// Last AI_leaveWater result per unit (AI_Group.cpp), shown in the stranded log: (turn, result).
+static std::map<std::pair<int, int>, std::pair<int, int> > s_leaveWater;
+void oracleNoteLeaveWater(int iOwner, int iUnitID, int iResult)
+{
+	s_leaveWater[std::make_pair(iOwner, iUnitID)] = std::make_pair(GC.getGameINLINE().getGameTurn(), iResult);
+}
+
+// Wall-clock time per turn, written as a '#' line (tools/oracle_diff.py ignores those).
+static DWORD s_dwLastTick = 0;
+
 static FILE* openStrandedLog()
 {
 	CvString szDir = gDLL->getModName(true);
@@ -89,7 +99,7 @@ static void strandedLogTurn()
 	if (!s_bStrandedHeaderWritten)
 	{
 		fprintf(f, "# run start, build=%s\n", ORACLE_BUILD_TAG);
-		fprintf(f, "# U turn player unit type unitai groupflag aigroup aiarea aistatus(x,y) plotarea x,y water fly walk mission(x,y) turns city impr moves/max activity groupsize ownships\n");
+		fprintf(f, "# U turn player unit type unitai groupflag aigroup aiarea aistatus(x,y) plotarea x,y water fly walk mission(x,y) turns city impr moves/max activity groupsize ownships leavewater(result@turn)\n");
 		s_bStrandedHeaderWritten = true;
 	}
 
@@ -154,6 +164,12 @@ static void strandedLogTurn()
 			const CvSelectionGroup* pGroup = pUnit->getGroup();
 			const CLLNode<MissionData>* pMission = (pGroup != NULL) ? pGroup->headMissionQueueNode() : NULL;
 
+			char szLeave[32] = "-";
+			std::map<std::pair<int, int>, std::pair<int, int> >::const_iterator itLeave = s_leaveWater.find(key);
+			if (itLeave != s_leaveWater.end())
+			{
+				sprintf(szLeave, "%d@%d", itLeave->second.second, itLeave->second.first);
+			}
 			int iOwnShips = 0;
 			for (CLLNode<IDInfo>* pNode = pPlot->headUnitNode(); pNode != NULL; pNode = pPlot->nextUnitNode(pNode))
 			{
@@ -164,7 +180,7 @@ static void strandedLogTurn()
 				}
 			}
 
-			fprintf(f, "U %d %d %d %s %d %d %d %d %d(%d,%d) %d %d,%d %d %d %d %d(%d,%d) %d %d %d %d/%d %d %d %d\n",
+			fprintf(f, "U %d %d %d %s %d %d %d %d %d(%d,%d) %d %d,%d %d %d %d %d(%d,%d) %d %d %d %d/%d %d %d %d %s\n",
 				kGame.getGameTurn(), iI, pUnit->getID(), GC.getUnitInfo(pUnit->getUnitType()).getType(),
 				(int)pUnit->AI_getUnitAIType(), pUnit->AI_getGroupflag(),
 				(pAIGroup != NULL) ? (int)pAIGroup->getGroupType() : -1,
@@ -176,7 +192,7 @@ static void strandedLogTurn()
 				(pMission != NULL) ? pMission->m_data.iData1 : -1, (pMission != NULL) ? pMission->m_data.iData2 : -1,
 				iTurns, pPlot->isCity() ? 1 : 0, (int)pPlot->getImprovementType(), pUnit->movesLeft(), pUnit->maxMoves(),
 				(pGroup != NULL) ? (int)pGroup->getActivityType() : -2, (pGroup != NULL) ? pGroup->getNumUnits() : 0,
-				iOwnShips);
+				iOwnShips, szLeave);
 		}
 	}
 	s_stranded.swap(now);
@@ -207,6 +223,8 @@ void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed)
 	s_bHeaderWritten = false;   // a load inside the same session starts a new run
 	s_bStrandedHeaderWritten = false;
 	s_stranded.clear();
+	s_leaveWater.clear();
+	s_dwLastTick = GetTickCount();
 	writeHeaderOnce(f);
 	fprintf(f, "L new_random_seed_option=%d soren_from_save=%lu reseed_skipped=%d\n",
 		bNewRandomSeedOption ? 1 : 0, ulSavedSorenSeed, bNewRandomSeedOption ? 1 : 0);
@@ -223,6 +241,13 @@ void oracleLogTurn()
 
 	CvGame& kGame = GC.getGameINLINE();
 	writeHeaderOnce(f);
+
+	DWORD dwNow = GetTickCount();
+	if (s_dwLastTick != 0)
+	{
+		fprintf(f, "# time turn=%d ms=%lu\n", kGame.getGameTurn(), (unsigned long)(dwNow - s_dwLastTick));
+	}
+	s_dwLastTick = dwNow;
 
 	// The sync checksum mixes in different state depending on getTurnSlice() % 4, and the turn slice is a
 	// real-time update counter. So the checksum is only comparable between runs with the same slice % 4.

@@ -2240,6 +2240,36 @@ void CvAIGroup::update()
 			break;
 	}
 
+	// Phase 5 (FINDINGS): land units this group left at sea, not carried, not in a port, with full moves and no
+	// order, got no order for good (Lanun sea hags, drake forms). Send them to land. Units travelling across water
+	// have an order and are left alone. The list is copied first: moving can change this group.
+	{
+		std::vector<IDInfo> aUnits;
+		for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+		{
+			aUnits.push_back(pUnitNode->m_data);
+		}
+		for (size_t iI = 0; iI < aUnits.size(); iI++)
+		{
+			CvUnitAI* pLoopUnit = static_cast<CvUnitAI*>(::getUnit(aUnits[iI]));
+			if (pLoopUnit == NULL || pLoopUnit->getAIGroup() != this || pLoopUnit->getDomainType() != DOMAIN_LAND)
+			{
+				continue;
+			}
+			CvPlot* pPlot = pLoopUnit->plot();
+			if (pPlot->isWater() && !pPlot->isCity(true) && pLoopUnit->getTransportUnit() == NULL
+				&& pLoopUnit->canMoveAllTerrain() && pLoopUnit->canMove() && !pLoopUnit->hasMoved()
+				&& pLoopUnit->getGroup()->headMissionQueueNode() == NULL)
+			{
+				int iResult = pLoopUnit->AI_leaveWater();
+#ifdef ORACLE_LOG
+				extern void oracleNoteLeaveWater(int iOwner, int iUnitID, int iResult);
+				oracleNoteLeaveWater(pLoopUnit->getOwnerINLINE(), pLoopUnit->getID(), iResult);
+#endif
+			}
+		}
+	}
+
 	if(isOOSLogging())
 	{
 		if(getNumUnits() != 0 && getMissionStatus() != NO_AIGROUP_STATUS)
