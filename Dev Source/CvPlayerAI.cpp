@@ -390,6 +390,24 @@ int CvPlayerAI::AI_getFlavorValue(FlavorTypes eFlavor) const
 	return GC.getLeaderHeadInfo(getPersonalityType()).getFlavorValue(eFlavor);
 }
 
+// Phase 5 (2026-12-12): attitude memo for read-only loops. Inside a CoreAttitudeMemoScope the code changes no game
+// state, so AI_getAttitudeVal gives the same answer for the same arguments; the scope remembers each answer and
+// returns it again (the m_aiAttitudeCache entry is still written, with the same value). Outside a scope nothing
+// changes. Used by AI_getGoldTreasury's tech-trade scan (FINDINGS "Phase 5: city and player AI").
+namespace
+{
+	enum { ATT_MEMO_N = 64 };
+	int g_iAttMemoDepth = 0;
+	unsigned int g_uAttMemoGen = 0;
+	unsigned int g_auAttMemoStamp[ATT_MEMO_N][ATT_MEMO_N][2];
+	int g_aiAttMemoVal[ATT_MEMO_N][ATT_MEMO_N][2];
+	struct CoreAttitudeMemoScope
+	{
+		CoreAttitudeMemoScope() { if (g_iAttMemoDepth++ == 0) { ++g_uAttMemoGen; } }
+		~CoreAttitudeMemoScope() { --g_iAttMemoDepth; }
+	};
+}
+
 
 void CvPlayerAI::AI_doTurnPre()
 {
@@ -1328,6 +1346,7 @@ void CvPlayerAI::AI_doPeace()
 
 void CvPlayerAI::AI_updateFoundValues(bool bStartingLoc) const
 {
+	CORE_PROF("CvPlayerAI::AI_updateFoundValues");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvArea* pLoopArea;
@@ -1858,6 +1877,7 @@ void CvPlayerAI::AI_makeAssignWorkDirty()
 
 void CvPlayerAI::AI_assignWorkingPlots()
 {
+	CORE_PROF("CvPlayerAI::AI_assignWorkingPlots");   // Phase 5 profiler (oracle builds)
 	CvCity* pLoopCity;
 	int iLoop;
 
@@ -3790,6 +3810,7 @@ int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) con
 /*************************************************************************************************/
 /**	END	                                        												**/
 /*************************************************************************************************/
+		CORE_PROF("CvPlayerAI::AI_getPlotDanger (cache miss)");   // Phase 5 profiler (oracle builds)
 		CLLNode<IDInfo>* pUnitNode;
 		CvUnit* pLoopUnit;
 		CvPlot* pLoopPlot;
@@ -4134,6 +4155,7 @@ bool CvPlayerAI::AI_avoidScience() const
 // XXX
 bool CvPlayerAI::AI_isFinancialTrouble() const
 {
+	CORE_PROF("CvPlayerAI::AI_isFinancialTrouble");   // Phase 5 profiler (oracle builds)
 	if( isBarbarian() )
 	{
 		return false;
@@ -4159,6 +4181,7 @@ bool CvPlayerAI::AI_isFinancialTrouble() const
 
 int CvPlayerAI::AI_goldTarget() const
 {
+	CORE_PROF("CvPlayerAI::AI_goldTarget");   // Phase 5 profiler (oracle builds)
 	int iGold = 0;
 
 	if (GC.getGameINLINE().getElapsedGameTurns() >= 40)
@@ -4218,6 +4241,7 @@ int CvPlayerAI::AI_goldTarget() const
 //returns the Amount of Gold an AI wants to have
 int CvPlayerAI::AI_getGoldTreasury(bool bVictoryHurry, bool bHurry, bool bTrading, bool bReserve)  const
 {
+	CORE_PROF("CvPlayerAI::AI_getGoldTreasury");   // Phase 5 profiler (oracle builds)
     int iGold = 0;
     int iAdjustment = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
 
@@ -4247,6 +4271,7 @@ int CvPlayerAI::AI_getGoldTreasury(bool bVictoryHurry, bool bHurry, bool bTradin
 	{
 	    if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRADING))
 	    {
+	        CoreAttitudeMemoScope attMemo;   // Phase 5: read-only scan, attitudes can't change inside it
 	        bool bValid=false;
 	        TeamTypes eTeam;
 	        int iNeededGold;
@@ -6088,6 +6113,7 @@ DiploCommentTypes CvPlayerAI::AI_getGreeting(PlayerTypes ePlayer) const
 
 bool CvPlayerAI::AI_isWillingToTalk(PlayerTypes ePlayer) const
 {
+	CORE_PROF("CvPlayerAI::AI_isWillingToTalk");   // Phase 5 profiler (oracle builds)
 	FAssertMsg(getPersonalityType() != NO_LEADER, "getPersonalityType() is not expected to be equal with NO_LEADER");
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
@@ -6234,6 +6260,7 @@ AttitudeTypes CvPlayerAI::AI_getAttitudeFromValue(int iAttitudeVal)
 
 AttitudeTypes CvPlayerAI::AI_getAttitude(PlayerTypes ePlayer, bool bForced) const
 {
+	CORE_PROF("CvPlayerAI::AI_getAttitude");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 //  AIAutoplay+BUG make this FAssert useless, Sephi
@@ -6245,6 +6272,7 @@ AttitudeTypes CvPlayerAI::AI_getAttitude(PlayerTypes ePlayer, bool bForced) cons
 
 int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 {
+	CORE_PROF("CvPlayerAI::AI_getAttitudeVal");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	int iRankDifference;
@@ -6271,6 +6299,12 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 /**																								**/
 /**	                                                                 							**/
 /*************************************************************************************************/
+	const bool bAttMemo = (g_iAttMemoDepth > 0 && getID() < ATT_MEMO_N && ePlayer >= 0 && ePlayer < ATT_MEMO_N);
+	if (bAttMemo && g_auAttMemoStamp[getID()][ePlayer][bForced ? 1 : 0] == g_uAttMemoGen)
+	{
+		m_aiAttitudeCache[ePlayer] = g_aiAttMemoVal[getID()][ePlayer][bForced ? 1 : 0];
+		return m_aiAttitudeCache[ePlayer];
+	}
 	/*if (m_aiAttitudeCache[ePlayer] != MAX_INT)
 	{
 		return m_aiAttitudeCache[ePlayer];
@@ -6366,7 +6400,11 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 /**	                                                                 							**/
 /*************************************************************************************************/
 		m_aiAttitudeCache[ePlayer] = range(iAttitude, -100, 100);
-
+		if (bAttMemo)
+		{
+			g_auAttMemoStamp[getID()][ePlayer][bForced ? 1 : 0] = g_uAttMemoGen;
+			g_aiAttMemoVal[getID()][ePlayer][bForced ? 1 : 0] = m_aiAttitudeCache[ePlayer];
+		}
 		return m_aiAttitudeCache[ePlayer];
 /*************************************************************************************************/
 /**	END	                                        												**/
@@ -7666,6 +7704,7 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 
 int CvPlayerAI::AI_dealVal(PlayerTypes ePlayer, const CLinkList<TradeData>* pList, bool bIgnoreAnnual, int iChange) const
 {
+	CORE_PROF("CvPlayerAI::AI_dealVal");   // Phase 5 profiler (oracle builds)
 	CLLNode<TradeData>* pNode;
 	CvCity* pCity;
 	int iValue;
@@ -7777,6 +7816,7 @@ bool CvPlayerAI::AI_goldDeal(const CLinkList<TradeData>* pList) const
 
 bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const
 {
+	CORE_PROF("CvPlayerAI::AI_considerOffer");   // Phase 5 profiler (oracle builds)
 	CLLNode<TradeData>* pNode;
 	int iThreshold;
 
@@ -7963,6 +8003,7 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 
 bool CvPlayerAI::AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, CLinkList<TradeData>* pTheirInventory, CLinkList<TradeData>* pOurInventory, CLinkList<TradeData>* pTheirCounter, CLinkList<TradeData>* pOurCounter) const
 {
+	CORE_PROF("CvPlayerAI::AI_counterPropose");   // Phase 5 profiler (oracle builds)
 	CLLNode<TradeData>* pNode;
 	CLLNode<TradeData>* pBestNode;
 	CLLNode<TradeData>* pGoldPerTurnNode;
@@ -8617,6 +8658,7 @@ int CvPlayerAI::AI_goldPerTurnTradeVal(int iGoldPerTurn) const
 
 int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange) const
 {
+	CORE_PROF("CvPlayerAI::AI_bonusVal");   // Phase 5 profiler (oracle builds)
 	int iValue = 0;
 	int iBonusCount = getNumAvailableBonuses(eBonus);
 	if ((iChange == 0) || ((iChange == 1) && (iBonusCount == 0)) || ((iChange == -1) && (iBonusCount == 1)))
@@ -9016,6 +9058,7 @@ int CvPlayerAI::AI_corporationBonusVal(BonusTypes eBonus) const
 
 int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const
 {
+	CORE_PROF("CvPlayerAI::AI_bonusTradeVal");   // Phase 5 profiler (oracle builds)
 	int iValue;
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
@@ -12871,6 +12914,7 @@ void CvPlayerAI::AI_changeContactTimer(PlayerTypes eIndex1, ContactTypes eIndex2
 
 int CvPlayerAI::AI_getMemoryCount(PlayerTypes eIndex1, MemoryTypes eIndex2) const
 {
+	CORE_PROF("CvPlayerAI::AI_getMemoryCount");   // Phase 5 profiler (oracle builds)
 	FAssertMsg(eIndex1 >= 0, "eIndex1 is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex1 < MAX_PLAYERS, "eIndex1 is expected to be within maximum bounds (invalid Index)");
 	FAssertMsg(eIndex2 >= 0, "eIndex2 is expected to be non-negative (invalid Index)");
@@ -12914,6 +12958,7 @@ int CvPlayerAI::AI_calculateGoldenAgeValue() const
 
 void CvPlayerAI::AI_doCounter()
 {
+	CORE_PROF("CvPlayerAI::AI_doCounter");   // Phase 5 profiler (oracle builds)
 	int iBonusImports;
 	int iI, iJ;
 
@@ -13044,6 +13089,7 @@ void CvPlayerAI::AI_doCounter()
 
 void CvPlayerAI::AI_doMilitary()
 {
+	CORE_PROF("CvPlayerAI::AI_doMilitary");   // Phase 5 profiler (oracle builds)
 	if (GET_TEAM(getTeam()).getAnyWarPlanCount(true) == 0)
 	{
 		while (AI_isFinancialTrouble() && (calculateUnitCost() > 0))
@@ -13073,6 +13119,7 @@ void CvPlayerAI::AI_doMilitary()
 
 void CvPlayerAI::AI_doResearch()
 {
+	CORE_PROF("CvPlayerAI::AI_doResearch");   // Phase 5 profiler (oracle builds)
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 
 	if (getCurrentResearch() == NO_TECH)
@@ -13084,6 +13131,7 @@ void CvPlayerAI::AI_doResearch()
 
 void CvPlayerAI::AI_doCommerce()
 {
+	CORE_PROF("CvPlayerAI::AI_doCommerce");   // Phase 5 profiler (oracle builds)
 	CvCity* pLoopCity;
 	int iIdealPercent;
 	int iGoldTarget;
@@ -13433,6 +13481,7 @@ void CvPlayerAI::AI_doCommerce()
 
 void CvPlayerAI::AI_doCivics()
 {
+	CORE_PROF("CvPlayerAI::AI_doCivics");   // Phase 5 profiler (oracle builds)
 	CivicTypes* paeBestCivic;
 	int iI;
 
@@ -13529,6 +13578,7 @@ void CvPlayerAI::AI_doCivics()
 
 void CvPlayerAI::AI_doReligion()
 {
+	CORE_PROF("CvPlayerAI::AI_doReligion");   // Phase 5 profiler (oracle builds)
 	ReligionTypes eBestReligion;
 
 /************************************************************************************************/
@@ -13575,6 +13625,7 @@ void CvPlayerAI::AI_doReligion()
 
 void CvPlayerAI::AI_doDiplo()
 {
+	CORE_PROF("CvPlayerAI::AI_doDiplo");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CLLNode<TradeData>* pNode;
@@ -16637,6 +16688,7 @@ EventTypes CvPlayerAI::AI_chooseEvent(int iTriggeredId) const
 
 void CvPlayerAI::AI_doSplit()
 {
+	CORE_PROF("CvPlayerAI::AI_doSplit");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	if (!canSplitEmpire())
@@ -16692,6 +16744,7 @@ void CvPlayerAI::AI_doSplit()
 
 void CvPlayerAI::AI_launch(VictoryTypes eVictory)
 {
+	CORE_PROF("CvPlayerAI::AI_launch");   // Phase 5 profiler (oracle builds)
 	if (GET_TEAM(getTeam()).isHuman())
 	{
 		return;
@@ -16752,6 +16805,7 @@ void CvPlayerAI::AI_launch(VictoryTypes eVictory)
 
 void CvPlayerAI::AI_doCheckFinancialTrouble()
 {
+	CORE_PROF("CvPlayerAI::AI_doCheckFinancialTrouble");   // Phase 5 profiler (oracle builds)
 	// if we just ran into financial trouble this turn
 	bool bFinancialTrouble = AI_isFinancialTrouble();
 	if (bFinancialTrouble != m_bWasFinancialTrouble)
@@ -20465,6 +20519,7 @@ int CvPlayerAI::AI_calculateTotalBombard(DomainTypes eDomain) const
 
 void CvPlayerAI::AI_updateBonusValue(BonusTypes eBonus)
 {
+	CORE_PROF("CvPlayerAI::AI_updateBonusValue");   // Phase 5 profiler (oracle builds)
 	FAssert(m_aiBonusValue != NULL);
 
 	//reset
@@ -20474,6 +20529,7 @@ void CvPlayerAI::AI_updateBonusValue(BonusTypes eBonus)
 
 void CvPlayerAI::AI_updateBonusValue()
 {
+	CORE_PROF("CvPlayerAI::AI_updateBonusValue");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	FAssert(m_aiBonusValue != NULL);
@@ -20496,6 +20552,7 @@ int CvPlayerAI::AI_getUnitCombatWeight(UnitCombatTypes eUnitCombat) const
 
 void CvPlayerAI::AI_doEnemyUnitData()
 {
+	CORE_PROF("CvPlayerAI::AI_doEnemyUnitData");   // Phase 5 profiler (oracle builds)
 	int iUnitCombatTotal=0;
 	int iLoop;
 	for(int iI=0;iI<GC.getNumUnitCombatInfos();iI++)
@@ -21431,11 +21488,13 @@ int CvPlayerAI::AI_getCivicShareAttitude(PlayerTypes ePlayer) const
 /*************************************************************************************************/
 void CvPlayerAI::AI_invalidateAttitudeCache(PlayerTypes ePlayer)
 {
+	CORE_PROF("CvPlayerAI::AI_invalidateAttitudeCache");   // Phase 5 profiler (oracle builds)
 	m_aiAttitudeCache[ePlayer] = MAX_INT;
 }
 
 void CvPlayerAI::AI_invalidatePlotDangerCache(int iIndex)
 {
+	CORE_PROF("CvPlayerAI::AI_invalidatePlotDangerCache");   // Phase 5 profiler (oracle builds)
 	FAssert (iIndex > -1 && iIndex < GC.getMapINLINE().numPlotsINLINE());
 
 	CvPlot* pPlot = GC.getMapINLINE().plotByIndex(iIndex);
@@ -21532,6 +21591,7 @@ void CvPlayerAI::AI_setCitySpecializationCount(int eIndex, int iNewValue)
 /*************************************************************************************************/
 void CvPlayerAI::AI_updateSiegeStrategy()
 {
+	CORE_PROF("CvPlayerAI::AI_updateSiegeStrategy");   // Phase 5 profiler (oracle builds)
 	if(AI_getSiegeStrategy()!=NO_STRATEGY_SIEGE)
 	{
 		return;
@@ -21594,6 +21654,7 @@ void CvPlayerAI::AI_setSiegeStrategy(int iNewStrategy)
 
 void CvPlayerAI::AI_updateVictoryStrategy()
 {
+	CORE_PROF("CvPlayerAI::AI_updateVictoryStrategy");   // Phase 5 profiler (oracle builds)
 	if(isCityState() || isBarbarian())
 	{
 		return;
@@ -21678,6 +21739,7 @@ void CvPlayerAI::AI_setExpansionPlot(CvPlot* newplot)
 
 void CvPlayerAI::AI_doExpansion()
 {
+	CORE_PROF("CvPlayerAI::AI_doExpansion");   // Phase 5 profiler (oracle builds)
     int iBestValue;
 	int iLoop;
 
@@ -22614,6 +22676,7 @@ bool CvPlayerAI::hasGuild(std::vector<TechTypes> eTech) const
 
 void CvPlayerAI::AI_doGlobalCulture()
 {
+	CORE_PROF("CvPlayerAI::AI_doGlobalCulture");   // Phase 5 profiler (oracle builds)
 	int iMinBestGuildValue = 0;
 	int iMaxBestGuildValue = 0;
 	int iMinBestGuildCost = 0;
@@ -22893,6 +22956,7 @@ void CvPlayerAI::AI_doGlobalCulture()
 
 void CvPlayerAI::AI_doMagic()
 {
+	CORE_PROF("CvPlayerAI::AI_doMagic");   // Phase 5 profiler (oracle builds)
 	CvCity* pCapital = getCapitalCity();
 
 	//we need a City as CITY_TASK is used to transport data in network
@@ -23089,6 +23153,7 @@ void CvPlayerAI::AI_doMagic()
 
 void CvPlayerAI::AI_doFaith()
 {
+	CORE_PROF("CvPlayerAI::AI_doFaith");   // Phase 5 profiler (oracle builds)
 	if(isHuman())
 		return;
 
@@ -23770,6 +23835,7 @@ int CvPlayerAI::AI_getMagicStrategy() const
 
 void CvPlayerAI::AI_chooseEquipment(CvUnit* pUnit)
 {
+	CORE_PROF("CvPlayerAI::AI_chooseEquipment");   // Phase 5 profiler (oracle builds)
 	if(pUnit==NULL || pUnit->getAIGroup()==NULL)
 		return;
 
@@ -23994,6 +24060,7 @@ void CvPlayerAI::AI_updateCitySpecializationCount()
 
 void CvPlayerAI::AI_doCitySpecialization()
 {
+	CORE_PROF("CvPlayerAI::AI_doCitySpecialization");   // Phase 5 profiler (oracle builds)
 	int iLoop;
 	CvCity* pLoopCity;
 

@@ -4576,6 +4576,7 @@ void CvPlayer::updateYield()
 
 void CvPlayer::updateMaintenance()
 {
+	CORE_PROF("CvPlayer::updateMaintenance");   // Phase 5 profiler (oracle builds)
 	CvCity* pLoopCity;
 	int iLoop;
 
@@ -4756,6 +4757,7 @@ void CvPlayer::updateCitySight(bool bIncrement, bool bUpdatePlotGroups)
 
 void CvPlayer::updateTradeRoutes()
 {
+	CORE_PROF("CvPlayer::updateTradeRoutes");   // Phase 5 profiler (oracle builds)
 	CLLNode<int>* pCityNode;
 	CvCity* pLoopCity;
 	CvCity* pListCity;
@@ -5091,6 +5093,7 @@ int CvPlayer::countNumCoastalCitiesByArea(CvArea* pArea) const
 
 int CvPlayer::countTotalCulture() const
 {
+	CORE_PROF("CvPlayer::countTotalCulture");   // Phase 5 profiler (oracle builds)
 	CvCity* pLoopCity;
 	int iCount;
 	int iLoop;
@@ -5699,6 +5702,7 @@ bool CvPlayer::canReceiveTradeCity() const
 
 bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial) const
 {
+	CORE_PROF("CvPlayer::canTradeItem");   // Phase 5 profiler (oracle builds)
 	CvCity *pOurCapitalCity;
 
 	if (bTestDenial)
@@ -6048,6 +6052,7 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 
 DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 {
+	CORE_PROF("CvPlayer::getTradeDenial");   // Phase 5 profiler (oracle builds)
 	CvCity* pCity;
 
 	switch (item.m_eItemType)
@@ -6126,6 +6131,7 @@ DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 
 bool CvPlayer::canTradeNetworkWith(PlayerTypes ePlayer) const
 {
+	CORE_PROF("CvPlayer::canTradeNetworkWith");   // Phase 5 profiler (oracle builds)
 	CvCity* pOurCapitalCity;
 
 	pOurCapitalCity = getCapitalCity();
@@ -8662,6 +8668,7 @@ int CvPlayer::getCultivationRate() const
 
 void CvPlayer::updateCultivationRate()
 {
+	CORE_PROF("CvPlayer::updateCultivationRate");   // Phase 5 profiler (oracle builds)
 	int iNumImprovements = 0;
 	int iNumPlots = 0;
 	CvPlot* pLoopPlot;
@@ -8790,6 +8797,7 @@ int CvPlayer::getImprovementUpgradeRate() const
 
 int CvPlayer::calculateTotalYield(YieldTypes eYield) const
 {
+	CORE_PROF("CvPlayer::calculateTotalYield");   // Phase 5 profiler (oracle builds)
 	CvCity* pLoopCity;
 	int iTotalCommerce = 0;
 	int iLoop = 0;
@@ -9117,6 +9125,7 @@ int CvPlayer::calculateInflationRate() const
 
 int CvPlayer::calculateInflatedCosts() const
 {
+	CORE_PROF("CvPlayer::calculateInflatedCosts");   // Phase 5 profiler (oracle builds)
 	int iCosts;
 
 	iCosts = calculatePreInflatedCosts();
@@ -9214,6 +9223,7 @@ int CvPlayer::calculateBaseNetResearch(TechTypes eTech) const
 
 int CvPlayer::calculateGoldRate() const
 {
+	CORE_PROF("CvPlayer::calculateGoldRate");   // Phase 5 profiler (oracle builds)
 	int iRate = 0;
 
 	if (isCommerceFlexible(COMMERCE_RESEARCH))
@@ -9247,6 +9257,7 @@ int CvPlayer::calculateResearchRate(TechTypes eTech) const
 
 int CvPlayer::calculateTotalCommerce() const
 {
+	CORE_PROF("CvPlayer::calculateTotalCommerce");   // Phase 5 profiler (oracle builds)
 	int iTotalCommerce = calculateBaseNetGold() + calculateBaseNetResearch();
 
 	for (int i = 0; i < NUM_COMMERCE_TYPES; ++i)
@@ -11892,6 +11903,7 @@ int CvPlayer::getWarWearinessPercentAnger() const
 
 void CvPlayer::updateWarWearinessPercentAnger()
 {
+	CORE_PROF("CvPlayer::updateWarWearinessPercentAnger");   // Phase 5 profiler (oracle builds)
 	int iNewWarWearinessPercentAnger;
 	int iI;
 
@@ -13967,6 +13979,7 @@ int CvPlayer::getCommercePercent(CommerceTypes eIndex) const
 
 void CvPlayer::setCommercePercent(CommerceTypes eIndex, int iNewValue)
 {
+	CORE_PROF("CvPlayer::setCommercePercent");   // Phase 5 profiler (oracle builds)
 	int iTotalCommercePercent;
 	int iOldValue;
 	int iI;
@@ -14023,6 +14036,7 @@ void CvPlayer::setCommercePercent(CommerceTypes eIndex, int iNewValue)
 
 void CvPlayer::changeCommercePercent(CommerceTypes eIndex, int iChange)
 {
+	CORE_PROF("CvPlayer::changeCommercePercent");   // Phase 5 profiler (oracle builds)
 
 	int iNew=std::min(GC.getDefineINT("MAX_COMMERCE_PERCENT"),(getCommercePercent(eIndex) + iChange));
 
@@ -14311,6 +14325,7 @@ void CvPlayer::changeCommerceFlexibleCount(CommerceTypes eIndex, int iChange)
 //SpyFanatic: return how much gold per turn when gold slider is at zero
 int CvPlayer::getGoldPerTurnNetAtZeroPercent(bool bCountProfits)
 {
+	CORE_PROF("CvPlayer::getGoldPerTurnNetAtZeroPercent");   // Phase 5 profiler (oracle builds)
 	int iBaseCommerceRate = 0;
 	CvCity* pLoopCity;
 	int iLoop;
@@ -16199,6 +16214,7 @@ const CvMessageQueue& CvPlayer::getGameMessages() const
 
 void CvPlayer::expireMessages()
 {
+	CORE_PROF("CvPlayer::expireMessages");   // Phase 5 profiler (oracle builds)
 	CvMessageQueue::iterator it = m_listGameMessages.begin();
 	bool bFoundExpired = false;
 	while(it != m_listGameMessages.end())
@@ -16377,6 +16393,7 @@ int CvPlayer::getEconomyHistory(int iTurn) const
 
 void CvPlayer::updateEconomyHistory(int iTurn, int iBestEconomy)
 {
+	CORE_PROF("CvPlayer::updateEconomyHistory");   // Phase 5 profiler (oracle builds)
 	m_mapEconomyHistory[iTurn] = iBestEconomy;
 }
 
@@ -16392,6 +16409,7 @@ int CvPlayer::getIndustryHistory(int iTurn) const
 
 void CvPlayer::updateIndustryHistory(int iTurn, int iBestIndustry)
 {
+	CORE_PROF("CvPlayer::updateIndustryHistory");   // Phase 5 profiler (oracle builds)
 	m_mapIndustryHistory[iTurn] = iBestIndustry;
 }
 
@@ -16407,6 +16425,7 @@ int CvPlayer::getAgricultureHistory(int iTurn) const
 
 void CvPlayer::updateAgricultureHistory(int iTurn, int iBestAgriculture)
 {
+	CORE_PROF("CvPlayer::updateAgricultureHistory");   // Phase 5 profiler (oracle builds)
 	m_mapAgricultureHistory[iTurn] = iBestAgriculture;
 }
 
@@ -16422,6 +16441,7 @@ int CvPlayer::getPowerHistory(int iTurn) const
 
 void CvPlayer::updatePowerHistory(int iTurn, int iBestPower)
 {
+	CORE_PROF("CvPlayer::updatePowerHistory");   // Phase 5 profiler (oracle builds)
 	m_mapPowerHistory[iTurn] = iBestPower;
 }
 
@@ -16437,6 +16457,7 @@ int CvPlayer::getCultureHistory(int iTurn) const
 
 void CvPlayer::updateCultureHistory(int iTurn, int iBestCulture)
 {
+	CORE_PROF("CvPlayer::updateCultureHistory");   // Phase 5 profiler (oracle builds)
 	m_mapCultureHistory[iTurn] = iBestCulture;
 }
 
@@ -16452,6 +16473,7 @@ int CvPlayer::getEspionageHistory(int iTurn) const
 
 void CvPlayer::updateEspionageHistory(int iTurn, int iBestEspionage)
 {
+	CORE_PROF("CvPlayer::updateEspionageHistory");   // Phase 5 profiler (oracle builds)
 	m_mapEspionageHistory[iTurn] = iBestEspionage;
 }
 
@@ -16489,6 +16511,7 @@ void CvPlayer::setSmtpHost(const char* szHost)
 
 void CvPlayer::doGold()
 {
+	CORE_PROF("CvPlayer::doGold");   // Phase 5 profiler (oracle builds)
 	bool bStrike;
 	int iGoldChange;
 //	int iDisbandUnit;
@@ -16641,6 +16664,7 @@ void CvPlayer::doGold()
 
 void CvPlayer::doResearch()
 {
+	CORE_PROF("CvPlayer::doResearch");   // Phase 5 profiler (oracle builds)
 	bool bForceResearchChoice;
 	int iOverflowResearch;
 
@@ -16694,6 +16718,7 @@ void CvPlayer::doResearch()
 
 void CvPlayer::doEspionagePoints()
 {
+	CORE_PROF("CvPlayer::doEspionagePoints");   // Phase 5 profiler (oracle builds)
 	if (getCommerceRate(COMMERCE_ESPIONAGE) > 0)
 	{
 		GET_TEAM(getTeam()).changeEspionagePointsEver(getCommerceRate(COMMERCE_ESPIONAGE));
@@ -19488,6 +19513,7 @@ void CvPlayer::doWarnings()
 
 void CvPlayer::verifyGoldCommercePercent()
 {
+	CORE_PROF("CvPlayer::verifyGoldCommercePercent");   // Phase 5 profiler (oracle builds)
 	int iLoops = 0;
 	while ((getGold() + calculateGoldRate()) < 0)
 	{
@@ -23026,6 +23052,7 @@ int CvPlayer::getEventCost(EventTypes eEvent, PlayerTypes eOtherPlayer, bool bRa
 
 void CvPlayer::doEvents()
 {
+	CORE_PROF("CvPlayer::doEvents");   // Phase 5 profiler (oracle builds)
 	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_EVENTS))
 	{
 		return;
@@ -24564,6 +24591,7 @@ void CvPlayer::invalidateCommerceRankCache(CommerceTypes eCommerce)
 
 void CvPlayer::doUpdateCacheOnTurn()
 {
+	CORE_PROF("CvPlayer::doUpdateCacheOnTurn");   // Phase 5 profiler (oracle builds)
 	// add this back, after testing without it
 	// invalidateYieldRankCache();
 }
@@ -27057,6 +27085,7 @@ int CvPlayer::countGroupFlagUnits(int Groupflag) const
 
 void CvPlayer::AI_doFavoriteReligion()
 {
+	CORE_PROF("CvPlayer::AI_doFavoriteReligion");   // Phase 5 profiler (oracle builds)
 	if (isAgnostic())
     {
         return;
@@ -27485,6 +27514,7 @@ void CvPlayer::setPurityCounterCache1(int iNewValue)
 
 void CvPlayer::doUnitSupportLimit()
 {
+	CORE_PROF("CvPlayer::doUnitSupportLimit");   // Phase 5 profiler (oracle builds)
 	int iNewValue = 0;
 	int iLoop;
 
@@ -29475,6 +29505,7 @@ bool CvPlayer::canGetCulturalAchievement(TechTypes eCultureAchievement) const
 
 void CvPlayer::doArcane()
 {
+	CORE_PROF("CvPlayer::doArcane");   // Phase 5 profiler (oracle builds)
     if(isBarbarian())
     {
         return;
@@ -30238,6 +30269,7 @@ void CvPlayer::updateManaIncome()
 
 void CvPlayer::doMana()
 {
+	CORE_PROF("CvPlayer::doMana");   // Phase 5 profiler (oracle builds)
 	AdvanceMagicRitual();
 
 	updateManaIncome();
@@ -30640,6 +30672,7 @@ void CvPlayer::updateFaithIncome()
 }
 void CvPlayer::doFaith()
 {
+	CORE_PROF("CvPlayer::doFaith");   // Phase 5 profiler (oracle builds)
 /**
 	if (isHuman() && getID() == GC.getGameINLINE().getActivePlayer())
 	{
@@ -30707,6 +30740,7 @@ void CvPlayer::doFaith()
 
 void CvPlayer::doGlobalCulture()
 {
+	CORE_PROF("CvPlayer::doGlobalCulture");   // Phase 5 profiler (oracle builds)
 	changeGlobalCulture(calculateGlobalCultureIncome());
 }
 
@@ -30947,6 +30981,7 @@ void CvPlayer::doHolyCityCounts()
 }
 void CvPlayer::doGlobalYield()
 {
+	CORE_PROF("CvPlayer::doGlobalYield");   // Phase 5 profiler (oracle builds)
 	for(int iI=YIELD_COMMERCE+1;iI<GC.getNUM_YIELD_TYPES();iI++)
 	{
 		changeGlobalYield(iI,calculateGlobalYieldIncome(iI));
@@ -33256,6 +33291,7 @@ int CvPlayer::calculateCultureNeededForCityInfrastructure() const
 
 int CvPlayer::doCivicPreservation(bool bCountOnly) const
 {
+	CORE_PROF("CvPlayer::doCivicPreservation");   // Phase 5 profiler (oracle builds)
 	TerrainTypes eDesert=(TerrainTypes)GC.getInfoTypeForString("TERRAIN_DESERT");
 	TerrainTypes eSnow=(TerrainTypes)GC.getInfoTypeForString("TERRAIN_SNOW");
 	TerrainTypes ePlains=(TerrainTypes)GC.getInfoTypeForString("TERRAIN_PLAINS");
@@ -33305,6 +33341,7 @@ int CvPlayer::doCivicPreservation(bool bCountOnly) const
 
 void CvPlayer::VerifyGlobalEnchantments()
 {
+	CORE_PROF("CvPlayer::VerifyGlobalEnchantments");   // Phase 5 profiler (oracle builds)
 	int iLoop;
 
 	for(int iI=0;iI<GC.getNumProjectInfos();iI++)

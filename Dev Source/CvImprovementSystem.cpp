@@ -1,4 +1,5 @@
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvGlobals.h"
 #include "CvGameCoreUtils.h"
 #include "CvCityAI.h"
@@ -13,6 +14,7 @@
 //updates the BestBuild Information for all Plots of the City
 void CvCityAI::AI_updateBestBuild()
 {
+	CORE_PROF("CvCityAI::AI_updateBestBuild");   // Phase 5 profiler (oracle builds)
 	//update cache
 	update_AI_valueYield();
 	AI_updateWorstPlot();

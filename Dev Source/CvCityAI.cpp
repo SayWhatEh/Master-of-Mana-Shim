@@ -380,6 +380,7 @@ void CvCityAI::AI_doTurn()
 
 void CvCityAI::AI_assignWorkingPlots()
 {
+	CORE_PROF("CvCityAI::AI_assignWorkingPlots");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvPlot* pHomePlot;
@@ -5600,6 +5601,7 @@ int CvCityAI::AI_countBestBuilds(CvArea* pArea)
 // Better drafting strategy by Blake - thank you!
 void CvCityAI::AI_doDraft(bool bForce)
 {
+	CORE_PROF("CvCityAI::AI_doDraft");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	FAssert(!isHuman());
@@ -5658,6 +5660,7 @@ void CvCityAI::AI_doDraft(bool bForce)
 // Better pop-rushing strategy by Blake - thank you!
 void CvCityAI::AI_doHurry(bool bForce)
 {
+	CORE_PROF("CvCityAI::AI_doHurry");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	CvArea* pWaterArea;
@@ -6357,6 +6360,7 @@ void CvCityAI::AI_doHurry(bool bForce)
 // Improved use of emphasize by Blake, to go with his whipping strategy - thank you!
 void CvCityAI::AI_doEmphasize()
 {
+	CORE_PROF("CvCityAI::AI_doEmphasize");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	FAssert(!isHuman());
@@ -6374,6 +6378,48 @@ void CvCityAI::AI_doEmphasize()
 	int iI;
 
 	//TODO: write decent logic for AI
+	// Phase 5 (2026-12-12): same final settings as the original loop (kept below under #if 0), but the city's
+	// tiles are reassigned at most once. The original set the avoid-angry emphasis on and then, in the else branch,
+	// off again; each change reassigned the city's tiles, so every AI city reassigned twice a turn and ended where
+	// it started. Here each emphasis goes straight to its final value; if the original would have changed anything
+	// but no final value differs, the tiles are reassigned once with the final settings, as the original's last
+	// reassignment was (FINDINGS "Phase 5: city and player AI").
+	bool bWouldChange = false;
+	bool bChanged = false;
+	const bool bOneCity = (GET_PLAYER(getOwner()).getNumCities() == 1);
+	for (iI = 0; iI < GC.getNumEmphasizeInfos(); iI++)
+	{
+		const bool bOld = AI_isEmphasize((EmphasizeTypes)iI);
+		bool bNew = bOld;
+		if (GC.getEmphasizeInfo((EmphasizeTypes)iI).isAvoidAngryCitizens())
+		{
+			bWouldChange = bWouldChange || !bNew;
+			bNew = true;
+		}
+		if (bOneCity)
+		{
+			if (GC.getEmphasizeInfo((EmphasizeTypes)iI).getYieldChange(YIELD_PRODUCTION) > 0)
+			{
+				bWouldChange = bWouldChange || !bNew;
+				bNew = true;
+			}
+		}
+		else
+		{
+			bWouldChange = bWouldChange || bNew;
+			bNew = false;
+		}
+		if (bNew != bOld)
+		{
+			AI_setEmphasize((EmphasizeTypes)iI, bNew);   // reassigns the tiles
+			bChanged = true;
+		}
+	}
+	if (bWouldChange && !bChanged)
+	{
+		AI_assignWorkingPlots();
+	}
+#if 0	// original loop
 	for (iI = 0; iI < GC.getNumEmphasizeInfos(); iI++)
 	{
 		if (GC.getEmphasizeInfo((EmphasizeTypes)iI).isAvoidAngryCitizens())
@@ -6397,6 +6443,7 @@ void CvCityAI::AI_doEmphasize()
 		}
 		//SpyFanatic
 	}
+#endif
 
 	return;
 
@@ -6808,6 +6855,7 @@ bool CvCityAI::AI_chooseProcess(CommerceTypes eCommerceType)
 // Returns true if a worker was added to a plot...
 bool CvCityAI::AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPlot, SpecialistTypes* peBestSpecialist)
 {
+	CORE_PROF("CvCityAI::AI_addBestCitizen");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 /*
 	int iYeomanCountPre = getSpecialistCount((SpecialistTypes)GC.getInfoTypeForString("SPECIALIST_YEOMAN"));
@@ -7056,6 +7104,7 @@ bool CvCityAI::AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPl
 // Returns true if a worker was removed from a plot...
 bool CvCityAI::AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist)
 {
+	CORE_PROF("CvCityAI::AI_removeWorstCitizen");   // Phase 5 profiler (oracle builds)
 	CvPlot* pLoopPlot;
 	SpecialistTypes eWorstSpecialist;
 	bool bAvoidGrowth;
@@ -8148,6 +8197,7 @@ int CvCityAI::AI_cityValue() const
 
 bool CvCityAI::AI_doPanic()
 {
+	CORE_PROF("CvCityAI::AI_doPanic");   // Phase 5 profiler (oracle builds)
 
 	bool bLandWar = ((area()->getAreaAIType(getTeam()) == AREAAI_OFFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_MASSING));
 
@@ -8726,6 +8776,7 @@ int CvCityAI::AI_getCityImportance(bool bEconomy, bool bMilitary)
 
 void CvCityAI::AI_stealPlots()
 {
+	CORE_PROF("CvCityAI::AI_stealPlots");   // Phase 5 profiler (oracle builds)
     PROFILE_FUNC();
     CvPlot* pLoopPlot;
     CvCityAI* pWorkingCity;
@@ -8869,6 +8920,7 @@ int CvCityAI::AI_yieldMultiplier(YieldTypes eYield)
 //especially now that there is Espionage
 void CvCityAI::AI_updateSpecialYieldMultiplier()
 {
+	CORE_PROF("CvCityAI::AI_updateSpecialYieldMultiplier");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)

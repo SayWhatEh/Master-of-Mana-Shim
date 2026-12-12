@@ -1,6 +1,7 @@
 // player.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvGlobals.h"
 #include "CvArea.h"
 #include "CvGameAI.h"
@@ -1419,6 +1420,7 @@ bool CvPlayer::canSpellEverResearch(TechTypes eSpellResearch) const
 
 TechTypes CvPlayerAI::AI_bestSpellResearch()
 {
+	CORE_PROF("CvPlayerAI::AI_bestSpellResearch");   // Phase 5 profiler (oracle builds)
 	TechTypes eBestTech=NO_TECH;
 	int iValue;
 	int iBestValue=0;

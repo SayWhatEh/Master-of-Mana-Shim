@@ -982,6 +982,7 @@ bool CvTeamAI::AI_shareWar(TeamTypes eTeam) const
 
 AttitudeTypes CvTeamAI::AI_getAttitude(TeamTypes eTeam, bool bForced) const
 {
+	CORE_PROF("CvTeamAI::AI_getAttitude");   // Phase 5 profiler (oracle builds)
 	int iAttitude;
 	int iCount;
 	int iI, iJ;
@@ -1024,6 +1025,7 @@ AttitudeTypes CvTeamAI::AI_getAttitude(TeamTypes eTeam, bool bForced) const
 
 int CvTeamAI::AI_getAttitudeVal(TeamTypes eTeam, bool bForced) const
 {
+	CORE_PROF("CvTeamAI::AI_getAttitudeVal");   // Phase 5 profiler (oracle builds)
 	int iAttitudeVal;
 	int iCount;
 
@@ -1647,8 +1649,49 @@ int CvTeamAI::AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const
 }
 
 
+// Phase 5 (2026-12-12): for each tech, the units and buildings that need it (isTechRequiredForUnit /
+// isTechRequiredForBuilding, which read XML data only), in index order. Built on first use; AI_techTrade loops over
+// these instead of over every unit and building type, with the same results (FINDINGS "Phase 5: city and player AI").
+namespace
+{
+	std::vector< std::vector<int> > g_aaiTechUnits;
+	std::vector< std::vector<int> > g_aaiTechBuildings;
+	int g_iTechReqUnits = -1;
+	int g_iTechReqBuildings = -1;
+	void coreBuildTechRequirements()
+	{
+		const int iTechs = GC.getNumTechInfos();
+		if ((int)g_aaiTechUnits.size() == iTechs && g_iTechReqUnits == GC.getNumUnitInfos() && g_iTechReqBuildings == GC.getNumBuildingInfos())
+		{
+			return;
+		}
+		g_aaiTechUnits.assign(iTechs, std::vector<int>());
+		g_aaiTechBuildings.assign(iTechs, std::vector<int>());
+		for (int iT = 0; iT < iTechs; iT++)
+		{
+			for (int iU = 0; iU < GC.getNumUnitInfos(); iU++)
+			{
+				if (isTechRequiredForUnit((TechTypes)iT, (UnitTypes)iU))
+				{
+					g_aaiTechUnits[iT].push_back(iU);
+				}
+			}
+			for (int iB = 0; iB < GC.getNumBuildingInfos(); iB++)
+			{
+				if (isTechRequiredForBuilding((TechTypes)iT, (BuildingTypes)iB))
+				{
+					g_aaiTechBuildings[iT].push_back(iB);
+				}
+			}
+		}
+		g_iTechReqUnits = GC.getNumUnitInfos();
+		g_iTechReqBuildings = GC.getNumBuildingInfos();
+	}
+}
+
 DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 {
+	CORE_PROF("CvTeamAI::AI_techTrade");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	AttitudeTypes eAttitude;
@@ -1809,9 +1852,10 @@ DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 
 	}
 
-	for (iI = 0; iI < GC.getNumUnitInfos(); iI++)
+	coreBuildTechRequirements();
+	for (std::vector<int>::const_iterator itU = g_aaiTechUnits[eTech].begin(); itU != g_aaiTechUnits[eTech].end(); ++itU)
 	{
-		if (isTechRequiredForUnit(eTech, ((UnitTypes)iI)))
+		iI = *itU;
 		{
 			if (isWorldUnitClass((UnitClassTypes)(GC.getUnitInfo((UnitTypes)iI).getUnitClassType())))
 			{
@@ -1823,9 +1867,9 @@ DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 		}
 	}
 
-	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	for (std::vector<int>::const_iterator itB = g_aaiTechBuildings[eTech].begin(); itB != g_aaiTechBuildings[eTech].end(); ++itB)
 	{
-		if (isTechRequiredForBuilding(eTech, ((BuildingTypes)iI)))
+		iI = *itB;
 		{
 			if (isWorldWonderClass((BuildingClassTypes)(GC.getBuildingInfo((BuildingTypes)iI).getBuildingClassType())))
 			{
@@ -1917,6 +1961,7 @@ int CvTeamAI::AI_mapTradeVal(TeamTypes eTeam) const
 
 DenialTypes CvTeamAI::AI_mapTrade(TeamTypes eTeam) const
 {
+	CORE_PROF("CvTeamAI::AI_mapTrade");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	AttitudeTypes eAttitude;

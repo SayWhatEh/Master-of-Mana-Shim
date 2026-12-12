@@ -897,6 +897,7 @@ bool CvUnitAI::AI_upgrade()
 
 void CvUnitAI::AI_promote()
 {
+	CORE_PROF("CvUnitAI::AI_promote");   // Phase 5 profiler (oracle builds)
 	PROFILE_FUNC();
 
 	PromotionTypes eBestPromotion;
@@ -947,11 +948,15 @@ void CvUnitAI::AI_promote()
 
 	int iTemp;
 
+	// Phase 5 (2026-12-12): canPromote(e, -1) can only be true for a promotion-ready unit, a unit with a free pick
+	// above level 3, or a gear promotion; skip the call for the others (same results, FINDINGS "Phase 5: city and
+	// player AI").
+	const bool bCouldPromote = isPromotionReady() || (getFreePromotionPick() > 0 && getLevel() > 3);
 	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
 		iValue = 0;
 
-		if (canPromote((PromotionTypes)iI, -1))
+		if ((bCouldPromote || GC.getPromotionInfo((PromotionTypes)iI).isGear()) && canPromote((PromotionTypes)iI, -1))
 		{
 			CvPromotionInfo& pPromotionInfo = GC.getPromotionInfo((PromotionTypes)iI);
 			CvAIPromotionSpecializationInfo& pPromotionSpecializationInfo = GC.getAIPromotionSpecializationInfo((AIPromotionSpecializationTypes)AI_getPromotionSpecialization());
@@ -1380,9 +1385,10 @@ void CvUnitAI::AI_promote()
 /**	END	                                        												**/
 /*************************************************************************************************/
 
+	const bool bCouldPromote2 = isPromotionReady() || (getFreePromotionPick() > 0 && getLevel() > 3);   // as above
 	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
-		if (canPromote((PromotionTypes)iI, -1))
+		if ((bCouldPromote2 || GC.getPromotionInfo((PromotionTypes)iI).isGear()) && canPromote((PromotionTypes)iI, -1))
 		{
 			iValue = AI_promotionValue((PromotionTypes)iI);
 

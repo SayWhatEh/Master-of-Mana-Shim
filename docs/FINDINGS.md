@@ -371,6 +371,56 @@ Also seen once (run start before 103): a fault at startup in XML loading (`SetGl
 <CvTerrainInfo>`, a heap error in the exe's `delMemArray`). The same build started fine on the next try; first
 such fault in 87 starts of the test folder. Watch for it.
 
+## Phase 5: city and player AI (2026-12-12)
+
+The city AI and player AI got timers on their sub-functions (runs 113–114). The worst spots, ms per turn:
+- `AI_doCommerce` (374): almost all of it is `AI_getGoldTreasury`.
+- `AI_doEmphasize` (351).
+- `AI_doDiplo` (180).
+- Behind the first and third: `AI_getAttitudeVal` (22,700 calls) and `AI_techTrade` (17,000).
+
+These changes all give the same results. Runs 115 and 116 are identical to the baseline (99–114).
+- **Emphasis** (`CvCityAI::AI_doEmphasize`):
+  - Every AI city of a player with more than one city first set the avoid-angry emphasis on, then (SpyFanatic's
+    `else` branch) off again. Each change reassigned all the city's tiles, so every AI city did it twice a turn
+    and ended where it started.
+  - Now each emphasis goes straight to its final value. If the original would have changed anything but no final
+    value differs, the tiles are reassigned once, with the final settings, as the original's last reassignment was.
+    The original loop is kept under `#if 0`.
+  - This works because `AI_assignWorkingPlots` clears the city's tiles and specialists first, so its result doesn't
+    depend on the previous assignment. Runs 115–116 confirm it.
+  - Gameplay note, not changed: because of that `else`, AI cities never avoid angry citizens.
+- **Attitude memo** (`CvPlayerAI.cpp`, `CoreAttitudeMemoScope`):
+  - `AI_getGoldTreasury` (a const function) checks every tech against every friendly player through
+    `canTradeItem` → `getTradeDenial` → `AI_techTrade` → `AI_getAttitude`. Each attitude is computed from scratch
+    from about 30 terms.
+  - Inside the scope `AI_getAttitudeVal` returns an answer it already computed. It still writes
+    `m_aiAttitudeCache`, with the same value, because that array is saved.
+  - The mod's own attitude cache (CAR mod) has its lookup commented out. It wasn't invalidated when ranks, war
+    success, memories and so on changed, so it isn't turned back on.
+- **Tech requirements** (`CvTeamAI::AI_techTrade`): per tech, the lists of units and buildings that need it are
+  built once from XML data (`coreBuildTechRequirements`). The function loops over those lists instead of over
+  every unit and building type.
+- **Promotions** (`CvUnitAI::AI_promote`): `canPromote(e, -1)` can only succeed for a promotion-ready unit, a unit
+  with a free pick above level 3, or a gear promotion. The call is skipped for the others.
+
+Results (profiler on):
+
+| | before (114) | after (116) |
+|---|---|---|
+| `AI_getGoldTreasury` | 423 | 102 |
+| `AI_doEmphasize` | 356 | 130 |
+| `AI_techTrade` | 557 | 207 |
+| `AI_promote` | 96 | 7 |
+| turn | 3.85 s | 3.20 s |
+
+Left, ms per turn:
+- `AI_addBestCitizen` 221: 4,000 calls from the remaining one-per-city tile assignments.
+- `AI_getPlotDanger` cache misses 152: 11,800 a turn, 13 µs each.
+- `AI_techTrade` own time 108.
+- `AI_getAttitudeVal` 105: now mostly in `AI_doDiplo`. Its loops trade and change contact timers between checks,
+  so the memo needs care there.
+
 ## Phase 5: buffered save writes (2026-12-12)
 
 Autosave took 0.44 s a turn, 0.30 s of it in 1.9 M separate `FDataStreamBase::Write` calls: the core writes

@@ -1,4 +1,5 @@
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvUnitAI.h"
 #include "CvMap.h"
 #include "CvArea.h"
@@ -226,6 +227,7 @@ void CvPlayer::createInitialLairs()
 
 void CvPlayer::doTurn_BarbPlayer()
 {
+	CORE_PROF("CvPlayer::doTurn_BarbPlayer");   // Phase 5 profiler (oracle builds)
 	if(GC.getGame().getElapsedGameTurns() == 0) {
 		init_BarbPlayer();
 	}

@@ -1,6 +1,7 @@
 // AI_HERO.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CoreProfile.h"
 #include "CvUnitAI.h"
 #include "CvMap.h"
 #include "CvArea.h"
@@ -25,6 +26,7 @@
 //selects Units that have the Hero AI
 void CvPlayerAI::AI_updateHeroUnits()
 {
+	CORE_PROF("CvPlayerAI::AI_updateHeroUnits");   // Phase 5 profiler (oracle builds)
 	if(getNumUnits()<10 || isBarbarian())
 	{
 		return;
