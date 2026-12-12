@@ -344,6 +344,12 @@ from the diverged game (from turn 982 it asks for more expensive paths), not fro
 play, compare timings only against runs of the same baseline. Each reached plot is checked ~6 times (valid/cost
 per neighbour), which is where the next gain is.
 
+Move-through memo: `pathValid` tests the plot moved FROM, so `canMoveThrough`/`canMoveOrAttackInto` (a loop over the
+group's units) ran once per child of every expanded plot. In the core's searches the answer is now kept per plot
+for the duration of one `generatePath` call (`CorePathFinder::plotMemo`; cleared every call, also with a reused
+tree). Runs 104–105 identical to the new baseline (99–102): `generatePath` 1.70 → 1.29 s a turn, turn 5.07 →
+4.66 s with the profiler (`docs/oracle-runs/2026-12-12-pathmemo.log`, `...-profile-pathmemo.log`).
+
 Also seen once (run start before 103): a fault at startup in XML loading (`SetGlobalClassInfoTwoPassReplacement
 <CvTerrainInfo>`, a heap error in the exe's `delMemArray`). The same build started fine on the next try; first
 such fault in 87 starts of the test folder. Watch for it.

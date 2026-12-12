@@ -51,6 +51,22 @@ public:
 	int getDestX() const { return m_iDestX; }
 	int getDestY() const { return m_iDestY; }
 
+	// Per-search memo for pathValid: whether the group can move through (or attack into) a plot. pathValid tests the
+	// plot moved FROM, so without it the same answer is computed once per child of every expanded plot. Cleared at
+	// the start of every generatePath call (not kept with a reused tree), so the answers are always the check's own.
+	// Returns -1 if not known yet.
+	int plotMemo(int iX, int iY) const
+	{
+		int iIndex = iY * m_iWidth + iX;
+		return (m_aiMemoStamp[iIndex] == m_iMemoStamp) ? m_aiMemo[iIndex] : -1;
+	}
+	void setPlotMemo(int iX, int iY, int iValue)
+	{
+		int iIndex = iY * m_iWidth + iX;
+		m_aiMemoStamp[iIndex] = m_iMemoStamp;
+		m_aiMemo[iIndex] = iValue;
+	}
+
 private:
 	FAStarNode* nodeAt(int iX, int iY, bool* pbNew);
 	void addToOpen(FAStarNode* pNode);
@@ -79,6 +95,10 @@ private:
 	std::vector<unsigned int> m_auSeq;   // per plot: the insertion number of its live open entry
 	unsigned int m_uNextSeq;
 	FAStarNode* popOpen();
+
+	std::vector<int> m_aiMemo;
+	std::vector<int> m_aiMemoStamp;
+	int m_iMemoStamp;
 
 	std::vector<FAStarNode> m_aNodes;   // one per plot
 	std::vector<int> m_aiStamp;         // m_aNodes[i] belongs to the current search if m_aiStamp[i] == m_iStamp

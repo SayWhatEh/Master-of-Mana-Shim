@@ -1,6 +1,7 @@
 #include "CvGameCoreDLL.h"
 #include "ShimHooks.h"
 #include "CvGameCoreUtils.h"
+#include "CorePathFinder.h"
 #if defined(ORACLE_LOG) && defined(PATH_COMPARE)
 int g_aiPathCallbackCount[5];   // Phase 5 step 2 test: destValid, heuristic, cost, valid, add
 #endif
@@ -1689,19 +1690,28 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 
 	if (bAIControl || pFromPlot->isRevealed(pSelectionGroup->getHeadTeam(), false))
 	{
-		if (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_THROUGH_ENEMY)
+		// Phase 5 (FINDINGS): in the core's own searches the answer is kept per plot for the search; it depends on the
+		// group, the plot and the search flags only, none of which change during a search.
+		CorePathFinder* pCore = corePathOwns(finder) ? g_pCorePathActive : NULL;
+		int iMemo = (pCore != NULL) ? pCore->plotMemo(pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE()) : -1;
+		if (iMemo < 0)
 		{
-			if (!(pSelectionGroup->canMoveOrAttackInto(pFromPlot)))
+			if (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_THROUGH_ENEMY)
 			{
-				return FALSE;
+				iMemo = pSelectionGroup->canMoveOrAttackInto(pFromPlot) ? 1 : 0;
+			}
+			else
+			{
+				iMemo = pSelectionGroup->canMoveThrough(pFromPlot) ? 1 : 0;
+			}
+			if (pCore != NULL)
+			{
+				pCore->setPlotMemo(pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), iMemo);
 			}
 		}
-		else
+		if (iMemo == 0)
 		{
-			if (!(pSelectionGroup->canMoveThrough(pFromPlot)))
-			{
-				return FALSE;
-			}
+			return FALSE;
 		}
 	}
 
