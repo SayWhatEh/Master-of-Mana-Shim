@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CoreProfile.h"
+#include <intrin.h>
 #include "ShimHooks.h"
 #include "CvUnit.h"
 #include "CvArea.h"
@@ -4704,6 +4705,11 @@ CvPlot* CvUnit::getPathEndTurnPlot() const
 
 bool CvUnit::generatePath(const CvPlot* pToPlot, int iFlags, bool bReuse, int* piPathTurns) const
 {
+#ifdef ORACLE_LOG
+	// Phase 5 profiler: the group's search records who asked (this wrapper's caller).
+	extern void* g_pPathCaller;
+	g_pPathCaller = _ReturnAddress();
+#endif
 	return getGroup()->generatePath(plot(), pToPlot, iFlags, bReuse, piPathTurns);
 }
 

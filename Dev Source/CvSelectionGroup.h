@@ -170,6 +170,7 @@ public:
 	void setAutomateType(AutomateTypes eNewValue);																											// Exposed to Python
 
 	FAStarNode* getPathLastNode() const;
+	bool canReachFromSomeNeighbour(const CvPlot* pPlot, int iFlags) const;   // Phase 5: see CvSelectionGroup.cpp
 	CvPlot* getPathFirstPlot() const;																																		// Exposed to Python
 	CvPlot* getPathEndTurnPlot() const;																																	// Exposed to Python
 	bool generatePath( const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags = 0, bool bReuse = false, int* piPathTurns = NULL) const;	// Exposed to Python

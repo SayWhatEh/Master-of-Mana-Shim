@@ -35,7 +35,9 @@ public:
 	bool generatePath(const void* pData, int iStartX, int iStartY, int iDestX, int iDestY, int iInfo,
 		const CorePathVariant& kVariant, bool bReuse = false);
 	FAStarNode* getLastNode() const { return m_pBest; }
+	int getExpanded() const { return m_iExpanded; }   // nodes expanded by the last generatePath call (diagnostics)
 	void forceReset() { m_bTreeValid = false; }
+	void markFailed() { m_pBest = 0; m_bTreeValid = false; }   // a search answered "no path" without running
 	// The node of the last search at a plot, or NULL if that search never reached it (diagnostics).
 	const FAStarNode* nodeIfSearched(int iX, int iY) const
 	{
@@ -99,6 +101,7 @@ private:
 	std::vector<int> m_aiMemo;
 	std::vector<int> m_aiMemoStamp;
 	int m_iMemoStamp;
+	int m_iExpanded;
 
 	std::vector<FAStarNode> m_aNodes;   // one per plot
 	std::vector<int> m_aiStamp;         // m_aNodes[i] belongs to the current search if m_aiStamp[i] == m_iStamp

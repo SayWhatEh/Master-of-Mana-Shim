@@ -29,6 +29,18 @@ struct CoreProfScope
 	~CoreProfScope() { if (m_iSlot >= 0) coreProfLeave(m_iSlot, m_iStart, m_iChildren); }
 };
 
+// Unit path searches by caller (CvSelectionGroup::generatePath): calls, reused, found and time per return address,
+// written per turn as "caller <rva> calls reuse found ms" lines (symbolize with MoMCore.map).
+struct CorePathCallerScope
+{
+	void* m_pCaller;
+	bool m_bReuse;
+	bool m_bFound;
+	__int64 m_iStart;
+	CorePathCallerScope(void* pCaller, bool bReuse);
+	~CorePathCallerScope();
+};
+
 #define CORE_PROF_CAT2(a, b) a##b
 #define CORE_PROF_CAT(a, b) CORE_PROF_CAT2(a, b)
 #define CORE_PROF(name) \

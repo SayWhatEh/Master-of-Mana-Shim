@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CoreProfile.h"
+#include <intrin.h>
 #include "CorePathFinder.h"
 #include "CvGlobals.h"
 #include "CvSelectionGroup.h"
@@ -4344,6 +4345,42 @@ static CorePathFinder s_kUnitPathFinder;
 static const CorePathVariant s_kUnitPathVariant = { false, 6, true, false, 0 };
 #endif
 
+#ifdef CORE_UNIT_PATHS
+int corePathLastExpanded() { return s_kUnitPathFinder.getExpanded(); }   // Phase 5 diagnostics
+
+// Phase 5: can the last step into pPlot start anywhere? pathValid lets a step start on plot N only if the group stands
+// on N, or (when the AI controls the group or N is revealed) the group can move through N (or attack into it, with
+// MOVE_THROUGH_ENEMY). Its other tests only refuse more. False means no search can reach pPlot.
+bool CvSelectionGroup::canReachFromSomeNeighbour(const CvPlot* pPlot, int iFlags) const
+{
+	CvSelectionGroup* pThis = const_cast<CvSelectionGroup*>(this);   // the tests read only; they just are not const
+	bool bAIControl = pThis->AI_isControlled();
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdj = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdj == NULL)
+		{
+			continue;
+		}
+		if (atPlot(pAdj))
+		{
+			return true;
+		}
+		if (!bAIControl && !pAdj->isRevealed(getHeadTeam(), false))
+		{
+			return true;
+		}
+		if ((iFlags & MOVE_THROUGH_ENEMY) ? pThis->canMoveOrAttackInto(pAdj) : pThis->canMoveThrough(pAdj))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+#else
+int corePathLastExpanded() { return -1; }
+#endif
+
 FAStarNode* CvSelectionGroup::getPathLastNode() const
 {
 #ifdef CORE_UNIT_PATHS
@@ -4425,9 +4462,28 @@ bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToP
 	PROFILE("CvSelectionGroup::generatePath()")
 	FAStarNode* pNode;
 	bool bSuccess;
+#ifdef ORACLE_LOG
+	// Phase 5 profiler: who asks for unit path searches (coreProfPathCaller in CoreProfile.cpp).
+	extern void* g_pPathCaller;
+	void* pCaller = (g_pPathCaller != NULL) ? g_pPathCaller : _ReturnAddress();
+	g_pPathCaller = NULL;
+	CorePathCallerScope pathCallerScope(pCaller, bReuse);
+#endif
 
 #ifdef CORE_UNIT_PATHS
-	bSuccess = s_kUnitPathFinder.generatePath(this, pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), pToPlot->getX_INLINE(), pToPlot->getY_INLINE(), iFlags, s_kUnitPathVariant, bReuse);
+	if (!bReuse && pFromPlot != pToPlot && !canReachFromSomeNeighbour(pToPlot, iFlags))
+	{
+		// Phase 5 (FINDINGS): pathValid checks the plot a step starts from, so the last step into pToPlot must start on
+		// a neighbour the group stands on or can move through. With none, no path exists and the search would only
+		// flood the area to find that out (e.g. ten units every turn towards a fortress on a tile with water on 7 sides
+		// and enemies on the 8th).
+		s_kUnitPathFinder.markFailed();
+		bSuccess = false;
+	}
+	else
+	{
+		bSuccess = s_kUnitPathFinder.generatePath(this, pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), pToPlot->getX_INLINE(), pToPlot->getY_INLINE(), iFlags, s_kUnitPathVariant, bReuse);
+	}
 #else
 #if defined(ORACLE_LOG) && defined(PATH_COMPARE)
 	extern void corePathCompareBeforeExe();
@@ -4477,6 +4533,9 @@ bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToP
 /**	TIME MEASURE							END													**/
 /*************************************************************************************************/
 
+#ifdef ORACLE_LOG
+	pathCallerScope.m_bFound = bSuccess;
+#endif
 	return bSuccess;
 }
 

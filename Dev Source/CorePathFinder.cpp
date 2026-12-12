@@ -21,7 +21,7 @@ namespace
 
 CorePathFinder::CorePathFinder() : m_iStamp(0), m_pOpen(0), m_pClosed(0), m_pBest(0), m_pStack(0), m_pData(0),
 	m_iInfo(0), m_iStartX(-1), m_iStartY(-1), m_iDestX(-1), m_iDestY(-1), m_iWidth(0), m_iHeight(0),
-	m_bWrapX(false), m_bWrapY(false), m_bTreeValid(false), m_uNextSeq(0), m_iMemoStamp(0)
+	m_bWrapX(false), m_bWrapY(false), m_bTreeValid(false), m_uNextSeq(0), m_iMemoStamp(0), m_iExpanded(0)
 {
 	CorePathVariant v = { false, 0, false, false, 0 };
 	m_kVariant = v;
@@ -121,6 +121,7 @@ bool CorePathFinder::generatePath(const void* pData, int iStartX, int iStartY, i
 		m_iMemoStamp = 1;
 	}
 
+	m_iExpanded = 0;
 	bool bContinue = bReuse && m_bTreeValid && pData == m_pData && iStartX == m_iStartX && iStartY == m_iStartY
 		&& iInfo == m_iInfo;
 	m_pData = pData;
@@ -190,6 +191,7 @@ bool CorePathFinder::generatePath(const void* pData, int iStartX, int iStartY, i
 		{
 			return true;
 		}
+		m_iExpanded++;
 		createChildren(pBest);
 	}
 	m_pBest = 0;

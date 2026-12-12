@@ -350,6 +350,23 @@ for the duration of one `generatePath` call (`CorePathFinder::plotMemo`; cleared
 tree). Runs 104–105 identical to the new baseline (99–102): `generatePath` 1.70 → 1.29 s a turn, turn 5.07 →
 4.66 s with the profiler (`docs/oracle-runs/2026-12-12-pathmemo.log`, `...-profile-pathmemo.log`).
 
+Who asks for unit paths (runs 106–108, identical to 104–105; callers by return address, `profile.log` `caller` /
+`close` / `closefail` lines; `docs/oracle-runs/2026-12-12-profile-closeunit.log`): of ~10,200 searches and 1.29 s a
+turn, `CvAIGroup::getCloseUnit` makes 397 and takes 854 ms, and 90% of them fail. Nearly all of that is
+`update_Reserve_ReinforceDestroyLair`: 207 failing searches a turn, ~2,000 nodes each, 763 ms. The examples are all
+one case: ten `UNIT_VAMPIRE_LORD`s at (57,33), each its own group, every turn searching towards an
+`IMPROVEMENT_MERCENARY_FORTRESS` at (66,37) whose tile has water on 7 sides and enemy units on the 8th land
+neighbour. Next: `getGroupPowerWithinRange` 142 ms, `AI_isPlotThreatened` 111 ms.
+
+Fix: `pathValid` checks the plot a step starts from, so the last step into the destination must
+start on a neighbour the group stands on, or (AI or revealed) can move through (`canMoveOrAttackInto` with
+`MOVE_THROUGH_ENEMY`). `CvSelectionGroup::canReachFromSomeNeighbour` tests that before a non-reuse search; with no
+such neighbour the search answers "no path" without running (and leaves no tree, like a failed search
+that is not continued). pathValid's other tests only refuse more, so the answer is the search's.
+Result (runs 109–110, identical to the new baseline 104–107 and to each other): `generatePath` 1.29 → 0.51 s a turn,
+`AI_unitUpdate` 1.62 → 0.84 s, turn 4.66 → 3.89 s with the profiler (`docs/oracle-runs/2026-12-12-neighbourcheck.log`,
+`...-profile-neighbourcheck.log`).
+
 Also seen once (run start before 103): a fault at startup in XML loading (`SetGlobalClassInfoTwoPassReplacement
 <CvTerrainInfo>`, a heap error in the exe's `delMemArray`). The same build started fine on the next try; first
 such fault in 87 starts of the test folder. Watch for it.

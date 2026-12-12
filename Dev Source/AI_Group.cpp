@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CoreProfile.h"
+#include <intrin.h>
 #include "CvAIGroup.h"
 #include "Hilfsfunktionen.h"
 
@@ -640,6 +641,10 @@ void CvAIGroup::changeSeeInvisible(int iChange)
 
 CvUnit* CvAIGroup::getCloseUnit(CvPlot* pTarget, CvAIGroup* pNewGroup, bool bSameArea)
 {
+#ifdef ORACLE_LOG
+	extern void coreProfCloseUnitBegin(void* pCaller);
+	coreProfCloseUnitBegin(_ReturnAddress());   // Phase 5 diagnostics: who calls getCloseUnit
+#endif
 	int iBestValue=-MAX_INT;
 	int iValue;
 	int iPathTurns;
@@ -684,9 +689,26 @@ CvUnit* CvAIGroup::getCloseUnit(CvPlot* pTarget, CvAIGroup* pNewGroup, bool bSam
 					if(iPass>0 || difX*difX+difY*difY<200)
 					{
 						iPathTurns=50;
+#ifdef ORACLE_LOG
+						// Phase 5 diagnostics: classify the searches (only reached when the cheap tests above don't decide).
+						bool bSearched = !(pLoopUnit->plot()==pTarget || (pTarget->getTeam()!=getTeam() && pLoopUnit->baseCombatStr()==0) ||
+							(pTarget->isOwned() && pTarget->getTeam()!=getTeam() && GET_TEAM(getTeam()).canDeclareWar(pTarget->getTeam())));
+						bool bPathResult = false;
+						__int64 iDiagStart = 0;
+						if (bSearched)
+						{
+							LARGE_INTEGER t; QueryPerformanceCounter(&t); iDiagStart = t.QuadPart;
+							bPathResult = pLoopUnit->generatePath(pTarget,0,false,&iPathTurns);
+							extern int corePathLastExpanded();
+							extern void coreProfCloseUnitSearch(const CvUnit* pUnit, const CvPlot* pTarget, bool bSameArea, bool bFound, int iExpanded, __int64 iStart);
+							coreProfCloseUnitSearch(pLoopUnit, pTarget, bSameArea, bPathResult, corePathLastExpanded(), iDiagStart);
+						}
+						if(!bSearched || bPathResult)
+#else
 						if(pLoopUnit->plot()==pTarget || (pTarget->getTeam()!=getTeam() && pLoopUnit->baseCombatStr()==0) ||
 						(pTarget->isOwned() && pTarget->getTeam()!=getTeam() && GET_TEAM(getTeam()).canDeclareWar(pTarget->getTeam()))
 							|| pLoopUnit->generatePath(pTarget,0,false,&iPathTurns))
+#endif
 						{
 
 							if(pTarget->isVisibleEnemyUnit(getOwnerINLINE()))

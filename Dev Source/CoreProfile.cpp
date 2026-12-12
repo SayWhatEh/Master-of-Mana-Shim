@@ -5,6 +5,12 @@
 #ifdef ORACLE_LOG
 #include "CvGlobals.h"
 #include "CvDLLUtilityIFaceBase.h"
+#include "CvUnit.h"
+#include "CvPlot.h"
+#include "CvSelectionGroup.h"
+#include "CvPlayerAI.h"
+#include "CvGameCoreUtils.h"
+#include "CvInfos.h"
 #include <stdio.h>
 #include <map>
 #include <string>
@@ -140,6 +146,117 @@ void coreProfLeave(int iSlot, __int64 iStart, __int64 iChildren)
 	}
 }
 
+void* g_pPathCaller = NULL;
+
+namespace
+{
+	struct CallerStats
+	{
+		int calls, reuse, found;
+		__int64 ticks;
+	};
+	std::map<unsigned int, CallerStats>& callers() { static std::map<unsigned int, CallerStats> m; return m; }
+
+	unsigned int moduleRva(void* p)
+	{
+		static unsigned int s_uBase = 0;
+		if (s_uBase == 0)
+		{
+			HMODULE h = NULL;
+			GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+				(LPCSTR)&moduleRva, &h);
+			s_uBase = (unsigned int)h;
+		}
+		return (unsigned int)p - s_uBase;
+	}
+
+	bool byTicks(const std::pair<unsigned int, CallerStats>& a, const std::pair<unsigned int, CallerStats>& b)
+	{
+		return a.second.ticks > b.second.ticks;
+	}
+}
+
+// getCloseUnit diagnostics: searches classified by (caller of getCloseUnit, domain, bSameArea, start area == target
+// area, target owner: 0 none / 1 own team / 2 other team, found).
+namespace
+{
+	void* s_pCloseUnitCaller = NULL;
+	struct CloseStats { int calls; __int64 expanded; __int64 ticks; };
+	std::map<std::string, CloseStats>& closeStats() { static std::map<std::string, CloseStats> m; return m; }
+	std::vector<std::string>& closeExamples() { static std::vector<std::string> v; return v; }
+}
+
+void coreProfCloseUnitBegin(void* pCaller)
+{
+	s_pCloseUnitCaller = pCaller;
+}
+
+void coreProfCloseUnitSearch(const CvUnit* pUnit, const CvPlot* pTarget, bool bSameArea, bool bFound, int iExpanded, __int64 iStart)
+{
+	if (s_dwMainThread == 0 || GetCurrentThreadId() != s_dwMainThread)
+	{
+		return;
+	}
+	char sz[160];
+	int iOwner = !pTarget->isOwned() ? 0 : (pTarget->getTeam() == pUnit->getTeam() ? 1 : 2);
+	sprintf(sz, "%X dom=%d same=%d area=%d owner=%d found=%d", moduleRva(s_pCloseUnitCaller), (int)pUnit->getDomainType(),
+		bSameArea ? 1 : 0, pUnit->getArea() == pTarget->getArea() ? 1 : 0, iOwner, bFound ? 1 : 0);
+	CloseStats& c = closeStats()[sz];
+	c.calls++;
+	c.expanded += iExpanded;
+	c.ticks += now() - iStart;
+
+	// A few examples of expensive failures per turn, with what is around the target.
+	if (!bFound && iExpanded > 500 && closeExamples().size() < 10)
+	{
+		CvSelectionGroup* pGroup = pUnit->getGroup();   // read-only use; these getters just are not const
+		int iOccupied = 0, iImpassable = 0, iWater = 0, iForeign = 0, iEnemyUnits = 0, iCanEnter = 0;
+		for (int iDX = -1; iDX <= 1; iDX++)
+		{
+			for (int iDY = -1; iDY <= 1; iDY++)
+			{
+				if (iDX == 0 && iDY == 0) continue;
+				CvPlot* pAdj = plotXY(pTarget->getX_INLINE(), pTarget->getY_INLINE(), iDX, iDY);
+				if (pAdj == NULL) continue;
+				if (pAdj->getNumUnits() > 0) iOccupied++;
+				if (pAdj->isImpassable()) iImpassable++;
+				if (pAdj->isWater()) iWater++;
+				if (pAdj->isOwned() && pAdj->getTeam() != pUnit->getTeam()) iForeign++;
+				if (pAdj->isVisibleEnemyUnit(pUnit)) iEnemyUnits++;
+				if (pGroup->canMoveThrough(pAdj)) iCanEnter++;
+			}
+		}
+		char szEx[600];
+		sprintf(szEx, "  closefail unit=%s at=%d,%d group=%d units=%d fight=%d target=%d,%d impr=%s units_on=%d enemy_on=%d "
+			"danger=%d canAttackInto=%d adj: occupied=%d enemy=%d impassable=%d water=%d foreign=%d canMoveThrough=%d expanded=%d",
+			GC.getUnitInfo(pUnit->getUnitType()).getType(), pUnit->getX_INLINE(), pUnit->getY_INLINE(), pGroup->getID(),
+			pGroup->getNumUnits(), pGroup->canFight() ? 1 : 0, pTarget->getX_INLINE(), pTarget->getY_INLINE(),
+			pTarget->getImprovementType() != NO_IMPROVEMENT ? GC.getImprovementInfo(pTarget->getImprovementType()).getType() : "-",
+			pTarget->getNumUnits(), pTarget->isVisibleEnemyUnit(pUnit) ? 1 : 0,
+			GET_PLAYER(pUnit->getOwnerINLINE()).AI_getPlotDanger((CvPlot*)pTarget), pGroup->canMoveOrAttackInto((CvPlot*)pTarget) ? 1 : 0,
+			iOccupied, iEnemyUnits, iImpassable, iWater, iForeign, iCanEnter, iExpanded);
+		closeExamples().push_back(szEx);
+	}
+}
+
+CorePathCallerScope::CorePathCallerScope(void* pCaller, bool bReuse) : m_pCaller(pCaller), m_bReuse(bReuse), m_bFound(false)
+{
+	m_iStart = now();
+}
+
+CorePathCallerScope::~CorePathCallerScope()
+{
+	if (s_dwMainThread == 0 || GetCurrentThreadId() != s_dwMainThread)
+	{
+		return;
+	}
+	CallerStats& c = callers()[moduleRva(m_pCaller)];
+	c.calls++;
+	c.reuse += m_bReuse ? 1 : 0;
+	c.found += m_bFound ? 1 : 0;
+	c.ticks += now() - m_iStart;
+}
+
 void coreProfWriteTurn(int iTurn)
 {
 	CvString szDir = gDLL->getModName(true);
@@ -171,6 +288,25 @@ void coreProfWriteTurn(int iTurn)
 	{
 		fprintf(f, "  %.1f %.1f %d %s\n", toMs(used[i]->incl), toMs(used[i]->excl), used[i]->calls, used[i]->name.c_str());
 	}
+	std::vector<std::pair<unsigned int, CallerStats> > aCallers(callers().begin(), callers().end());
+	std::sort(aCallers.begin(), aCallers.end(), byTicks);
+	for (size_t i = 0; i < aCallers.size() && i < 60; i++)
+	{
+		fprintf(f, "  caller %X %d %d %d %.1f\n", aCallers[i].first, aCallers[i].second.calls, aCallers[i].second.reuse,
+			aCallers[i].second.found, toMs(aCallers[i].second.ticks));
+	}
+	callers().clear();
+	for (std::map<std::string, CloseStats>::const_iterator it = closeStats().begin(); it != closeStats().end(); ++it)
+	{
+		fprintf(f, "  close %s calls=%d expanded=%I64d ms=%.1f\n", it->first.c_str(), it->second.calls, it->second.expanded,
+			toMs(it->second.ticks));
+	}
+	closeStats().clear();
+	for (size_t i = 0; i < closeExamples().size(); i++)
+	{
+		fprintf(f, "%s\n", closeExamples()[i].c_str());
+	}
+	closeExamples().clear();
 	fclose(f);
 
 	for (size_t i = 0; i < slots().size(); i++)
