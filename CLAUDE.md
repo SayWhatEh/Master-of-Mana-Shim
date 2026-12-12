@@ -148,3 +148,6 @@ Manual play done (2026-12-11): ~500 turns, then ~800 turns on `JN20`, audit clea
 can't see (FINDINGS): map scripts' `CvRandom` (shim/pybind/exetypes.cpp), the exe's group block in the path
 callbacks (`coreGroupOf`), and a use-after-free in `CvPlayer::doGold` that the new heap turned into a crash.
 Expect more latent mod bugs of that last kind; fix them in Dev Source the way `acquireCity` copies unit lists.
+Phase 5 (2026-12-12): profiler, core pathfinder (new baseline, runs 99–102), path/AI speedups, buffered save
+writes, city/player AI speedups (FINDINGS "Phase 5"); turn 9.6 → 3.2 s with the profiler. **Release 1** built and
+tested (docs/RELEASES.md). The test folder now runs the release build; the oracle build is kept there as `*.dll.oracle`.
