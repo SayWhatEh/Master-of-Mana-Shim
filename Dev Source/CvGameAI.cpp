@@ -112,7 +112,7 @@ int CvGameAI::AI_turnsPercent(int iTurns, int iPercent)
 
 void CvGameAI::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvGame::read(pStream);
 
 	uint uiFlag=0;
@@ -124,7 +124,7 @@ void CvGameAI::read(FDataStreamBase* pStream)
 
 void CvGameAI::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvGame::write(pStream);
 
 	uint uiFlag=0;

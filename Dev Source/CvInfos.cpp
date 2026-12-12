@@ -52,7 +52,7 @@ CvInfoBase::~CvInfoBase()
 
 void CvInfoBase::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	reset();
 
 	pStream->Read(&m_bGraphicalOnly);
@@ -75,7 +75,7 @@ void CvInfoBase::read(FDataStreamBase* pStream)
 
 void CvInfoBase::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_bGraphicalOnly);
 /*************************************************************************************************/
 /**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
@@ -644,7 +644,7 @@ const WCHAR* CvHotkeyInfo::getHotKeyString() const				{return m_szHotKeyString;}
 /*************************************************************************************************/
 void CvHotkeyInfo::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(pStream);
 
 	uint uiFlag=0;
@@ -669,7 +669,7 @@ void CvHotkeyInfo::read(FDataStreamBase* pStream)
 
 void CvHotkeyInfo::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(pStream);
 
 	uint uiFlag = 0;
@@ -991,7 +991,7 @@ void CvDiplomacyResponse::setDiplomacyText(int i, CvString szText)
 
 void CvDiplomacyResponse::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	stream->Read(&uiFlag);		// flag for expansion
 
@@ -1020,7 +1020,7 @@ void CvDiplomacyResponse::read(FDataStreamBase* stream)
 
 void CvDiplomacyResponse::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	stream->Write(uiFlag);		// flag for expansion
 
@@ -1946,7 +1946,7 @@ bool CvTechInfo::isTerrainTrade(int i) const
 
 void CvTechInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -2061,7 +2061,7 @@ void CvTechInfo::read(FDataStreamBase* stream)
 
 void CvTechInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -4047,7 +4047,7 @@ bool CvPromotionInfo::isMakeEquipmentDurabilityValid(int i) const
 
 void CvPromotionInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -4328,7 +4328,7 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -6592,7 +6592,7 @@ int CvSpellInfo::getCorporationSupportMultiplier(int iCorporation) const
 
 void CvSpellInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -6727,7 +6727,7 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 
 void CvSpellInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -7405,7 +7405,7 @@ int CvAIPromotionSpecializationInfo::getPromotionValue(int i) const
 
 void CvAIPromotionSpecializationInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -7415,7 +7415,7 @@ void CvAIPromotionSpecializationInfo::read(FDataStreamBase* stream)
 
 void CvAIPromotionSpecializationInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -7651,7 +7651,7 @@ const TCHAR* CvAdventureInfo::getPyIsFinished() const
 
 void CvAdventureInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -7661,7 +7661,7 @@ void CvAdventureInfo::read(FDataStreamBase* stream)
 
 void CvAdventureInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -7955,7 +7955,7 @@ bool CvAdventureStepInfo::isPlunderGold() const { return m_bPlunderGold;}
 
 void CvAdventureStepInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -7965,7 +7965,7 @@ void CvAdventureStepInfo::read(FDataStreamBase* stream)
 
 void CvAdventureStepInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8184,7 +8184,7 @@ const TCHAR* CvManaschoolInfo::getPicture() const
 
 void CvManaschoolInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8194,7 +8194,7 @@ void CvManaschoolInfo::read(FDataStreamBase* stream)
 
 void CvManaschoolInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8354,7 +8354,7 @@ bool CvCombatAuraInfo::isPromotionRemove(int iPromotion) const { return m_pbProm
 
 void CvCombatAuraInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8364,7 +8364,7 @@ void CvCombatAuraInfo::read(FDataStreamBase* stream)
 
 void CvCombatAuraInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8498,7 +8498,7 @@ CvCombatAuraClassInfo::~CvCombatAuraClassInfo()
 
 void CvCombatAuraClassInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8508,7 +8508,7 @@ void CvCombatAuraClassInfo::read(FDataStreamBase* stream)
 
 void CvCombatAuraClassInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8574,7 +8574,7 @@ int CvEquipmentCategoryInfo::getMinLevel() const { return m_iMinLevel; }
 
 void CvEquipmentCategoryInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8584,7 +8584,7 @@ void CvEquipmentCategoryInfo::read(FDataStreamBase* stream)
 
 void CvEquipmentCategoryInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8647,7 +8647,7 @@ int CvDurabilityInfo::getValidByTier() const { return m_iValidByTier; }
 
 void CvDurabilityInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8657,7 +8657,7 @@ void CvDurabilityInfo::read(FDataStreamBase* stream)
 
 void CvDurabilityInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8729,7 +8729,7 @@ bool CvDungeonInfo::isLairResult(int iLairResult) const
 
 void CvDungeonInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8739,7 +8739,7 @@ void CvDungeonInfo::read(FDataStreamBase* stream)
 
 void CvDungeonInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8816,7 +8816,7 @@ int CvUnitCombatInfo::getWithdrawal() const { return m_iWithdrawal; }
 
 void CvUnitCombatInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8826,7 +8826,7 @@ void CvUnitCombatInfo::read(FDataStreamBase* stream)
 
 void CvUnitCombatInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -8928,7 +8928,7 @@ bool CvDungeonEventInfo::isPositive() const
 
 void CvDungeonEventInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -8938,7 +8938,7 @@ void CvDungeonEventInfo::read(FDataStreamBase* stream)
 
 void CvDungeonEventInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9037,7 +9037,7 @@ int  CvCityStateInfo::getNativeTerrain() const { return m_iNativeTerrain; }
 
 void CvCityStateInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9047,7 +9047,7 @@ void CvCityStateInfo::read(FDataStreamBase* stream)
 
 void CvCityStateInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9169,7 +9169,7 @@ bool CvPlaneInfo::isNoRiver() const
 
 void CvPlaneInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9179,7 +9179,7 @@ void CvPlaneInfo::read(FDataStreamBase* stream)
 
 void CvPlaneInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9390,7 +9390,7 @@ void CvTerrainClassInfo::setDefaultTerrainIndex(int i)
 
 void CvTerrainClassInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9400,7 +9400,7 @@ void CvTerrainClassInfo::read(FDataStreamBase* stream)
 
 void CvTerrainClassInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9501,7 +9501,7 @@ void CvFeatureClassInfo::setDefaultFeatureIndex(int i)
 
 void CvFeatureClassInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9511,7 +9511,7 @@ void CvFeatureClassInfo::read(FDataStreamBase* stream)
 
 void CvFeatureClassInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9615,7 +9615,7 @@ int  CvCitySpecializationInfo::getCommerceMultiplier(int iCommerce) const {retur
 
 void CvCitySpecializationInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9625,7 +9625,7 @@ void CvCitySpecializationInfo::read(FDataStreamBase* stream)
 
 void CvCitySpecializationInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -9711,7 +9711,7 @@ int CvLairResultInfo::getGameTurnMod() const { return m_iGameTurnMod;}
 int CvLairResultInfo::getWeight() const { return m_iWeight;}
 void CvLairResultInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -9721,7 +9721,7 @@ void CvLairResultInfo::read(FDataStreamBase* stream)
 
 void CvLairResultInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag = 0;
@@ -12432,7 +12432,7 @@ const CvArtInfoUnit* CvUnitInfo::getArtInfo(int i, EraTypes eEra, UnitArtStyleTy
 
 void CvUnitInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -12852,7 +12852,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 
 void CvUnitInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag=0;
@@ -15125,7 +15125,7 @@ int CvCivicInfo::getImprovementYieldChanges(int i, int j) const
 
 void CvCivicInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -15277,7 +15277,7 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 
 void CvCivicInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -15881,7 +15881,7 @@ const TCHAR* CvDiplomacyInfo::getDiplomacyText(int i, int j) const
 
 void CvDiplomacyInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -15903,7 +15903,7 @@ void CvDiplomacyInfo::read(FDataStreamBase* stream)
 
 void CvDiplomacyInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -18230,7 +18230,7 @@ const TCHAR* CvBuildingInfo::getMovie() const
 //
 void CvBuildingInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::read(stream);
 
 	uint uiFlag=0;
@@ -18635,7 +18635,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 //
 void CvBuildingInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvHotkeyInfo::write(stream);
 
 	uint uiFlag=0;
@@ -21207,7 +21207,7 @@ void CvCivilizationInfo::setDerivativeCiv(int iCiv)
 
 void CvCivilizationInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -21280,7 +21280,7 @@ void CvCivilizationInfo::read(FDataStreamBase* stream)
 
 void CvCivilizationInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -22541,7 +22541,7 @@ int CvHandicapInfo::isAIFreeTechs(int i) const
 
 void CvHandicapInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -22639,7 +22639,7 @@ void CvHandicapInfo::read(FDataStreamBase* stream)
 
 void CvHandicapInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -23975,7 +23975,7 @@ int CvImprovementBonusInfo::getYieldChange(int i) const
 
 void CvImprovementBonusInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -23995,7 +23995,7 @@ void CvImprovementBonusInfo::read(FDataStreamBase* stream)
 
 void CvImprovementBonusInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -24674,7 +24674,7 @@ void CvArtInfoImprovement::setShaderNIF(const TCHAR* szDesc)
 
 void CvImprovementInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -24825,7 +24825,7 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 
 void CvImprovementInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -25924,7 +25924,7 @@ const TCHAR* CvBonusInfo::getButton() const
 
 void CvBonusInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -26003,7 +26003,7 @@ void CvBonusInfo::read(FDataStreamBase* stream)
 
 void CvBonusInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -28618,7 +28618,7 @@ const TCHAR* CvLeaderHeadInfo::getLeaderHead() const
 
 void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -28812,7 +28812,7 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 
 void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -36437,7 +36437,7 @@ const TCHAR* CvDiplomacyTextInfo::getDiplomacyText(int i, int j) const
 
 void CvDiplomacyTextInfo::Response::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	stream->Read(&m_iNumDiplomacyText);
 
 	SAFE_DELETE_ARRAY(m_pbCivilizationTypes);
@@ -36463,7 +36463,7 @@ void CvDiplomacyTextInfo::Response::read(FDataStreamBase* stream)
 
 void CvDiplomacyTextInfo::Response::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	stream->Write(m_iNumDiplomacyText);
 
 	stream->Write(GC.getNumCivilizationInfos(), m_pbCivilizationTypes);
@@ -36475,7 +36475,7 @@ void CvDiplomacyTextInfo::Response::write(FDataStreamBase* stream)
 
 void CvDiplomacyTextInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -36495,7 +36495,7 @@ void CvDiplomacyTextInfo::read(FDataStreamBase* stream)
 
 void CvDiplomacyTextInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -38016,7 +38016,7 @@ const TCHAR* CvEventTriggerInfo::getEventArt() const
 
 void CvEventTriggerInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	int iNumElements;
 	int iElement;
 	CvWString szElement;
@@ -38229,7 +38229,7 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 
 void CvEventTriggerInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;
@@ -39795,7 +39795,7 @@ const wchar* CvEventInfo::getOtherPlayerPopup() const
 
 void CvEventInfo::read(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::read(stream);
 
 	uint uiFlag=0;
@@ -39962,7 +39962,7 @@ void CvEventInfo::read(FDataStreamBase* stream)
 
 void CvEventInfo::write(FDataStreamBase* stream)
 {
-	stream = coreStream(stream);   // the exe may pass its own stream (Phase 4.3)
+	stream = coreStream(stream); CoreStreamScope coreStreamScope_(stream);   // the exe may pass its own stream (Phase 4.3)
 	CvInfoBase::write(stream);
 
 	uint uiFlag=0;

@@ -2128,7 +2128,7 @@ void CvInitCore::resetAdvancedStartPoints()
 
 void CvInitCore::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiSaveFlag=0;
 	pStream->Read(&uiSaveFlag);		// flags for expansion (see SaveBits)
 
@@ -2256,7 +2256,7 @@ void CvInitCore::read(FDataStreamBase* pStream)
 
 void CvInitCore::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiSaveFlag=1;
 	pStream->Write(uiSaveFlag);		// flag for expansion, see SaveBits)
 /*************************************************************************************************/

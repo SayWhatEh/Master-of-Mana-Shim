@@ -7051,7 +7051,7 @@ bool CvTeam::isTurnActive() const
 
 void CvTeam::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// Init data before load
 	reset();
 
@@ -7186,7 +7186,7 @@ void CvTeam::read(FDataStreamBase* pStream)
 
 void CvTeam::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	int iI;
 
 	uint uiFlag = 0;

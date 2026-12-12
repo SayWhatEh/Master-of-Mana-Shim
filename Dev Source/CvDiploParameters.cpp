@@ -219,7 +219,7 @@ const wchar* CvDiploParameters::getChatText() const
 
 void CvDiploParameters::read(FDataStreamBase& streamIn)
 {
-	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
+	FDataStreamBase& stream = *coreStream(&streamIn); CoreStreamScope coreStreamScope_(&stream);   // the exe may pass its own stream (Phase 4.3)
 	int iType;
 	uint uiFlag=0;
 	stream.Read(&uiFlag);	// flags for expansion
@@ -248,7 +248,7 @@ void CvDiploParameters::read(FDataStreamBase& streamIn)
 
 void CvDiploParameters::write(FDataStreamBase& streamIn) const
 {
-	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
+	FDataStreamBase& stream = *coreStream(&streamIn); CoreStreamScope coreStreamScope_(&stream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=0;
 	stream.Write(uiFlag);		// flag for expansion
 

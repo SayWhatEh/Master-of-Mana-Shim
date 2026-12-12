@@ -130,7 +130,7 @@ void CvAIGroup::setID(int iID)
 
 void CvAIGroup::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	// Init data before load
 	reset();
 
@@ -166,7 +166,7 @@ void CvAIGroup::read(FDataStreamBase* pStream)
 
 void CvAIGroup::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	uint uiFlag=2;
 	pStream->Write(uiFlag);		// flag for expansion
 

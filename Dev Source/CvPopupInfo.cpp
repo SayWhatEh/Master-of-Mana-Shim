@@ -189,7 +189,7 @@ int CvPopupInfo::getNumPythonButtons() const
 
 void CvPopupInfo::read(FDataStreamBase& streamIn)
 {
-	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
+	FDataStreamBase& stream = *coreStream(&streamIn); CoreStreamScope coreStreamScope_(&stream);   // the exe may pass its own stream (Phase 4.3)
 	stream.Read(&m_iData1);
 	stream.Read(&m_iData2);
 	stream.Read(&m_iData3);
@@ -218,7 +218,7 @@ void CvPopupInfo::read(FDataStreamBase& streamIn)
 
 void CvPopupInfo::write(FDataStreamBase& streamIn) const
 {
-	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
+	FDataStreamBase& stream = *coreStream(&streamIn); CoreStreamScope coreStreamScope_(&stream);   // the exe may pass its own stream (Phase 4.3)
 	stream.Write(m_iData1);
 	stream.Write(m_iData2);
 	stream.Write(m_iData3);

@@ -27,7 +27,7 @@ void EventTriggeredData::setID(int iID)
 
 void EventTriggeredData::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read(&m_iId);
 	pStream->Read((int*)&m_eTrigger);
 	pStream->Read(&m_iTurn);
@@ -47,7 +47,7 @@ void EventTriggeredData::read(FDataStreamBase* pStream)
 
 void EventTriggeredData::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_iId);
 	pStream->Write(m_eTrigger);
 	pStream->Write(m_iTurn);
@@ -77,7 +77,7 @@ void VoteSelectionData::setID(int iID)
 
 void VoteSelectionData::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read(&iId);
 	pStream->Read((int*)&eVoteSource);
 	int iSize;
@@ -96,7 +96,7 @@ void VoteSelectionData::read(FDataStreamBase* pStream)
 
 void VoteSelectionData::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(iId);
 	pStream->Write(eVoteSource);
 	pStream->Write(aVoteOptions.size());
@@ -122,7 +122,7 @@ void VoteTriggeredData::setID(int iID)
 
 void VoteTriggeredData::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read(&iId);
 	pStream->Read((int*)&eVoteSource);
 	pStream->Read((int*)&kVoteOption.eVote);
@@ -134,7 +134,7 @@ void VoteTriggeredData::read(FDataStreamBase* pStream)
 
 void VoteTriggeredData::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(iId);
 	pStream->Write(eVoteSource);
 	pStream->Write(kVoteOption.eVote);
@@ -146,7 +146,7 @@ void VoteTriggeredData::write(FDataStreamBase* pStream)
 
 void PlotExtraYield::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
 	m_aeExtraYield.clear();
@@ -160,7 +160,7 @@ void PlotExtraYield::read(FDataStreamBase* pStream)
 
 void PlotExtraYield::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_iX);
 	pStream->Write(m_iY);
 	for (int i = 0; i < NUM_YIELD_TYPES; ++i)
@@ -171,7 +171,7 @@ void PlotExtraYield::write(FDataStreamBase* pStream)
 
 void PlotExtraCost::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read(&m_iX);
 	pStream->Read(&m_iY);
 	pStream->Read(&m_iCost);
@@ -179,7 +179,7 @@ void PlotExtraCost::read(FDataStreamBase* pStream)
 
 void PlotExtraCost::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(m_iX);
 	pStream->Write(m_iY);
 	pStream->Write(m_iCost);
@@ -187,7 +187,7 @@ void PlotExtraCost::write(FDataStreamBase* pStream)
 
 void BuildingYieldChange::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&eBuildingClass);
 	pStream->Read((int*)&eYield);
 	pStream->Read(&iChange);
@@ -195,7 +195,7 @@ void BuildingYieldChange::read(FDataStreamBase* pStream)
 
 void BuildingYieldChange::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(eBuildingClass);
 	pStream->Write(eYield);
 	pStream->Write(iChange);
@@ -203,7 +203,7 @@ void BuildingYieldChange::write(FDataStreamBase* pStream)
 
 void BuildingCommerceChange::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&eBuildingClass);
 	pStream->Read((int*)&eCommerce);
 	pStream->Read(&iChange);
@@ -216,7 +216,7 @@ void BuildingCommerceChange::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 void BuildingBonusChange::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Read((int*)&eBuildingClass);
 	pStream->Read((int*)&eBonus);
 	pStream->Read(&iChange);
@@ -224,7 +224,7 @@ void BuildingBonusChange::read(FDataStreamBase* pStream)
 
 void BuildingBonusChange::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(eBuildingClass);
 	pStream->Write(eBonus);
 	pStream->Write(iChange);
@@ -235,7 +235,7 @@ void BuildingBonusChange::write(FDataStreamBase* pStream)
 
 void BuildingCommerceChange::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	pStream->Write(eBuildingClass);
 	pStream->Write(eCommerce);
 	pStream->Write(iChange);

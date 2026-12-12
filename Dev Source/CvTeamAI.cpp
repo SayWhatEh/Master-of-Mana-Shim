@@ -3626,7 +3626,7 @@ int CvTeamAI::AI_teamCloseness(TeamTypes eIndex, int iMaxDistance) const
 
 void CvTeamAI::read(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvTeam::read(pStream);
 
 	uint uiFlag=0;
@@ -3677,7 +3677,7 @@ void CvTeamAI::read(FDataStreamBase* pStream)
 
 void CvTeamAI::write(FDataStreamBase* pStream)
 {
-	pStream = coreStream(pStream);   // the exe may pass its own stream (Phase 4.3)
+	pStream = coreStream(pStream); CoreStreamScope coreStreamScope_(pStream);   // the exe may pass its own stream (Phase 4.3)
 	CvTeam::write(pStream);
 
 	uint uiFlag=0;

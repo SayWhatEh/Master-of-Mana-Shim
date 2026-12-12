@@ -189,6 +189,16 @@ namespace python = boost::python;
 // exe's own object; the core may only use it through its adapter (shim/generated/core_ifaces.cpp). Idempotent.
 void* coreWrapIFace_FDataStreamBase(void* p);
 inline FDataStreamBase* coreStream(FDataStreamBase* p) { return (FDataStreamBase*)coreWrapIFace_FDataStreamBase(p); }
+// Phase 5 (FINDINGS): the core's stream adapter buffers plain writes; this guard at each function that wraps a stream
+// hands the buffer to the exe's stream when the outermost such function returns (before the exe uses the stream).
+void coreStreamEnter(FDataStreamBase* p);
+void coreStreamLeave(FDataStreamBase* p);
+struct CoreStreamScope
+{
+	FDataStreamBase* m_p;
+	explicit CoreStreamScope(FDataStreamBase* p) : m_p(p) { coreStreamEnter(p); }
+	~CoreStreamScope() { coreStreamLeave(m_p); }
+};
 #include "FFreeListArrayBase.h"
 #include "FFreeListTrashArray.h"
 #include "FFreeListArray.h"

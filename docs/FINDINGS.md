@@ -371,6 +371,35 @@ Also seen once (run start before 103): a fault at startup in XML loading (`SetGl
 <CvTerrainInfo>`, a heap error in the exe's `delMemArray`). The same build started fine on the next try; first
 such fault in 87 starts of the test folder. Watch for it.
 
+## Phase 5: buffered save writes (2026-12-12)
+
+Autosave took 0.44 s a turn, 0.30 s of it in 1.9 M separate `FDataStreamBase::Write` calls: the core writes
+a save value by value, and each value was one call through the stream wrapper into the exe.
+
+Change: the core-side stream adapter (`tools/gen_ifaces.py`, `STREAM_CLASS`) keeps a 64 KB buffer.
+- Single-value `Write`s and array `Write`s up to 32 KB append to it.
+- Every other method (strings, reads, position queries, larger arrays) flushes first, so the exe sees the
+  same bytes in the same order.
+- A flush is one `Write(int, const byte[])` call into the exe.
+- The buffer is also flushed when a pool slot is re-pointed, when the exe pointer is unwrapped, and when
+  the outermost core function that wrapped the stream returns.
+- That last case uses `CoreStreamScope` (`CvGameCoreDLL.h`). The script added it after all 249
+  `coreStream(...)` sites in Dev Source, so nothing is left in the buffer when control goes back to the exe.
+
+Result (runs 111, 112, log tag `2eddc71` plus this change):
+- **Game:** identical to the baseline (99–110) and to each other.
+- **Saves:** autosaves for turns 980/985/989 were unpacked (24 zlib chunks, ~35 MB) and compared with the
+  old build's (run 110). The headers match, and so do the decompressed lengths. The few hundred differing
+  bytes all sit in fields that also differ between the two runs of the new build: offset 20, two values
+  near 14.4 K, scattered fields from ~7.5 MB on, and the 32-byte checksum at the end of the file.
+  No byte differs only because of the build.
+- **Writes:** 1.89 M calls / 306 ms → 53 K flushes / 222 ms. The rest is the exe's own handling of the
+  bytes.
+- **Autosave:** 443 → 312 ms.
+- **Turn:** 3.88 → 3.75 s (profiler on).
+- **Still unbuffered:** `WriteString` (134 K calls, 75 ms a turn). It could get the same treatment by
+  writing its exe format (length + characters) into the buffer, but that format would need checking first.
+
 ## Phase 5: profiler (2026-12-11)
 
 `Dev Source/CoreProfile.h/.cpp` (oracle builds only): `CORE_PROF("name")` scopes record calls, inclusive and

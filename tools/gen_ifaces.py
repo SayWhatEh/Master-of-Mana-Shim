@@ -59,6 +59,7 @@ def declare(t, name):
 STREAM_HEADER = "FDataStreamBase.h"
 STREAM_CLASS = "FDataStreamBase"
 STREAM_POOL = 8
+g_stream_write_bytes_k = [None]   # entry of FDataStreamBase::Write(int, const byte[]) (Phase 5 buffering)
 
 
 def collect(src):
@@ -294,8 +295,18 @@ def main():
         ms = virtuals(c)
         summary.append((cn, len(ms)))
         counted = cn == STREAM_CLASS
-        core_cls.append(f"class CoreW_{cn} : public {cn}\n{{\npublic:\n\tvoid* m_p;   // the exe's object\n"
-                        f"\tCoreW_{cn}() : m_p(0) {{}}\n")
+        if cn == STREAM_CLASS:
+            # Phase 5 (FINDINGS): plain writes (values and arrays of them) are collected and handed to the exe's
+            # stream as one Write(count, bytes) call: on any other method, when the buffer fills, when the adapter
+            # is unwrapped or re-pointed, and when the outermost core function using the stream returns
+            # (CoreStreamScope). The exe's stream writes such values as their raw bytes.
+            core_cls.append(f"class CoreW_{cn} : public {cn}\n{{\npublic:\n\tvoid* m_p;   // the exe's object\n"
+                            f"\tenum {{ BUF = 65536 }};\n\tmutable char m_buf[BUF];\n\tmutable int m_n;\n\tint m_iDepth;\n"
+                            f"\tCoreW_{cn}() : m_p(0), m_n(0), m_iDepth(0) {{}}\n\tvoid coreFlush() const;\n"
+                            f"\tvoid coreAppend(const void* p, int n) {{ if (m_n + n > BUF) coreFlush(); memcpy(m_buf + m_n, p, n); m_n += n; }}\n")
+        else:
+            core_cls.append(f"class CoreW_{cn} : public {cn}\n{{\npublic:\n\tvoid* m_p;   // the exe's object\n"
+                            f"\tCoreW_{cn}() : m_p(0) {{}}\n")
         for m in ms:
             ps = list(m.get_arguments())
             where = f"iface {cn}::{m.spelling}"
@@ -426,6 +437,16 @@ def main():
                        "GetStartX": "g_pCorePathActive->getStartX()", "GetStartY": "g_pCorePathActive->getStartY()",
                        "GetDestX": "g_pCorePathActive->getDestX()", "GetDestY": "g_pCorePathActive->getDestY()"}[m.spelling]
                 cbody = f"if (corePathOwns(a0)) return {own}; " + cbody
+            if cn == STREAM_CLASS:
+                if m.spelling == "Write" and len(ps) == 1:
+                    cbody = "coreAppend(&a0, (int)sizeof(a0));"
+                elif m.spelling == "Write" and len(ps) == 2:
+                    if "unsigned char a1[]" in mdecl:   # Write(int count, const byte values[])
+                        g_stream_write_bytes_k[0] = K
+                    cbody = ("int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); " + cbody + " } "
+                             "else if (n > 0) coreAppend(a1, n);")
+                else:
+                    cbody = "coreFlush(); " + cbody
             core_cls.append(f"\tvirtual {rts} {m.spelling}({mdecl}){const} {{ {cbody} }}\n")
             shim_fns.append(f"// {cn}::{m.spelling}\nextern \"C\" {cret} __cdecl shimif_{K}("
                             + ", ".join(["void* self"] + sparams) + ")\n"
@@ -437,6 +458,7 @@ def main():
     sig_val = int(hashlib.sha1("\n".join(sig).encode()).hexdigest()[:8], 16) & 0x7fffffff
 
     # ---------------- shim side ----------------
+    assert g_stream_write_bytes_k[0] is not None, "FDataStreamBase::Write(int, const byte[]) not found"
     out = [f"// {hdr}\n// Shim side of the core -> exe interface bridge: C entry points calling the exe's virtuals.\n"
            "// See tools/gen_ifaces.py.\n",
            '#include "CvGameCoreDLL.h"\n',
@@ -500,11 +522,22 @@ def main():
                 f"\t\tif (p == (void*)static_cast<{cn}*>(&s_w_{cn}[i])) return p;   // already ours\n"
                 f"\t\tif (s_w_{cn}[i].m_p == p) return static_cast<{cn}*>(&s_w_{cn}[i]);\n\t}}\n"
                 f"\tCoreW_{cn}& w = s_w_{cn}[s_wNext_{cn}];\n\ts_wNext_{cn} = (s_wNext_{cn} + 1) % {STREAM_POOL};\n"
+                f"\tw.coreFlush();   // its old stream gets what is still buffered\n\tw.m_iDepth = 0;\n"
                 f"\tw.m_p = p;\n\treturn static_cast<{cn}*>(&w);\n}}\n"
                 f"void* coreUnwrapIFace_{cn}(const void* p)\n{{\n"
                 f"\tfor (int i = 0; i < {STREAM_POOL}; ++i)\n"
-                f"\t\tif (p == (const void*)static_cast<{cn}*>(&s_w_{cn}[i])) return s_w_{cn}[i].m_p;\n"
-                f"\treturn (void*)p;\n}}\n\n")
+                f"\t\tif (p == (const void*)static_cast<{cn}*>(&s_w_{cn}[i])) {{ s_w_{cn}[i].coreFlush(); return s_w_{cn}[i].m_p; }}\n"
+                f"\treturn (void*)p;\n}}\n"
+                f"void CoreW_{cn}::coreFlush() const\n{{\n\tif (m_n == 0 || m_p == 0) return;\n"
+                f"\tCORE_PROF(\"iface FDataStreamBase::Write (buffered)\");\n"
+                f"\t((void (__cdecl*)(void*, int, const byte*))coreIfFn({g_stream_write_bytes_k[0]}))(m_p, m_n, (const byte*)m_buf);\n"
+                f"\tm_n = 0;\n}}\n"
+                f"static CoreW_{cn}* coreStreamAdapter(FDataStreamBase* p)\n{{\n"
+                f"\tfor (int i = 0; i < {STREAM_POOL}; ++i)\n"
+                f"\t\tif (p == static_cast<{cn}*>(&s_w_{cn}[i])) return &s_w_{cn}[i];\n\treturn 0;\n}}\n"
+                f"void coreStreamEnter(FDataStreamBase* p) {{ CoreW_{cn}* w = coreStreamAdapter(p); if (w) ++w->m_iDepth; }}\n"
+                f"void coreStreamLeave(FDataStreamBase* p)\n{{\n\tCoreW_{cn}* w = coreStreamAdapter(p);\n"
+                f"\tif (w && --w->m_iDepth <= 0) {{ w->m_iDepth = 0; w->coreFlush(); }}\n}}\n\n")
             continue
         co.append(f"// One adapter per interface class (the exe's interfaces are singletons; re-pointed if not).\n"
                   f"static CoreW_{cn} s_w_{cn};\n"

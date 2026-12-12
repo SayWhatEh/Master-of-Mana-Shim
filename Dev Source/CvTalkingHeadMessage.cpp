@@ -28,7 +28,7 @@ CvTalkingHeadMessage::~CvTalkingHeadMessage(void)
 
 void CvTalkingHeadMessage::read(FDataStreamBase& streamIn)
 {
-	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
+	FDataStreamBase& stream = *coreStream(&streamIn); CoreStreamScope coreStreamScope_(&stream);   // the exe may pass its own stream (Phase 4.3)
 	stream.ReadString(m_szDescription);
 	stream.ReadString(m_szSound);
 	stream.ReadString(m_szIcon);
@@ -53,7 +53,7 @@ void CvTalkingHeadMessage::read(FDataStreamBase& streamIn)
 
 void CvTalkingHeadMessage::write(FDataStreamBase& streamIn) const
 {
-	FDataStreamBase& stream = *coreStream(&streamIn);   // the exe may pass its own stream (Phase 4.3)
+	FDataStreamBase& stream = *coreStream(&streamIn); CoreStreamScope coreStreamScope_(&stream);   // the exe may pass its own stream (Phase 4.3)
 	stream.WriteString(m_szDescription);
 	stream.WriteString(m_szSound);
 	stream.WriteString(m_szIcon);

@@ -64,75 +64,81 @@ class CoreW_FDataStreamBase : public FDataStreamBase
 {
 public:
 	void* m_p;   // the exe's object
-	CoreW_FDataStreamBase() : m_p(0) {}
-	virtual void Rewind() { CORE_PROF("iface FDataStreamBase::Rewind"); ((void (__cdecl*)(void*))coreIfFn(0))(m_p);  }
-	virtual bool AtEnd() { CORE_PROF("iface FDataStreamBase::AtEnd"); bool r = ((bool (__cdecl*)(void*))coreIfFn(1))(m_p); return r; }
-	virtual void FastFwd() { CORE_PROF("iface FDataStreamBase::FastFwd"); ((void (__cdecl*)(void*))coreIfFn(2))(m_p);  }
-	virtual unsigned int GetPosition() const { CORE_PROF("iface FDataStreamBase::GetPosition"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(3))(m_p); return r; }
-	virtual void SetPosition(unsigned int a0) { CORE_PROF("iface FDataStreamBase::SetPosition"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(4))(m_p, a0);  }
-	virtual void Truncate() { CORE_PROF("iface FDataStreamBase::Truncate"); ((void (__cdecl*)(void*))coreIfFn(5))(m_p);  }
-	virtual void Flush() { CORE_PROF("iface FDataStreamBase::Flush"); ((void (__cdecl*)(void*))coreIfFn(6))(m_p);  }
-	virtual unsigned int GetEOF() const { CORE_PROF("iface FDataStreamBase::GetEOF"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(7))(m_p); return r; }
-	virtual unsigned int GetSizeLeft() const { CORE_PROF("iface FDataStreamBase::GetSizeLeft"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(8))(m_p); return r; }
-	virtual void CopyToMem(void * a0) { ((void (__cdecl*)(void*, void *))coreIfFn(9))(m_p, a0);  }
-	virtual unsigned int WriteString(const unsigned short * a0) { CORE_PROF("iface FDataStreamBase::WriteString"); unsigned int r = ((unsigned int (__cdecl*)(void*, const unsigned short *))coreIfFn(10))(m_p, a0); return r; }
-	virtual unsigned int WriteString(const char * a0) { CORE_PROF("iface FDataStreamBase::WriteString"); unsigned int r = ((unsigned int (__cdecl*)(void*, const char *))coreIfFn(11))(m_p, a0); return r; }
-	virtual unsigned int WriteString(const std::basic_string<char> & a0) { CORE_PROF("iface FDataStreamBase::WriteString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(12))(m_p, p0, n0); return r; }
-	virtual unsigned int WriteString(const std::basic_string<unsigned short> & a0) { CORE_PROF("iface FDataStreamBase::WriteString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(13))(m_p, p0, n0); return r; }
-	virtual unsigned int WriteString(int a0, std::basic_string<char> a1[]) { CORE_PROF("iface FDataStreamBase::WriteString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(14))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual unsigned int WriteString(int a0, std::basic_string<unsigned short> a1[]) { CORE_PROF("iface FDataStreamBase::WriteString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(15))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual unsigned int ReadString(char * a0) { CORE_PROF("iface FDataStreamBase::ReadString"); unsigned int r = ((unsigned int (__cdecl*)(void*, char *))coreIfFn(16))(m_p, a0); return r; }
-	virtual unsigned int ReadString(unsigned short * a0) { CORE_PROF("iface FDataStreamBase::ReadString"); unsigned int r = ((unsigned int (__cdecl*)(void*, unsigned short *))coreIfFn(17))(m_p, a0); return r; }
-	virtual unsigned int ReadString(std::basic_string<char> & a0) { CORE_PROF("iface FDataStreamBase::ReadString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkA, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(18))(m_p, p0, n0, s0); return r; }
-	virtual unsigned int ReadString(std::basic_string<unsigned short> & a0) { CORE_PROF("iface FDataStreamBase::ReadString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkW, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(19))(m_p, p0, n0, s0); return r; }
-	virtual unsigned int ReadString(int a0, std::basic_string<char> a1[]) { CORE_PROF("iface FDataStreamBase::ReadString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(20))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual unsigned int ReadString(int a0, std::basic_string<unsigned short> a1[]) { CORE_PROF("iface FDataStreamBase::ReadString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(21))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
-	virtual char * ReadString() { CORE_PROF("iface FDataStreamBase::ReadString"); char * r = ((char * (__cdecl*)(void*))coreIfFn(22))(m_p); return r; }
-	virtual unsigned short * ReadWideString() { CORE_PROF("iface FDataStreamBase::ReadWideString"); unsigned short * r = ((unsigned short * (__cdecl*)(void*))coreIfFn(23))(m_p); return r; }
-	virtual void Read(char * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, char *))coreIfFn(24))(m_p, a0);  }
-	virtual void Read(unsigned char * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned char *))coreIfFn(25))(m_p, a0);  }
-	virtual void Read(int a0, char a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, char*))coreIfFn(26))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned char a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, byte*))coreIfFn(27))(m_p, a0, a1);  }
-	virtual void Read(bool * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, bool *))coreIfFn(28))(m_p, a0);  }
-	virtual void Read(int a0, bool a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, bool*))coreIfFn(29))(m_p, a0, a1);  }
-	virtual void Read(short * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, short *))coreIfFn(30))(m_p, a0);  }
-	virtual void Read(unsigned short * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned short *))coreIfFn(31))(m_p, a0);  }
-	virtual void Read(int a0, short a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, short*))coreIfFn(32))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned short a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned short*))coreIfFn(33))(m_p, a0, a1);  }
-	virtual void Read(int * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int *))coreIfFn(34))(m_p, a0);  }
-	virtual void Read(unsigned int * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned int *))coreIfFn(35))(m_p, a0);  }
-	virtual void Read(int a0, int a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, int*))coreIfFn(36))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned int a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned int*))coreIfFn(37))(m_p, a0, a1);  }
-	virtual void Read(long * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, long *))coreIfFn(38))(m_p, a0);  }
-	virtual void Read(unsigned long * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned long *))coreIfFn(39))(m_p, a0);  }
-	virtual void Read(int a0, long a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, long*))coreIfFn(40))(m_p, a0, a1);  }
-	virtual void Read(int a0, unsigned long a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned long*))coreIfFn(41))(m_p, a0, a1);  }
-	virtual void Read(float * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, float *))coreIfFn(42))(m_p, a0);  }
-	virtual void Read(int a0, float a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, float*))coreIfFn(43))(m_p, a0, a1);  }
-	virtual void Read(double * a0) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, double *))coreIfFn(44))(m_p, a0);  }
-	virtual void Read(int a0, double a1[]) { CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, double*))coreIfFn(45))(m_p, a0, a1);  }
-	virtual void Write(char a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, char))coreIfFn(46))(m_p, a0);  }
-	virtual void Write(unsigned char a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned char))coreIfFn(47))(m_p, a0);  }
-	virtual void Write(int a0, const char a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const char*))coreIfFn(48))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned char a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const byte*))coreIfFn(49))(m_p, a0, a1);  }
-	virtual void Write(bool a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, bool))coreIfFn(50))(m_p, a0);  }
-	virtual void Write(int a0, const bool a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const bool*))coreIfFn(51))(m_p, a0, a1);  }
-	virtual void Write(short a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, short))coreIfFn(52))(m_p, a0);  }
-	virtual void Write(unsigned short a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned short))coreIfFn(53))(m_p, a0);  }
-	virtual void Write(int a0, const short a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const short*))coreIfFn(54))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned short a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned short*))coreIfFn(55))(m_p, a0, a1);  }
-	virtual void Write(int a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int))coreIfFn(56))(m_p, a0);  }
-	virtual void Write(unsigned int a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(57))(m_p, a0);  }
-	virtual void Write(int a0, const int a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const int*))coreIfFn(58))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned int a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned int*))coreIfFn(59))(m_p, a0, a1);  }
-	virtual void Write(long a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, long))coreIfFn(60))(m_p, a0);  }
-	virtual void Write(unsigned long a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, unsigned long))coreIfFn(61))(m_p, a0);  }
-	virtual void Write(int a0, const long a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const long*))coreIfFn(62))(m_p, a0, a1);  }
-	virtual void Write(int a0, const unsigned long a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned long*))coreIfFn(63))(m_p, a0, a1);  }
-	virtual void Write(float a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, float))coreIfFn(64))(m_p, a0);  }
-	virtual void Write(int a0, const float a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const float*))coreIfFn(65))(m_p, a0, a1);  }
-	virtual void Write(double a0) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, double))coreIfFn(66))(m_p, a0);  }
-	virtual void Write(int a0, const double a1[]) { CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const double*))coreIfFn(67))(m_p, a0, a1);  }
+	enum { BUF = 65536 };
+	mutable char m_buf[BUF];
+	mutable int m_n;
+	int m_iDepth;
+	CoreW_FDataStreamBase() : m_p(0), m_n(0), m_iDepth(0) {}
+	void coreFlush() const;
+	void coreAppend(const void* p, int n) { if (m_n + n > BUF) coreFlush(); memcpy(m_buf + m_n, p, n); m_n += n; }
+	virtual void Rewind() { coreFlush(); CORE_PROF("iface FDataStreamBase::Rewind"); ((void (__cdecl*)(void*))coreIfFn(0))(m_p);  }
+	virtual bool AtEnd() { coreFlush(); CORE_PROF("iface FDataStreamBase::AtEnd"); bool r = ((bool (__cdecl*)(void*))coreIfFn(1))(m_p); return r; }
+	virtual void FastFwd() { coreFlush(); CORE_PROF("iface FDataStreamBase::FastFwd"); ((void (__cdecl*)(void*))coreIfFn(2))(m_p);  }
+	virtual unsigned int GetPosition() const { coreFlush(); CORE_PROF("iface FDataStreamBase::GetPosition"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(3))(m_p); return r; }
+	virtual void SetPosition(unsigned int a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::SetPosition"); ((void (__cdecl*)(void*, unsigned int))coreIfFn(4))(m_p, a0);  }
+	virtual void Truncate() { coreFlush(); CORE_PROF("iface FDataStreamBase::Truncate"); ((void (__cdecl*)(void*))coreIfFn(5))(m_p);  }
+	virtual void Flush() { coreFlush(); CORE_PROF("iface FDataStreamBase::Flush"); ((void (__cdecl*)(void*))coreIfFn(6))(m_p);  }
+	virtual unsigned int GetEOF() const { coreFlush(); CORE_PROF("iface FDataStreamBase::GetEOF"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(7))(m_p); return r; }
+	virtual unsigned int GetSizeLeft() const { coreFlush(); CORE_PROF("iface FDataStreamBase::GetSizeLeft"); unsigned int r = ((unsigned int (__cdecl*)(void*))coreIfFn(8))(m_p); return r; }
+	virtual void CopyToMem(void * a0) { coreFlush(); ((void (__cdecl*)(void*, void *))coreIfFn(9))(m_p, a0);  }
+	virtual unsigned int WriteString(const unsigned short * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::WriteString"); unsigned int r = ((unsigned int (__cdecl*)(void*, const unsigned short *))coreIfFn(10))(m_p, a0); return r; }
+	virtual unsigned int WriteString(const char * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::WriteString"); unsigned int r = ((unsigned int (__cdecl*)(void*, const char *))coreIfFn(11))(m_p, a0); return r; }
+	virtual unsigned int WriteString(const std::basic_string<char> & a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::WriteString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(12))(m_p, p0, n0); return r; }
+	virtual unsigned int WriteString(const std::basic_string<unsigned short> & a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::WriteString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int))coreIfFn(13))(m_p, p0, n0); return r; }
+	virtual unsigned int WriteString(int a0, std::basic_string<char> a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::WriteString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(14))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual unsigned int WriteString(int a0, std::basic_string<unsigned short> a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::WriteString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(15))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual unsigned int ReadString(char * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadString"); unsigned int r = ((unsigned int (__cdecl*)(void*, char *))coreIfFn(16))(m_p, a0); return r; }
+	virtual unsigned int ReadString(unsigned short * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadString"); unsigned int r = ((unsigned int (__cdecl*)(void*, unsigned short *))coreIfFn(17))(m_p, a0); return r; }
+	virtual unsigned int ReadString(std::basic_string<char> & a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkA, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(18))(m_p, p0, n0, s0); return r; }
+	virtual unsigned int ReadString(std::basic_string<unsigned short> & a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadString"); const void* p0 = (const void*)a0.c_str(); int n0 = (int)a0.size(); ShimStrSink s0 = { &coreStrSinkW, (void*)&a0 }; unsigned int r = ((unsigned int (__cdecl*)(void*, const void*, int, ShimStrSink))coreIfFn(19))(m_p, p0, n0, s0); return r; }
+	virtual unsigned int ReadString(int a0, std::basic_string<char> a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<char> >::put(w1, a1[i]); CoreStrArr< std::basic_string<char> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<char> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(20))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual unsigned int ReadString(int a0, std::basic_string<unsigned short> a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadString"); ShimSerW w1; for (int i = 0; i < a0; ++i) ShimSerT< std::basic_string<unsigned short> >::put(w1, a1[i]); CoreStrArr< std::basic_string<unsigned short> > c1 = { a1, a0 }; ShimStrSink s1 = { &CoreStrArr< std::basic_string<unsigned short> >::sink, &c1 }; unsigned int r = ((unsigned int (__cdecl*)(void*, int, const void*, int, ShimStrSink))coreIfFn(21))(m_p, a0, w1.b.empty() ? (const void*)"" : (const void*)&w1.b[0], (int)w1.b.size(), s1); return r; }
+	virtual char * ReadString() { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadString"); char * r = ((char * (__cdecl*)(void*))coreIfFn(22))(m_p); return r; }
+	virtual unsigned short * ReadWideString() { coreFlush(); CORE_PROF("iface FDataStreamBase::ReadWideString"); unsigned short * r = ((unsigned short * (__cdecl*)(void*))coreIfFn(23))(m_p); return r; }
+	virtual void Read(char * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, char *))coreIfFn(24))(m_p, a0);  }
+	virtual void Read(unsigned char * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned char *))coreIfFn(25))(m_p, a0);  }
+	virtual void Read(int a0, char a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, char*))coreIfFn(26))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned char a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, byte*))coreIfFn(27))(m_p, a0, a1);  }
+	virtual void Read(bool * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, bool *))coreIfFn(28))(m_p, a0);  }
+	virtual void Read(int a0, bool a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, bool*))coreIfFn(29))(m_p, a0, a1);  }
+	virtual void Read(short * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, short *))coreIfFn(30))(m_p, a0);  }
+	virtual void Read(unsigned short * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned short *))coreIfFn(31))(m_p, a0);  }
+	virtual void Read(int a0, short a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, short*))coreIfFn(32))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned short a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned short*))coreIfFn(33))(m_p, a0, a1);  }
+	virtual void Read(int * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int *))coreIfFn(34))(m_p, a0);  }
+	virtual void Read(unsigned int * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned int *))coreIfFn(35))(m_p, a0);  }
+	virtual void Read(int a0, int a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, int*))coreIfFn(36))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned int a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned int*))coreIfFn(37))(m_p, a0, a1);  }
+	virtual void Read(long * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, long *))coreIfFn(38))(m_p, a0);  }
+	virtual void Read(unsigned long * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, unsigned long *))coreIfFn(39))(m_p, a0);  }
+	virtual void Read(int a0, long a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, long*))coreIfFn(40))(m_p, a0, a1);  }
+	virtual void Read(int a0, unsigned long a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, unsigned long*))coreIfFn(41))(m_p, a0, a1);  }
+	virtual void Read(float * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, float *))coreIfFn(42))(m_p, a0);  }
+	virtual void Read(int a0, float a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, float*))coreIfFn(43))(m_p, a0, a1);  }
+	virtual void Read(double * a0) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, double *))coreIfFn(44))(m_p, a0);  }
+	virtual void Read(int a0, double a1[]) { coreFlush(); CORE_PROF("iface FDataStreamBase::Read"); ((void (__cdecl*)(void*, int, double*))coreIfFn(45))(m_p, a0, a1);  }
+	virtual void Write(char a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(unsigned char a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(int a0, const char a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const char*))coreIfFn(48))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(int a0, const unsigned char a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const byte*))coreIfFn(49))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(bool a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(int a0, const bool a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const bool*))coreIfFn(51))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(short a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(unsigned short a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(int a0, const short a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const short*))coreIfFn(54))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(int a0, const unsigned short a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned short*))coreIfFn(55))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(int a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(unsigned int a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(int a0, const int a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const int*))coreIfFn(58))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(int a0, const unsigned int a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned int*))coreIfFn(59))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(long a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(unsigned long a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(int a0, const long a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const long*))coreIfFn(62))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(int a0, const unsigned long a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const unsigned long*))coreIfFn(63))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(float a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(int a0, const float a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const float*))coreIfFn(65))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
+	virtual void Write(double a0) { coreAppend(&a0, (int)sizeof(a0)); }
+	virtual void Write(int a0, const double a1[]) { int n = a0 * (int)sizeof(*a1); if (n > BUF / 2) { coreFlush(); CORE_PROF("iface FDataStreamBase::Write"); ((void (__cdecl*)(void*, int, const double*))coreIfFn(67))(m_p, a0, a1);  } else if (n > 0) coreAppend(a1, n); }
 };
 
 class CoreW_CvDLLUtilityIFaceBase : public CvDLLUtilityIFaceBase
@@ -918,14 +924,35 @@ void* coreWrapIFace_FDataStreamBase(void* p)
 	}
 	CoreW_FDataStreamBase& w = s_w_FDataStreamBase[s_wNext_FDataStreamBase];
 	s_wNext_FDataStreamBase = (s_wNext_FDataStreamBase + 1) % 8;
+	w.coreFlush();   // its old stream gets what is still buffered
+	w.m_iDepth = 0;
 	w.m_p = p;
 	return static_cast<FDataStreamBase*>(&w);
 }
 void* coreUnwrapIFace_FDataStreamBase(const void* p)
 {
 	for (int i = 0; i < 8; ++i)
-		if (p == (const void*)static_cast<FDataStreamBase*>(&s_w_FDataStreamBase[i])) return s_w_FDataStreamBase[i].m_p;
+		if (p == (const void*)static_cast<FDataStreamBase*>(&s_w_FDataStreamBase[i])) { s_w_FDataStreamBase[i].coreFlush(); return s_w_FDataStreamBase[i].m_p; }
 	return (void*)p;
+}
+void CoreW_FDataStreamBase::coreFlush() const
+{
+	if (m_n == 0 || m_p == 0) return;
+	CORE_PROF("iface FDataStreamBase::Write (buffered)");
+	((void (__cdecl*)(void*, int, const byte*))coreIfFn(49))(m_p, m_n, (const byte*)m_buf);
+	m_n = 0;
+}
+static CoreW_FDataStreamBase* coreStreamAdapter(FDataStreamBase* p)
+{
+	for (int i = 0; i < 8; ++i)
+		if (p == static_cast<FDataStreamBase*>(&s_w_FDataStreamBase[i])) return &s_w_FDataStreamBase[i];
+	return 0;
+}
+void coreStreamEnter(FDataStreamBase* p) { CoreW_FDataStreamBase* w = coreStreamAdapter(p); if (w) ++w->m_iDepth; }
+void coreStreamLeave(FDataStreamBase* p)
+{
+	CoreW_FDataStreamBase* w = coreStreamAdapter(p);
+	if (w && --w->m_iDepth <= 0) { w->m_iDepth = 0; w->coreFlush(); }
 }
 
 // One adapter per interface class (the exe's interfaces are singletons; re-pointed if not).
