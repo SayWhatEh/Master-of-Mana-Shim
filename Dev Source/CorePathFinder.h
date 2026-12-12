@@ -59,6 +59,27 @@ private:
 	void linkChild(FAStarNode* pParent, int iX, int iY);
 	void updateParents(FAStarNode* pNode);
 
+	// The open list is a binary heap of (f, insertion number) entries: smallest f first and, among equal f, the newest
+	// first unless bTieAfter. That is the same order A* Explorer's sorted list gives (it inserts before the first node
+	// of equal or larger f), at O(log n) instead of O(n). A node that is re-inserted gets a new number; entries whose
+	// number no longer matches the node's (or whose node left the open list) are skipped when popped.
+	struct OpenEntry
+	{
+		int iTotalCost;
+		int iHeuristicCost;
+		unsigned int uSeq;
+		FAStarNode* pNode;
+	};
+	struct OpenAfter
+	{
+		const CorePathVariant* pVariant;
+		bool operator()(const OpenEntry& a, const OpenEntry& b) const;   // a comes after b
+	};
+	std::vector<OpenEntry> m_aOpen;
+	std::vector<unsigned int> m_auSeq;   // per plot: the insertion number of its live open entry
+	unsigned int m_uNextSeq;
+	FAStarNode* popOpen();
+
 	std::vector<FAStarNode> m_aNodes;   // one per plot
 	std::vector<int> m_aiStamp;         // m_aNodes[i] belongs to the current search if m_aiStamp[i] == m_iStamp
 	int m_iStamp;

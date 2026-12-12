@@ -14,16 +14,20 @@
 
 namespace
 {
-	// Rounds 1-5 (FINDINGS): M6 (dx outer ascending, dy descending) leaves 9 fresh route mismatches, all where the
-	// exe's preference flips between the west and east side: an order around the plot. Round 6: the 8 starting points.
-	const int NUM_VARIANTS = 9;
+	// Rounds 1-6 (FINDINGS): M6 is in use. Round 7: how much work each search does (callback calls and time).
+	const int NUM_VARIANTS = 1;
 	const CorePathVariant s_aVariants[NUM_VARIANTS] =
 	{
 		{ false, 6, true, false, 0 },
-		{ false, 10, true, false, 0 }, { false, 11, true, false, 0 }, { false, 12, true, false, 0 }, { false, 13, true, false, 0 },
-		{ false, 14, true, false, 0 }, { false, 15, true, false, 0 }, { false, 16, true, false, 0 }, { false, 17, true, false, 0 },
 	};
-	const char* s_aszVariant[NUM_VARIANTS] = { "M6", "R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7" };
+	const char* s_aszVariant[NUM_VARIANTS] = { "M6" };
+
+	// Callback calls and time: [0] the exe's searches, [1] the core's.
+	__int64 s_aiCalls[2][5];
+	__int64 s_aiTicks[2];
+	int s_aiStartCalls[5];
+	__int64 s_iExeStart;
+	__int64 ticks() { LARGE_INTEGER t; QueryPerformanceCounter(&t); return t.QuadPart; }
 
 	enum { SAME, FOUND, DATA, COST, ROUTE, NUM_KINDS };
 	const char* s_aszKind[NUM_KINDS] = { "same", "found", "data", "cost", "route" };
@@ -113,7 +117,14 @@ namespace
 	}
 }
 
-static CorePathFinder s_aFinder[NUM_VARIANTS];   // one each: bReuse continues a variant's own previous tree
+extern int g_aiPathCallbackCount[5];
+static CorePathFinder s_aFinder[NUM_VARIANTS];
+
+void corePathCompareBeforeExe()
+{
+	memcpy(s_aiStartCalls, g_aiPathCallbackCount, sizeof(s_aiStartCalls));
+	s_iExeStart = ticks();
+}   // one each: bReuse continues a variant's own previous tree
 
 void corePathCompareReset()
 {
@@ -126,13 +137,27 @@ void corePathCompareReset()
 void corePathCompare(const CvSelectionGroup* pGroup, const CvPlot* pFrom, const CvPlot* pTo, int iFlags, bool bReuse,
 	bool bExeFound, const FAStarNode* pExeLast)
 {
+	__int64 iExeEnd = ticks();
+	s_aiTicks[0] += iExeEnd - s_iExeStart;
+	for (int i = 0; i < 5; i++)
+	{
+		s_aiCalls[0][i] += g_aiPathCallbackCount[i] - s_aiStartCalls[i];
+	}
 	Result kExe, kMine;
 	summarize(bExeFound, pExeLast, kExe);
 
 	for (int iV = 0; iV < NUM_VARIANTS; iV++)
 	{
+		int aiBefore[5];
+		memcpy(aiBefore, g_aiPathCallbackCount, sizeof(aiBefore));
+		__int64 iCoreStart = ticks();
 		bool bFound = s_aFinder[iV].generatePath(pGroup, pFrom->getX_INLINE(), pFrom->getY_INLINE(), pTo->getX_INLINE(),
 			pTo->getY_INLINE(), iFlags, s_aVariants[iV], bReuse);
+		s_aiTicks[1] += ticks() - iCoreStart;
+		for (int i = 0; i < 5; i++)
+		{
+			s_aiCalls[1][i] += g_aiPathCallbackCount[i] - aiBefore[i];
+		}
 		summarize(bFound, s_aFinder[iV].getLastNode(), kMine);
 
 		int eKind = SAME;
@@ -196,6 +221,19 @@ void corePathCompareWriteTurn(int iTurn)
 		return;
 	}
 	fprintf(f, "T %d\n", iTurn);
+	{
+		LARGE_INTEGER fr;
+		QueryPerformanceFrequency(&fr);
+		const char* aszSide[2] = { "exe ", "core" };
+		for (int iS = 0; iS < 2; iS++)
+		{
+			fprintf(f, "  work %s ms=%.1f destValid=%I64d heuristic=%I64d cost=%I64d valid=%I64d add=%I64d\n", aszSide[iS],
+				(double)s_aiTicks[iS] * 1000.0 / (double)fr.QuadPart, s_aiCalls[iS][0], s_aiCalls[iS][1], s_aiCalls[iS][2],
+				s_aiCalls[iS][3], s_aiCalls[iS][4]);
+		}
+		memset(s_aiCalls, 0, sizeof(s_aiCalls));
+		memset(s_aiTicks, 0, sizeof(s_aiTicks));
+	}
 	for (int iV = 0; iV < NUM_VARIANTS; iV++)
 	{
 		fprintf(f, "  %s", s_aszVariant[iV]);

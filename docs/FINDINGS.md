@@ -326,6 +326,28 @@ improved open nodes, newest first among equal f, continuing its own tree on `bRe
 reused ~99.4%. The comparison now needs `PATH_COMPARE=1` (it multiplies path finding time); oracle builds no longer
 run it by default.
 
+Switch (approved by the maintainer, option A, 2026-12-12): `CvSelectionGroup::generatePath`/`getPathLastNode`/
+`resetPath` use a core `CorePathFinder` with M6 (except in `PATH_COMPARE` builds). The exe's interface path finder
+(the right-click preview) is unchanged. Runs 99–100 (10 turns) identical to each other: **new baseline**
+(`docs/oracle-runs/2026-12-12-corepaths-baseline.log`); they differ from the old runs from turn 980, as expected.
+Turn 989: units 1,872 (old 1,855), power +1.3%, cities 132 (same). But slower: `generatePath` 1.75 s a turn vs
+1.27 s through the exe, turn 5.13 s vs 4.56 s with the profiler. Cause: the open list was a sorted linked list
+(O(n) insert, as in A* Explorer). Now a binary heap ordered by (f, insertion number, newest first), which gives the
+same order for M6 (re-sorted nodes are re-inserted with a new number), so runs must stay identical to 99–100.
+
+Heap (runs 101–102, identical to 99–100; `docs/oracle-runs/2026-12-12-corepaths-heap.log`): `generatePath`
+1.75 → 1.70 s, so the open list wasn't the cost. Work count (`PATH_COMPARE`, run 103, the exe's search in use;
+`docs/oracle-runs/2026-12-12-pathcmp-work.log`): on the same requests the core search makes as many callback
+calls as the exe (slightly fewer: e.g. turn 980 `pathValid` 4.57 M vs 4.60 M, `pathCost` 3.40 M vs 3.42 M,
+`pathAdd` 0.73 M) and takes 22% less time (turn 980: 1,432 ms vs 1,836 ms). The slower turns of runs 99–102 come
+from the diverged game (from turn 982 it asks for more expensive paths), not from the finder: once a build changes
+play, compare timings only against runs of the same baseline. Each reached plot is checked ~6 times (valid/cost
+per neighbour), which is where the next gain is.
+
+Also seen once (run start before 103): a fault at startup in XML loading (`SetGlobalClassInfoTwoPassReplacement
+<CvTerrainInfo>`, a heap error in the exe's `delMemArray`). The same build started fine on the next try; first
+such fault in 87 starts of the test folder. Watch for it.
+
 ## Phase 5: profiler (2026-12-11)
 
 `Dev Source/CoreProfile.h/.cpp` (oracle builds only): `CORE_PROF("name")` scopes record calls, inclusive and

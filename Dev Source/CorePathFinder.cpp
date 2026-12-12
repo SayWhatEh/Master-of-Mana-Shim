@@ -4,6 +4,7 @@
 #include "CvGameCoreUtils.h"
 #include "CvMap.h"
 #include "CvGlobals.h"
+#include <algorithm>
 
 CorePathFinder* g_pCorePathActive = 0;
 
@@ -20,7 +21,7 @@ namespace
 
 CorePathFinder::CorePathFinder() : m_iStamp(0), m_pOpen(0), m_pClosed(0), m_pBest(0), m_pStack(0), m_pData(0),
 	m_iInfo(0), m_iStartX(-1), m_iStartY(-1), m_iDestX(-1), m_iDestY(-1), m_iWidth(0), m_iHeight(0),
-	m_bWrapX(false), m_bWrapY(false), m_bTreeValid(false)
+	m_bWrapX(false), m_bWrapY(false), m_bTreeValid(false), m_uNextSeq(0)
 {
 	CorePathVariant v = { false, 0, false, false, 0 };
 	m_kVariant = v;
@@ -45,67 +46,53 @@ FAStarNode* CorePathFinder::nodeAt(int iX, int iY, bool* pbNew)
 	return pNode;
 }
 
+bool CorePathFinder::OpenAfter::operator()(const OpenEntry& a, const OpenEntry& b) const
+{
+	if (a.iTotalCost != b.iTotalCost)
+	{
+		return a.iTotalCost > b.iTotalCost;
+	}
+	if (pVariant->iTieH != 0 && a.iHeuristicCost != b.iHeuristicCost)
+	{
+		return (pVariant->iTieH == 1) ? (a.iHeuristicCost > b.iHeuristicCost) : (a.iHeuristicCost < b.iHeuristicCost);
+	}
+	return pVariant->bTieAfter ? (a.uSeq > b.uSeq) : (a.uSeq < b.uSeq);
+}
+
 void CorePathFinder::addToOpen(FAStarNode* pNode)
 {
 	pNode->m_eFAStarListType = FASTARLIST_OPEN;
-	FAStarNode* pPrev = 0;
-	FAStarNode* pLoop = m_pOpen;
-	while (pLoop != 0)
-	{
-		bool bBefore;
-		if (pNode->m_iTotalCost != pLoop->m_iTotalCost)
-		{
-			bBefore = pNode->m_iTotalCost < pLoop->m_iTotalCost;
-		}
-		else if (m_kVariant.iTieH != 0 && pNode->m_iHeuristicCost != pLoop->m_iHeuristicCost)
-		{
-			bBefore = (m_kVariant.iTieH == 1) ? (pNode->m_iHeuristicCost < pLoop->m_iHeuristicCost)
-				: (pNode->m_iHeuristicCost > pLoop->m_iHeuristicCost);
-		}
-		else
-		{
-			bBefore = !m_kVariant.bTieAfter;
-		}
-		if (bBefore)
-		{
-			break;
-		}
-		pPrev = pLoop;
-		pLoop = pLoop->m_pNext;
-	}
-	pNode->m_pNext = pLoop;
-	pNode->m_pPrev = pPrev;
-	if (pLoop != 0)
-	{
-		pLoop->m_pPrev = pNode;
-	}
-	if (pPrev != 0)
-	{
-		pPrev->m_pNext = pNode;
-	}
-	else
-	{
-		m_pOpen = pNode;
-	}
+	OpenEntry e;
+	e.iTotalCost = pNode->m_iTotalCost;
+	e.iHeuristicCost = pNode->m_iHeuristicCost;
+	e.uSeq = ++m_uNextSeq;
+	e.pNode = pNode;
+	m_auSeq[pNode->m_iY * m_iWidth + pNode->m_iX] = e.uSeq;
+	m_aOpen.push_back(e);
+	OpenAfter after = { &m_kVariant };
+	std::push_heap(m_aOpen.begin(), m_aOpen.end(), after);
 }
 
 void CorePathFinder::removeFromOpen(FAStarNode* pNode)
 {
-	if (pNode->m_pPrev != 0)
+	pNode->m_eFAStarListType = NO_FASTARLIST;   // its heap entry is now stale
+}
+
+FAStarNode* CorePathFinder::popOpen()
+{
+	OpenAfter after = { &m_kVariant };
+	while (!m_aOpen.empty())
 	{
-		pNode->m_pPrev->m_pNext = pNode->m_pNext;
+		std::pop_heap(m_aOpen.begin(), m_aOpen.end(), after);
+		OpenEntry e = m_aOpen.back();
+		m_aOpen.pop_back();
+		if (e.pNode->m_eFAStarListType == FASTARLIST_OPEN && m_auSeq[e.pNode->m_iY * m_iWidth + e.pNode->m_iX] == e.uSeq)
+		{
+			e.pNode->m_eFAStarListType = NO_FASTARLIST;
+			return e.pNode;
+		}
 	}
-	else
-	{
-		m_pOpen = pNode->m_pNext;
-	}
-	if (pNode->m_pNext != 0)
-	{
-		pNode->m_pNext->m_pPrev = pNode->m_pPrev;
-	}
-	pNode->m_pNext = 0;
-	pNode->m_pPrev = 0;
-	pNode->m_eFAStarListType = NO_FASTARLIST;
+	return 0;
 }
 
 bool CorePathFinder::generatePath(const void* pData, int iStartX, int iStartY, int iDestX, int iDestY, int iInfo,
@@ -118,6 +105,7 @@ bool CorePathFinder::generatePath(const void* pData, int iStartX, int iStartY, i
 		m_iHeight = kMap.getGridHeightINLINE();
 		m_aNodes.assign(m_iWidth * m_iHeight, FAStarNode());
 		m_aiStamp.assign(m_iWidth * m_iHeight, 0);
+		m_auSeq.assign(m_iWidth * m_iHeight, 0);
 		m_iStamp = 0;
 		m_bTreeValid = false;
 	}
@@ -144,7 +132,7 @@ bool CorePathFinder::generatePath(const void* pData, int iStartX, int iStartY, i
 			m_aiStamp.assign(m_aiStamp.size(), 0);
 			m_iStamp = 1;
 		}
-		m_pOpen = 0;
+		m_aOpen.clear();
 		m_pClosed = 0;
 		m_pBest = 0;
 		m_pStack = 0;
@@ -181,10 +169,9 @@ bool CorePathFinder::generatePath(const void* pData, int iStartX, int iStartY, i
 		pathAdd(0, pStart, ASNC_INITIALADD, pData, finder());
 	}
 
-	while (m_pOpen != 0)
+	FAStarNode* pBest;
+	while ((pBest = popOpen()) != 0)
 	{
-		FAStarNode* pBest = m_pOpen;
-		removeFromOpen(pBest);
 		pBest->m_eFAStarListType = FASTARLIST_CLOSED;
 		pBest->m_pNext = m_pClosed;
 		m_pClosed = pBest;

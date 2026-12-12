@@ -1,6 +1,9 @@
 #include "CvGameCoreDLL.h"
 #include "ShimHooks.h"
 #include "CvGameCoreUtils.h"
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+int g_aiPathCallbackCount[5];   // Phase 5 step 2 test: destValid, heuristic, cost, valid, add
+#endif
 #include <algorithm>
 #include "CvUnit.h"
 #include "CvGameAI.h"
@@ -1307,6 +1310,9 @@ int changeIrrigated(FAStarNode* parent, FAStarNode* node, int data, const void* 
 
 int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 {
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	++g_aiPathCallbackCount[0];   // Phase 5 step 2 test
+#endif
 	PROFILE_FUNC();
 
 	CLLNode<IDInfo>* pUnitNode1;
@@ -1419,12 +1425,18 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 
 int pathHeuristic(int iFromX, int iFromY, int iToX, int iToY)
 {
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	++g_aiPathCallbackCount[1];   // Phase 5 step 2 test
+#endif
 	return (stepDistance(iFromX, iFromY, iToX, iToY) * PATH_MOVEMENT_WEIGHT);
 }
 
 
 int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder)
 {
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	++g_aiPathCallbackCount[2];   // Phase 5 step 2 test
+#endif
 	CLLNode<IDInfo>* pUnitNode;
 	CvSelectionGroup* pSelectionGroup;
 	CvUnit* pLoopUnit;
@@ -1592,6 +1604,9 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 
 int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder)
 {
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	++g_aiPathCallbackCount[3];   // Phase 5 step 2 test
+#endif
 	CvSelectionGroup* pSelectionGroup;
 	CvPlot* pFromPlot;
 	CvPlot* pToPlot;
@@ -1696,6 +1711,9 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 
 int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder)
 {
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	++g_aiPathCallbackCount[4];   // Phase 5 step 2 test
+#endif
 	PROFILE_FUNC();
 
 	CvSelectionGroup* pSelectionGroup = coreGroupOf(pointer);   // shim: may be the exe's group block

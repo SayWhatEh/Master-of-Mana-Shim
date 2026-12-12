@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CoreProfile.h"
+#include "CorePathFinder.h"
 #include "CvGlobals.h"
 #include "CvSelectionGroup.h"
 #include "CvGameAI.h"
@@ -4335,9 +4336,21 @@ void CvSelectionGroup::setAutomateType(AutomateTypes eNewValue)
 }
 
 
+// Phase 5 step 2 (FINDINGS): unit path searches run in the core (CorePathFinder), not in the exe's FAStar. The
+// variant is the one that matched the exe best (M6). Builds with PATH_COMPARE keep the exe's search and compare.
+#if !defined(PATH_COMPARE)
+#define CORE_UNIT_PATHS 1
+static CorePathFinder s_kUnitPathFinder;
+static const CorePathVariant s_kUnitPathVariant = { false, 6, true, false, 0 };
+#endif
+
 FAStarNode* CvSelectionGroup::getPathLastNode() const
 {
+#ifdef CORE_UNIT_PATHS
+	return s_kUnitPathFinder.getLastNode();
+#else
 	return gDLL->getFAStarIFace()->GetLastNode(&GC.getPathFinder());
+#endif
 }
 
 
@@ -4413,9 +4426,17 @@ bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToP
 	FAStarNode* pNode;
 	bool bSuccess;
 
+#ifdef CORE_UNIT_PATHS
+	bSuccess = s_kUnitPathFinder.generatePath(this, pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), pToPlot->getX_INLINE(), pToPlot->getY_INLINE(), iFlags, s_kUnitPathVariant, bReuse);
+#else
+#if defined(ORACLE_LOG) && defined(PATH_COMPARE)
+	extern void corePathCompareBeforeExe();
+	corePathCompareBeforeExe();
+#endif
 	gDLL->getFAStarIFace()->SetData(&GC.getPathFinder(), this);
 
 	bSuccess = gDLL->getFAStarIFace()->GeneratePath(&GC.getPathFinder(), pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), pToPlot->getX_INLINE(), pToPlot->getY_INLINE(), false, iFlags, bReuse);
+#endif
 #if defined(ORACLE_LOG) && defined(PATH_COMPARE)
 	// Phase 5 step 2 test: run the core path finder on the same request and compare (CorePathCompare.cpp).
 	extern void corePathCompare(const CvSelectionGroup* pGroup, const CvPlot* pFrom, const CvPlot* pTo, int iFlags, bool bReuse, bool bExeFound, const FAStarNode* pExeLast);
@@ -4462,7 +4483,11 @@ bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToP
 
 void CvSelectionGroup::resetPath()
 {
+#ifdef CORE_UNIT_PATHS
+	s_kUnitPathFinder.forceReset();
+#else
 	gDLL->getFAStarIFace()->ForceReset(&GC.getPathFinder());
+#endif
 #if defined(ORACLE_LOG) && defined(PATH_COMPARE)
 	extern void corePathCompareReset();
 	corePathCompareReset();   // Phase 5 step 2 test: the variants start over too
