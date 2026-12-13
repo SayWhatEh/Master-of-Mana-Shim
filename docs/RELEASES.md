@@ -1,6 +1,6 @@
 # Releases
 
-## Release 1 (2026-12-12, source `2b06ef6`, tag `release-1`)
+## Release 1 (2026-12-12, source `2b06ef6`, tag `Release-1`)
 
 - Build: `CORE=msvc2022 SKIP_PYBIND=1 tools/build_shim.sh` (no `ORACLE`): `build/shim/CvGameCoreDLL.dll` + `MoMCore.dll`.
   Without `ORACLE_LOG` the core has no oracle log or profiler, and New Random Seed reseeds on load as in the original.
@@ -13,3 +13,6 @@
 - Package: zip with `Assets/` (both DLLs), `README.txt` (install, multiplayer note, changes), `SHA1SUMS.txt`.
 - Test folder: `Assets\` holds the release build; the oracle build is kept as `CvGameCoreDLL.dll.oracle` and
   `MoMCore.dll.oracle` (rename both back for oracle runs).
+- Published 2026-12-13 by the maintainer as the GitHub release "Shim first implementation" (tag `Release-1` on `602c0e2`,
+  asset `MoM-Tweaked-DLL-release1.zip`): https://github.com/SayWhatEh/Master-of-Mana-Shim/releases/tag/Release-1.
+  Sessions can't create releases or push tags (GitHub answers 403), so the maintainer does that step.
