@@ -151,3 +151,7 @@ Expect more latent mod bugs of that last kind; fix them in Dev Source the way `a
 Phase 5 (2026-12-12): profiler, core pathfinder (new baseline, runs 99–102), path/AI speedups, buffered save
 writes, city/player AI speedups (FINDINGS "Phase 5"); turn 9.6 → 3.2 s with the profiler. **Release 1** built and
 tested (docs/RELEASES.md). The test folder now runs the release build; the oracle build is kept there as `*.dll.oracle`.
+Post-release (2026-12-16): hover names fixed in the DLL (FINDINGS "Post-release"); oracle builds log hover texts to
+`Oracle\help.log`. UI changes to the mod's Python live in `mod-python/` (mirrors `Assets\Python\`; first commit of each
+file is the original): spell bar rows/All mode/show-hide, culture bar links, spell research splash link. Python is 2.4;
+check syntax with python3.11's lib2to3. In tables, a click arrives as NOTIFY_LISTBOX_ITEM_SELECTED with only the row.
