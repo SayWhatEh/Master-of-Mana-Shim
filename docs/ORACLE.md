@@ -113,3 +113,7 @@ Reference for every later build: runs 3–4 of `docs/oracle-runs/2026-12-06-base
 
 Not a cause: the mod's `ThreadOrganizer` worker threads. Their only call site
 (`CvImprovementSystem.cpp:364`) is commented out.
+
+Hover diagnostics (2026-12-16): oracle builds also write `Oracle\help.log`: every distinct hover text the DLL builds
+(widget, data1, data2, length, the first 160 characters with non-ASCII as `?`) and any fault while building it. Use it
+for UI checks the oracle can't make.

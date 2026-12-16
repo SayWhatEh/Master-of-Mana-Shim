@@ -37,8 +37,38 @@ void CvDLLWidgetData::freeInstance()
 	m_pInst = NULL;
 }
 
+#ifdef ORACLE_LOG
+// Hover-help diagnostics (oracle builds, 2026-12-16): parseHelp runs once more inside a fault check and the result
+// goes to Oracle\help.log (OracleLog.cpp). The check is in its own function: __try can't share a function with
+// objects that need unwinding.
+void oracleNoteHelp(int iWidget, int iData1, int iData2, const wchar* szText, unsigned long ulFault);
+static int s_iOracleHelpDepth = 0;
+static unsigned long oracleHelpSeh(CvDLLWidgetData* pThis, CvWStringBuffer* pBuffer, CvWidgetDataStruct* pData)
+{
+	__try
+	{
+		pThis->parseHelp(*pBuffer, *pData);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		return GetExceptionCode();
+	}
+	return 0;
+}
+#endif
+
 void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &widgetDataStruct)
 {
+#ifdef ORACLE_LOG
+	if (s_iOracleHelpDepth == 0)
+	{
+		++s_iOracleHelpDepth;
+		unsigned long ulFault = oracleHelpSeh(this, &szBuffer, &widgetDataStruct);
+		--s_iOracleHelpDepth;
+		oracleNoteHelp((int)widgetDataStruct.m_eWidgetType, widgetDataStruct.m_iData1, widgetDataStruct.m_iData2, szBuffer.getCString(), ulFault);
+		return;
+	}
+#endif
 	switch (widgetDataStruct.m_eWidgetType)
 	{
 	case WIDGET_PLOT_LIST:

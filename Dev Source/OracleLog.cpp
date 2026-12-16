@@ -76,6 +76,49 @@ void oracleNoteLeaveWater(int iOwner, int iUnitID, int iResult)
 // Wall-clock time per turn, written as a '#' line (tools/oracle_diff.py ignores those).
 static DWORD s_dwLastTick = 0;
 
+// Hover-help diagnostics (2026-12-16): one line per distinct (widget, data1, data2), up to 3 times each, and
+// every fault, to <mod>\Oracle\help.log. Written from CvDLLWidgetData::parseHelp (oracle builds only).
+static std::map<std::pair<int, std::pair<int, int> >, int> s_helpSeen;
+void oracleNoteHelp(int iWidget, int iData1, int iData2, const wchar* szText, unsigned long ulFault)
+{
+	int& n = s_helpSeen[std::make_pair(iWidget, std::make_pair(iData1, iData2))];
+	if (ulFault == 0 && n >= 3)
+	{
+		return;
+	}
+	++n;
+	CvString szDir = gDLL->getModName(true);
+	if (szDir.empty())
+	{
+		return;
+	}
+	szDir += "Oracle";
+	CreateDirectoryA(szDir.c_str(), NULL);
+	CvString szFile = szDir + "\\help.log";
+	FILE* fp = fopen(szFile.c_str(), "a");
+	if (fp == NULL)
+	{
+		return;
+	}
+	int iLen = 0;
+	char acStart[161];
+	int k = 0;
+	if (szText != NULL)
+	{
+		for (const wchar* p = szText; *p; ++p, ++iLen)
+		{
+			if (k < 160)
+			{
+				wchar c = *p;
+				acStart[k++] = (c == L'\n') ? '|' : ((c >= 32 && c < 127) ? (char)c : '?');
+			}
+		}
+	}
+	acStart[k] = 0;
+	fprintf(fp, "widget=%d data1=%d data2=%d len=%d fault=%08lX text=%s\n", iWidget, iData1, iData2, szText ? iLen : -1, ulFault, acStart);
+	fclose(fp);
+}
+
 static FILE* openStrandedLog()
 {
 	CvString szDir = gDLL->getModName(true);

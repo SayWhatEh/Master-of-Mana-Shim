@@ -3433,6 +3433,25 @@ bool CvPlayer::isBarbarian() const
 }
 
 
+// Shim fix (2026-12-16): in the MSVC 2022 core (EXE_LAYOUT) the CvInitCore name getters return a copy (ExeLayout.h,
+// EXE_STR_RET), so returning their result as a const wchar* handed out a pointer into a destroyed temporary: the
+// diplomacy and scoreboard hovers showed garbage player names and the game dropped the text. The copy is now kept
+// in a per-player string, valid until the next call of the same function for the same player (the original's
+// m_szTemp gave no more than that). In the VC7.1 build the getters return references and nothing changes.
+#if EXE_LAYOUT
+static const wchar* corePlayerStr(int iSlot, int iPlayer, const CvWString& sz)
+{
+	static CvWString s_asz[8][64];
+	static CvWString s_szOverflow[8];
+	CvWString& r = (iPlayer >= 0 && iPlayer < 64) ? s_asz[iSlot][iPlayer] : s_szOverflow[iSlot];
+	r = sz;
+	return r.GetCString();
+}
+#define CORE_PLAYER_STR(slot, expr) corePlayerStr((slot), (int)getID(), (expr))
+#else
+#define CORE_PLAYER_STR(slot, expr) (expr)
+#endif
+
 const wchar* CvPlayer::getName(uint uiForm) const
 {
 
@@ -3442,7 +3461,7 @@ const wchar* CvPlayer::getName(uint uiForm) const
 	}
 	else
 	{
-		return GC.getInitCore().getLeaderName(getID(), uiForm);
+		return CORE_PLAYER_STR(0, GC.getInitCore().getLeaderName(getID(), uiForm));
 	}
 }
 
@@ -3455,7 +3474,7 @@ const wchar* CvPlayer::getNameKey() const
 	}
 	else
 	{
-		return GC.getInitCore().getLeaderNameKey(getID());
+		return CORE_PLAYER_STR(1, GC.getInitCore().getLeaderNameKey(getID()));
 	}
 }
 
@@ -3468,7 +3487,7 @@ const wchar* CvPlayer::getCivilizationDescription(uint uiForm) const
 	}
 	else
 	{
-		return GC.getInitCore().getCivDescription(getID(), uiForm);
+		return CORE_PLAYER_STR(2, GC.getInitCore().getCivDescription(getID(), uiForm));
 	}
 }
 
@@ -3481,7 +3500,7 @@ const wchar* CvPlayer::getCivilizationDescriptionKey() const
 	}
 	else
 	{
-		return GC.getInitCore().getCivDescriptionKey(getID());
+		return CORE_PLAYER_STR(3, GC.getInitCore().getCivDescriptionKey(getID()));
 	}
 }
 
@@ -3494,7 +3513,7 @@ const wchar* CvPlayer::getCivilizationShortDescription(uint uiForm) const
 	}
 	else
 	{
-		return GC.getInitCore().getCivShortDesc(getID(), uiForm);
+		return CORE_PLAYER_STR(4, GC.getInitCore().getCivShortDesc(getID(), uiForm));
 	}
 }
 
@@ -3507,7 +3526,7 @@ const wchar* CvPlayer::getCivilizationShortDescriptionKey() const
 	}
 	else
 	{
-		return GC.getInitCore().getCivShortDescKey(getID());
+		return CORE_PLAYER_STR(5, GC.getInitCore().getCivShortDescKey(getID()));
 	}
 }
 
@@ -3520,7 +3539,7 @@ const wchar* CvPlayer::getCivilizationAdjective(uint uiForm) const
 	}
 	else
 	{
-		return GC.getInitCore().getCivAdjective(getID(), uiForm);
+		return CORE_PLAYER_STR(6, GC.getInitCore().getCivAdjective(getID(), uiForm));
 	}
 }
 
@@ -3532,7 +3551,7 @@ const wchar* CvPlayer::getCivilizationAdjectiveKey() const
 	}
 	else
 	{
-		return GC.getInitCore().getCivAdjectiveKey(getID());
+		return CORE_PLAYER_STR(7, GC.getInitCore().getCivAdjectiveKey(getID()));
 	}
 }
 

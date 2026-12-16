@@ -371,6 +371,34 @@ Also seen once (run start before 103): a fault at startup in XML loading (`SetGl
 <CvTerrainInfo>`, a heap error in the exe's `delMemArray`). The same build started fine on the next try; first
 such fault in 87 starts of the test folder. Watch for it.
 
+## Post-release: garbage player names in hovers (2026-12-16)
+
+After a full game with Release 1 the maintainer found that two hovers showed nothing: diplomacy-screen leaderheads
+(`WIDGET_LEADERHEAD`) and the scoreboard entries of other players (`WIDGET_CONTACT_CIV`). The player's own scoreboard
+entry worked, because it shows the score breakdown.
+
+- **Diagnostic** (oracle builds, kept): `CvDLLWidgetData::parseHelp` runs inside a fault check. Every distinct
+  hover (widget, data1, data2), up to 3 times each, and every fault go to `Oracle\help.log` (`oracleNoteHelp`,
+  OracleLog.cpp). The texts were built without faults, but read for example `Furious towards ???????????|Vassal of |…`,
+  and the game drops a tooltip like that.
+- **Cause:** in the MSVC 2022 core `EXE_STR_RET(T)` is a copy (ExeLayout.h). Eight `CvPlayer` functions returned
+  their `CvInitCore` getter's result as a `const wchar*`: `getName`, `getNameKey` and the civ description, short
+  description and adjective, plain and `Key`. That pointer went into a destroyed temporary. The same functions feed
+  `CyPlayer` names in Python and every `getText` that takes a player name.
+- **Fix:** `CORE_PLAYER_STR` (CvPlayer.cpp) keeps the copy in a per-player string, valid until the next call of the
+  same function for the same player. The original's `m_szTemp` gave no more than that. The VC7.1 build is unchanged.
+  A scan found no other function returning, or variable keeping, a raw pointer from the 33 `EXE_STR_RET` getters.
+  Retest: names correct (`Furious towards saywh|Vassal of saywh`), no faults.
+- **Lesson:** the oracle can't see text, so a string bug like this only shows in UI testing.
+
+The same game's `shim_audit.log` had two faults the game caught:
+- `MoMCore.dll+0x2B8888`, three times: `CvTeam::hasMasteredTech` called from Python (`CyTeam`) for a team slot
+  that was never set up. `m_pabHasTech` is NULL, and the read was NULL + tech 237. No Python screen calls it
+  directly, so the caller is probably a Python requirement in XML. It's a bug in the original too. Guarded: the
+  function answers false without a tech table or for an out-of-range tech.
+- `Civ4BeyondSword.exe+0x15E955`, once: a 64K-character copy from NULL inside the exe, called from a Python screen
+  through Boost.Python. Not explained yet.
+
 ## Phase 5: city and player AI (2026-12-12)
 
 The city AI and player AI got timers on their sub-functions (runs 113–114). The worst spots, ms per turn:

@@ -7474,6 +7474,11 @@ bool CvTeam::hasMasteredTech(TechTypes eTech) const
 {
 	if(eTech == NO_TECH)
 		return false;
+	// Shim fix (2026-12-16): Python asked this for a team slot that was never set up (no tech table) and the read
+	// of NULL + eTech faulted (shim_audit.log, the original DLL reads the same); answer no for such teams and for
+	// out-of-range techs.
+	if (m_pabHasTech == NULL || eTech < 0 || eTech >= GC.getNumTechInfos())
+		return false;
 
 	if(!isHasTech(eTech)) {
 		return false;
