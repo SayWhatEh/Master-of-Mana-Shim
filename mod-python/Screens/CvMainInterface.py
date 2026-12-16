@@ -29,6 +29,7 @@ import MonkeyTools as mt
 import string
 from AStarTools import *
 import PyHelpers
+import MagicQuickBar
 PyPlayer = PyHelpers.PyPlayer
 
 PleOpt = BugCore.game.PLE
@@ -60,6 +61,8 @@ g_szWinampText = ""
 
 bshowManaBar = 0
 iShowItem = 0
+iMagicBarExtra = 0 # extra height of the spell bar beyond one row (moves the culture bar down)
+iMagicButtonsShown = 0 # spell bar buttons shown last time (to hide them again)
 
 #Added for HUD Modification by seZereth
 #####################################   CITY SECTION ##############################################
@@ -1948,8 +1951,8 @@ class CvMainInterface:
 			# Scores!
 			self.updateScoreStrings()
 
-			self.updateCultureStrings()
 			self.updateMagicStrings()
+			self.updateCultureStrings()
 
 #FfH: Added by Kael 04/30/2007
 			self.updateManaStrings()
@@ -2094,8 +2097,8 @@ class CvMainInterface:
 		self.updateGreatPersonBar(screen)
 # BUG - Great Person Bar - end
 
-		self.updateCultureStrings()
 		self.updateMagicStrings()
+		self.updateCultureStrings()
 
 		self.updateManaStrings()
 		if ( CyInterface().shouldDisplayFlag() and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW ):
@@ -6260,19 +6263,20 @@ class CvMainInterface:
 				screen.show( "ScoreBackground" )
 
 	def updateMagicStrings( self ):
+		# Spell bar (main screen, left). Click its title to cycle Summons -> Enchantments -> Terraforming -> All.
+		# Icons wrap into rows of iPerRow, as many rows as needed; "All" shows each type as its own labelled
+		# group. Spells a player hid on the magic screens (MagicQuickBar.py) are left out.
 		screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
-		xResolution = screen.getXResolution()
-		yResolution = screen.getYResolution()
 		pPlayer = gc.getPlayer(gc.getGame().getActivePlayer())
 		global bshowMagicBar
+		global iShowItem # 0 = Summons, 1 = Enchantments, 2 = Terraform, 3 = all three
+		global iMagicBarExtra
+		global iMagicButtonsShown
 
 		iCapitalCityID = -1
-		iDisplayNumItems = 10
-		iTechStringLength = 0
-		#TODO: figure out if there is anything to display
+		iPerRow = 10
 		bshowMagicBar = 1
-
-		global iShowItem # 0 = Summons, 1 = GE, 2 = Terraform
+		iMagicBarExtra = 0
 
 		if (pPlayer.getNumCities()) == 0 or (pPlayer.getCurrentMagicRitual() != -1):
 			bshowMagicBar = 0
@@ -6280,74 +6284,80 @@ class CvMainInterface:
 			iCapitalCityID = pPlayer.getCapitalCity().getID()
 
 		screen.hide( "MagicBackground" )
-
 		screen.hide( "MagicTextDiscription" )
+		for i in range(3):
+			screen.hide( "MagicCategory" + str(i) )
+		for i in range(max(iMagicButtonsShown, 10)):
+			screen.hide( "MagicButton" + str(i) )
+		iMagicButtonsShown = 0
 
-		for i in range(iDisplayNumItems):
-			szName = "MagicButton" + str(i)
-			screen.hide( szName )
-
-		iWidth = 0
-		iCount = 0
 		iBtnHeight = 30
 		iIconWidth = 28
+		iRowHeight = 32
+		iLabelHeight = 20
 
 		yCoord = 230
 		if (CyInterface().isScoresVisible() and not CyInterface().isCityScreenUp() and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY and CyEngine().isGlobeviewUp() == false and bshowMagicBar == 1):
 
-			if iShowItem == 0:
-				szBuffer = u"<font=2> Summons: </font>"
-				if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
-					iWidth = CyInterface().determineWidth( szBuffer )
-				screen.setText( "MagicTextDiscription" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-				screen.show( "MagicTextDiscription" )
+			if iShowItem < 0 or iShowItem > 3:
+				iShowItem = 0
+			lTitles = [u" Summons: ", u" Enchantments: ", u" Terraforming: "]
+			if iShowItem == 3:
+				lCats = [0, 1, 2]
+				szBuffer = u"<font=2> All spells: </font>"
+			else:
+				lCats = [iShowItem]
+				szBuffer = u"<font=2>" + lTitles[iShowItem] + u"</font>"
+			iWidth = CyInterface().determineWidth( szBuffer )
+			screen.setText( "MagicTextDiscription" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.show( "MagicTextDiscription" )
 
-				iCount = 0
+			dHidden = MagicQuickBar.getHidden(gc.getGame().getActivePlayer())
+			iY = yCoord + 24 + iBtnHeight
+			iButton = 0
+			for iCat in lCats:
+				lItems = []
 				for j in range(gc.getNumProjectInfos()):
-					if iCount >= iDisplayNumItems:
-						break
-					if pPlayer.canCreateSummon(j):
-						eUnit = gc.getProjectInfo(j).getSummonUnitType()
-						szName = "MagicButton" + str(iCount)
-						screen.setImageButton( szName, gc.getProjectInfo(j).getButton(), 5 + (iCount * iIconWidth), yCoord + 24 + iBtnHeight, 32, 32, WidgetTypes.WIDGET_DO_SUMMON, eUnit, iCapitalCityID )
-						screen.show( szName )
-						iCount += 1
+					if dHidden.has_key(j):
+						continue
+					if iCat == 0:
+						if pPlayer.canCreateSummon(j):
+							lItems.append((gc.getProjectInfo(j).getButton(), WidgetTypes.WIDGET_DO_SUMMON, gc.getProjectInfo(j).getSummonUnitType()))
+					elif iCat == 1:
+						if pPlayer.canDoGlobalEnchantment(j):
+							lItems.append((gc.getProjectInfo(j).getButton(), WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, j))
+					else:
+						if pPlayer.canDoTerraformRitual(j):
+							lItems.append((gc.getProjectInfo(j).getButton(), WidgetTypes.WIDGET_DO_TERRAFORM, j))
+				if iShowItem == 3:
+					if len(lItems) == 0:
+						continue
+					szLabel = u"<font=2>" + lTitles[iCat] + u"</font>"
+					screen.setText( "MagicCategory" + str(iCat), "Background", szLabel, CvUtil.FONT_LEFT_JUSTIFY, 6, iY - 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.show( "MagicCategory" + str(iCat) )
+					if CyInterface().determineWidth( szLabel ) + 6 > iWidth:
+						iWidth = CyInterface().determineWidth( szLabel ) + 6
+					iY += iLabelHeight
+				for k in range(len(lItems)):
+					szArt, eWidget, iData1 = lItems[k]
+					szName = "MagicButton" + str(iButton)
+					screen.setImageButton( szName, szArt, 5 + ((k % iPerRow) * iIconWidth), iY + ((k / iPerRow) * iRowHeight), 32, 32, eWidget, iData1, iCapitalCityID )
+					screen.show( szName )
+					iButton += 1
+				iRows = (len(lItems) + iPerRow - 1) / iPerRow
+				if iRows < 1:
+					iRows = 1
+				iY += iRows * iRowHeight
+				iRowWidth = 5 + min(len(lItems), iPerRow) * iIconWidth + 4
+				if iRowWidth > iWidth:
+					iWidth = iRowWidth
 
-			if iShowItem == 1:
-				szBuffer = u"<font=2> Enchantments: </font>"
-				if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
-					iWidth = CyInterface().determineWidth( szBuffer )
-				screen.setText( "MagicTextDiscription" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-				screen.show( "MagicTextDiscription" )
-
-				iCount = 0
-				for j in range(gc.getNumProjectInfos()):
-					if iCount >= iDisplayNumItems:
-						break
-					if pPlayer.canDoGlobalEnchantment(j):
-						szName = "MagicButton" + str(iCount)
-						screen.setImageButton( szName, gc.getProjectInfo(j).getButton(), 5 + (iCount * iIconWidth), yCoord + 24 + iBtnHeight, 32, 32, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, j, iCapitalCityID )
-						screen.show( szName )
-						iCount += 1
-
-			if iShowItem == 2:
-				szBuffer = u"<font=2> Terraforming: </font>"
-				if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
-					iWidth = CyInterface().determineWidth( szBuffer )
-				screen.setText( "MagicTextDiscription" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-				screen.show( "MagicTextDiscription" )
-
-				iCount = 0
-				for j in range(gc.getNumProjectInfos()):
-					if iCount >= iDisplayNumItems:
-						break
-					if pPlayer.canDoTerraformRitual(j):
-						szName = "MagicButton" + str(iCount)
-						screen.setImageButton( szName, gc.getProjectInfo(j).getButton(), 5 + (iCount * iIconWidth), yCoord + 24 + iBtnHeight, 32, 32, WidgetTypes.WIDGET_DO_TERRAFORM, j, iCapitalCityID )
-						screen.show( szName )
-						iCount += 1
-
-			screen.setPanelSize( "MagicBackground", 6, yCoord + 18, iWidth + 12, 70)
+			iHeight = iY + 4 - (yCoord + 18)
+			if iHeight < 70:
+				iHeight = 70
+			iMagicBarExtra = iHeight - 70
+			iMagicButtonsShown = iButton
+			screen.setPanelSize( "MagicBackground", 6, yCoord + 18, iWidth + 12, iHeight)
 			screen.show( "MagicBackground" )
 
 
@@ -6396,13 +6406,13 @@ class CvMainInterface:
 		iBtnHeight = 30
 		iIconWidth = 28
 
-		yCoord = 300
+		yCoord = 300 + iMagicBarExtra
 		if (CyInterface().isScoresVisible() and not CyInterface().isCityScreenUp() and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY and CyEngine().isGlobeviewUp() == false and bshowCultureBar == 1):
 
 			szBuffer = u"<font=2> Empire Culture: </font>"
 			if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
 				iWidth = CyInterface().determineWidth( szBuffer )
-			screen.setText( "CultureTextDiscription" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GUILD_SCREEN, -1, -1 )
+			screen.setText( "CultureTextDiscription" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GUILD_SCREEN, 0, -1 ) # 0 = Guilds tab (-1 reopened the last tab shown)
 			screen.show( "CultureTextDiscription" )
 
 			iCount = 0
@@ -6458,7 +6468,7 @@ class CvMainInterface:
 				szBuffer = u"<font=2> New Trait </font>"
 				if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
 					iWidth = CyInterface().determineWidth( szBuffer )
-				screen.setText( "CultureTrait" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24 + (2 * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GUILD_SCREEN, -1, -1 )
+				screen.setText( "CultureTrait" , "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, yCoord + 24 + (2 * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GUILD_SCREEN, 1, -1 ) # 1 = Traits tab
 				screen.show( "CultureTrait" )
 
 
@@ -6997,7 +7007,7 @@ class CvMainInterface:
 
 		if(inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() == "MagicTextDiscription"):
 			iShowItem = iShowItem + 1
-			if iShowItem > 2:
+			if iShowItem > 3:
 				iShowItem = 0
 			self.updateMagicStrings()
 			return 1

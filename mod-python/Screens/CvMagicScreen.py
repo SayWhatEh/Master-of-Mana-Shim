@@ -5,6 +5,7 @@
 
 from CvPythonExtensions import *
 import CvUtil
+import MagicQuickBar
 import ScreenInput
 import CvScreenEnums
 import math
@@ -40,6 +41,8 @@ class CvMagicScreen:
 	def __init__(self):
 
 		self.iScreen = -1
+		self.dQuickRows = {}
+		self.dRowProject = {}
 		
 #		help (CyPlayer)
 #		help (CyGInterfaceScreen)
@@ -219,6 +222,8 @@ class CvMagicScreen:
 				
 	# Drawing Leaderheads
 	def drawContents(self, bInitial):
+		self.dQuickRows = {}
+		self.dRowProject = {}
 	
 		if (self.iScreen < 0):
 			return
@@ -256,7 +261,7 @@ class CvMagicScreen:
 		
 		screen.addPanel(self.SUMMON_PANEL_ID, "", "", True, True, self.X_SUMMON, self.Y_SUMMON, self.W_SUMMON, self.H_SUMMON, PanelStyles.PANEL_STYLE_MAIN_BLACK50)		
 	
-		screen.addListBoxGFC(self.SUMMON_LIST_ID, "", self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15, TableStyles.TABLE_STYLE_STANDARD)
+		self.addSpellTable(screen, self.SUMMON_LIST_ID, self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15)
 		screen.enableSelect(self.SUMMON_LIST_ID, False)
 		screen.setStyle(self.SUMMON_LIST_ID, "Table_StandardCiv_Style")
 
@@ -277,7 +282,7 @@ class CvMagicScreen:
 						szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_RED"))
 					else:
 						szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_GREEN"))				
-					screen.appendListBoxString(self.SUMMON_LIST_ID, szDescription, WidgetTypes.WIDGET_DO_SUMMON, eUnit, iCapitalID, CvUtil.FONT_LEFT_JUSTIFY)
+					self.addSpellRow(screen, self.SUMMON_LIST_ID, i, szDescription, WidgetTypes.WIDGET_DO_SUMMON, eUnit, iCapitalID)
 
 				eUnit = gc.getProjectInfo(i).getDevilSummon()					
 				if eUnit!=-1:
@@ -288,7 +293,7 @@ class CvMagicScreen:
 							szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_RED"))
 						else:
 							szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_GREEN"))				
-						screen.appendListBoxString(self.SUMMON_LIST_ID, szDescription, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, i, iCapitalID, CvUtil.FONT_LEFT_JUSTIFY)
+						self.addSpellRow(screen, self.SUMMON_LIST_ID, i, szDescription, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, i, iCapitalID)
 
 					
 	
@@ -299,7 +304,7 @@ class CvMagicScreen:
 	
 #		szText = localText.getText("TXT_KEY_PEDIA_ALL_UNITS", ()).upper()
 
-		screen.addListBoxGFC(self.TERRAFORM_LIST_ID, "", self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15, TableStyles.TABLE_STYLE_STANDARD)
+		self.addSpellTable(screen, self.TERRAFORM_LIST_ID, self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15)
 		screen.enableSelect(self.TERRAFORM_LIST_ID, False)
 		screen.setStyle(self.TERRAFORM_LIST_ID, "Table_StandardCiv_Style")
 #		screen.appendListBoxString(self.SUMMON_LIST_ID, szText, WidgetTypes.WIDGET_GENERAL, 1, -1, CvUtil.FONT_LEFT_JUSTIFY)
@@ -317,7 +322,7 @@ class CvMagicScreen:
 				szText = "Enhancing Terraforming"
 			if iPass==1:
 				szText = "Hostile Terraforming"				
-			screen.appendListBoxString(self.TERRAFORM_LIST_ID, szText, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)					
+			self.addSpellRow(screen, self.TERRAFORM_LIST_ID, -1, szText, WidgetTypes.WIDGET_GENERAL, -1, -1)					
 			for i in range(gc.getNumProjectInfos()):
 				if (gc.getProjectInfo(i).isHostileTerraform() and iPass==1) or ((not gc.getProjectInfo(i).isHostileTerraform()) and iPass==0):					
 					if gc.getProjectInfo(i).getTechPrereq==-1 or eTeam.isHasTech(gc.getProjectInfo(i).getTechPrereq()):
@@ -328,7 +333,7 @@ class CvMagicScreen:
 								szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_RED"))
 							else:
 								szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_GREEN"))				
-							screen.appendListBoxString(self.TERRAFORM_LIST_ID, szDescription, WidgetTypes.WIDGET_DO_TERRAFORM, i, iCapitalID, CvUtil.FONT_LEFT_JUSTIFY)
+							self.addSpellRow(screen, self.TERRAFORM_LIST_ID, i, szDescription, WidgetTypes.WIDGET_DO_TERRAFORM, i, iCapitalID)
 		
 		screen.setActivation("szDescription", ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )					
 		
@@ -339,7 +344,7 @@ class CvMagicScreen:
 		screen.addPanel(self.GE_CANCEL_PANEL_ID, "", "", True, True, self.X_CANCEL, self.Y_CANCEL, self.W_CANCEL, self.H_CANCEL, PanelStyles.PANEL_STYLE_MAIN_BLACK50)		
 		screen.addPanel(self.GE_HOSTILE_PANEL_ID, "", "", True, True, self.X_HOSTILE, self.Y_HOSTILE, self.W_HOSTILE, self.H_HOSTILE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)		
 		
-		screen.addListBoxGFC(self.GE_NEW_LIST_ID, "", self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15, TableStyles.TABLE_STYLE_STANDARD)
+		self.addSpellTable(screen, self.GE_NEW_LIST_ID, self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15)
 		screen.enableSelect(self.GE_NEW_LIST_ID, False)
 		screen.setStyle(self.GE_NEW_LIST_ID, "Table_StandardCiv_Style")
 
@@ -374,7 +379,7 @@ class CvMagicScreen:
 								if gc.getProjectInfo(i).getFaithCost()==0 and gc.getProjectInfo(i).getFaithUpkeep()==0:
 									if bFirst:
 										bFirst=false
-										screen.appendListBoxString(self.GE_NEW_LIST_ID, szText, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+										self.addSpellRow(screen, self.GE_NEW_LIST_ID, -1, szText, WidgetTypes.WIDGET_GENERAL, -1, -1)
 										
 									szDescription = "      " + gc.getProjectInfo(i).getDescription()
 									szDescription = szDescription + "("+str(pPlayer.getMagicRitualTurnsNeeded(i,false))+" Turns)"								
@@ -382,7 +387,7 @@ class CvMagicScreen:
 										szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_RED"))												
 									else:
 										szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_GREEN"))								
-									screen.appendListBoxString(self.GE_NEW_LIST_ID, szDescription, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, i, iCapitalID, CvUtil.FONT_LEFT_JUSTIFY)		
+									self.addSpellRow(screen, self.GE_NEW_LIST_ID, i, szDescription, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, i, iCapitalID)		
 
 		for i in range(gc.getNumProjectInfos()):
 			if gc.getProjectInfo(i).isGlobalEnchantment() and pTeam.getProjectCount(i)==1:
@@ -407,7 +412,7 @@ class CvMagicScreen:
 		screen.addPanel(self.GE_CANCEL_PANEL_ID, "", "", True, True, self.X_CANCEL, self.Y_CANCEL, self.W_CANCEL, self.H_CANCEL, PanelStyles.PANEL_STYLE_MAIN_BLACK50)		
 		screen.addPanel(self.GE_HOSTILE_PANEL_ID, "", "", True, True, self.X_HOSTILE, self.Y_HOSTILE, self.W_HOSTILE, self.H_HOSTILE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)		
 		
-		screen.addListBoxGFC(self.GE_NEW_LIST_ID, "", self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15, TableStyles.TABLE_STYLE_STANDARD)
+		self.addSpellTable(screen, self.GE_NEW_LIST_ID, self.X_SUMMON+self.MAP_MARGIN, self.Y_SUMMON+self.MAP_MARGIN+15, self.W_SUMMON-2*self.MAP_MARGIN, self.H_SUMMON-2*self.MAP_MARGIN-15)
 		screen.enableSelect(self.GE_NEW_LIST_ID, False)
 		screen.setStyle(self.GE_NEW_LIST_ID, "Table_StandardCiv_Style")
 
@@ -442,7 +447,7 @@ class CvMagicScreen:
 								if not (gc.getProjectInfo(i).getFaithCost()==0 and gc.getProjectInfo(i).getFaithUpkeep()==0):							
 									if bFirst:
 										bFirst=false
-										screen.appendListBoxString(self.GE_NEW_LIST_ID, szText, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+										self.addSpellRow(screen, self.GE_NEW_LIST_ID, -1, szText, WidgetTypes.WIDGET_GENERAL, -1, -1)
 									szDescription = "      " + gc.getProjectInfo(i).getDescription()
 									szDescription = szDescription + "("+str(pPlayer.getMagicRitualTurnsNeeded(i,false))+" Turns)"
 									#SpyFanatic: dont show miracle if victory option not enabled
@@ -450,7 +455,7 @@ class CvMagicScreen:
 										szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_RED"))
 									else:
 										szDescription = localText.changeTextColor(szDescription, gc.getInfoTypeForString("COLOR_GREEN"))
-									screen.appendListBoxString(self.GE_NEW_LIST_ID, szDescription, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, i, iCapitalID, CvUtil.FONT_LEFT_JUSTIFY)
+									self.addSpellRow(screen, self.GE_NEW_LIST_ID, i, szDescription, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, i, iCapitalID)
 
 		for i in range(gc.getNumProjectInfos()):
 			if gc.getProjectInfo(i).isGlobalEnchantment() and pTeam.getProjectCount(i)==1:
@@ -473,7 +478,50 @@ class CvMagicScreen:
 		return
 				
 	# Handles the input for this screen...
+	# Spell bar show/hide (2026-12-16). The castable lists are two-column tables: a toggle (X shown, O hidden) for the
+	# spell in the main screen's spell bar (stored per player in the save, MagicQuickBar.py), and the spell itself
+	# (click to cast, as before).
+	QUICK_TOGGLE = 7711
+
+	def addSpellTable(self, screen, szName, iX, iY, iW, iH):
+		screen.addTableControlGFC(szName, 2, iX, iY, iW, iH, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader(szName, 0, u"<font=2>Bar</font>", 40)
+		screen.setTableColumnHeader(szName, 1, u"<font=2>Spell</font>", iW - 50)
+
+	def quickToggleText(self, iProject):
+		if MagicQuickBar.isHidden(gc.getGame().getActivePlayer(), iProject):
+			return u"<color=150,150,150>O</color>"
+		return u"<color=0,255,0>X</color>"
+
+	def addSpellRow(self, screen, szTable, iProject, szText, eWidget, iData1, iData2):
+		iRow = screen.appendTableRow(szTable)
+		if iProject >= 0:
+			screen.setTableText(szTable, 0, iRow, self.quickToggleText(iProject), "", WidgetTypes.WIDGET_PYTHON, self.QUICK_TOGGLE, iProject, CvUtil.FONT_CENTER_JUSTIFY)
+			if not self.dQuickRows.has_key(iProject):
+				self.dQuickRows[iProject] = []
+			self.dQuickRows[iProject].append((szTable, iRow))
+			self.dRowProject[(szTable, iRow)] = iProject
+		screen.setTableText(szTable, 1, iRow, szText, "", eWidget, iData1, iData2, CvUtil.FONT_LEFT_JUSTIFY)
+
+	def toggleQuick(self, iProject):
+		MagicQuickBar.toggle(gc.getGame().getActivePlayer(), iProject)
+		screen = self.getScreen()
+		if self.dQuickRows.has_key(iProject):
+			for szTable, iRow in self.dQuickRows[iProject]:
+				screen.setTableText(szTable, 0, iRow, self.quickToggleText(iProject), "", WidgetTypes.WIDGET_PYTHON, self.QUICK_TOGGLE, iProject, CvUtil.FONT_CENTER_JUSTIFY)
+		CyInterface().setDirty(InterfaceDirtyBits.Score_DIRTY_BIT, True)
+
 	def handleInput (self, inputClass):
+		# A click in a table row arrives as NOTIFY_LISTBOX_ITEM_SELECTED with the row in getData(). In the Bar column the
+		# cell's widget data is not passed on (button type 0, data 0); a click on the spell name carries its cast widget
+		# (that click casts through the DLL, as before). Logged with a test build, 2026-12-16.
+		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_LISTBOX_ITEM_SELECTED
+				and inputClass.getFunctionName() in (self.SUMMON_LIST_ID, self.TERRAFORM_LIST_ID, self.GE_NEW_LIST_ID)
+				and inputClass.getButtonType() not in (WidgetTypes.WIDGET_DO_SUMMON, WidgetTypes.WIDGET_DO_GLOBAL_ENCHANTMENT, WidgetTypes.WIDGET_DO_TERRAFORM)):
+			iProject = self.dRowProject.get((inputClass.getFunctionName(), inputClass.getData()), -1)
+			if iProject >= 0:
+				self.toggleQuick(iProject)
+			return 1
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
 			if (inputClass.getButtonType() == WidgetTypes.WIDGET_LEADERHEAD):
 				if (inputClass.getFlags() & MouseFlags.MOUSE_LBUTTONUP):
