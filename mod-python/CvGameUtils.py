@@ -1165,6 +1165,9 @@ class CvGameUtils:
 ## Building Widget Text##
 			elif iData1 == 7870:
 				return CyGameTextMgr().getBuildingHelp(iData2, False, False, False, None)
+## Spell research splash: the spell's name (TechWindow.py) shows the same help as the arcane screen ##
+			elif iData1 == 7712:
+				return CyGameTextMgr().getTechHelp(iData2, False, True, False, False, -1)
 ## Tech Widget Text##
 			elif iData1 == 7871:
 				if iData2 == -1:

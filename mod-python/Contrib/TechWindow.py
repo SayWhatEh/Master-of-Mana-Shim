@@ -372,7 +372,7 @@ class CvTechSplashScreen:
 		screen.setDimensions(screen.centerX(0), screen.centerY(0), self.W_SCREEN, self.H_SCREEN)
 		
 		szName = techInfo.getDescription()
-		screen.setText( "WidgetSpellName", "TechSplashBackground", szName, CvUtil.FONT_CENTER_JUSTIFY, graphicX + graphicW / 2, graphicY + graphicH + 10, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )		
+		screen.setText( "WidgetSpellName", "TechSplashBackground", szName, CvUtil.FONT_CENTER_JUSTIFY, graphicX + graphicW / 2, graphicY + graphicH + 10, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PYTHON, 7712, self.iTech ) # hover: tech help (CvGameUtils.getWidgetHelp); click: arcane screen (handleInput)		
 		
 		# Exit Button
 		screen.setButtonGFC("Exit", localText.getText("TXT_KEY_SCREEN_CONTINUE", ()), "", self.X_EXIT, bY + bH, self.W_EXIT , self.H_EXIT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1, ButtonStyles.BUTTON_STYLE_STANDARD )		
@@ -389,6 +389,19 @@ class CvTechSplashScreen:
 		return screen
 					
 	def handleInput( self, inputClass ):
+		# Spell research splash: the spell's name opens the arcane (spell research) screen on the spell's school tab
+		# (2026-12-16; before, the name was plain text).
+		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() == "WidgetSpellName"):
+			iTech = inputClass.getData2()
+			if iTech < 0:
+				iTech = self.iTech
+			CyGInterfaceScreen(self.SCREEN_NAME + str(iTech), self.nScreenId).hideScreen()
+			iSchool = -1
+			if iTech >= 0:
+				iSchool = CyGlobalContext().getTechInfo(iTech).getSpellSchool()
+			import CvScreensInterface
+			CvScreensInterface.showArcaneScreen([iSchool])
+			return 1
 		if ( inputClass.getData() == int(InputTypes.KB_RETURN) ):
 			self.getScreen().hideScreen()
 			return 1
