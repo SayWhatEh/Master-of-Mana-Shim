@@ -1,0 +1,37 @@
+# To do
+
+Wishes and known issues, collected with the maintainer. Newest first within each section. Discuss the design with the
+maintainer before starting the larger items.
+
+## Larger work (discuss first)
+
+- **AI defence when losing a war** (2026-12-19). The AI defends poorly: it relies on the usual garrison of about
+  4 units per city. A civ that is getting beaten should turtle: reinforce the cities closest to the enemy, and only
+  strike back once the attackers are worn down. Starting points: `AIGROUP_CITY_DEFENSE` / `AIGROUP_RESERVE`
+  (`AI_Group.cpp`, `update_Reserve_ReinforceCities`, `update_City_Defense`), `AI_War.cpp`, and the city danger
+  values (`AI_getPlotDanger`, `AI_isPlotThreatened`). The `Oracle\idle.log` and `AIWAR_TRACE=1` diagnostics
+  (FINDINGS "AI: idle invasion stacks") show what AI groups do each turn.
+- **Event costs and rewards** (2026-12-19). Many random events have ancient costs and rewards that make no
+  difference in this mod, for example +10 culture when a city needs 20,000 for its next border growth. Go through
+  them all and scale them to the mod's economy (probably relative to the game state, or as percentages). Events are
+  in the mod's XML (`CIV4EventInfos.xml`, `CIV4EventTriggerInfos.xml`) and Python (`CvRandomEventInterface.py`);
+  stage them from the maintainer's mod folder.
+
+## Smaller issues
+
+- **Workers stuck next to their build plot** (2026-12-19). Worker AI groups stand on the plot next to their mission
+  plot for 20+ turns with full moves: `CvAIGroup::update_Worker` re-issues a move order every turn to a plot they
+  can't enter, and never picks another. Seen in `Oracle\idle.log` (FINDINGS "AI: idle invasion stacks").
+- **Empty invasion groups every turn** (2026-12-19). Some players create a new `AIGROUP_CITY_INVASION` group with 0
+  units and the same target every turn (`AI_War.cpp`, around `initAIGroup(AIGROUP_CITY_INVASION)`).
+- **Culture bar icon cap** (2026-12-16). The culture bar on the main screen shows at most 10 guild techs; the spell
+  bar got rows for the same problem (`mod-python/Screens/CvMainInterface.py`, `updateCultureStrings`).
+- **Leftover input code in the magic screens** (2026-12-16). `CvMagicScreen.handleInput` still has code copied
+  from the foreign advisor (leaderhead clicks, a +/- toggle) that does nothing.
+- **Unexplained exe fault** (2026-12-16). Once, a 64K-character copy from NULL inside the exe, called from a Python
+  screen through Boost.Python; the game caught it (FINDINGS "Post-release"). Look again if it ever crashes.
+
+## Release
+
+- **Release 2**: the DLL since Release 1 (hover names, `hasMasteredTech` guard, AI invasion fix) plus the files in
+  `mod-python/`. Package both, like Release 1 (`docs/RELEASES.md`).

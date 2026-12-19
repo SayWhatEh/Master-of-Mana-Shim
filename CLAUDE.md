@@ -158,3 +158,4 @@ check syntax with python3.11's lib2to3. In tables, a click arrives as NOTIFY_LIS
 AI fix (2026-12-19): invasion stacks attack through blockers and give up after 5 turns without progress (FINDINGS
 "AI: idle invasion stacks"). **New oracle baseline: runs 123-124** (docs/oracle-runs/2026-12-19-ai-invasion-baseline.log).
 Oracle builds write Oracle\idle.log; AIWAR_TRACE=1 adds the invasion traces (Oracle\aiwar.log).
+Open wishes and known issues: `docs/TODO.md` (AI defence when losing, event costs/rewards, smaller items, Release 2).
