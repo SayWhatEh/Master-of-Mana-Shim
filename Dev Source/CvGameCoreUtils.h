@@ -372,5 +372,19 @@ std::list<AttackerSpellInfo> calculateAttackerSpellInfo(CLLNode<IDInfo>* pSelect
 
 //SpyFanatic OOS logging function
 bool isOOSLogging();
+// Oracle builds (2026-12-19): inside an OracleTraceScope the OOS-log traces are on and also go to <mod>\Oracle\aiwar.log
+// (used for the AI war and invasion code; see FINDINGS "AI: idle invasion stacks"). Needs AIWAR_TRACE=1 as well.
+#ifdef ORACLE_LOG
+extern int g_iOracleTraceDepth;
+struct OracleTraceScope { OracleTraceScope() { ++g_iOracleTraceDepth; } ~OracleTraceScope() { --g_iOracleTraceDepth; } };
+#ifdef AIWAR_TRACE   // build with AIWAR_TRACE=1; off by default so oracle builds play exactly like release builds
+#define ORACLE_TRACE_SCOPE() OracleTraceScope oracleTraceScope_
+#else
+#define ORACLE_TRACE_SCOPE()
+#endif
+#else
+#define ORACLE_TRACE_SCOPE()
+#endif
+
 void oosLog(CONST TCHAR* szLogName,CONST TCHAR* szFmt, ...);
 #endif

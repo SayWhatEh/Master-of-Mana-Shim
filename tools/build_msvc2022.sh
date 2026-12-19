@@ -46,6 +46,8 @@ if [ "$ORACLE" = 1 ]; then
   CFLAGS+=(/DORACLE_LOG "/DORACLE_BUILD_TAG_RAW=${TAG//[^A-Za-z0-9_]/_}")
   # PATH_COMPARE=1: also run the core path finder next to every exe unit path search (Oracle\pathcmp.log; slow)
   [ "${PATH_COMPARE:-0}" = 1 ] && CFLAGS+=(/DPATH_COMPARE)
+  # AIWAR_TRACE=1: turn on the mod's AI war/invasion OOS-log traces into Oracle\aiwar.log (FINDINGS "AI: idle invasion stacks")
+  [ "${AIWAR_TRACE:-0}" = 1 ] && CFLAGS+=(/DAIWAR_TRACE)
 fi
 INCS=(/I"$(w "$SDK/Boost-1.32.0/include")" /I"$(w "$SDK/Python24/include")")
 PCH=$(w "$OUT/CvGameCoreDLL.pch")

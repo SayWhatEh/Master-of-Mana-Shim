@@ -2627,8 +2627,17 @@ std::list<AttackerSpellInfo> calculateAttackerSpellInfo(CLLNode<IDInfo>* pSelect
 	return attackingUnitsInformation;
 }
 //SpyFanatic: OOSLogging functions BEGIN
+#ifdef ORACLE_LOG
+int g_iOracleTraceDepth = 0;
+#endif
 bool isOOSLogging()
 {
+#ifdef ORACLE_LOG
+	if (g_iOracleTraceDepth > 0)
+	{
+		return true;
+	}
+#endif
 	return GC.getLogging();
 	//return GC.getDefineINT("ENABLE_OOSLOG") > 0;
 }
@@ -2649,6 +2658,28 @@ void oosLog(CONST TCHAR* szLogName,CONST TCHAR* szFmt, ...)
 	va_start (arg, szFmt);
   	vsprintf(szOut,szFmt, arg);
   	va_end (arg);
+#ifdef ORACLE_LOG
+	if (g_iOracleTraceDepth > 0)
+	{
+		CvString szDir = gDLL->getModName(true);
+		if (!szDir.empty())
+		{
+			szDir += "Oracle";
+			CreateDirectoryA(szDir.c_str(), NULL);
+			FILE* fp = fopen((szDir + "\\aiwar.log").c_str(), "a");
+			if (fp != NULL)
+			{
+				fprintf(fp, "%s: %s\n", szLogName, szOut);
+				fclose(fp);
+			}
+		}
+		if (!GC.getLogging())
+		{
+			return;
+		}
+	}
+#endif
+
 
 	gDLL->logMsg(szFilename,szOut, false, false);
 }

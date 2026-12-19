@@ -23,6 +23,7 @@
 
 void CvTeamAI::calculateWarValues()
 {
+	ORACLE_TRACE_SCOPE();   // oracle builds: war target traces to Oracle\aiwar.log
 	if(getLeaderID() != NO_PLAYER)
 	{
 		//bool bFirst = true;

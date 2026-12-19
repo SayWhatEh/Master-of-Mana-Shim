@@ -2,6 +2,98 @@
 #include "CvAIGroup.h"
 #include "FAStarNode.h"
 #include "CvDLLFAStarIFaceBase.h"
+#include <map>
+
+#ifdef ORACLE_LOG
+// Oracle builds (2026-12-19): why a unit finds no path to a plot. Same landmass? Then a flood fill over the plots the
+// unit may move through (canMoveThrough), counting the plots that stop it by owner team (or peak / other).
+#include <map>
+#include <deque>
+static void oracleExplainNoPath(int iGroupID, CvUnit* pUnit, CvPlot* pDest)
+{
+	static int s_iLastTurn = -1;
+	static std::map<int, bool> s_done;
+	if (s_iLastTurn != GC.getGame().getGameTurn())
+	{
+		s_done.clear();
+		s_iLastTurn = GC.getGame().getGameTurn();
+	}
+	if (s_done[iGroupID])
+	{
+		return;
+	}
+	s_done[iGroupID] = true;
+	CvMap& kMap = GC.getMapINLINE();
+	CvPlot* pStart = pUnit->plot();
+	std::map<int, int> blockers;   // team -> plots; -2 peak, -3 water, -4 other
+	std::map<int, bool> seen;
+	std::deque<CvPlot*> todo;
+	todo.push_back(pStart);
+	seen[kMap.plotNumINLINE(pStart->getX_INLINE(), pStart->getY_INLINE())] = true;
+	bool bReached = false;
+	int iVisited = 0;
+	while (!todo.empty() && !bReached)
+	{
+		CvPlot* p = todo.front();
+		todo.pop_front();
+		++iVisited;
+		for (int iD = 0; iD < NUM_DIRECTION_TYPES; iD++)
+		{
+			CvPlot* q = plotDirection(p->getX_INLINE(), p->getY_INLINE(), (DirectionTypes)iD);
+			if (q == NULL)
+			{
+				continue;
+			}
+			int iNum = kMap.plotNumINLINE(q->getX_INLINE(), q->getY_INLINE());
+			if (seen[iNum])
+			{
+				continue;
+			}
+			seen[iNum] = true;
+			if (q == pDest)
+			{
+				bReached = true;
+				break;
+			}
+			if (pUnit->canMoveThrough(q))
+			{
+				todo.push_back(q);
+			}
+			else if (q->isWater())
+			{
+				blockers[-3]++;
+			}
+			else if (q->isPeak())
+			{
+				blockers[-2]++;
+			}
+			else if (q->getTeam() != NO_TEAM && q->getTeam() != pUnit->getTeam())
+			{
+				blockers[(int)q->getTeam()]++;
+			}
+			else
+			{
+				blockers[-4]++;
+			}
+		}
+	}
+	CvString szBlock;
+	for (std::map<int, int>::const_iterator it = blockers.begin(); it != blockers.end(); ++it)
+	{
+		char sz[48];
+		const char* szWar = "";
+		if (it->first >= 0)
+		{
+			szWar = GET_TEAM(pUnit->getTeam()).isAtWar((TeamTypes)it->first) ? "war" : (GET_TEAM(pUnit->getTeam()).AI_getWarPlanTarget() == (TeamTypes)it->first ? "warplan" : "peace");
+		}
+		sprintf(sz, "%s%d%s:%d", szBlock.empty() ? "" : ";", it->first, szWar, it->second);
+		szBlock += sz;
+	}
+	oosLog("AI_Invasion", "Turn:%d,PlayerID:%d,GroupID:%d,NOPATH-EXPLAIN unit %d at %d,%d area %d -> %d,%d area %d, flood reached:%d visited:%d blockers(team:plots, -2 peak -3 water -4 other):%s",
+		GC.getGame().getElapsedGameTurns(), pUnit->getOwnerINLINE(), iGroupID, pUnit->getID(), pStart->getX_INLINE(), pStart->getY_INLINE(), pStart->getArea(),
+		pDest->getX_INLINE(), pDest->getY_INLINE(), pDest->getArea(), bReached ? 1 : 0, iVisited, szBlock.c_str());
+}
+#endif
 
 //checks if the Group can still has a city to target
 bool CvAIGroup::update_City_Invasion_isTargetStillValid()
@@ -757,6 +849,7 @@ void CvAIGroup::update_City_Invasion_AttackCity()
 	}
 
 	//ok, now move towards our target
+	bool bMarched = false;   // shim fix: did any unit set off towards the plot next to the target this turn
 	CvPlot* pBestPlot=NULL;
 	int iValue;
 	int iBestValue=0;
@@ -787,6 +880,11 @@ void CvAIGroup::update_City_Invasion_AttackCity()
 		}
 	}
 
+	if(pBestPlot==NULL && isOOSLogging())
+	{
+		oosLog("AI_Invasion","Turn:%d,PlayerID:%d,GroupID:%d,update_City_Invasion_AttackCity NO BEST PLOT next to target %d,%d from mission plot %d,%d"
+			,GC.getGame().getElapsedGameTurns(),getOwnerINLINE(),getID(),pTarget->getX_INLINE(),pTarget->getY_INLINE(),getMissionPlot()->getX_INLINE(),getMissionPlot()->getY_INLINE());
+	}
 	//lets move all units to the Plot adjacent to our target City
 	if(pBestPlot!=NULL)
 	{
@@ -800,6 +898,11 @@ void CvAIGroup::update_City_Invasion_AttackCity()
 				iCounter++;
 			}
 		}
+		if(iCounter > 0 && isOOSLogging())
+		{
+			oosLog("AI_Invasion","Turn:%d,PlayerID:%d,GroupID:%d,update_City_Invasion_AttackCity WAIT FOR MOVED UNITS %d at mission plot, best plot %d,%d"
+				,GC.getGame().getElapsedGameTurns(),getOwnerINLINE(),getID(),iCounter,pBestPlot->getX_INLINE(),pBestPlot->getY_INLINE());
+		}
 		if(iCounter <= 0)
 		{
 		for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
@@ -807,7 +910,28 @@ void CvAIGroup::update_City_Invasion_AttackCity()
 			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 			if(pLoopUnit->canMove() && !pLoopUnit->atPlot(pBestPlot) && pLoopUnit->getGroup()->getActivityType()!=ACTIVITY_HEAL)
 			{
-				if(pLoopUnit->generatePath(pBestPlot,MOVE_IGNORE_DANGER,true,&iPathTurns))
+				// Shim fix (2026-12-19): when enemy units (or barbarians/animals) block every route, the plain path search
+				// finds none and the stack used to wait forever. Retry with a path that attacks through them; the group
+				// has already judged itself strong enough to take the city (FINDINGS "AI: idle invasion stacks").
+				int iMoveFlags = MOVE_IGNORE_DANGER;
+				bool bPath = pLoopUnit->generatePath(pBestPlot,iMoveFlags,true,&iPathTurns);
+				if(!bPath)
+				{
+					iMoveFlags |= MOVE_THROUGH_ENEMY;
+					bPath = pLoopUnit->generatePath(pBestPlot,iMoveFlags,true,&iPathTurns);
+					if(isOOSLogging())
+					{
+						oosLog("AI_Invasion","Turn:%d,PlayerID:%d,GroupID:%d,update_City_Invasion_AttackCity NO PATH to best plot %d,%d,UnitID:%d,At:%d,%d, through enemy:%d"
+							,GC.getGame().getElapsedGameTurns(),getOwnerINLINE(),getID(),pBestPlot->getX_INLINE(),pBestPlot->getY_INLINE(),pLoopUnit->getID(),pLoopUnit->getX_INLINE(),pLoopUnit->getY_INLINE(),bPath ? 1 : 0);
+#ifdef ORACLE_LOG
+						if(!bPath)
+						{
+							oracleExplainNoPath(getID(), pLoopUnit, pBestPlot);
+						}
+#endif
+					}
+				}
+				if(bPath)
 				{
 					if(isOOSLogging())
 					{
@@ -829,10 +953,47 @@ void CvAIGroup::update_City_Invasion_AttackCity()
 							,pLoopUnit->getPathEndTurnPlot()->getY_INLINE()
 						);
 					}
-					pLoopUnit->getGroup()->pushMission(MISSION_MOVE_TO, pLoopUnit->getPathEndTurnPlot()->getX_INLINE(), pLoopUnit->getPathEndTurnPlot()->getY_INLINE(),MOVE_IGNORE_DANGER);
+					pLoopUnit->getGroup()->pushMission(MISSION_MOVE_TO, pLoopUnit->getPathEndTurnPlot()->getX_INLINE(), pLoopUnit->getPathEndTurnPlot()->getY_INLINE(),iMoveFlags);
+					bMarched = true;
 				}
 			}
 		}
+		}
+	}
+
+	// Shim fix (2026-12-19): a stack that is gathered but cannot make any progress towards its target (no plot next to
+	// the target, or no unit can get there even attacking through) gives up after 5 turns in a row, so its units return
+	// to the reserve and the area is free for a new invasion target. The count is kept in memory only (not saved).
+	{
+		static std::map<std::pair<int, int>, int> s_mapNoProgress;
+		bool bAllThere = (pBestPlot != NULL);
+		if(pBestPlot != NULL)
+		{
+			for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+			{
+				if(!::getUnit(pUnitNode->m_data)->atPlot(pBestPlot))
+				{
+					bAllThere = false;
+					break;
+				}
+			}
+		}
+		bool bNoProgress = (pBestPlot == NULL) || (!bMarched && !bAllThere && iCounter <= 0);
+		std::pair<int, int> key((int)getOwnerINLINE(), getID());
+		if(!bNoProgress)
+		{
+			s_mapNoProgress.erase(key);
+		}
+		else if(++s_mapNoProgress[key] >= 5)
+		{
+			if(isOOSLogging())
+			{
+				oosLog("AI_Invasion","Turn:%d,PlayerID:%d,GroupID:%d,update_City_Invasion_AttackCity GIVE UP target %d,%d after 5 turns without progress"
+					,GC.getGame().getElapsedGameTurns(),getOwnerINLINE(),getID(),pTarget->getX_INLINE(),pTarget->getY_INLINE());
+			}
+			s_mapNoProgress.erase(key);
+			setDeathDelayed(true);
+			return;
 		}
 	}
 
@@ -899,6 +1060,20 @@ void CvAIGroup::update_City_Invasion_AttackCity()
 
 void CvAIGroup::update_City_Invasion()
 {
+	ORACLE_TRACE_SCOPE();   // oracle builds: invasion traces to Oracle\aiwar.log
+	if (isOOSLogging() && getMissionTarget() != NULL)
+	{
+		TeamTypes eTargetTeam = getMissionTarget()->getTeam();
+		oosLog("AI_InvasionState"
+			,"Turn:%d,PlayerID:%d,GroupID:%d,Status:%d,Units:%d,MissionPlot:%d,%d,Target:%d,%d,TargetTeam:%d,AtWar:%d,CanDeclareWar:%d,WarPlanTarget:%d,TargetIsCity:%d"
+			,GC.getGame().getElapsedGameTurns(),getOwnerINLINE(),getID(),getMissionStatus(),getNumUnits()
+			,getMissionPlot() != NULL ? getMissionPlot()->getX_INLINE() : -1,getMissionPlot() != NULL ? getMissionPlot()->getY_INLINE() : -1
+			,getMissionTarget()->getX_INLINE(),getMissionTarget()->getY_INLINE(),eTargetTeam
+			,eTargetTeam != NO_TEAM ? GET_TEAM(getTeam()).isAtWar(eTargetTeam) : -1
+			,eTargetTeam != NO_TEAM ? GET_TEAM(getTeam()).canDeclareWar(eTargetTeam) : -1
+			,GET_TEAM(getTeam()).AI_getWarPlanTarget(),getMissionTarget()->isCity());
+	}
+
 	if(!update_City_Invasion_isTargetStillValid())
 	{
 		return;

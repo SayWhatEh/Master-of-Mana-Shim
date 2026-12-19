@@ -371,6 +371,54 @@ Also seen once (run start before 103): a fault at startup in XML loading (`SetGl
 <CvTerrainInfo>`, a heap error in the exe's `delMemArray`). The same build started fine on the next try; first
 such fault in 87 starts of the test folder. Watch for it.
 
+## AI: idle invasion stacks (2026-12-19)
+
+The maintainer saw AI units piling up on certain plots and never being reassigned, which made the AI weak in wars.
+
+**Diagnostics** (oracle builds):
+- `Oracle\idle.log` (OracleLog.cpp, kept): every AI selection group that stands still, outside its own cities after
+  3 turns, or in its own city with an offensive unit AI after 5 turns. Each line gives position, war state, unit AIs,
+  mission and queue, and the head unit's MoM AI group (type, status, plots).
+- `Oracle\aiwar.log`: the mod's own OOS-log traces for the invasion and war-target code, written while an
+  `OracleTraceScope` is active. Build with `AIWAR_TRACE=1`. They are off by default, because some logging blocks
+  might have side effects and oracle builds must play like release builds. Added traces: one state line per invasion
+  group per turn; NO BEST PLOT, WAIT FOR MOVED UNITS and NO PATH in `update_City_Invasion_AttackCity`; and on
+  NO PATH a flood fill over `canMoveThrough` that reports what stops the unit (`oracleExplainNoPath`).
+
+**What was found** (a 13-civ late-game save, turns 627–646):
+- AI units mostly stand as one-unit selection groups on the same plot, so a "heap" is many groups in one MoM AI group.
+- The heaps were `AIGROUP_CITY_INVASION` groups in status 1 (TAKECITY: enough units), up to 37 units, at their
+  gathering plot for 20+ turns with full moves. 247 idle invasion units in 17 groups at turn 636.
+- Every turn the march step (plot next to the target) got **NO PATH**: 2,354 times in 10 turns. This happened even
+  for groups at war with the target.
+- The flood fill showed one landmass (same area), stopped by water and peaks, by tiles of civs at war (enemy units
+  on them), and by unowned tiles (barbarians, animals). `canMoveThrough` refuses tiles with visible enemy units, and
+  the march path had no `MOVE_THROUGH_ENEMY`. So chokepoints held by enemy units, barbarians or animals block every
+  route.
+- War on a peaceful target is only declared when the stack orders a move into the target's land
+  (CvSelectionGroup.cpp, "declare War as AI"); the explicit declaration in the invasion code is commented out.
+  A stack that never moves therefore never declares war.
+- `update_City_Invasion_isTargetStillValid` drops the target only if war can't be declared. So the stack waits
+  forever, and no new invasion group forms in that area while it isn't full.
+
+**Fix** (`AI_GroupCityInvasion.cpp`, changes AI play):
+- When the plain path to the plot next to the target fails, retry with `MOVE_THROUGH_ENEMY` and march with those
+  flags.
+- A gathered stack that makes no progress for 5 turns in a row gives up (`setDeathDelayed`), so its units return to
+  the reserve. "No progress" means no plot next to the target, or no unit set off even attacking through. The count
+  is in memory only, not saved; it restarts after a load.
+
+**Result** (20 turns from the same save):
+- Idle invasion units 247 → 79 at turn 636, and 122 → 62 at turn 646.
+- Stacks march; player 2 declared war and took two cities.
+- One group gave up. The attack-through path existed 1,196 times and was still missing 949 times (targets walled
+  off even then); those groups now give up after 5 turns instead of waiting forever.
+
+**Seen, not changed:**
+- Worker groups stand next to their build plot for 20 turns: `update_Worker` re-issues a move order to a plot they
+  can't enter.
+- Some players create a new, empty invasion group with the same target every turn.
+
 ## Post-release: garbage player names in hovers (2026-12-16)
 
 After a full game with Release 1 the maintainer found that two hovers showed nothing: diplomacy-screen leaderheads

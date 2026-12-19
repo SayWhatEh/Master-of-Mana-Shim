@@ -18,6 +18,7 @@
 #include "CvDLLUtilityIFaceBase.h"
 #include <stdio.h>
 #include "CvAIGroup.h"
+#include "CvSelectionGroupAI.h"
 #include "CoreProfile.h"
 #include <map>
 
@@ -246,6 +247,155 @@ static void strandedLogTurn()
 	fclose(f);
 }
 
+// Idle-stacks log (2026-12-19, Oracle\idle.log): AI selection groups that stay on the same plot. Outside their own
+// cities after 3 turns; inside their own city only groups with an offensive unit AI, after 5 turns (normal
+// garrisons are left out). Key: (owner, head unit ID). Value: (turns, x * 65536 + y at the last check).
+static std::map<std::pair<int, int>, std::pair<int, int> > s_idle;
+static bool s_bIdleHeaderWritten = false;
+
+static bool idleOffensiveAI(UnitAITypes eAI)
+{
+	return eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COLLATERAL || eAI == UNITAI_PILLAGE || eAI == UNITAI_COUNTER;
+}
+
+static void idleLogTurn()
+{
+	CvString szDir = gDLL->getModName(true);
+	if (szDir.empty())
+	{
+		return;
+	}
+	szDir += "Oracle";
+	CreateDirectoryA(szDir.c_str(), NULL);
+	CvString szFile = szDir + "\\idle.log";
+	FILE* f = fopen(szFile.c_str(), "a");
+	if (f == NULL)
+	{
+		return;
+	}
+	CvGame& kGame = GC.getGameINLINE();
+	if (!s_bIdleHeaderWritten)
+	{
+		fprintf(f, "# run start, build=%s\n", ORACLE_BUILD_TAG);
+		fprintf(f, "# I turn player x,y area plotowner war incity turns units unitais missionai missionplot(x,y) missionunit activity automate queue(type,d1,d2)/len aigroup(id,type,status,plot,target,city,units) aigroups moves/max damage%%\n");
+		s_bIdleHeaderWritten = true;
+	}
+
+	std::map<std::pair<int, int>, std::pair<int, int> > now;
+	int iGroupsOut = 0, iUnitsOut = 0, iGroupsIn = 0, iUnitsIn = 0;
+
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isAlive() || kPlayer.isHuman())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvSelectionGroup* pGroup = kPlayer.firstSelectionGroup(&iLoop); pGroup != NULL; pGroup = kPlayer.nextSelectionGroup(&iLoop))
+		{
+			CvUnit* pHead = pGroup->getHeadUnit();
+			if (pHead == NULL || pGroup->getNumUnits() == 0)
+			{
+				continue;
+			}
+			const CvPlot* pPlot = pHead->plot();
+			if (pPlot == NULL)
+			{
+				continue;
+			}
+			std::pair<int, int> key(iI, pHead->getID());
+			int iPos = pHead->getX() * 65536 + pHead->getY();
+			int iTurns = 1;
+			std::map<std::pair<int, int>, std::pair<int, int> >::const_iterator it = s_idle.find(key);
+			if (it != s_idle.end() && it->second.second == iPos)
+			{
+				iTurns = it->second.first + 1;
+			}
+			now[key] = std::make_pair(iTurns, iPos);
+
+			const bool bOwnCity = pPlot->isCity() && pPlot->getOwnerINLINE() == iI;
+			bool bOffensive = false;
+			std::map<int, int> aiCounts;
+			int iDamagePct = 0;
+			std::map<int, bool> aiAIGroups;
+			for (CLLNode<IDInfo>* pNode = pGroup->headUnitNode(); pNode != NULL; pNode = pGroup->nextUnitNode(pNode))
+			{
+				CvUnit* pUnit = ::getUnit(pNode->m_data);
+				if (pUnit == NULL)
+				{
+					continue;
+				}
+				aiCounts[(int)pUnit->AI_getUnitAIType()]++;
+				bOffensive = bOffensive || idleOffensiveAI(pUnit->AI_getUnitAIType());
+				iDamagePct += pUnit->getDamage();
+				if (pUnit->getAIGroup() != NULL)
+				{
+					aiAIGroups[pUnit->getAIGroup()->getID()] = true;
+				}
+			}
+			if (bOwnCity ? (!bOffensive || iTurns < 5) : (iTurns < 3))
+			{
+				continue;
+			}
+			if (bOwnCity)
+			{
+				iGroupsIn++;
+				iUnitsIn += pGroup->getNumUnits();
+			}
+			else
+			{
+				iGroupsOut++;
+				iUnitsOut += pGroup->getNumUnits();
+			}
+
+			CvString szAIs;
+			for (std::map<int, int>::const_iterator itAI = aiCounts.begin(); itAI != aiCounts.end(); ++itAI)
+			{
+				const char* szType = (itAI->first >= 0 && itAI->first < NUM_UNITAI_TYPES) ? GC.getUnitAIInfo((UnitAITypes)itAI->first).getType() : "NONE";
+				if (strncmp(szType, "UNITAI_", 7) == 0)
+				{
+					szType += 7;
+				}
+				char szPart[64];
+				sprintf(szPart, "%s%s:%d", szAIs.empty() ? "" : ",", szType, itAI->second);
+				szAIs += szPart;
+			}
+			const PlayerTypes ePlotOwner = pPlot->getOwnerINLINE();
+			const bool bWar = (ePlotOwner != NO_PLAYER) && GET_TEAM(kPlayer.getTeam()).isAtWar(GET_PLAYER(ePlotOwner).getTeam());
+			CvSelectionGroupAI* pGroupAI = (CvSelectionGroupAI*)pGroup;
+			const CvPlot* pMissionPlot = pGroupAI->AI_getMissionAIPlot();
+			const CvUnit* pMissionUnit = pGroupAI->AI_getMissionAIUnit();
+			const CLLNode<MissionData>* pMission = pGroup->headMissionQueueNode();
+			CvAIGroup* pAIGroup = pHead->getAIGroup();
+			const CvPlot* pAIPlot = (pAIGroup != NULL) ? pAIGroup->getMissionPlot() : NULL;
+			const CvPlot* pAITarget = (pAIGroup != NULL) ? pAIGroup->getMissionTarget() : NULL;
+			const CvCity* pAICity = (pAIGroup != NULL) ? pAIGroup->getMissionCity() : NULL;
+
+			fprintf(f, "I %d %d %d,%d %d %d %d %d %d %d %s %d %d,%d %d %d %d %d,%d,%d/%d %d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d %d %d/%d %d\n",
+				kGame.getGameTurn(), iI, pHead->getX(), pHead->getY(), pPlot->getArea(), (int)ePlotOwner, bWar ? 1 : 0,
+				bOwnCity ? 1 : (pPlot->isCity() ? 2 : 0), iTurns, pGroup->getNumUnits(), szAIs.c_str(),
+				(int)pGroupAI->AI_getMissionAIType(),
+				(pMissionPlot != NULL) ? pMissionPlot->getX() : -1, (pMissionPlot != NULL) ? pMissionPlot->getY() : -1,
+				(pMissionUnit != NULL) ? pMissionUnit->getID() : -1,
+				(int)pGroup->getActivityType(), (int)pGroup->getAutomateType(),
+				(pMission != NULL) ? (int)pMission->m_data.eMissionType : -1,
+				(pMission != NULL) ? pMission->m_data.iData1 : -1, (pMission != NULL) ? pMission->m_data.iData2 : -1,
+				pGroup->getLengthMissionQueue(),
+				(pAIGroup != NULL) ? pAIGroup->getID() : -1, (pAIGroup != NULL) ? (int)pAIGroup->getGroupType() : -1,
+				(pAIGroup != NULL) ? pAIGroup->getMissionStatus() : -1,
+				(pAIPlot != NULL) ? pAIPlot->getX() : -1, (pAIPlot != NULL) ? pAIPlot->getY() : -1,
+				(pAITarget != NULL) ? pAITarget->getX() : -1, (pAITarget != NULL) ? pAITarget->getY() : -1,
+				(pAICity != NULL) ? pAICity->getX() : -1, (pAICity != NULL) ? pAICity->getY() : -1,
+				(pAIGroup != NULL) ? pAIGroup->getNumUnits() : 0, 0,
+				(int)aiAIGroups.size(), pHead->movesLeft(), pHead->maxMoves(), iDamagePct / pGroup->getNumUnits());
+		}
+	}
+	s_idle.swap(now);
+	fprintf(f, "S %d out_groups=%d out_units=%d city_groups=%d city_units=%d\n", kGame.getGameTurn(), iGroupsOut, iUnitsOut, iGroupsIn, iUnitsIn);
+	fclose(f);
+}
+
 static void writeHeaderOnce(FILE* f)
 {
 	if (!s_bHeaderWritten)
@@ -266,6 +416,8 @@ void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed)
 	}
 	s_bHeaderWritten = false;   // a load inside the same session starts a new run
 	s_bStrandedHeaderWritten = false;
+	s_bIdleHeaderWritten = false;
+	s_idle.clear();
 	s_stranded.clear();
 	s_leaveWater.clear();
 	s_dwLastTick = GetTickCount();
@@ -341,6 +493,7 @@ void oracleLogTurn()
 	fclose(f);
 
 	strandedLogTurn();
+	idleLogTurn();
 	coreProfWriteTurn(kGame.getGameTurn());
 #ifdef PATH_COMPARE
 	extern void corePathCompareWriteTurn(int iTurn);
