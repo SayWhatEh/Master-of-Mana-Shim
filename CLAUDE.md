@@ -155,3 +155,6 @@ Post-release (2026-12-16): hover names fixed in the DLL (FINDINGS "Post-release"
 `Oracle\help.log`. UI changes to the mod's Python live in `mod-python/` (mirrors `Assets\Python\`; first commit of each
 file is the original): spell bar rows/All mode/show-hide, culture bar links, spell research splash link. Python is 2.4;
 check syntax with python3.11's lib2to3. In tables, a click arrives as NOTIFY_LISTBOX_ITEM_SELECTED with only the row.
+AI fix (2026-12-19): invasion stacks attack through blockers and give up after 5 turns without progress (FINDINGS
+"AI: idle invasion stacks"). **New oracle baseline: runs 123-124** (docs/oracle-runs/2026-12-19-ai-invasion-baseline.log).
+Oracle builds write Oracle\idle.log; AIWAR_TRACE=1 adds the invasion traces (Oracle\aiwar.log).

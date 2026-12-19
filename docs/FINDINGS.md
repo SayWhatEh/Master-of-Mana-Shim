@@ -419,6 +419,8 @@ The maintainer saw AI units piling up on certain plots and never being reassigne
   can't enter.
 - Some players create a new, empty invasion group with the same target every turn.
 
+Determinism: oracle runs 123–124 from `JN19 Shim` (without AIWAR_TRACE) are identical; they are the new baseline.
+
 ## Post-release: garbage player names in hovers (2026-12-16)
 
 After a full game with Release 1 the maintainer found that two hovers showed nothing: diplomacy-screen leaderheads
