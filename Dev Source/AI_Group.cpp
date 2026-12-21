@@ -1781,6 +1781,20 @@ int CvAIGroup::UnitsNeeded_City_Invasion(int iRatio)
 
 	int iPossibleAttackers=getNumPossibleAttackers(NULL,MAX_INT);
 
+	if(isOOSLogging() && iPossibleAttackers<5)
+	{
+		// oracle trace (2026-12-21): why does a full stack count fewer than 5 attackers?
+		for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+		{
+			CvUnit* pU = ::getUnit(pUnitNode->m_data);
+			if(pU == NULL) continue;
+			oosLog("AI_Attackers", "Turn:%d,PlayerID:%d,GroupID:%d,Unit:%d,%S,unitai:%d,aigroupOk:%d,canAttack:%d,canFight:%d,onlyDef:%d,immobile:%d,baseStr:%d,garrison:%d,x:%d,y:%d"
+				,GC.getGame().getElapsedGameTurns(), getOwnerINLINE(), getID(), pU->getID(), pU->getName().c_str()
+				,pU->AI_getUnitAIType(), pU->getAIGroup()==this, pU->canAttack(), pU->canFight(), pU->isOnlyDefensive()
+				,pU->getImmobileTimer(), pU->baseCombatStr(), pU->isGarrision(), pU->getX_INLINE(), pU->getY_INLINE());
+		}
+	}
+
 	if(iPossibleAttackers>30)
 	{
 		return 0;

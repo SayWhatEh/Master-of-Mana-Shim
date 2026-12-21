@@ -19,6 +19,11 @@ maintainer before starting the larger items.
 
 ## Smaller issues
 
+- **Slow invasion stacks lose the race** (2026-12-21). A stack that picks a weak city (see FINDINGS "AI: stacks
+  that never pick another target") withdraws as soon as the defender moves units within 2 tiles. Stacks with
+  1-move siege units need several turns to arrive, so they rarely take anything. Options: let the fast units go
+  ahead when the city is empty, or commit once adjacent.
+
 - **Workers stuck next to their build plot** (2026-12-19). Worker AI groups stand on the plot next to their mission
   plot for 20+ turns with full moves: `CvAIGroup::update_Worker` re-issues a move order every turn to a plot they
   can't enter, and never picks another. Seen in `Oracle\idle.log` (FINDINGS "AI: idle invasion stacks").
@@ -33,5 +38,5 @@ maintainer before starting the larger items.
 
 ## Release
 
-- **Release 2**: the DLL since Release 1 (hover names, `hasMasteredTech` guard, AI invasion fix) plus the files in
+- **Release 2**: the DLL since Release 1 (hover names, `hasMasteredTech` guard, AI invasion fix, AI target choice fix) plus the files in
   `mod-python/`. Package both, like Release 1 (`docs/RELEASES.md`).

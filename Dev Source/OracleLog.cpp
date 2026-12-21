@@ -396,6 +396,120 @@ static void idleLogTurn()
 	fclose(f);
 }
 
+// Opportunity log (2026-12-21, Oracle\opportunity.log): every city with at most one defender, and for each AI player
+// at war with its owner that has units within 4 plots, those units and what they are doing.
+static bool s_bOppHeaderWritten = false;
+static void oppLogTurn()
+{
+	CvString szDir = gDLL->getModName(true);
+	if (szDir.empty())
+	{
+		return;
+	}
+	szDir += "Oracle";
+	CreateDirectoryA(szDir.c_str(), NULL);
+	FILE* f = fopen((szDir + "\\opportunity.log").c_str(), "a");
+	if (f == NULL)
+	{
+		return;
+	}
+	CvGame& kGame = GC.getGameINLINE();
+	if (!s_bOppHeaderWritten)
+	{
+		fprintf(f, "# run start, build=%s\n", ORACLE_BUILD_TAG);
+		fprintf(f, "# C turn cityowner x,y defenders name | then per AI at war with units within 4: A player units-aNear closest-dist\n# U player unitid x,y dist unitai aigroup(type,status,plot,target) group-missionai activity moves/max canattack\n");
+		s_bOppHeaderWritten = true;
+	}
+	for (int iO = 0; iO < MAX_PLAYERS; iO++)
+	{
+		CvPlayer& kOwner = GET_PLAYER((PlayerTypes)iO);
+		if (!kOwner.isAlive())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kOwner.firstCity(&iLoop); pCity != NULL; pCity = kOwner.nextCity(&iLoop))
+		{
+			CvPlot* pCityPlot = pCity->plot();
+			int iDefenders = 0;
+			for (CLLNode<IDInfo>* pNode = pCityPlot->headUnitNode(); pNode != NULL; pNode = pCityPlot->nextUnitNode(pNode))
+			{
+				CvUnit* pU = ::getUnit(pNode->m_data);
+				if (pU != NULL && pU->getTeam() == kOwner.getTeam() && pU->canDefend())
+				{
+					iDefenders++;
+				}
+			}
+			if (iDefenders > 1)
+			{
+				continue;
+			}
+			bool bCityLine = false;
+			for (int iP = 0; iP < MAX_PLAYERS; iP++)
+			{
+				CvPlayerAI& kP = GET_PLAYER((PlayerTypes)iP);
+				if (!kP.isAlive() || kP.isHuman() || kP.isBarbarian() || !GET_TEAM(kP.getTeam()).isAtWar(kOwner.getTeam()))
+				{
+					continue;
+				}
+				std::vector<CvUnit*> aNear;
+				int iMin = MAX_INT;
+				int iULoop;
+				for (CvUnit* pU = kP.firstUnit(&iULoop); pU != NULL; pU = kP.nextUnit(&iULoop))
+				{
+					if (pU->plot() == NULL || pU->getDomainType() != DOMAIN_LAND || !pU->canAttack())
+					{
+						continue;
+					}
+					int iDist = stepDistance(pU->getX_INLINE(), pU->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+					if (iDist <= 4)
+					{
+						aNear.push_back(pU);
+						if (iDist < iMin) { iMin = iDist; }
+					}
+				}
+				if (aNear.empty())
+				{
+					continue;
+				}
+				if (!bCityLine)
+				{
+					fprintf(f, "C %d %d %d,%d %d %S\n", kGame.getGameTurn(), iO, pCity->getX_INLINE(), pCity->getY_INLINE(), iDefenders, pCity->getName().GetCString());
+					bCityLine = true;
+				}
+				fprintf(f, "A %d %d %d\n", iP, (int)aNear.size(), iMin);
+				int iShown = 0;
+				for (size_t k = 0; k < aNear.size() && iShown < 12; k++)
+				{
+					CvUnit* pU = aNear[k];
+					int iDist = stepDistance(pU->getX_INLINE(), pU->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+					if (iDist > iMin + 1)
+					{
+						continue;
+					}
+					++iShown;
+					CvAIGroup* pAG = pU->getAIGroup();
+					const CvPlot* pAP = (pAG != NULL) ? pAG->getMissionPlot() : NULL;
+					const CvPlot* pAT = (pAG != NULL) ? pAG->getMissionTarget() : NULL;
+					CvSelectionGroupAI* pG = (CvSelectionGroupAI*)pU->getGroup();
+					const char* szAI = GC.getUnitAIInfo(pU->AI_getUnitAIType()).getType();
+					if (strncmp(szAI, "UNITAI_", 7) == 0)
+					{
+						szAI += 7;
+					}
+					fprintf(f, "U %d %d %d,%d %d %s %d,%d,%d,%d,%d,%d %d %d %d/%d %d\n", iP, pU->getID(), pU->getX_INLINE(), pU->getY_INLINE(), iDist, szAI,
+						(pAG != NULL) ? (int)pAG->getGroupType() : -1, (pAG != NULL) ? pAG->getMissionStatus() : -1,
+						(pAP != NULL) ? pAP->getX_INLINE() : -1, (pAP != NULL) ? pAP->getY_INLINE() : -1,
+						(pAT != NULL) ? pAT->getX_INLINE() : -1, (pAT != NULL) ? pAT->getY_INLINE() : -1,
+						(pG != NULL) ? (int)pG->AI_getMissionAIType() : -1, (pG != NULL) ? (int)pG->getActivityType() : -1,
+						pU->movesLeft(), pU->maxMoves(), pU->canMoveOrAttackInto(pCityPlot) ? 1 : 0);
+				}
+			}
+		}
+	}
+	fclose(f);
+}
+
 static void writeHeaderOnce(FILE* f)
 {
 	if (!s_bHeaderWritten)
@@ -417,6 +531,7 @@ void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed)
 	s_bHeaderWritten = false;   // a load inside the same session starts a new run
 	s_bStrandedHeaderWritten = false;
 	s_bIdleHeaderWritten = false;
+	s_bOppHeaderWritten = false;
 	s_idle.clear();
 	s_stranded.clear();
 	s_leaveWater.clear();
@@ -494,6 +609,7 @@ void oracleLogTurn()
 
 	strandedLogTurn();
 	idleLogTurn();
+	oppLogTurn();
 	coreProfWriteTurn(kGame.getGameTurn());
 #ifdef PATH_COMPARE
 	extern void corePathCompareWriteTurn(int iTurn);

@@ -421,6 +421,35 @@ The maintainer saw AI units piling up on certain plots and never being reassigne
 
 Determinism: oracle runs 123–124 from `JN19 Shim` (without AIWAR_TRACE) are identical; they are the new baseline.
 
+## AI: stacks that never pick another target (2026-12-21)
+
+The maintainer saw Lanun and Illia at war for the whole of `JN23` with almost nothing happening, even after he had
+emptied the three Illian cities closest to Lanun. A side-by-side run of the **original shipped DLL** was just as
+passive, so this was not caused by the shim.
+
+- **Diagnostic** (oracle builds, kept): `oppLogTurn` (OracleLog.cpp) writes `Oracle\opportunity.log`: per turn
+  `C` cities with at most one defender, then per AI at war with the owner, `A` how many of its land units are
+  within 4 tiles, and `U` the closest 12 with unit AI, AI group (type, status, plot, target), mission, activity,
+  moves and whether they can attack. `AIWAR_TRACE=1` builds also log every target choice (`LookForOtherTarget`)
+  and, when a stack counts fewer than 5 attackers, why each unit was or wasn't counted (`AI_Attackers`).
+- **Finding:** Lanun's 9-unit invasion stack stood 4 tiles from Hooplak (0 defenders) for the whole run without
+  moving. Its target was Oistins (defence 14,535 against the stack's 11,065), and its status was
+  `LOOK_FOR_OTHER_TARGET` every turn. Seven players had stacks stuck in that status.
+- **Cause** (Tweaked code, in the baseline source): `update_City_Invasion_LookForOtherTarget` picked the enemy city
+  nearest to the *current target*, which is always the target itself (distance 0), and scored every city by the
+  target's own defence. A stack that could not take its target never switched.
+- **Fix:** the nearest city, measured from the stack, of any team at war with us, on the target's area, revealed to
+  us, that the stack can take by the same rule as `update_City_Invasion_enoughUnits` (enemy strength within 2
+  tiles x 130% < our group's strength), and only with at least 5 possible attackers. If none qualifies, the old
+  behaviour stays: keep the target and wait in a secure plot.
+- **Result in JN23:** Lanun's stack switched Oistins -> Gostai -> Hooplak and marched. After one turn it withdrew,
+  because Illia moved units within 2 tiles (and by turn 628 about 5,700 defence into Hooplak). The attacker trace
+  stayed silent, so the stack never lacked attackers; the withdrawal is the AI's normal strength check. The
+  same happened at Sliktor. Lanun's stack has 1-move trebuchets, so it loses that race. Making slow stacks
+  commit faster would be a separate change (docs/TODO.md).
+- Determinism: oracle runs 128–129 from `JN19 Shim` are identical; they are the new baseline (they differ from
+  123–124 from turn 986). Turn time unchanged (4.94 s against 5.02 s, profiler off, wall clock between turn ends).
+
 ## Post-release: garbage player names in hovers (2026-12-16)
 
 After a full game with Release 1 the maintainer found that two hovers showed nothing: diplomacy-screen leaderheads

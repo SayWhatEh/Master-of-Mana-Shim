@@ -537,32 +537,54 @@ void CvAIGroup::update_City_Invasion_LookForOtherTarget()
 		}
 	}
 
-	if(getMissionTarget()!=NULL && getMissionTarget()->isOwned())
+	// Shim fix (2026-12-21): the Tweaked version picked the enemy city nearest to the current
+	// target -- always the target itself -- and judged every city by the target's defence, so a
+	// stack that could not take its target never switched (JN23: Lanun next to an empty Illian city).
+	// Now: the nearest city (from the stack) of any team we are at war with, on the target's area,
+	// that the stack can take by the same 130% rule update_City_Invasion_enoughUnits uses. If none,
+	// keep the old behaviour (stay on the target and wait in a secure plot).
+	if(getMissionTarget()!=NULL && getMissionTarget()->isOwned()
+		&& GET_TEAM(getMissionTarget()->getTeam()).isAtWar(getTeam()))
 	{
-		CvPlayer& kPlayer=GET_PLAYER((PlayerTypes)getMissionTarget()->getOwnerINLINE());
-		if(GET_TEAM(kPlayer.getTeam()).isAtWar(getTeam()))
+		CvPlot* pFrom = getMissionPlot() != NULL ? getMissionPlot() : getMissionTarget();
+		CvCity* pCurrent = getMissionTarget()->getPlotCity();
+		if(getNumPossibleAttackers(NULL,MAX_INT) >= 5)
 		{
-			for(pLoopCity = kPlayer.firstCity(&iLoop);pLoopCity!=NULL;pLoopCity = kPlayer.nextCity(&iLoop))
+			for(int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
 			{
-				if(pLoopCity->getArea()==getMissionTarget()->getArea())
+				CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+				if(!kEnemy.isAlive() || !GET_TEAM(kEnemy.getTeam()).isAtWar(getTeam()))
+					continue;
+				for(pLoopCity = kEnemy.firstCity(&iLoop);pLoopCity!=NULL;pLoopCity = kEnemy.nextCity(&iLoop))
 				{
-					int iTempDistance = pLoopCity->getStepDistance(getMissionTarget());
-					if(iTempDistance >= 0 && iTempDistance < iCityDistance)
-					//SpyFanatic: point to the nearest city as route, not in linear distance
-					//if(stepDistance(pLoopCity->getX_INLINE(),pLoopCity->getY_INLINE(),getMissionTarget()->getX_INLINE(),getMissionTarget()->getY_INLINE())<15)
+					if(pLoopCity == pCurrent || pLoopCity->getArea() != getMissionTarget()->getArea())
+						continue;
+					if(!pLoopCity->plot()->isRevealed(getTeam(), false))
+						continue;
+					int iTempDistance = stepDistance(pFrom->getX_INLINE(), pFrom->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+					if(iTempDistance >= iCityDistance)
+						continue;
+					int iEnemy = calculateEnemyStrength(pLoopCity->plot(), 2, true, false, true) * 130 / 100;
+					int iOurs = getGroupPowerWithinRange(pLoopCity->plot(), MAX_INT);
+					if(iOurs > 0 && iEnemy < iOurs)
 					{
-						iValue=calculateEnemyStrength(getMissionTarget(), 2,true);
-
-						//SpyFanatic: consider only proximity...
-						//if(iValue<iBestValue)
-						{
-							iBestValue=iValue;
-							pBestCity=pLoopCity;
-							iCityDistance=iTempDistance;
-						}
+						pBestCity = pLoopCity;
+						iCityDistance = iTempDistance;
 					}
 				}
 			}
+		}
+		if(isOOSLogging())
+		{
+			oosLog("AI_Invasion", "Turn:%d,PlayerID:%d,GroupID:%d,LookForOtherTarget %S -> %S dist:%d"
+				,GC.getGame().getElapsedGameTurns(), getOwnerINLINE(), getID()
+				,pCurrent != NULL ? pCurrent->getName().c_str() : L"-"
+				,pBestCity != NULL ? pBestCity->getName().c_str() : L"(none, wait)"
+				,pBestCity != NULL ? iCityDistance : -1);
+		}
+		if(pBestCity == NULL)
+		{
+			pBestCity = pCurrent;   // old behaviour: wait in a secure plot below
 		}
 	}
 

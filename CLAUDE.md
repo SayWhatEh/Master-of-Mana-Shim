@@ -158,4 +158,7 @@ check syntax with python3.11's lib2to3. In tables, a click arrives as NOTIFY_LIS
 AI fix (2026-12-19): invasion stacks attack through blockers and give up after 5 turns without progress (FINDINGS
 "AI: idle invasion stacks"). **New oracle baseline: runs 123-124** (docs/oracle-runs/2026-12-19-ai-invasion-baseline.log).
 Oracle builds write Oracle\idle.log; AIWAR_TRACE=1 adds the invasion traces (Oracle\aiwar.log).
+AI target fix (2026-12-21): invasion stacks that can't take their target switch to the nearest takeable enemy city
+(FINDINGS "AI: stacks that never pick another target"; the passivity was in the original DLL too). **New oracle baseline:
+runs 128-129** (docs/oracle-runs/2026-12-21-ai-target-baseline.log). Oracle builds write Oracle\opportunity.log.
 Open wishes and known issues: `docs/TODO.md` (AI defence when losing, event costs/rewards, smaller items, Release 2).
