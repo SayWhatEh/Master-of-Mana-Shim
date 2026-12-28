@@ -25,6 +25,11 @@
 #include "CvDLLPythonIFaceBase.h"
 #include <set>
 #include "CvEventReporter.h"
+#ifdef ORACLE_LOG   // ORACLE_STUCK_INTRIN: caller of pushMission in Oracle\stuck.log
+extern "C" void* _ReturnAddress(void);
+#pragma intrinsic(_ReturnAddress)
+extern "C" char __ImageBase;
+#endif
 
 
 // Public Functions...
@@ -484,6 +489,36 @@ void CvSelectionGroup::pushMission(MissionTypes eMission, int iData1, int iData2
 
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 
+#ifdef ORACLE_LOG
+	{
+		extern int g_iOracleStuckPlayer;
+		if (getOwnerINLINE() == g_iOracleStuckPlayer)
+		{
+			extern void oracleStuckNote(const char* szFormat, ...);
+			oracleStuckNote("M group=%d mission=%d data=%d,%d flags=%X append=%d busy=%d caller=%08X", getID(), (int)eMission, iData1, iData2,
+				iFlags, bAppend ? 1 : 0, isBusy() ? 1 : 0, (unsigned)((char*)_ReturnAddress() - (char*)&__ImageBase) + 0x10000000u);
+			CvPlot* pTo = GC.getMapINLINE().plotINLINE(iData1, iData2);
+			CvUnit* pHead = getHeadUnit();
+			if (eMission == MISSION_MOVE_TO && pTo != NULL && pHead != NULL)
+			{
+				oracleStuckNote("  T plot=%d,%d owner=%d city=%d terrain=%d feature=%d improvement=%d visEnemyUnit=%d visEnemyDef=%d moveInto=%d attackInto=%d moveOrAttack=%d",
+					iData1, iData2, (int)pTo->getOwnerINLINE(), pTo->isCity() ? 1 : 0, (int)pTo->getTerrainType(), (int)pTo->getFeatureType(), (int)pTo->getImprovementType(),
+					pTo->isVisibleEnemyUnit(pHead) ? 1 : 0, pTo->getNumVisibleEnemyDefenders(pHead), pHead->canMoveInto(pTo) ? 1 : 0,
+					pHead->canMoveInto(pTo, true) ? 1 : 0, pHead->canMoveOrAttackInto(pTo) ? 1 : 0);
+				int iN = 0;
+				for (CLLNode<IDInfo>* pNode = pTo->headUnitNode(); pNode != NULL && iN < 6; pNode = pTo->nextUnitNode(pNode), ++iN)
+				{
+					CvUnit* pU = ::getUnit(pNode->m_data);
+					if (pU == NULL) continue;
+					oracleStuckNote("  TU id=%d owner=%d %s enemy=%d invisible=%d hn=%d canDefend=%d combat=%d dmg=%d",
+						pU->getID(), (int)pU->getOwnerINLINE(), GC.getUnitInfo(pU->getUnitType()).getType(), pU->isEnemy(pHead->getTeam(), pTo) ? 1 : 0,
+						pU->isInvisible(pHead->getTeam(), false) ? 1 : 0, pU->isHiddenNationality() ? 1 : 0, pU->canDefend(pTo) ? 1 : 0,
+						pU->baseCombatStr(), pU->getDamage());
+				}
+			}
+		}
+	}
+#endif
 	if (!bAppend)
 	{
 		if (isBusy())

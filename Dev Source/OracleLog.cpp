@@ -17,6 +17,7 @@
 #include "CvGlobals.h"
 #include "CvDLLUtilityIFaceBase.h"
 #include <stdio.h>
+#include <stdarg.h>
 #include "CvAIGroup.h"
 #include "CvSelectionGroupAI.h"
 #include "CoreProfile.h"
@@ -521,6 +522,159 @@ static void writeHeaderOnce(FILE* f)
 }
 
 // Called from CvGame::read. In oracle builds the "New Random Seed" reseed is skipped (see CvGame.cpp).
+// Stuck-turn log (2026-12-28, Oracle\stuck.log): an AI player whose turn is still open after many
+// CvGame::updateMoves calls in one game turn. Lists the groups that keep it open: ready to move (with
+// isUpdateNecessary, as CvPlayer::hasReadyUnit checks) or busy (CvPlayer::hasBusyUnit).
+int g_iOracleStuckPlayer = -1;   // set by oracleStuckCheck; traced by pushMission and CvSelectionGroupAI::AI_update
+static int s_iOracleStuckLines = 0;
+
+void oracleStuckNote(const char* szFormat, ...)
+{
+	if (s_iOracleStuckLines <= 0)
+	{
+		return;
+	}
+	s_iOracleStuckLines--;
+	CvString szFile = gDLL->getModName(true);
+	if (szFile.empty())
+	{
+		return;
+	}
+	szFile += "Oracle\\stuck.log";
+	FILE* f = fopen(szFile.c_str(), "a");
+	if (f == NULL)
+	{
+		return;
+	}
+	va_list args;
+	va_start(args, szFormat);
+	vfprintf(f, szFormat, args);
+	va_end(args);
+	fprintf(f, "\n");
+	fclose(f);
+}
+
+void oracleArmStuckTrace(int iPlayer)
+{
+	if (g_iOracleStuckPlayer != iPlayer || s_iOracleStuckLines <= 0)
+	{
+		g_iOracleStuckPlayer = iPlayer;
+		s_iOracleStuckLines = 400;
+		oracleStuckNote("R player=%d: a unit passed 150 AI updates this turn, tracing its orders", iPlayer);
+	}
+}
+
+void oracleEndlessUnit(int iPlayer, int iUnit, int iX, int iY, int iUnitAI)
+{
+	CvString szFile = gDLL->getModName(true);
+	if (szFile.empty())
+	{
+		return;
+	}
+	szFile += "Oracle";
+	CreateDirectoryA(szFile.c_str(), NULL);
+	szFile += "\\stuck.log";
+	FILE* f = fopen(szFile.c_str(), "a");
+	if (f != NULL)
+	{
+		fprintf(f, "E turn=%d player=%d unit=%d at=%d,%d unitai=%d: over 200 AI updates this turn, moves ended\n",
+			GC.getGameINLINE().getGameTurn(), iPlayer, iUnit, iX, iY, iUnitAI);
+		fclose(f);
+	}
+}
+
+void oracleStuckCheck(int iPlayer)
+{
+	static int s_iTurn = -1;
+	static int s_aiCalls[MAX_PLAYERS];
+	CvGame& kGame = GC.getGameINLINE();
+	if (kGame.getGameTurn() != s_iTurn)
+	{
+		s_iTurn = kGame.getGameTurn();
+		memset(s_aiCalls, 0, sizeof(s_aiCalls));
+	}
+	if (iPlayer < 0 || iPlayer >= MAX_PLAYERS)
+	{
+		return;
+	}
+	const int iCalls = ++s_aiCalls[iPlayer];
+	if (iCalls < 300 || (iCalls % 300) != 0 || iCalls > 3000)
+	{
+		return;
+	}
+	CvString szDir = gDLL->getModName(true);
+	if (szDir.empty())
+	{
+		return;
+	}
+	szDir += "Oracle";
+	CreateDirectoryA(szDir.c_str(), NULL);
+	CvString szFile = szDir + "\\stuck.log";
+	FILE* f = fopen(szFile.c_str(), "a");
+	if (f == NULL)
+	{
+		return;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+	fprintf(f, "P turn=%d player=%d calls=%d automoves=%d busy=%d ready=%d groups=%d\n", kGame.getGameTurn(), iPlayer, iCalls,
+		kPlayer.isAutoMoves() ? 1 : 0, kPlayer.hasBusyUnit() ? 1 : 0, kPlayer.hasReadyUnit(true) ? 1 : 0, kPlayer.getNumSelectionGroups());
+	int iLoop = 0;
+	int iShown = 0;
+	for (CvSelectionGroup* pGroup = kPlayer.firstSelectionGroup(&iLoop); pGroup != NULL && iShown < 40; pGroup = kPlayer.nextSelectionGroup(&iLoop))
+	{
+		const bool bUpd = pGroup->isUpdateNecessary();
+		const bool bReady = bUpd && pGroup->readyToMove(true);
+		const bool bBusy = pGroup->isBusy();
+		if (!bReady && !bBusy)
+		{
+			continue;
+		}
+		iShown++;
+		CvUnit* pHead = pGroup->getHeadUnit();
+		CvSelectionGroupAI* pGroupAI = (CvSelectionGroupAI*)pGroup;
+		const CLLNode<MissionData>* pMission = pGroup->headMissionQueueNode();
+		CvAIGroup* pAIGroup = (pHead != NULL) ? pHead->getAIGroup() : NULL;
+		const CvPlot* pMissionPlot = pGroupAI->AI_getMissionAIPlot();
+		fprintf(f, "G id=%d units=%d ready=%d busy=%d upd=%d anymove=%d cargobusy=%d timer=%d activity=%d automate=%d mission=%d(%d,%d) queue=%d missionai=%d@%d,%d",
+			pGroup->getID(), pGroup->getNumUnits(), bReady ? 1 : 0, bBusy ? 1 : 0, bUpd ? 1 : 0, pGroup->canAnyMove() ? 1 : 0,
+			pGroup->isCargoBusy() ? 1 : 0, pGroup->getMissionTimer(), (int)pGroup->getActivityType(), (int)pGroup->getAutomateType(),
+			(pMission != NULL) ? (int)pMission->m_data.eMissionType : -1, (pMission != NULL) ? pMission->m_data.iData1 : -1,
+			(pMission != NULL) ? pMission->m_data.iData2 : -1, pGroup->getLengthMissionQueue(), (int)pGroupAI->AI_getMissionAIType(),
+			(pMissionPlot != NULL) ? pMissionPlot->getX() : -1, (pMissionPlot != NULL) ? pMissionPlot->getY() : -1);
+		if (pAIGroup != NULL)
+		{
+			fprintf(f, " aigroup=%d,type=%d,status=%d", pAIGroup->getID(), (int)pAIGroup->getGroupType(), pAIGroup->getMissionStatus());
+		}
+		bool bInCycle = false;
+		for (CLLNode<int>* pC = kPlayer.headGroupCycleNode(); pC != NULL; pC = kPlayer.nextGroupCycleNode(pC))
+		{
+			if (pC->m_data == pGroup->getID()) { bInCycle = true; break; }
+		}
+		fprintf(f, " incycle=%d controlled=%d aicontrol=%d forceupdate=%d", bInCycle ? 1 : 0, ((CvSelectionGroupAI*)pGroup)->AI_isControlled() ? 1 : 0,
+			(pHead != NULL && pHead->isAIControl()) ? 1 : 0, pGroup->isForceUpdate() ? 1 : 0);
+		fprintf(f, "\n");
+		int iU = 0;
+		for (CLLNode<IDInfo>* pNode = pGroup->headUnitNode(); pNode != NULL && iU < 6; pNode = pGroup->nextUnitNode(pNode), ++iU)
+		{
+			CvUnit* pUnit = ::getUnit(pNode->m_data);
+			if (pUnit == NULL)
+			{
+				fprintf(f, "  U (null)\n");
+				continue;
+			}
+			const char* szAI = (pUnit->AI_getUnitAIType() >= 0 && pUnit->AI_getUnitAIType() < NUM_UNITAI_TYPES) ? GC.getUnitAIInfo(pUnit->AI_getUnitAIType()).getType() : "NONE";
+			fprintf(f, "  U id=%d %s ai=%s at=%d,%d moves=%d/%d combat=%d dmg=%d cargo=%d transport=%d aigroup=%d\n",
+				pUnit->getID(), GC.getUnitInfo(pUnit->getUnitType()).getType(), szAI, pUnit->getX(), pUnit->getY(),
+				pUnit->movesLeft(), pUnit->maxMoves(), pUnit->isCombat() ? 1 : 0, pUnit->getDamage(), pUnit->getCargo(),
+				(pUnit->getTransportUnit() != NULL) ? pUnit->getTransportUnit()->getID() : -1,
+				(pUnit->getAIGroup() != NULL) ? pUnit->getAIGroup()->getID() : -1);
+		}
+	}
+	fclose(f);
+	g_iOracleStuckPlayer = iPlayer;   // trace the next frames of this player
+	s_iOracleStuckLines = 400;
+}
+
 void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed)
 {
 	FILE* f = openLog();

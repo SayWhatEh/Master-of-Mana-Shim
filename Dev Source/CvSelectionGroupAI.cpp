@@ -158,6 +158,15 @@ bool CvSelectionGroupAI::AI_update()
 	}
 
 	FAssert(!(GET_PLAYER(getOwnerINLINE()).isAutoMoves()));
+#ifdef ORACLE_LOG
+	extern int g_iOracleStuckPlayer;
+	if (getOwnerINLINE() == g_iOracleStuckPlayer && readyToMove(true))
+	{
+		extern void oracleStuckNote(const char* szFormat, ...);
+		oracleStuckNote("A enter group=%d units=%d groupattack=%d readyall=%d head=%d moves=%d", getID(), getNumUnits(), m_bGroupAttack ? 1 : 0,
+			readyToMove() ? 1 : 0, getHeadUnit() != NULL ? getHeadUnit()->getID() : -1, getHeadUnit() != NULL ? getHeadUnit()->movesLeft() : -1);
+	}
+#endif
 
 	int iTempHack = 0; // XXX
 	//bool bCanGroupAttack = true;	//SpyFanatic: take into account that maybe a unit cannot attack (e.g. great bard)

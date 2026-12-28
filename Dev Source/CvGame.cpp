@@ -704,6 +704,10 @@ void CvGame::uninit()
 // Initializes data members that are serialized.
 void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 {
+	{
+		extern void coreResetAIUpdates();   // shim safety net (CvUnitAI.cpp, 2026-12-28)
+		coreResetAIUpdates();
+	}
 	int iI;
 
 	//--------------------------------
@@ -9161,6 +9165,13 @@ void CvGame::updateMoves()
 					}
 				}
 
+#ifdef ORACLE_LOG
+				if (!player.isHuman())
+				{
+					extern void oracleStuckCheck(int iPlayer);   // Oracle\stuck.log (2026-12-28): turn still open
+					oracleStuckCheck(player.getID());
+				}
+#endif
 				if (player.isAutoMoves())
 				{
 					for(pLoopSelectionGroup = player.firstSelectionGroup(&iLoop); pLoopSelectionGroup; pLoopSelectionGroup = player.nextSelectionGroup(&iLoop))

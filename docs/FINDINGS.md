@@ -421,6 +421,34 @@ The maintainer saw AI units piling up on certain plots and never being reassigne
 
 Determinism: oracle runs 123–124 from `JN19 Shim` (without AIWAR_TRACE) are identical; they are the new baseline.
 
+## AI: endless barbarian turn (2026-12-28)
+
+The maintainer's game (autosave turn 642, release build) never finished the AI turn; the UI kept responding.
+
+- **Diagnostic** (oracle builds, kept): `Oracle\stuck.log`. `oracleStuckCheck` (called from `CvGame::updateMoves` for
+  every AI player whose turn is open) dumps, after 300 frames in one turn and every 300 frames up to 3000, the groups that
+  hold the turn open (ready with `isUpdateNecessary`, or busy): group state, mission, AI group, whether it's in the group
+  cycle, and up to 6 units. It then traces the next 400 orders of that player: `A` (group AI update entered), `M`
+  (`pushMission`, with the caller as a `MoMCore.map` address) and, for MOVE_TO, the target tile and its units (`T`, `TU`).
+  `R` marks a trace started by a unit passing 150 AI updates, `E` a unit stopped by the safety net below.
+- **Finding:** the barbarians (player 50) never finished: three Mistforms at 4,33 with full moves and no orders. Each frame
+  `AI_anyAttack` (later also `AI_cityAttack`) ordered MOVE_TO 3,32: a Super Forts fort owned by player 11 holding only a
+  barbarian archer. No visible enemy, and the Mistform can neither enter nor attack the tile. `groupMove` refused the step
+  and split the unit into a new group (the group id rose every frame) without using a move.
+- **Cause** (mod code, not the shim): with Super Forts, the attack routines treat an enemy-owned fort as a city. The path
+  check assumes a war declaration (`pathDestValid` uses `AI_isDeclareWar`, true for UNITAI_ATTACK with a limited war plan),
+  but the MOVE_TO they push declares none: the mod only declares for city-invasion groups, and barbarians never can. Our
+  core pathfinder calls the same `pathDestValid`, so the original DLL makes the same choice. Each refusal leads straight back
+  to the same choice, so any occurrence hangs the turn.
+- **Fix:** `AI_anyAttack`, `AI_cityAttack` and `AI_leaveAttack` only consider tiles the unit can enter or attack now
+  (`canMoveOrAttackInto` without declaring war). `AI_stackAttackCity` has the same pattern but steers multi-turn stacks
+  toward planned wars, so it is left alone. **Safety net:** `CvUnitAI::AI_update` counts AI updates per unit and game
+  turn (`coreNoteAIUpdate`, memory only, cleared by `CvGame::reset`); past 200 the unit's moves end (`AI_EndlessUnit`
+  in aiwar.log, `E` in stuck.log). The AI's own loop guard allows 100 per frame, so normal units never get near it.
+- **Result:** with only the `AI_anyAttack` fix the safety net still ended two Mistforms (the trace then showed
+  `AI_cityAttack`); with all three fixes the turn ends at normal speed and the net never fires. Oracle runs 137–138 from
+  `JN19 Shim` are identical to each other **and to the baseline 128–129**: the change only acts where the AI would loop.
+
 ## AI: stacks that never pick another target (2026-12-21)
 
 The maintainer saw Lanun and Illia at war for the whole of `JN23` with almost nothing happening, even after he had

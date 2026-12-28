@@ -161,4 +161,6 @@ Oracle builds write Oracle\idle.log; AIWAR_TRACE=1 adds the invasion traces (Ora
 AI target fix (2026-12-21): invasion stacks that can't take their target switch to the nearest takeable enemy city
 (FINDINGS "AI: stacks that never pick another target"; the passivity was in the original DLL too). **New oracle baseline:
 runs 128-129** (docs/oracle-runs/2026-12-21-ai-target-baseline.log). Oracle builds write Oracle\opportunity.log.
+Endless-turn fix (2026-12-28): attack routines only pick targets the unit can enter now, plus a 200-AI-updates-per-turn
+safety net (FINDINGS "AI: endless barbarian turn"). Oracle identical to 128-129. Oracle builds write Oracle\stuck.log.
 Open wishes and known issues: `docs/TODO.md` (AI defence when losing, event costs/rewards, smaller items, Release 2).

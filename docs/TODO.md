@@ -19,6 +19,13 @@ maintainer before starting the larger items.
 
 ## Smaller issues
 
+- **Heap fault while the mod loads** (seen 2026-12-28, also in earlier sessions with older builds). During XML loading,
+  `SetGlobalClassInfoTwoPassReplacement<CvTerrainInfo>` deletes a replaced info; its destructor frees an array through
+  `gDLL->delMemArray` and the heap faults (`ntdll+0x93299`, read of an unmapped address). The game catches it and plays
+  on. Probably memory freed by the exe that the core allocated, or freed twice. Look at the CvTerrainInfo destructor.
+- **`AI_stackAttackCity` can still pick a target it can't enter** (2026-12-28; FINDINGS "AI: endless barbarian turn").
+  Left alone on purpose; the 200-update safety net ends such a loop. Check `Oracle\stuck.log` (`E` lines) if turns get slow.
+
 - **Slow invasion stacks lose the race** (2026-12-21). A stack that picks a weak city (see FINDINGS "AI: stacks
   that never pick another target") withdraws as soon as the defender moves units within 2 tiles. Stacks with
   1-move siege units need several turns to arrive, so they rarely take anything. Options: let the fast units go
@@ -38,5 +45,5 @@ maintainer before starting the larger items.
 
 ## Release
 
-- **Release 2**: the DLL since Release 1 (hover names, `hasMasteredTech` guard, AI invasion fix, AI target choice fix) plus the files in
+- **Release 2**: the DLL since Release 1 (hover names, `hasMasteredTech` guard, AI invasion fix, AI target choice fix, endless-turn fix) plus the files in
   `mod-python/`. Package both, like Release 1 (`docs/RELEASES.md`).

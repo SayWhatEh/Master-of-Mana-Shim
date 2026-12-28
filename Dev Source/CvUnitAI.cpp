@@ -1,6 +1,7 @@
 // unitAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include <map>
 #include "CoreProfile.h"
 #include "CvUnitAI.h"
 #include "CvMap.h"
@@ -86,6 +87,28 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 }
 
 // AI_update returns true when we should abort the loop and wait until next slice
+// Shim safety net (2026-12-28): AI updates per unit in the current game turn. Memory only; cleared on a
+// new turn and by CvGame::reset (so every load starts from zero, which keeps replays deterministic).
+static std::map<std::pair<int, int>, int> s_mapAIUpdates;
+static int s_iAIUpdatesTurn = -1;
+
+int coreNoteAIUpdate(int iUnitID, int iOwner)
+{
+	const int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn != s_iAIUpdatesTurn)
+	{
+		s_mapAIUpdates.clear();
+		s_iAIUpdatesTurn = iTurn;
+	}
+	return ++s_mapAIUpdates[std::make_pair(iOwner, iUnitID)];
+}
+
+void coreResetAIUpdates()
+{
+	s_mapAIUpdates.clear();
+	s_iAIUpdatesTurn = -1;
+}
+
 bool CvUnitAI::AI_update()
 {
 	CORE_PROF("CvUnitAI::AI_update");   // Phase 5 profiler (oracle builds)
@@ -95,6 +118,32 @@ bool CvUnitAI::AI_update()
 
 	FAssertMsg(canMove(), "canMove is expected to be true");
 	FAssertMsg(isGroupHead(), "isGroupHead is expected to be true"); // XXX is this a good idea???
+
+	// Shim safety net (2026-12-28): a unit whose AI keeps picking an order the move code refuses never
+	// uses a move, so its player's turn never ends. After 200 AI updates in one game turn, end its moves.
+	const int iAIUpdates = coreNoteAIUpdate(getID(), getOwnerINLINE());
+#ifdef ORACLE_LOG
+	if (iAIUpdates == 150)
+	{
+		extern void oracleArmStuckTrace(int iPlayer);
+		oracleArmStuckTrace(getOwnerINLINE());
+	}
+#endif
+	if (iAIUpdates > 200)
+	{
+		if (isOOSLogging())
+		{
+			oosLog("AI_EndlessUnit", "Turn:%d,PlayerID:%d,UnitID:%d,%S,X:%d,Y:%d,UnitAI:%d,finishMoves"
+				,GC.getGameINLINE().getElapsedGameTurns(), getOwnerINLINE(), getID(), getName().GetCString(), getX_INLINE(), getY_INLINE(), (int)AI_getUnitAIType());
+		}
+#ifdef ORACLE_LOG
+		extern void oracleStuckNote(const char* szFormat, ...);
+		extern void oracleEndlessUnit(int iPlayer, int iUnit, int iX, int iY, int iUnitAI);
+		oracleEndlessUnit(getOwnerINLINE(), getID(), getX_INLINE(), getY_INLINE(), (int)AI_getUnitAIType());
+#endif
+		finishMoves();
+		return false;
+	}
 
 /*************************************************************************************************/
 /**	BETTER AI (New Functions Definition) Sephi                                 					**/
@@ -13995,7 +14044,8 @@ bool CvUnitAI::AI_cityAttack(int iRange, int iOddsThreshold, bool bFollow)
 					{
 						if (AI_potentialEnemy(pLoopPlot->getTeam(), pLoopPlot))
 						{
-							if (!atPlot(pLoopPlot) && ((bFollow) ? canMoveInto(pLoopPlot, true) : (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange))))
+							// Shim fix (2026-12-28): same as AI_anyAttack -- only targets the unit can enter or attack now
+							if (!atPlot(pLoopPlot) && canMoveOrAttackInto(pLoopPlot) && ((bFollow) ? canMoveInto(pLoopPlot, true) : (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange))))
 							{
 								iValue = getGroup()->AI_attackOdds(pLoopPlot, true);
 
@@ -14097,7 +14147,10 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack, bool 
 					//if (pLoopPlot->isVisibleEnemyUnit(this) || (pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam()))) - Original Code
 					// Super Forts end
 					{
-						if (!atPlot(pLoopPlot) && ((bFollow) ? canMoveInto(pLoopPlot, true) : (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange))))
+						// Shim fix (2026-12-28): the path may assume a war declaration (AI_isDeclareWar), but the MOVE_TO
+						// pushed below declares none, and barbarians can never declare. A target the unit cannot enter or
+						// attack now was refused by groupMove every frame: endless AI turn (FINDINGS "AI: endless turn").
+						if (!atPlot(pLoopPlot) && canMoveOrAttackInto(pLoopPlot) && ((bFollow) ? canMoveInto(pLoopPlot, true) : (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange))))
 						{
 							if (pLoopPlot->getNumVisibleEnemyDefenders(this) >= iMinStack)
 							{								
@@ -14241,7 +14294,8 @@ bool CvUnitAI::AI_leaveAttack(int iRange, int iOddsThreshold, int iStrengthThres
 					//if (pLoopPlot->isVisibleEnemyUnit(this) || (pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam(), pLoopPlot))) - Original code
 					// Super Forts end
 					{
-						if (!atPlot(pLoopPlot) && (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange)))
+						// Shim fix (2026-12-28): same as AI_anyAttack -- only targets the unit can enter or attack now
+						if (!atPlot(pLoopPlot) && canMoveOrAttackInto(pLoopPlot) && (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange)))
 						{
 							if (pLoopPlot->getNumVisibleEnemyDefenders(this) > 0)
 							{
