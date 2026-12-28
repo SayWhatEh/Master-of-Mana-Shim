@@ -17,6 +17,16 @@ maintainer before starting the larger items.
   in the mod's XML (`CIV4EventInfos.xml`, `CIV4EventTriggerInfos.xml`) and Python (`CvRandomEventInterface.py`);
   stage them from the maintainer's mod folder.
 
+## Back pocket
+
+- **Responsive AI turns** (2026-12-28, the maintainer's idea, parked). The framerate drops because each
+  `CvGame::update` call can run a whole AI phase (turn change, one player's unit moves) before the exe draws again.
+  A second AI thread is not realistic: the exe reads core objects inline while drawing, the core calls ~700 exe/Python
+  services that must stay on the main thread, and Civ4's AI executes each move at once (combat, captures), so a world
+  copy would have to become the real game. Plan instead: spread the AI work over frames in fixed work chunks (not
+  milliseconds, so multiplayer stays in step and the oracle stays deterministic). First step: an oracle frame log
+  (duration and phase of each `update` call) to find the long frames. Some stutter may be the exe's unit animations.
+
 ## Smaller issues
 
 - **Heap fault while the mod loads** (seen 2026-12-28, also in earlier sessions with older builds). During XML loading,
