@@ -58,3 +58,9 @@ maintainer before starting the larger items.
 - **Release 2**: published 2026-12-29 (docs/RELEASES.md).
 - **Release 3**: merge >TMC<'s "Master of Mana - Extended 0.9" (CivFanatics thread, page 33): he changed the DLL to
   add spells and fix epic destinies. Needs his DLL source. Until then our DLL is for Master of Mana Tweaked only.
+  Checked 2026-12-29 (the maintainer's copy of the 0.9/0.91 archive): its `Source\` folder is the old 2013 Master of
+  Mana source (file dates 2013), not his. His `Assets\CvGameCoreDLL.dll` (VC7.1, linked 2026-02-03, 7,041,024 bytes)
+  has exactly the same strings, image size and imports as the Tweaked DLL we started from (linked 2025-09-23), so it
+  is the Tweaked source with code-only edits: 58 exported-function regions changed length by a few instructions
+  (e.g. `canStartMission`, `CvGame::update`, `AI_getGreeting`, popup and widget code). Too scattered to rebuild from
+  the binary; ask >TMC< for his source or a diff against Tweaked, then merge it into Dev Source as a reviewable diff.
