@@ -16,3 +16,20 @@
 - Published 2026-12-13 by the maintainer as the GitHub release "Shim first implementation" (tag `Release-1` on `602c0e2`,
   asset `MoM-Tweaked-DLL-release1.zip`): https://github.com/SayWhatEh/Master-of-Mana-Shim/releases/tag/Release-1.
   Sessions can't create releases or push tags (GitHub answers 403), so the maintainer does that step.
+
+## Release 2 (2026-12-29, source `5be7c90`)
+
+- Build: as Release 1, `CORE=msvc2022 SKIP_PYBIND=1 tools/build_shim.sh` (no `ORACLE`).
+- SHA1: `CvGameCoreDLL.dll` f589d611b923cf1ff4003e5f605dd9bf87e2270a, `MoMCore.dll` f8c0f2131137196e8d9d3dbba756c0aeb800dbb6.
+  Imports unchanged from Release 1.
+- Contents: since Release 1, the hover-name fix, `hasMasteredTech` guard, AI invasion fix, AI target choice fix,
+  endless-turn fix, and the three fixes from the CivFanatics thread (barbarian combat modifier, Disjunction/Purge,
+  angry citizens' food). Plus the five files of `mod-python/` (spell bar, culture bar links, spell research splash).
+- Checks: oracle runs 139 and 141 of the same source were identical (the new baseline). The maintainer played the
+  earlier Release 2 candidate (`d6234b9`) without problems, and checked a starving city's settler/worker food on the
+  final build. Audit clean in both AutoPlay runs.
+- Package: zip `MoM-Tweaked-DLL-release2.zip` with `Assets/` (both DLLs and `Assets/Python/...`), `README.txt`
+  (install, Tweaked-only note, multiplayer note, changes), `SHA1SUMS.txt`. GitHub description: the same text as markdown.
+- For Master of Mana Tweaked only: Master of Mana - Extended 0.9 has its own DLL changes (Release 3: merge them).
+- Test folder: `Assets\` holds the release build, plus `*.dll.release` and the matching oracle build as `*.dll.oracle`.
+- To publish (the maintainer; sessions can't push tags or create releases): tag `Release-2`, attach the zip.
