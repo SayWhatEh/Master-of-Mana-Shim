@@ -32,4 +32,6 @@
   (install, Tweaked-only note, multiplayer note, changes), `SHA1SUMS.txt`. GitHub description: the same text as markdown.
 - For Master of Mana Tweaked only: Master of Mana - Extended 0.9 has its own DLL changes (Release 3: merge them).
 - Test folder: `Assets\` holds the release build, plus `*.dll.release` and the matching oracle build as `*.dll.oracle`.
-- To publish (the maintainer; sessions can't push tags or create releases): tag `Release-2`, attach the zip.
+- Published 2026-12-29 by the maintainer as the GitHub release "Release-2" (tag `Release-2` on `b42fc61`, asset
+  `MoM-Tweaked-DLL-release2.zip`, 2,756,783 bytes, the size of the built zip), and announced in the CivFanatics thread:
+  https://github.com/SayWhatEh/Master-of-Mana-Shim/releases/tag/Release-2.

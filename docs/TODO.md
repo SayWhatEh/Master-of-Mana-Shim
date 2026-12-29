@@ -55,6 +55,6 @@ maintainer before starting the larger items.
 
 ## Release
 
-- **Release 2**: built 2026-12-29 (docs/RELEASES.md); the maintainer publishes it.
+- **Release 2**: published 2026-12-29 (docs/RELEASES.md).
 - **Release 3**: merge >TMC<'s "Master of Mana - Extended 0.9" (CivFanatics thread, page 33): he changed the DLL to
   add spells and fix epic destinies. Needs his DLL source. Until then our DLL is for Master of Mana Tweaked only.
