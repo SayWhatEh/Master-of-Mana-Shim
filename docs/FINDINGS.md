@@ -421,6 +421,29 @@ The maintainer saw AI units piling up on certain plots and never being reassigne
 
 Determinism: oracle runs 123–124 from `JN19 Shim` (without AIWAR_TRACE) are identical; they are the new baseline.
 
+## Fixes from the CivFanatics thread (2026-12-29)
+
+Three bugs reported in the Tweak mod thread (page 33), fixed for Release 2:
+
+- **Barbarian combat modifier** (Watermelon, fix by Sephi). In `CvUnit::maxCombatStr` (`this` defends, `pAttacker`
+  attacks) the first block, for a barbarian *defender* ("TB" fields, as in BtS and as the animal pair above it is
+  written), tested `pAttacker->isBarbarian()`. So a barbarian attacker got both blocks: the AI-vs-barbarian modifier
+  (the inner test saw a non-human attacker) plus the "AB" block. Watermelon measured about -55% for a human defender on
+  Deity. Now `isBarbarian()`.
+- **Disjunction and Purge** (Watermelon: "Disjunction and dispelling the locust swarm don't work"). A successful roll
+  in `ApplyGlobalEnchantment` (10% + `iDisjunctionPower`) only did `changeProjectCount(-1)` on the target team. The
+  enchantment's effects stayed on its victims for good (Locust Swarm's temporary tech, mana reductions, school cost
+  changes) and its caster stopped paying upkeep. Now it calls `RemoveGlobalEnchantment` on the target team's leader,
+  the same path as an enchantment ending for lack of upkeep (effects off, "cancelled" message, count -1).
+- **Food from angry citizens into settlers/workers** (Sezren: -2 net food, +13 food into a Worker). In
+  `CvCity::getProductionDifference` the food added to food-production units used `foodConsumption(true)`, which
+  leaves angry citizens out, while `foodDifference` counts them. This line is unchanged from the vanilla BtS SDK; Master
+  of Mana makes it large (unhappiness is common, `2*healthRate`, civic food per citizen). Decided with the maintainer:
+  only the real surplus goes in now (`foodConsumption()`), also in the production hover text (`CvGameTextMgr`).
+  `CvCityAI`'s food planning still uses the old measure.
+- Oracle runs 139 and 141 from `JN19 Shim` are identical; they are the new baseline (they differ from 128–129 from
+  turn 985). Run 140 was the maintainer's UI check on another save.
+
 ## AI: endless barbarian turn (2026-12-28)
 
 The maintainer's game (autosave turn 642, release build) never finished the AI turn; the UI kept responding.

@@ -89,6 +89,7 @@ the same state, and more, without depending on timing. Found in the 3a test: run
 | 2026-12-19 | AI invasion fix (attack through blockers, give up after 5 turns; log tag `250274c`), runs 123–124 | Identical to each other; **new baseline** (differs from 99–116 from turn 982, as intended: the AI plays differently). Turn 3.42 s (profiler on; was about 3.2). Log: `docs/oracle-runs/2026-12-19-ai-invasion-baseline.log` |
 | 2026-12-21 | AI target choice fix (`LookForOtherTarget` picks the nearest takeable enemy city; log tag `652e94a` + fix), runs 128–129 | Identical to each other; **new baseline** (differs from 123–124 from turn 986). Log: `docs/oracle-runs/2026-12-21-ai-target-baseline.log`. Oracle builds also write `Oracle\opportunity.log` |
 | 2026-12-28 | Endless-turn fix (attack routines only pick enterable targets; 200-update safety net), runs 137–138 | Identical to each other and to the baseline 128–129 (baseline unchanged). Log: `docs/oracle-runs/2026-12-28-endless-turn-check.log`. Oracle builds also write `Oracle\stuck.log` |
+| 2026-12-29 | Release 2 fixes (barbarian combat modifier, Disjunction ends enchantments, angry citizens' food), runs 139 and 141 | Identical to each other; **new baseline** (differs from 128–129 from turn 985). Log: `docs/oracle-runs/2026-12-29-release2-baseline.log` (runs 1–2) |
 
 Runs of different lengths: AIAutoPlay (`Revolution/Gameready/AIAutoPlay.py`) switches itself off at the
 first player after the human in the run's last turn, so the rest of that turn plays with the human player

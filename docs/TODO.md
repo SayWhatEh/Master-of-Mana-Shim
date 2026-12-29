@@ -55,5 +55,6 @@ maintainer before starting the larger items.
 
 ## Release
 
-- **Release 2**: the DLL since Release 1 (hover names, `hasMasteredTech` guard, AI invasion fix, AI target choice fix, endless-turn fix) plus the files in
-  `mod-python/`. Package both, like Release 1 (`docs/RELEASES.md`).
+- **Release 2**: built 2026-12-29 (docs/RELEASES.md); the maintainer publishes it.
+- **Release 3**: merge >TMC<'s "Master of Mana - Extended 0.9" (CivFanatics thread, page 33): he changed the DLL to
+  add spells and fix epic destinies. Needs his DLL source. Until then our DLL is for Master of Mana Tweaked only.

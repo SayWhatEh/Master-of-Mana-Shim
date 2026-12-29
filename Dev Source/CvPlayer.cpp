@@ -28541,7 +28541,10 @@ void CvPlayer::ApplyGlobalEnchantment(ProjectTypes eProject, TeamTypes eTeamDecl
 										,iK
 									);
 								}
-								kTeam.changeProjectCount((ProjectTypes)iL,-1);
+								// Shim fix (2026-12-29): only lowering the count left the enchantment's effects on its
+								// victims for good (e.g. Locust Swarm's temporary tech) while its caster stopped paying
+								// upkeep. End it the normal way: effects off, "cancelled" message, count -1.
+								GET_PLAYER(kTeam.getLeaderID()).RemoveGlobalEnchantment((ProjectTypes)iL);
 							}
 						}
 					}

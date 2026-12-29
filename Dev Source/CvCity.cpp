@@ -4321,7 +4321,10 @@ int CvCity::getProductionDifference(int iProductionNeeded, int iProduction, int 
 		return 0;
 	}
 
-	int iFoodProduction = ((bFoodProduction) ? std::max(0, (getYieldRate(YIELD_FOOD) - foodConsumption(true))) : 0);
+	// Shim fix (2026-12-29, reported by Sezren on CivFanatics): BtS used foodConsumption(true), which leaves
+	// angry citizens out, so a starving city still put their food into settlers/workers. Only the real
+	// surplus (the city's shown food balance) goes into food-production units now.
+	int iFoodProduction = ((bFoodProduction) ? std::max(0, (getYieldRate(YIELD_FOOD) - foodConsumption())) : 0);
 
 	int iOverflow = ((bOverflow) ? (getOverflowProduction() + getFeatureProduction()) : 0);
 

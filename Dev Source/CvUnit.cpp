@@ -11923,7 +11923,10 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			}
 		}
 
-		if (pAttacker->isBarbarian())
+		// Shim fix (2026-12-29, Sephi on CivFanatics): this block is for a barbarian *defender* (the "TB"
+		// fields, as in BtS). It tested the attacker, so barbarian attackers got the AI-vs-barbarian
+		// modifier on top of the "AB" block below (about -55% for human defenders on Deity).
+		if (isBarbarian())
 		{
 			if (pAttacker->isHuman())
 			{
