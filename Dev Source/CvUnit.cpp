@@ -10240,6 +10240,14 @@ bool CvUnit::build(BuildTypes eBuild)
 
 		if (GC.getBuildInfo(eBuild).isKill())
 		{
+#ifdef ORACLE_LOG
+			extern void oracleUnitCountNote(const char* szFormat, ...);
+			oracleUnitCountNote("K turn=%d player=%d unit=%d %s build=%s at=%d,%d stored-before=%d extralives=%d immortal=%d support-before=%d needs-support=%d",
+				GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), getID(), GC.getUnitInfo(getUnitType()).getType(),
+				GC.getBuildInfo(eBuild).getType(), getX_INLINE(), getY_INLINE(),
+				GET_PLAYER(getOwnerINLINE()).getUnitClassCount(getUnitClassType()), getExtraLives(), isImmortal() ? 1 : 0,
+				GET_PLAYER(getOwnerINLINE()).getUnitSupportUsed(), m_pUnitInfo->isCitySupportNeeded() ? 1 : 0);
+#endif
 			kill(true);
 		}
 	}

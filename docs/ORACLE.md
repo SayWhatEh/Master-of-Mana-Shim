@@ -121,3 +121,8 @@ Not a cause: the mod's `ThreadOrganizer` worker threads. Their only call site
 Hover diagnostics (2026-12-16): oracle builds also write `Oracle\help.log`: every distinct hover text the DLL builds
 (widget, data1, data2, length, the first 160 characters with non-ASCII as `?`) and any fault while building it. Use it
 for UI checks the oracle can't make.
+
+Oracle builds also write `Oracle\unitcount.log` (2026-12-30): at each turn end, every player's stored count for each
+limited unit class against the units it really has (`X` lines on a mismatch), and unit support (`m_iUnitSupportUsed`)
+recounted from scratch: units that need it and are not garrisoned, plus queued orders (`SUPPORT-MISMATCH`, or `SUPPORT`
+for the active player every turn, with a breakdown per unit type). `K` lines: a unit used up by a build (homestead).

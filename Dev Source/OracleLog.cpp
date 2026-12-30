@@ -675,6 +675,132 @@ void oracleStuckCheck(int iPlayer)
 	s_iOracleStuckLines = 400;
 }
 
+// Unit-class count check (2026-12-30, Oracle\unitcount.log): every limited unit class (max per player) of
+// every player, the stored count (CvPlayer/CvTeam::getUnitClassCount) against the units the player really has.
+void oracleUnitCountNote(const char* szFormat, ...)
+{
+	CvString szFile = gDLL->getModName(true);
+	if (szFile.empty())
+	{
+		return;
+	}
+	szFile += "Oracle";
+	CreateDirectoryA(szFile.c_str(), NULL);
+	szFile += "\\unitcount.log";
+	FILE* f = fopen(szFile.c_str(), "a");
+	if (f == NULL)
+	{
+		return;
+	}
+	va_list args;
+	va_start(args, szFormat);
+	vfprintf(f, szFormat, args);
+	va_end(args);
+	fprintf(f, "\n");
+	fclose(f);
+}
+
+static void unitCountLogTurn()
+{
+	CvGame& kGame = GC.getGameINLINE();
+	const int iNumClasses = GC.getNumUnitClassInfos();
+	std::vector<int> aiReal(iNumClasses);
+	std::vector<int> aiDelayed(iNumClasses);
+	int iMismatch = 0;
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive())
+		{
+			continue;
+		}
+		std::fill(aiReal.begin(), aiReal.end(), 0);
+		std::fill(aiDelayed.begin(), aiDelayed.end(), 0);
+		int iLoop = 0;
+		for (CvUnit* pUnit = kPlayer.firstUnit(&iLoop); pUnit != NULL; pUnit = kPlayer.nextUnit(&iLoop))
+		{
+			const int iClass = (int)pUnit->getUnitClassType();
+			if (iClass >= 0 && iClass < iNumClasses)
+			{
+				aiReal[iClass]++;
+				if (pUnit->isDelayedDeath())
+				{
+					aiDelayed[iClass]++;
+				}
+			}
+		}
+		for (int iClass = 0; iClass < iNumClasses; ++iClass)
+		{
+			if (GC.getUnitClassInfo((UnitClassTypes)iClass).getMaxPlayerInstances() <= 0)
+			{
+				continue;
+			}
+			const int iStored = kPlayer.getUnitClassCount((UnitClassTypes)iClass);
+			if (iStored != aiReal[iClass])
+			{
+				iMismatch++;
+				oracleUnitCountNote("X turn=%d player=%d class=%s max=%d stored=%d real=%d (dying %d) making=%d",
+					kGame.getGameTurn(), iPlayer, GC.getUnitClassInfo((UnitClassTypes)iClass).getType(),
+					GC.getUnitClassInfo((UnitClassTypes)iClass).getMaxPlayerInstances(), iStored, aiReal[iClass],
+					aiDelayed[iClass], kPlayer.getUnitClassMaking((UnitClassTypes)iClass));
+			}
+		}
+	}
+	// Unit support (CvPlayer::m_iUnitSupportUsed): units that need it and are not garrisoned, plus queued orders.
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive())
+		{
+			continue;
+		}
+		std::map<int, int> mapByType;
+		int iUnits = 0, iQueued = 0, iGarrisoned = 0, iDying = 0;
+		int iLoop = 0;
+		for (CvUnit* pUnit = kPlayer.firstUnit(&iLoop); pUnit != NULL; pUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (!GC.getUnitInfo(pUnit->getUnitType()).isCitySupportNeeded())
+			{
+				continue;
+			}
+			if (pUnit->isGarrision())
+			{
+				iGarrisoned++;
+				continue;
+			}
+			iUnits++;
+			mapByType[(int)pUnit->getUnitType()]++;
+			if (pUnit->isDelayedDeath())
+			{
+				iDying++;
+			}
+		}
+		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			for (CLLNode<OrderData>* pNode = pCity->headOrderQueueNode(); pNode != NULL; pNode = pCity->nextOrderQueueNode(pNode))
+			{
+				if (pNode->m_data.eOrderType == ORDER_TRAIN && GC.getUnitInfo((UnitTypes)pNode->m_data.iData1).isCitySupportNeeded())
+				{
+					iQueued++;
+				}
+			}
+		}
+		const int iStored = kPlayer.getUnitSupportUsed();
+		if (iStored != iUnits + iQueued || iPlayer == kGame.getActivePlayer())
+		{
+			CvString szTypes;
+			for (std::map<int, int>::const_iterator it = mapByType.begin(); it != mapByType.end(); ++it)
+			{
+				szTypes += CvString::format(" %s=%d", GC.getUnitInfo((UnitTypes)it->first).getType(), it->second);
+			}
+			oracleUnitCountNote("%s turn=%d player=%d support stored=%d counted=%d (units %d + queued %d; garrisoned %d, dying %d) limit=%d%s",
+				(iStored != iUnits + iQueued) ? "SUPPORT-MISMATCH" : "SUPPORT", kGame.getGameTurn(), iPlayer, iStored,
+				iUnits + iQueued, iUnits, iQueued, iGarrisoned, iDying, kPlayer.getUnitSupportLimitTotal(), szTypes.c_str());
+		}
+	}
+	oracleUnitCountNote("S turn=%d mismatches=%d", kGame.getGameTurn(), iMismatch);
+}
+
 void oracleLogLoad(bool bNewRandomSeedOption, unsigned long ulSavedSorenSeed)
 {
 	FILE* f = openLog();
@@ -764,6 +890,7 @@ void oracleLogTurn()
 	strandedLogTurn();
 	idleLogTurn();
 	oppLogTurn();
+	unitCountLogTurn();
 	coreProfWriteTurn(kGame.getGameTurn());
 #ifdef PATH_COMPARE
 	extern void corePathCompareWriteTurn(int iTurn);
